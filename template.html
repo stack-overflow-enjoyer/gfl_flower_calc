@@ -134,6 +134,10 @@
   .totals .line.goal { font-weight: 700; }
   .muted { color: var(--muted); }
   .center { text-align: center; margin: 14px 0 0; }
+  #updateBar { display: flex; align-items: center; gap: 12px; padding: 8px 20px; background: #12303a; border-bottom: 1px solid var(--accent); }
+  #updateBar[hidden] { display: none; }
+  #updateBar a { color: var(--accent); font-weight: 600; }
+  #updateBar button { margin-left: auto; padding: 2px 10px; }
   .stale-note { color: var(--bad); font-weight: 600; margin-left: 10px; }
 </style>
 </head>
@@ -145,6 +149,11 @@
   <span id="build" class="muted" style="font-size:12px" title="Which version of the app this is"></span>
   <span id="status" role="status">No file loaded. Choose your CSV export, or drop it anywhere on this page.</span>
 </header>
+<div id="updateBar" role="status" hidden>
+  <span>A new version of the calculator is available.</span>
+  <a id="updateLink" href="https://github.com/stack-overflow-enjoyer/gfl_flower_calc" target="_blank" rel="noopener">Get it on GitHub</a>
+  <button id="updateClose" type="button" aria-label="Dismiss">Dismiss</button>
+</div>
 
 <main>
   <div class="grid">
@@ -213,11 +222,29 @@
 <script>
 'use strict';
 const BUILD = '/*BUILD*/';
+const HASH = '/*HASH*/';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
 const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, solve, evaluate, splitLevel, matchSkillRows, normalizeUnits };')();
 const CLASSES = S.CLASSES;
 const $ = id => document.getElementById(id);
 $('build').textContent = 'Build ' + BUILD;
+
+// Update check: compare this page's fingerprint with version.json on GitHub. Any failure (offline,
+// blocked, not built by build.js) is silent. Dismissing hides it until the newer version changes again.
+const VERSION_URL = window.GFL_VERSION_URL || 'https://raw.githubusercontent.com/stack-overflow-enjoyer/gfl_flower_calc/main/version.json';
+(async function checkForUpdate() {
+  if (!/^[0-9a-f]{12}$/.test(HASH)) return;
+  try {
+    const res = await fetch(VERSION_URL + (VERSION_URL.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) return;
+    const latest = String((await res.json()).hash || '');
+    if (!/^[0-9a-f]{12}$/.test(latest) || latest === HASH) return;
+    let dismissed = ''; try { dismissed = localStorage.getItem('gflDismissedVersion') || ''; } catch (_) {}
+    if (dismissed === latest) return;
+    $('updateBar').hidden = false;
+    $('updateClose').onclick = () => { $('updateBar').hidden = true; try { localStorage.setItem('gflDismissedVersion', latest); } catch (_) {} };
+  } catch (_) { /* offline: nothing to say */ }
+})();
 
 function h(tag, attrs, ...kids) {
   const el = document.createElement(tag);

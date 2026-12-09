@@ -17,6 +17,9 @@ Open `FlowerCalc.html` in a browser (double-click it). It's one self-contained f
 ## Screenshot import
 Text recognition (Tesseract.js) is downloaded from a CDN the first time you use it, so that step needs internet. The rest of the app is offline. The image is read in your browser and is not uploaded anywhere. Best results come from a screenshot of the skill list where each row starts with "Lv.".
 
+## Update notice
+When the page opens it fetches the small `version.json` from GitHub and compares its fingerprint with the one baked into the page. If they differ, a banner says a new version is available, with a link to the repo (Dismiss hides it until the next release). It stays silent when offline. `node build.js` writes both `FlowerCalc.html` and `version.json`, so always commit them together. Copies downloaded before this feature existed have no fingerprint and never show the banner.
+
 ## Doll list (Imagoform presets)
 Choose a doll from the dropdown in the Imagoform panel and its target numbers (its final stage) fill in, and the six stages are listed below them. After **Calculate**, each stage lights up if your result reaches its numbers. Choose **Custom** at the bottom of the list to type your own numbers instead. **Sync doll list** downloads the latest list from `data/units.json` in the GitHub repo and keeps a copy in the browser for offline use.
 The repo must be **public** for that download to work (the app reads the raw file from GitHub).
@@ -32,7 +35,7 @@ Each doll also gets a small picture next to the dropdown. The updater saves a 12
 Girls' Frontline 2 and its art belong to their respective owners. This is an unofficial fan tool.
 
 ## Files
-- `FlowerCalc.html`: the app (generated; this is the file to use or share)
+- `FlowerCalc.html`, `version.json`: the app and its version fingerprint (both generated; the app is the file to use or share)
 - `template.html`, `solver.js`: sources. Run `node build.js` to regenerate `FlowerCalc.html`
 - `scripts/sync-units.js`, `.github/workflows/sync-units.yml`: the doll-list updater
 - `data/units.json`, `data/DollAvatar/`: created by the updater
