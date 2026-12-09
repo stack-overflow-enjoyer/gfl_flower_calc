@@ -1,0 +1,32 @@
+{
+ "schemaVersion": 1,
+ "name": "Oats - Recommended Flowers - Base",
+ "skills": [
+  {
+   "name": "Attack Boost",
+   "level": 6
+  },
+  {
+   "name": "Thronebreaker",
+   "level": 3
+  },
+  {
+   "name": "Area Specialization",
+   "level": 3
+  },
+  {
+   "name": "Beheading Blade",
+   "level": 3
+  },
+  {
+   "name": "Area Smite",
+   "level": 3
+  },
+  {
+   "name": "Ichor Conversion",
+   "level": 1
+  }
+ ],
+ "description": "Ryn's baseline recommendation for OTS-14",
+ "doll": "OTs-14"
+}
