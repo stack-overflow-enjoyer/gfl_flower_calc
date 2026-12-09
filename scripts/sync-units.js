@@ -18,6 +18,8 @@ const FALLBACK_STAGES = ['Embryo', 'Seedling', 'Sprout', 'Shoot', 'Bud', 'Blosso
 
 // ---- pure helpers (unit-testable) ----
 const asList = j => Array.isArray(j) ? j : Array.isArray(j && j.data) ? j.data : Array.isArray(j && j.dolls) ? j.dolls : [];
+// Same rule the site uses to build doll page addresses: /dolls/<name lowercased, spaces -> dashes>
+const dollSlug = name => String(name).toLowerCase().replace(/\s+/g, '-');
 const num = v => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n >= 0 ? n : 0; };
 
 // pattern: the `data` object of /api/remolding-patterns/{id}, which holds `imagoforms: [...]`
@@ -35,7 +37,7 @@ function buildDoc(units, now = new Date()) {
   return { schemaVersion: 1, generatedAt: now.toISOString(), source: 'dandegate.net', units };
 }
 const sameUnits = (a, b) => JSON.stringify(a && a.units) === JSON.stringify(b && b.units);
-module.exports = { asList, stagesFromPattern, buildDoc, sameUnits };
+module.exports = { asList, dollSlug, stagesFromPattern, buildDoc, sameUnits };
 
 // ---- main ----
 if (require.main === module) main().catch(e => { console.error('SYNC FAILED:', e.message); process.exit(1); });
@@ -50,34 +52,42 @@ async function main() {
 
   // 1. The doll list: whatever the /dolls page itself requests.
   const listWait = page.waitForResponse(r => /\/api\/dolls(\?|$)/.test(r.url()), { timeout: 60000 });
+  listWait.catch(() => {});   // avoid an unhandled rejection if goto() fails first; the await below still throws
   guard(await page.goto(SITE + '/dolls', { waitUntil: 'networkidle', timeout: 60000 }));
   const listRes = await listWait; guard(listRes);
   const listJson = await listRes.json();
   const dolls = asList(listJson);
   console.log(`Doll list: ${dolls.length} entries. Top-level keys: ${Object.keys(listJson || {}).join(', ')}`);
   if (dolls.length) console.log('First entry keys:', Object.keys(dolls[0]).join(', '));
+  console.log('Pagination:', JSON.stringify(listJson && listJson.pagination));
+  const pg = (listJson && listJson.pagination) || {};
+  const total = pg.total ?? pg.totalCount ?? pg.totalItems, pages = pg.totalPages ?? pg.pages;
+  if ((total != null && total > dolls.length) || (pages != null && pages > 1)) {
+    console.log(`WARNING: the list may be incomplete (got ${dolls.length}; total=${total}, pages=${pages}). Paging is not handled yet.`);
+  }
   if (!dolls.length) throw new Error('Could not find a list of dolls in the response.');
 
   // 2. Each doll's remolding page, which loads /api/remolding-patterns/{id}.
   const units = []; let fails = 0, sampleLogged = false;
   for (const d of dolls) {
-    const key = d.slug || d.id, name = d.name || d.displayName;
-    if (!key || !name) { console.log('Skipping an entry with no id/name'); continue; }
+    const name = d.name || d.displayName;
+    if (!d.id || !name) { console.log('Skipping an entry with no id/name'); continue; }
     try {
-      const wait = page.waitForResponse(r => /\/api\/remolding-patterns\//.test(r.url()), { timeout: 20000 });
-      guard(await page.goto(`${SITE}/dolls/${key}/remolding`, { waitUntil: 'domcontentloaded', timeout: 30000 }));
+      const wait = page.waitForResponse(r => r.url().includes('/remolding-patterns/' + d.id), { timeout: 20000 });
+      wait.catch(() => {});
+      guard(await page.goto(`${SITE}/dolls/${dollSlug(name)}/remolding`, { waitUntil: 'domcontentloaded', timeout: 30000 }));
       const res = await wait; guard(res);
       const body = await res.json();
       const stages = stagesFromPattern(body && body.data);
       if (!sampleLogged && body && body.data && body.data.imagoforms) {
         console.log('Sample imagoform entry:', JSON.stringify(body.data.imagoforms[0])); sampleLogged = true;
       }
-      if (stages.length) units.push({ id: String(d.id ?? key), name: String(name), stages });
+      if (stages.length) units.push({ id: String(d.id), name: String(name), stages });
       else console.log(`${name}: no imagoform data, skipped`);
       fails = 0;
     } catch (e) {
       if (/stopping rather/.test(e.message)) throw e;
-      console.log(`${name}: ${e.message.split('\n')[0]}`);
+      console.log(`${name}: ${e.message.split('\n')[0]} (page: ${page.url()})`);
       if (++fails >= MAX_CONSECUTIVE_FAILS) throw new Error(`${MAX_CONSECUTIVE_FAILS} failures in a row; the site layout probably changed.`);
     }
     await new Promise(r => setTimeout(r, DELAY_MS + Math.random() * 500));
