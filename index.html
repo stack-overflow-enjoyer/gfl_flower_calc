@@ -71,6 +71,8 @@
   .unit-pick { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
   .unit-selects { display: grid; gap: 6px; flex: 1; min-width: 0; }
   .unit-selects select { width: 100%; }
+  .avatar[hidden] { display: none; }
+  .avatar.missing { display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; color: var(--muted); border-style: dashed; cursor: help; }
   .avatar { width: 56px; height: 56px; flex: none; border-radius: 8px; border: 1px solid var(--line); background: #0c151c; object-fit: cover; object-position: top; }
   .imago-row input.locked { background: transparent; border-color: transparent; font-weight: 700; cursor: default; }
   .sync-row { margin-top: 12px; display: grid; gap: 6px; }
@@ -124,6 +126,7 @@
   <h1>GFL2 Flower Calculator</h1>
   <button id="loadBtn" type="button">Load flowers CSV…</button>
   <input id="file" type="file" accept=".csv,text/csv" hidden>
+  <span id="build" class="muted" style="font-size:12px" title="Which version of the app this is"></span>
   <span id="status" role="status">No file loaded. Choose your CSV export, or drop it anywhere on this page.</span>
 </header>
 
@@ -133,6 +136,7 @@
       <h2 id="h-imago">Ideal Imagoform</h2>
       <div class="unit-pick">
         <img id="unitAvatar" class="avatar" width="56" height="56" alt="" hidden>
+        <div id="unitAvatarMissing" class="avatar missing" hidden></div>
         <div class="unit-selects">
           <select id="unitSelect" aria-label="Doll"></select>
           <select id="unitStage" aria-label="Imagoform stage" hidden></select>
@@ -512,10 +516,12 @@ if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlo
 </script>
 <script>
 'use strict';
+const BUILD = '2026-12-09 20:01 UTC';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
 const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, solve, evaluate, splitLevel, matchSkillRows, normalizeUnits };')();
 const CLASSES = S.CLASSES;
 const $ = id => document.getElementById(id);
+$('build').textContent = 'Build ' + BUILD;
 
 function h(tag, attrs, ...kids) {
   const el = document.createElement(tag);
@@ -877,10 +883,18 @@ function renderUnitList() {
 }
 // The picture is a small file next to the doll list on GitHub. It is only a nicety: if it can't load
 // (offline, missing), it just stays hidden.
-const avatarEl = $('unitAvatar');
-avatarEl.onerror = () => { avatarEl.hidden = true; };
+const avatarEl = $('unitAvatar'), avatarMissing = $('unitAvatarMissing');
+let avatarDoll = '';
+avatarEl.onerror = () => {   // visible hint instead of silently showing nothing
+  avatarEl.hidden = true;
+  avatarMissing.textContent = (avatarDoll || '?').charAt(0).toUpperCase();
+  avatarMissing.title = 'The picture could not be loaded: ' + avatarEl.getAttribute('src') + '. Check your connection or any content blocker.';
+  avatarMissing.hidden = false;
+};
 function showAvatar(u) {
+  avatarMissing.hidden = true;
   if (!u || !u.avatar) { avatarEl.hidden = true; return; }
+  avatarDoll = u.name;
   avatarEl.alt = u.name;
   avatarEl.hidden = false;
   avatarEl.src = new URL(u.avatar, UNITS_URL).href;

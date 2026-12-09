@@ -6,5 +6,6 @@ const dir = __dirname;
 const solver = fs.readFileSync(path.join(dir, 'solver.js'), 'utf8');
 if (solver.includes('</script')) throw new Error('solver.js must not contain "</script"');
 const tpl = fs.readFileSync(path.join(dir, 'template.html'), 'utf8');
-fs.writeFileSync(path.join(dir, 'index.html'), tpl.replace('/*SOLVER*/', () => solver));
+const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC';   // shown in the app header
+fs.writeFileSync(path.join(dir, 'index.html'), tpl.replace('/*SOLVER*/', () => solver).replace('/*BUILD*/', stamp));
 console.log('Wrote index.html');
