@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-09T22:49:21.618Z",
+ "generatedAt": "2026-12-09T23:02:11.158Z",
  "templates": [
   {
    "schemaVersion": 1,
@@ -23,6 +23,39 @@
    "description": "A starter template to show the format. Replace or delete it.",
    "doll": "Agent",
    "id": "example-sentinel-damage"
+  },
+  {
+   "schemaVersion": 1,
+   "name": "Oats - Recommended Flowers - Base",
+   "skills": [
+    {
+     "name": "Attack Boost",
+     "level": 6
+    },
+    {
+     "name": "Thronebreaker",
+     "level": 3
+    },
+    {
+     "name": "Area Specialization",
+     "level": 3
+    },
+    {
+     "name": "Beheading Blade",
+     "level": 3
+    },
+    {
+     "name": "Area Smite",
+     "level": 3
+    },
+    {
+     "name": "Ichor Conversion",
+     "level": 1
+    }
+   ],
+   "description": "Ryn's baseline recommendation for OTS-14",
+   "doll": "OTs-14",
+   "id": "oats-recommended-flowers-base"
   }
  ]
 }
