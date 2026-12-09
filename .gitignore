@@ -1,3 +1,4 @@
 # Personal flower exports contain account data; keep them out of the public repo
 *.csv
 node_modules/
+probe-output/

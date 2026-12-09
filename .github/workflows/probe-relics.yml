@@ -1,0 +1,36 @@
+name: Probe relic data (one doll)
+
+on:
+  workflow_dispatch:
+    inputs:
+      doll:
+        description: 'Doll name exactly as in the app (leave empty for the first in the list)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install a headless browser
+        run: |
+          npm i --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Load one doll's remolding page and report what it contains
+        env:
+          DOLL: ${{ inputs.doll }}
+        run: node scripts/probe-relics.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: relic-probe
+          path: probe-output/
+          if-no-files-found: ignore
