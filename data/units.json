@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-09T19:35:36.289Z",
+ "generatedAt": "2026-12-09T19:56:11.320Z",
  "source": "dandegate.net",
  "units": [
   {
@@ -49,7 +49,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/agent.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/agent/9a7e6b0dc9c95a06cf4f3d880b136ffbe57b7c458a714441e0a2ccea691b8e1e.webp"
   },
   {
    "id": "e72f0929-209d-4df7-a7a2-f1684094a737",
@@ -97,7 +99,9 @@
      "support": 18,
      "sentinel": 6
     }
-   ]
+   ],
+   "avatar": "DollAvatar/alva.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/alva/2915f97a3d1c72134cd648de446d3be29e3bbbedc88377f6fecd23f7ac8d46e9.webp"
   },
   {
    "id": "d25d393c-a908-45ce-844a-24c637fddf66",
@@ -145,7 +149,9 @@
      "support": 6,
      "sentinel": 5
     }
-   ]
+   ],
+   "avatar": "DollAvatar/andoris.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/andoris/ea99c19288032578f3b8889df8a8c1a1.webp"
   },
   {
    "id": "db261202-359e-498c-a189-d7a01bd468ec",
@@ -193,7 +199,9 @@
      "support": 18,
      "sentinel": 8
     }
-   ]
+   ],
+   "avatar": "DollAvatar/asteria.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/asteria/8ee2a80e5b45bdca052a64e7d1e430392c8810f763aaa2393e79d42ebd61d07b.webp"
   },
   {
    "id": "168d645f-6fc8-4be8-bacb-92706509fa80",
@@ -241,7 +249,9 @@
      "support": 18,
      "sentinel": 3
     }
-   ]
+   ],
+   "avatar": "DollAvatar/balthilde.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/balthilde/e159584cb49ece96b1c66f278b915328.webp"
   },
   {
    "id": "3c37955a-1a15-4f2d-9ba3-6e60f3217f18",
@@ -289,7 +299,9 @@
      "support": 18,
      "sentinel": 8
     }
-   ]
+   ],
+   "avatar": "DollAvatar/basti.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/basti/33f9b491aca3d3703bd858a564ca69931e393beec57a0a623c45bfcf00d68cd6.webp"
   },
   {
    "id": "fb7148a2-e084-4523-aaa4-6e3c0186b6ef",
@@ -337,7 +349,9 @@
      "support": 0,
      "sentinel": 9
     }
-   ]
+   ],
+   "avatar": "DollAvatar/belka.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/belka/5f133e8ff8a15fa562021ec686e652e5.webp"
   },
   {
    "id": "6a35fcce-3b77-4d8a-9b1a-069d5f504ec4",
@@ -385,7 +399,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/cecilia.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/cecilia/f8f2776c81d79c28c625921f2e59ff65a038f0b38cb6e43b70d7a92a86ee854a.webp"
   },
   {
    "id": "a7d52f2e-fb9b-441e-9407-9e1cda3c11db",
@@ -433,7 +449,9 @@
      "support": 18,
      "sentinel": 3
     }
-   ]
+   ],
+   "avatar": "DollAvatar/centaureissi.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/centaureissi/c7ec40462a00617c13040260c82550ad.webp"
   },
   {
    "id": "ced1bffb-a71a-477c-858d-acf5e23490d4",
@@ -481,7 +499,9 @@
      "support": 18,
      "sentinel": 6
     }
-   ]
+   ],
+   "avatar": "DollAvatar/cheeta.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/cheeta/e36528cf1293688f92b9bebd73a2a10e.webp"
   },
   {
    "id": "a21690f6-cf54-4923-9b22-f13656090dfb",
@@ -529,7 +549,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/cheyanne.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/cheyanne/c468b8636e61a93c4dd1e1749b9324e939b918a75c85ee9b60cffa4322e8b3df.webp"
   },
   {
    "id": "6e2ca99d-caa5-47a7-9a3e-457f2c9cb8ac",
@@ -577,7 +599,9 @@
      "support": 18,
      "sentinel": 3
     }
-   ]
+   ],
+   "avatar": "DollAvatar/colphne.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/colphne/e357fce304f2a8154760af33d2bf90fc.webp"
   },
   {
    "id": "5f8ba26a-4237-4986-805d-900e23dcf6d8",
@@ -625,7 +649,9 @@
      "support": 0,
      "sentinel": 8
     }
-   ]
+   ],
+   "avatar": "DollAvatar/daiyan.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/daiyan/b54528b7b15f513b4db93e2b0464ff8a.webp"
   },
   {
    "id": "337d36b6-1264-4ba6-b8fa-bdf1334d141c",
@@ -673,7 +699,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/destroyer.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/destroyer/1947bd2aee7dc80121ebf31141d4e5a158f7f6c2a83de7a9198beaba544d878d.webp"
   },
   {
    "id": "2763ec4e-569b-4d20-ae01-7f3f2ac9e264",
@@ -721,7 +749,9 @@
      "support": 18,
      "sentinel": 6
     }
-   ]
+   ],
+   "avatar": "DollAvatar/dushevnaya.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/dushevnaya/88b9fad017beb6ecf6c7132a6c474103.webp"
   },
   {
    "id": "4fa4ca41-9c7f-4fa3-a213-86f782994de6",
@@ -769,7 +799,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/eagletta.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/eagletta/0cec3c38facd99dbba40fb17921c4039f787f10e1c6bbd73361aa301fc3f882a.webp"
   },
   {
    "id": "df7d62c6-a5d6-4229-9398-d69e8cfac318",
@@ -817,7 +849,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/faelynn.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/faelynn/f5d1043d618f31d9ea708ec573b77b988cc11391c68bb1d13a9c94f3edc46139.webp"
   },
   {
    "id": "69acc184-793f-43be-b943-7d83766b35c8",
@@ -865,7 +899,9 @@
      "support": 0,
      "sentinel": 6
     }
-   ]
+   ],
+   "avatar": "DollAvatar/faye.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/faye/f023973f2582543df9c0f30ef6c73402.webp"
   },
   {
    "id": "ad525729-7e67-4954-9919-45168be39953",
@@ -913,7 +949,9 @@
      "support": 15,
      "sentinel": 5
     }
-   ]
+   ],
+   "avatar": "DollAvatar/florence.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/florence/8abd9eccd0ad186bf4b0c529503d2458d89953c5c8dd7ea2dde4dd6393d883a9.webp"
   },
   {
    "id": "961c751a-628f-4838-ac02-037d55229bc9",
@@ -961,7 +999,9 @@
      "support": 8,
      "sentinel": 3
     }
-   ]
+   ],
+   "avatar": "DollAvatar/groza.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/groza/fd504c0947e93fabacc604334d31e77c.webp"
   },
   {
    "id": "9fb9558c-8962-4e6b-bbc3-e9b7e15b2826",
@@ -1009,7 +1049,9 @@
      "support": 0,
      "sentinel": 9
     }
-   ]
+   ],
+   "avatar": "DollAvatar/harpsy.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/harpsy/a5cc3c202a2044c88b60b2f6189ed556fff5b52d0810aee05834379c29e39152.webp"
   },
   {
    "id": "d5487ba5-1db2-43b5-91ec-71856b727346",
@@ -1057,7 +1099,9 @@
      "support": 5,
      "sentinel": 9
     }
-   ]
+   ],
+   "avatar": "DollAvatar/helen.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/helen/1bc35ce1fe9e58aac9a221bbfca1c528.webp"
   },
   {
    "id": "043006e9-f913-4abc-8111-173eca3575de",
@@ -1105,7 +1149,9 @@
      "support": 18,
      "sentinel": 8
     }
-   ]
+   ],
+   "avatar": "DollAvatar/igla.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/igla/61ada6fc8f2f170d5ba2b19b0c4ab0b065ac2ebe2a766621d4e9fe9aa4b22834.webp"
   },
   {
    "id": "dc4714d2-9d05-4c04-915e-eeeed970e338",
@@ -1153,7 +1199,9 @@
      "support": 18,
      "sentinel": 3
     }
-   ]
+   ],
+   "avatar": "DollAvatar/jiangyu.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/jiangyu/f55a908d2d35a7c1e9cd268b911b3cb2.webp"
   },
   {
    "id": "20b28f61-f811-46f0-857d-a5a7c2f6a471",
@@ -1201,7 +1249,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/klukai.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/klukai/64602161b7cc3ca6350b3b5a31bfce2f.webp"
   },
   {
    "id": "9a197d8d-25bb-45c4-a2e5-1c7d3ef06830",
@@ -1249,7 +1299,9 @@
      "support": 0,
      "sentinel": 8
     }
-   ]
+   ],
+   "avatar": "DollAvatar/koleda.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/koleda/06494ff2914f597e008292c91cae35bbcaa61af4f7334cf0f93465f5766bc33d.webp"
   },
   {
    "id": "cc750023-c814-470d-86a4-789e0a654979",
@@ -1297,7 +1349,9 @@
      "support": 0,
      "sentinel": 6
     }
-   ]
+   ],
+   "avatar": "DollAvatar/krolik.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/krolik/38afe2e69718e58c6e456124f745ca74.webp"
   },
   {
    "id": "d8b3941e-fef9-400d-96b0-b4bbeeae8783",
@@ -1345,7 +1399,9 @@
      "support": 15,
      "sentinel": 5
     }
-   ]
+   ],
+   "avatar": "DollAvatar/ksenia.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/ksenia/133ee89eb801cba7afc8b7211edeab61.webp"
   },
   {
    "id": "1505ba90-8b03-4247-ac9c-98d9d224e66d",
@@ -1393,7 +1449,9 @@
      "support": 0,
      "sentinel": 15
     }
-   ]
+   ],
+   "avatar": "DollAvatar/lainie.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/lainie/84958e5b07e3c3aea6bba113622c05b75bb69261439b973257d4795d7a3b2569.webp"
   },
   {
    "id": "78f8df8a-c93c-4587-a3ca-37dde4dae5f4",
@@ -1441,7 +1499,9 @@
      "support": 18,
      "sentinel": 6
     }
-   ]
+   ],
+   "avatar": "DollAvatar/lenna.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/lenna/011545f0a9c92b77e4c7d1e8566f39da.webp"
   },
   {
    "id": "8c9d0543-55eb-456e-8ee9-95d116452123",
@@ -1489,7 +1549,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/leva.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/leva/68b7b46053fec14de12809449430ae29.webp"
   },
   {
    "id": "9f95347c-72a0-4b03-b6fa-2a2474a9f741",
@@ -1537,7 +1599,9 @@
      "support": 0,
      "sentinel": 15
     }
-   ]
+   ],
+   "avatar": "DollAvatar/lewis.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/lewis/9b71c9110289fa04a17b4b54c405d5a829d04466bb57376f110638900c4b3aa7.webp"
   },
   {
    "id": "d9b45a84-2aeb-4b3c-9f3d-4aa46c52d526",
@@ -1585,7 +1649,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/lind.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/lind/249a546c1bc34c6e201a3fb17c6b06fac85329929019d67fd8e3ef44c2c871b0.webp"
   },
   {
    "id": "03ab3f42-cd35-4508-ab00-3ef2f7229c7f",
@@ -1633,7 +1699,9 @@
      "support": 0,
      "sentinel": 15
     }
-   ]
+   ],
+   "avatar": "DollAvatar/littara.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/littara/ae03491fc9d4ab6254e89d6e30a7786d.webp"
   },
   {
    "id": "6b84c98c-4287-4261-9d21-09c8f286d0a2",
@@ -1681,7 +1749,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/liushih.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/liushih/cf51e12ad834fee160d038d533a41be791f0cb11f46ad2c6434b7722d12cfb47.webp"
   },
   {
    "id": "a32d9966-d511-4433-938b-4022af67268b",
@@ -1729,7 +1799,9 @@
      "support": 18,
      "sentinel": 6
     }
-   ]
+   ],
+   "avatar": "DollAvatar/loreley.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/loreley/21e484b7c3e564041cd34c6cd70ee7d2fc5a2b85fd71339b2092f9ff9ddddd5f.webp"
   },
   {
    "id": "918cc6a2-e08d-4197-9da2-8bda1826dc02",
@@ -1777,7 +1849,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/lotta.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/lotta/5dc9506cb7048530e8c314821b3327fe.webp"
   },
   {
    "id": "f88eca4b-5847-4496-a054-bb1361025067",
@@ -1825,7 +1899,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/makiatto.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/makiatto/973e1bf0f72aa76bec23cd061bfb1f15.webp"
   },
   {
    "id": "9b9398f7-3f64-4f40-ba54-f71f0c8b3aae",
@@ -1873,7 +1949,9 @@
      "support": 15,
      "sentinel": 5
     }
-   ]
+   ],
+   "avatar": "DollAvatar/mechty.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/mechty/893d98a91cb03357c0e927fa07319a0f.webp"
   },
   {
    "id": "2a98b6ae-6265-4724-9d97-d6cd0c150ef2",
@@ -1921,7 +1999,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/mityl.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/mityl/0d69aafdd37ff3a8d4652a9f09c36a36b347e86118a3d1d036664b84cf045a19.webp"
   },
   {
    "id": "d654dd95-6d4d-4689-9a52-303ca09e5a8e",
@@ -1969,7 +2049,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/mosin-nagant.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/mosin-nagant/98a4dd5144108a1d101025935f05f7a6.webp"
   },
   {
    "id": "349de042-be53-4d2a-8fc9-58b6d010dcfa",
@@ -2017,7 +2099,9 @@
      "support": 15,
      "sentinel": 5
     }
-   ]
+   ],
+   "avatar": "DollAvatar/nagant.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/negant/41afb8aa40f4b433e2553f3060856443.webp"
   },
   {
    "id": "1adc199f-0ac1-45ec-8574-b1bad2391608",
@@ -2065,7 +2149,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/nemesis.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/nemesis/1757546972870-Nemesis.webp"
   },
   {
    "id": "d474bca4-5806-4020-997f-fd6a2ffc3420",
@@ -2113,7 +2199,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/nemesis-gnosis.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/nemesis-gnosis/b2a116df60146e142a6f60682c1f0fefc625d1dcee2058880f017b41e7dce18c.webp"
   },
   {
    "id": "abe6051b-a519-44c6-ada6-9fa46f45e7bf",
@@ -2161,7 +2249,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/nikketa.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/nikketa/89b588be82c47c36fbdad42fb60d67aa.webp"
   },
   {
    "id": "2c2a9e47-086e-4bfc-b324-10e600c7f0af",
@@ -2209,7 +2299,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/ots-14.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/ots-14/000d18d15e33f0080cd3df9939ba980fd5590e2a09ddcb818266c48c3dd28783.webp"
   },
   {
    "id": "8e89bf02-4375-4a4b-ba5d-bb2334e1369e",
@@ -2257,7 +2349,9 @@
      "support": 0,
      "sentinel": 15
     }
-   ]
+   ],
+   "avatar": "DollAvatar/papasha.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/papasha/2c3084ba7ecc2926d69a66bf4bfb2932.webp"
   },
   {
    "id": "df3a0cf9-37dc-4391-8fda-eabbd2f75130",
@@ -2305,7 +2399,9 @@
      "support": 5,
      "sentinel": 9
     }
-   ]
+   ],
+   "avatar": "DollAvatar/peri.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/peri/3fa1d861eed47262479c3c8496574ae3.webp"
   },
   {
    "id": "4cd55659-d2ba-46ec-9063-0b0effcec2c7",
@@ -2353,7 +2449,9 @@
      "support": 0,
      "sentinel": 15
     }
-   ]
+   ],
+   "avatar": "DollAvatar/peritya.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/peritya/192d9fb42f64a8a8b036284e9191607f.webp"
   },
   {
    "id": "9aef13a5-622d-47ad-82e8-633b009028a9",
@@ -2401,7 +2499,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/phaetusa.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/phaetusa/64df11c3cabfa96a02586ae879a33b23695fa3bf2b0fde2258c5ded494e47b1a.webp"
   },
   {
    "id": "768c75d8-3f1d-444e-af3d-c86c7b2a1d61",
@@ -2449,7 +2549,9 @@
      "support": 0,
      "sentinel": 15
     }
-   ]
+   ],
+   "avatar": "DollAvatar/qiongjiu.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/qiongjiu/04cd26edfafe1717cc3a468106b0eac8.webp"
   },
   {
    "id": "cbbf11ce-a4fc-4f7e-951c-b0a34c36f584",
@@ -2497,7 +2599,9 @@
      "support": 0,
      "sentinel": 8
     }
-   ]
+   ],
+   "avatar": "DollAvatar/qiuhua.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/qiuhua/5fedf06686d91abcbd0e21003e58fa91.webp"
   },
   {
    "id": "56b0768f-a9f0-4e8d-b6b0-1739467297a6",
@@ -2545,7 +2649,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/robella.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/robella/46c348a0c5c917fe51af0b7a8ab2dc87f7cea9239ec5918186d2f4c0c0037396.webp"
   },
   {
    "id": "c193fd02-7287-4ccd-8d37-6afaa09fb5a0",
@@ -2593,7 +2699,9 @@
      "support": 9,
      "sentinel": 5
     }
-   ]
+   ],
+   "avatar": "DollAvatar/sabrina.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/sabrina/ebb238175907d781062d993a2aeb92af.webp"
   },
   {
    "id": "10c70647-d31f-4edf-8b1d-79629b4e2eca",
@@ -2641,7 +2749,9 @@
      "support": 0,
      "sentinel": 9
     }
-   ]
+   ],
+   "avatar": "DollAvatar/sakura.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/sakura/12a93c9b24c782e74eeb5502435c9ae2515c92a622d29125e8d8579c71c3ae8f.webp"
   },
   {
    "id": "e93b8caf-00b3-4ec9-b1fa-18e047fd8b70",
@@ -2689,7 +2799,9 @@
      "support": 18,
      "sentinel": 8
     }
-   ]
+   ],
+   "avatar": "DollAvatar/sextans.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/sextans/88ca61c5a95091670ccd4e6447d1ba0d4543834a5f8a6877513df4e2f0b32f4b.webp"
   },
   {
    "id": "3015d8df-67c9-481f-a21e-5887e6f22d74",
@@ -2737,7 +2849,9 @@
      "support": 0,
      "sentinel": 15
     }
-   ]
+   ],
+   "avatar": "DollAvatar/sharkry.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/sharkry/dd2e8238b6ec2c3759fe153c45868336.webp"
   },
   {
    "id": "6a001d4e-fdaa-4726-a6c8-9729dbcc44e9",
@@ -2785,7 +2899,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/soppo.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/soppo/628a220ed5d7240963f1bd8d68f10570138988099a554813036a72081e0f7c3c.webp"
   },
   {
    "id": "418c84ec-e391-40a8-be86-ba0073d0c6e3",
@@ -2833,7 +2949,9 @@
      "support": 18,
      "sentinel": 3
     }
-   ]
+   ],
+   "avatar": "DollAvatar/springfield.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/springfield/9cce51add8d1abe3b98d52c8f3430fc2.webp"
   },
   {
    "id": "87ef030c-7830-418d-8f58-8cd5e2bdca1d",
@@ -2881,7 +2999,9 @@
      "support": 18,
      "sentinel": 3
     }
-   ]
+   ],
+   "avatar": "DollAvatar/suomi.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/suomi/eafc5c27f98149d69ba77c109b07cc04.webp"
   },
   {
    "id": "2826b8ee-bb06-45a1-9285-b30928ea04e6",
@@ -2929,7 +3049,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/tololo.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/tololo/dbaa7d0e8fa21da1e5269d851a8228e8.webp"
   },
   {
    "id": "1172e268-24cf-4fad-9d60-0226bed17635",
@@ -2977,7 +3099,9 @@
      "support": 0,
      "sentinel": 8
     }
-   ]
+   ],
+   "avatar": "DollAvatar/ullrid.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/ullrid/2c72eebc36c0761c372e27b8cf044aa6.webp"
   },
   {
    "id": "3f0d59df-2617-48fb-a9f6-28169a5d66c5",
@@ -3025,7 +3149,9 @@
      "support": 18,
      "sentinel": 6
     }
-   ]
+   ],
+   "avatar": "DollAvatar/vector.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/vector/d2001b1ccfc3518495c7d109876c0b84.webp"
   },
   {
    "id": "428bf11a-5632-4600-9112-92e644ab0701",
@@ -3073,7 +3199,9 @@
      "support": 0,
      "sentinel": 9
     }
-   ]
+   ],
+   "avatar": "DollAvatar/vepley.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/vepley/0a93e07e67849ff13ebeb3d1ff47414c.webp"
   },
   {
    "id": "70f98730-8d03-4244-8173-3578b935538e",
@@ -3121,7 +3249,9 @@
      "support": 0,
      "sentinel": 18
     }
-   ]
+   ],
+   "avatar": "DollAvatar/voymastina.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/voymastina/3f20f1b96a4f5a4bd4e8df54ba32490fa4e13bb2b9eff2fe97a2ee4b34665418.webp"
   },
   {
    "id": "5c60db58-69e1-4562-bb35-3e392dca23cb",
@@ -3169,7 +3299,9 @@
      "support": 5,
      "sentinel": 9
     }
-   ]
+   ],
+   "avatar": "DollAvatar/welrod.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/welrod/e00e71c83c0757d3f88bdf5a7fccf2f0a78f4d65ae50fc47fddd080769f59ac8.webp"
   },
   {
    "id": "c0868034-374c-45e6-9a48-4b617165fa08",
@@ -3217,7 +3349,9 @@
      "support": 18,
      "sentinel": 8
     }
-   ]
+   ],
+   "avatar": "DollAvatar/yoohee.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/yoohee/d8482a35c28a470ccf1248a7364eaa86.webp"
   },
   {
    "id": "5d9eb857-0e5f-474f-9be8-a5f6b6279c25",
@@ -3265,7 +3399,9 @@
      "support": 0,
      "sentinel": 6
     }
-   ]
+   ],
+   "avatar": "DollAvatar/zhaohui.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/zhaohui/bc99fb28f33c6ed2a235249a0ebd6425.webp"
   }
  ]
 }
