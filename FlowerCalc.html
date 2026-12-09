@@ -210,7 +210,7 @@
 <dialog id="shotDlg" aria-labelledby="shotTitle"></dialog>
 
 <script type="text/plain" id="solver-src">// Core logic: CSV parsing + optimiser. No DOM access, so it can run in a browser
-// (it is inlined into index.html by build.js) or under Node for testing.
+// (it is inlined into FlowerCalc.html by build.js) or under Node for testing.
 
 const CLASSES = ['Bulwark', 'Vanguard', 'Support', 'Sentinel'];
 
@@ -536,7 +536,7 @@ if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlo
 </script>
 <script>
 'use strict';
-const BUILD = '2026-12-09 20:13 UTC';
+const BUILD = '2026-12-09 20:20 UTC';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
 const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, solve, evaluate, splitLevel, matchSkillRows, normalizeUnits };')();
 const CLASSES = S.CLASSES;

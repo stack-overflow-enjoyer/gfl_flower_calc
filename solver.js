@@ -1,5 +1,5 @@
 // Core logic: CSV parsing + optimiser. No DOM access, so it can run in a browser
-// (it is inlined into index.html by build.js) or under Node for testing.
+// (it is inlined into FlowerCalc.html by build.js) or under Node for testing.
 
 const CLASSES = ['Bulwark', 'Vanguard', 'Support', 'Sentinel'];
 
