@@ -14,7 +14,6 @@ const SITE = 'https://dandegate.net';
 const OUT = path.join(__dirname, '..', 'data', 'units.json');
 const DELAY_MS = 1500;                 // pause between doll pages
 const MAX_CONSECUTIVE_FAILS = 3;
-const FALLBACK_STAGES = ['Embryo', 'Seedling', 'Sprout', 'Shoot', 'Bud', 'Blossom'];
 
 // ---- pure helpers (unit-testable) ----
 const asList = j => Array.isArray(j) ? j : Array.isArray(j && j.data) ? j.data : Array.isArray(j && j.dolls) ? j.dolls : [];
@@ -22,14 +21,20 @@ const asList = j => Array.isArray(j) ? j : Array.isArray(j && j.data) ? j.data :
 const dollSlug = name => String(name).toLowerCase().replace(/\s+/g, '-');
 const num = v => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n >= 0 ? n : 0; };
 
-// pattern: the `data` object of /api/remolding-patterns/{id}, which holds `imagoforms: [...]`
+// pattern: the `data` object of /api/remolding-patterns/{id}. Its `imagoforms` list has one row per
+// remold stage: { stage: 'Embryo', coreLevel, bulwarkFactors, vanguardFactors, supportFactors, sentinelFactors, effect }.
+// The site shows the stages in this fixed order, so we do too (unknown stage names go last).
+const STAGE_ORDER = ['Embryo', 'Seedling', 'Sprout', 'Shoot', 'Bud', 'Blossom'];
 function stagesFromPattern(pattern) {
-  const list = (pattern && pattern.imagoforms) || [];
-  return list.map((e, i) => ({
-    name: String(e.name || e.stage || e.title || e.label || FALLBACK_STAGES[i] || 'Stage ' + (i + 1)),
-    bulwark: num(e.bulwarkFactors), vanguard: num(e.vanguardFactors),
-    support: num(e.supportFactors), sentinel: num(e.sentinelFactors),
-  }));
+  const list = ((pattern && pattern.imagoforms) || []).filter(e => e && typeof e === 'object');
+  const rank = e => { const i = STAGE_ORDER.indexOf(e.stage); return i < 0 ? STAGE_ORDER.length : i; };
+  return list.map((e, i) => ({ e, i }))
+    .sort((a, b) => rank(a.e) - rank(b.e) || a.i - b.i)
+    .map(({ e, i }) => ({
+      name: String(e.stage || e.name || e.title || e.label || 'Stage ' + (i + 1)),
+      bulwark: num(e.bulwarkFactors), vanguard: num(e.vanguardFactors),
+      support: num(e.supportFactors), sentinel: num(e.sentinelFactors),
+    }));
 }
 
 function buildDoc(units, now = new Date()) {
@@ -37,7 +42,7 @@ function buildDoc(units, now = new Date()) {
   return { schemaVersion: 1, generatedAt: now.toISOString(), source: 'dandegate.net', units };
 }
 const sameUnits = (a, b) => JSON.stringify(a && a.units) === JSON.stringify(b && b.units);
-module.exports = { asList, dollSlug, stagesFromPattern, buildDoc, sameUnits };
+module.exports = { asList, dollSlug, stagesFromPattern, STAGE_ORDER, buildDoc, sameUnits };
 
 // ---- main ----
 if (require.main === module) main().catch(e => { console.error('SYNC FAILED:', e.message); process.exit(1); });
@@ -82,8 +87,10 @@ async function main() {
       if (!sampleLogged && body && body.data && body.data.imagoforms) {
         console.log('Sample imagoform entry:', JSON.stringify(body.data.imagoforms[0])); sampleLogged = true;
       }
-      if (stages.length) units.push({ id: String(d.id), name: String(name), stages });
-      else console.log(`${name}: no imagoform data, skipped`);
+      if (stages.length) {
+        units.push({ id: String(d.id), name: String(name), stages });
+        if (stages.length !== STAGE_ORDER.length) console.log(`${name}: ${stages.length} stage(s) found: ${stages.map(x => x.name).join(', ')}`);
+      } else console.log(`${name}: no imagoform data, skipped`);
       fails = 0;
     } catch (e) {
       if (/stopping rather/.test(e.message)) throw e;
@@ -93,6 +100,9 @@ async function main() {
     await new Promise(r => setTimeout(r, DELAY_MS + Math.random() * 500));
   }
   await browser.close();
+
+  const byCount = {}; for (const u of units) byCount[u.stages.length] = (byCount[u.stages.length] || 0) + 1;
+  console.log('Dolls by number of stages found:', JSON.stringify(byCount));
 
   // 3. Sanity checks before touching the file.
   const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
