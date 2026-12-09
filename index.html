@@ -71,9 +71,9 @@
   .unit-pick { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
   .unit-selects { display: grid; gap: 6px; flex: 1; min-width: 0; }
   .unit-selects select { width: 100%; }
-  .avatar[hidden] { display: none; }
   .avatar.missing { display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; color: var(--muted); border-style: dashed; cursor: help; }
   .avatar { width: 56px; height: 56px; flex: none; border-radius: 8px; border: 1px solid var(--line); background: #0c151c; object-fit: cover; object-position: top; }
+  .avatar[hidden], .avatar.missing[hidden] { display: none; }   /* must come after the rules above */
   .imago-row input.locked { background: transparent; border-color: transparent; font-weight: 700; cursor: default; }
   .sync-row { margin-top: 12px; display: grid; gap: 6px; }
   .sync-row button { justify-self: start; padding: 5px 12px; }
@@ -516,7 +516,7 @@ if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlo
 </script>
 <script>
 'use strict';
-const BUILD = '2026-12-09 20:01 UTC';
+const BUILD = '2026-12-09 20:03 UTC';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
 const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, solve, evaluate, splitLevel, matchSkillRows, normalizeUnits };')();
 const CLASSES = S.CLASSES;
