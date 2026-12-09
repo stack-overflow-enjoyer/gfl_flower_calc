@@ -558,13 +558,13 @@ if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlo
 </script>
 <script>
 'use strict';
-const BUILD = '2026-12-09 21:47 UTC';
-const HASH = '16f2a910ea00';
+const BUILD = '2026-12-09 21:50 UTC';
+const HASH = '92fa7d2f6711';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
 const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, solve, evaluate, splitLevel, matchSkillRows, normalizeUnits };')();
 const CLASSES = S.CLASSES;
 const $ = id => document.getElementById(id);
-$('build').textContent = 'Build ' + BUILD;
+$('build').textContent = 'Build ' + BUILD + (/^[0-9a-f]{12}$/.test(HASH) ? ' · ' + HASH.slice(0, 6) : '');
 
 // Interface size. The layout is built for about 1500px of width, so on big screens (1440p, 4K) everything
 // looked small. Auto scales the whole page up to fit the window; the Size menu overrides it and is remembered.
@@ -588,17 +588,18 @@ applyScale();
 // blocked, not built by build.js) is silent. Dismissing hides it until the newer version changes again.
 const VERSION_URL = window.GFL_VERSION_URL || 'https://raw.githubusercontent.com/stack-overflow-enjoyer/gfl_flower_calc/main/version.json';
 (async function checkForUpdate() {
-  if (!/^[0-9a-f]{12}$/.test(HASH)) return;
+  if (!/^[0-9a-f]{12}$/.test(HASH)) { console.info('Update check skipped: this file has no fingerprint.'); return; }
   try {
     const res = await fetch(VERSION_URL + (VERSION_URL.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) return;
+    if (!res.ok) { console.info('Update check: version.json answered ' + res.status); return; }
     const latest = String((await res.json()).hash || '');
+    console.info('Update check: this page ' + HASH + ', GitHub ' + latest);
     if (!/^[0-9a-f]{12}$/.test(latest) || latest === HASH) return;
     let dismissed = ''; try { dismissed = localStorage.getItem('gflDismissedVersion') || ''; } catch (_) {}
     if (dismissed === latest) return;
     $('updateBar').hidden = false;
     $('updateClose').onclick = () => { $('updateBar').hidden = true; try { localStorage.setItem('gflDismissedVersion', latest); } catch (_) {} };
-  } catch (_) { /* offline: nothing to say */ }
+  } catch (e) { console.info('Update check failed: ' + e.message); }
 })();
 
 function h(tag, attrs, ...kids) {
