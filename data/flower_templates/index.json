@@ -1,0 +1,28 @@
+{
+ "schemaVersion": 1,
+ "generatedAt": "2026-12-09T22:49:21.618Z",
+ "templates": [
+  {
+   "schemaVersion": 1,
+   "name": "Example: Sentinel damage",
+   "skills": [
+    {
+     "name": "Attack Boost",
+     "level": 6
+    },
+    {
+     "name": "Thronebreaker",
+     "level": 3
+    },
+    {
+     "name": "Headhunter",
+     "level": 3
+    }
+   ],
+   "author": "stack-overflow-enjoyer",
+   "description": "A starter template to show the format. Replace or delete it.",
+   "doll": "Agent",
+   "id": "example-sentinel-damage"
+  }
+ ]
+}

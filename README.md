@@ -17,6 +17,18 @@ Open `FlowerCalc.html` in a browser (double-click it). It's one self-contained f
 ## Screenshot import
 Text recognition (Tesseract.js) is downloaded from a CDN the first time you use it, so that step needs internet. The rest of the app is offline. The image is read in your browser and is not uploaded anywhere. Best results come from a screenshot of the skill list where each row starts with "Lv.".
 
+## Skill templates
+The **Templates…** button (Skill goals panel) opens a dialog:
+- **Shared templates** come from `data/flower_templates/` in the repo (the app reads `index.json`, refreshed when the dialog opens, cached for offline use). **Load** replaces your skill goals, and if the template names a doll that is in your doll list it selects that doll too (which sets the flower slots and Imagoform). Then press Calculate. Skill names are matched against your own CSV; any it can't find are listed.
+- **My templates** are stored in your browser only. Save the current goals with a name (optionally with the doll), then Load, Export (downloads a `.json` file) or delete them later.
+- **Share with friends** without GitHub: use **Download file** or **Copy text**, send it over chat, and they use **Open file…** or **Add pasted text** under *Import*.
+- **Adding one to the shared list (maintainer):** either commit a `.json` file to `data/flower_templates/`, or run the **Skill templates** workflow from the Actions tab and paste the text a friend sent into its box. The workflow validates it, saves it as a new file and rebuilds `index.json`. Pull requests that touch the folder are checked automatically. Format:
+  ```json
+  { "schemaVersion": 1, "name": "My build", "author": "you", "description": "optional", "doll": "Agent",
+    "skills": [ { "name": "Attack Boost", "level": 6 } ] }
+  ```
+  Names are limited in length, markup characters are stripped, and `doll` and `author` are optional.
+
 ## Screen size
 The layout is designed for about 1500px of width. **Size: Auto** (top bar) scales the whole page up on larger windows, up to 200% (about 1.7x on a 1440p screen at 100% display scaling, 2x on 4K). Pick a fixed 100%-200% from the menu to override it; the choice is remembered. Browser zoom (Ctrl +/-) also works and Auto adapts to it.
 
@@ -40,6 +52,7 @@ Girls' Frontline 2 and its art belong to their respective owners. This is an uno
 ## Files
 - `FlowerCalc.html`, `version.json`: the app and its version fingerprint (both generated; the app is the file to use or share)
 - `template.html`, `solver.js`: sources. Run `node build.js` to regenerate `FlowerCalc.html`
+- `scripts/templates.js`, `.github/workflows/templates.yml`: validates templates and rebuilds `data/flower_templates/index.json`
 - `scripts/sync-units.js`, `.github/workflows/sync-units.yml`: the doll-list updater
 - `data/units.json`, `data/DollAvatar/`: created by the updater
 - `example_flowers.csv`: sample export

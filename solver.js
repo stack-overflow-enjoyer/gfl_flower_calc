@@ -328,4 +328,48 @@ function normalizeUnits(doc) {
   return { schemaVersion: 1, generatedAt: typeof doc.generatedAt === 'string' ? doc.generatedAt : '', source: typeof doc.source === 'string' ? doc.source : '', units };
 }
 
-if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, solve, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits };
+// ---------- Skill templates ----------
+// One template = { schemaVersion: 1, name, author?, description?, doll?, skills: [{ name, level }] }.
+// Templates come from other people (shared files), so everything is cleaned and length-limited here.
+const TEMPLATE_LIMITS = { name: 60, author: 40, description: 300, doll: 60, skills: 40, skillName: 60 };
+function normalizeTemplate(t) {
+  if (!t || typeof t !== 'object' || Array.isArray(t)) throw new Error('This is not a template.');
+  if (t.schemaVersion != null && t.schemaVersion > 1) throw new Error('This template is in a newer format than this version of the app understands.');
+  const clean = (v, max) => typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : '';
+  const name = clean(t.name, TEMPLATE_LIMITS.name);
+  if (!name) throw new Error('The template has no name.');
+  if (!Array.isArray(t.skills)) throw new Error('The template has no skill list.');
+  const byName = new Map();
+  for (const sk of t.skills) {
+    if (!sk || typeof sk !== 'object') continue;
+    const n = clean(sk.name ?? sk.stat, TEMPLATE_LIMITS.skillName);
+    const lv = Math.floor(Number(sk.level));
+    if (!n || !Number.isFinite(lv) || lv < 1) continue;
+    byName.set(n, Math.max(byName.get(n) || 0, Math.min(99, lv)));
+  }
+  if (!byName.size) throw new Error('The template has no usable skills.');
+  if (byName.size > TEMPLATE_LIMITS.skills) throw new Error(`The template has more than ${TEMPLATE_LIMITS.skills} skills.`);
+  const out = { schemaVersion: 1, name, skills: [...byName].map(([n, level]) => ({ name: n, level })) };
+  const author = clean(t.author, TEMPLATE_LIMITS.author), description = clean(t.description, TEMPLATE_LIMITS.description), doll = clean(t.doll, TEMPLATE_LIMITS.doll);
+  if (author) out.author = author;
+  if (description) out.description = description;
+  if (doll) out.doll = doll;
+  return out;
+}
+// Text from a file or a paste: one template, an array of them, or a { templates: [...] } index.
+// Returns { templates, errors }; bad entries are reported, not fatal, unless nothing is usable.
+function parseTemplates(text) {
+  let raw;
+  try { raw = typeof text === 'string' ? JSON.parse(text) : text; } catch (_) { throw new Error('That is not valid template text (it could not be read as JSON).'); }
+  if (raw && typeof raw === 'object' && !Array.isArray(raw) && Array.isArray(raw.templates)) {
+    if (raw.schemaVersion != null && raw.schemaVersion > 1) throw new Error('The template list is in a newer format than this version of the app understands.');
+    raw = raw.templates;
+  }
+  const list = Array.isArray(raw) ? raw : [raw];
+  const templates = [], errors = [];
+  list.forEach((t, i) => { try { const n = normalizeTemplate(t); if (t && typeof t.id === 'string' && /^[A-Za-z0-9._-]{1,80}$/.test(t.id)) n.id = t.id; templates.push(n); } catch (e) { errors.push(`#${i + 1}: ${e.message}`); } });
+  if (!templates.length) throw new Error(errors[0] ? errors[0].replace(/^#\d+: /, '') : 'No templates found.');
+  return { templates, errors };
+}
+
+if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, solve, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, parseTemplates };

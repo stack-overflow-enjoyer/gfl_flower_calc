@@ -1,0 +1,54 @@
+name: Skill templates
+
+on:
+  push:
+    branches: [main]
+    paths: ['data/flower_templates/*.json', 'scripts/templates.js', 'solver.js']
+  pull_request:
+    paths: ['data/flower_templates/**', 'scripts/templates.js', 'solver.js']
+  workflow_dispatch:
+    inputs:
+      template_json:
+        description: 'Optional: paste template text a friend sent you. It is checked, saved as a new file and added to the list.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: templates
+  cancel-in-progress: false
+
+jobs:
+  templates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check every template file (pull requests)
+        if: github.event_name == 'pull_request'
+        run: node scripts/templates.js --check
+      - name: Add the pasted template
+        if: github.event_name == 'workflow_dispatch' && inputs.template_json != ''
+        env:
+          TEMPLATE_JSON: ${{ inputs.template_json }}   # passed as data, never spliced into the shell command
+        run: node scripts/templates.js --add
+      - name: Rebuild index.json
+        if: github.event_name != 'pull_request' && !(github.event_name == 'workflow_dispatch' && inputs.template_json != '')
+        run: node scripts/templates.js
+      - name: Commit if anything changed
+        if: github.event_name != 'pull_request'
+        run: |
+          if [ -z "$(git status --porcelain data/flower_templates)" ]; then
+            echo "No changes to commit."
+          else
+            git config user.name  "templates[bot]"
+            git config user.email "templates@users.noreply.github.com"
+            git add data/flower_templates
+            git commit -m "Update skill templates"
+            git push
+          fi
