@@ -1,0 +1,97 @@
+// Builds data/units.json from dandegate.net by opening the site in a normal headless browser
+// and reading the data the pages load for themselves (like any visitor would).
+//
+// Run by .github/workflows/sync-units.yml roughly every two weeks. Run it yourself with:
+//   npm i --no-save playwright && npx playwright install chromium && node scripts/sync-units.js
+//
+// Be gentle: ~1 page per doll, spaced out. It stops if the site refuses or shows a challenge,
+// and it never overwrites units.json with a result that looks broken.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+
+const SITE = 'https://dandegate.net';
+const OUT = path.join(__dirname, '..', 'data', 'units.json');
+const DELAY_MS = 1500;                 // pause between doll pages
+const MAX_CONSECUTIVE_FAILS = 3;
+const FALLBACK_STAGES = ['Embryo', 'Seedling', 'Sprout', 'Shoot', 'Bud', 'Blossom'];
+
+// ---- pure helpers (unit-testable) ----
+const asList = j => Array.isArray(j) ? j : Array.isArray(j && j.data) ? j.data : Array.isArray(j && j.dolls) ? j.dolls : [];
+const num = v => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n >= 0 ? n : 0; };
+
+// pattern: the `data` object of /api/remolding-patterns/{id}, which holds `imagoforms: [...]`
+function stagesFromPattern(pattern) {
+  const list = (pattern && pattern.imagoforms) || [];
+  return list.map((e, i) => ({
+    name: String(e.name || e.stage || e.title || e.label || FALLBACK_STAGES[i] || 'Stage ' + (i + 1)),
+    bulwark: num(e.bulwarkFactors), vanguard: num(e.vanguardFactors),
+    support: num(e.supportFactors), sentinel: num(e.sentinelFactors),
+  }));
+}
+
+function buildDoc(units, now = new Date()) {
+  units = [...units].sort((a, b) => a.name.localeCompare(b.name));
+  return { schemaVersion: 1, generatedAt: now.toISOString(), source: 'dandegate.net', units };
+}
+const sameUnits = (a, b) => JSON.stringify(a && a.units) === JSON.stringify(b && b.units);
+module.exports = { asList, stagesFromPattern, buildDoc, sameUnits };
+
+// ---- main ----
+if (require.main === module) main().catch(e => { console.error('SYNC FAILED:', e.message); process.exit(1); });
+
+async function main() {
+  const { chromium } = require('playwright');
+  const browser = await chromium.launch();
+  const ua = `Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${browser.version()} Safari/537.36 gfl-flower-calc-sync (+https://github.com/stack-overflow-enjoyer/gfl_flower_calc)`;
+  const page = await (await browser.newContext({ userAgent: ua })).newPage();
+
+  const guard = r => { if (r && [403, 429, 503].includes(r.status())) throw new Error(`Site answered ${r.status()}; stopping rather than pushing on.`); };
+
+  // 1. The doll list: whatever the /dolls page itself requests.
+  const listWait = page.waitForResponse(r => /\/api\/dolls(\?|$)/.test(r.url()), { timeout: 60000 });
+  guard(await page.goto(SITE + '/dolls', { waitUntil: 'networkidle', timeout: 60000 }));
+  const listRes = await listWait; guard(listRes);
+  const listJson = await listRes.json();
+  const dolls = asList(listJson);
+  console.log(`Doll list: ${dolls.length} entries. Top-level keys: ${Object.keys(listJson || {}).join(', ')}`);
+  if (dolls.length) console.log('First entry keys:', Object.keys(dolls[0]).join(', '));
+  if (!dolls.length) throw new Error('Could not find a list of dolls in the response.');
+
+  // 2. Each doll's remolding page, which loads /api/remolding-patterns/{id}.
+  const units = []; let fails = 0, sampleLogged = false;
+  for (const d of dolls) {
+    const key = d.slug || d.id, name = d.name || d.displayName;
+    if (!key || !name) { console.log('Skipping an entry with no id/name'); continue; }
+    try {
+      const wait = page.waitForResponse(r => /\/api\/remolding-patterns\//.test(r.url()), { timeout: 20000 });
+      guard(await page.goto(`${SITE}/dolls/${key}/remolding`, { waitUntil: 'domcontentloaded', timeout: 30000 }));
+      const res = await wait; guard(res);
+      const body = await res.json();
+      const stages = stagesFromPattern(body && body.data);
+      if (!sampleLogged && body && body.data && body.data.imagoforms) {
+        console.log('Sample imagoform entry:', JSON.stringify(body.data.imagoforms[0])); sampleLogged = true;
+      }
+      if (stages.length) units.push({ id: String(d.id ?? key), name: String(name), stages });
+      else console.log(`${name}: no imagoform data, skipped`);
+      fails = 0;
+    } catch (e) {
+      if (/stopping rather/.test(e.message)) throw e;
+      console.log(`${name}: ${e.message.split('\n')[0]}`);
+      if (++fails >= MAX_CONSECUTIVE_FAILS) throw new Error(`${MAX_CONSECUTIVE_FAILS} failures in a row; the site layout probably changed.`);
+    }
+    await new Promise(r => setTimeout(r, DELAY_MS + Math.random() * 500));
+  }
+  await browser.close();
+
+  // 3. Sanity checks before touching the file.
+  const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
+  if (!units.length) throw new Error('Found no dolls with imagoform data; leaving units.json alone.');
+  if (prev && units.length < prev.units.length * 0.5) throw new Error(`Only ${units.length} dolls vs ${prev.units.length} before; leaving units.json alone.`);
+
+  const doc = buildDoc(units);
+  if (sameUnits(prev, doc)) { console.log(`No changes (${units.length} dolls).`); return; }
+  fs.mkdirSync(path.dirname(OUT), { recursive: true });
+  fs.writeFileSync(OUT, JSON.stringify(doc, null, 1) + '\n');
+  console.log(`Wrote ${units.length} dolls to data/units.json`);
+}

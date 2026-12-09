@@ -1,0 +1,319 @@
+// Core logic: CSV parsing + optimiser. No DOM access, so it can run in a browser
+// (it is inlined into index.html by build.js) or under Node for testing.
+
+const CLASSES = ['Bulwark', 'Vanguard', 'Support', 'Sentinel'];
+
+// ---------- CSV ----------
+function parseCSV(text) {
+  if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+  const rows = [];
+  let row = [], field = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQ) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { field += '"'; i++; } else inQ = false;
+      } else field += c;
+    } else if (c === '"') inQ = true;
+    else if (c === ',') { row.push(field); field = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(field); field = '';
+      if (row.length > 1 || row[0] !== '') rows.push(row);
+      row = [];
+    } else field += c;
+  }
+  if (field !== '' || row.length) { row.push(field); if (row.length > 1 || row[0] !== '') rows.push(row); }
+  return rows;
+}
+
+// Turns CSV text into { flowers, statClass, skipped }.
+// A flower's `levels` maps stat name -> total level (primary + secondary + tertiary).
+function loadFlowers(text) {
+  const rows = parseCSV(text);
+  if (!rows.length) throw new Error('The file is empty.');
+  const header = rows[0].map(h => h.trim());
+  const need = ['instance_id', 'tier', 'primary_class', 'primary_stat', 'primary_pips',
+    'secondary_stat', 'secondary_stat_class', 'secondary_stat_level',
+    'tertiary_stat', 'tertiary_stat_class', 'tertiary_stat_level'];
+  const missing = need.filter(n => !header.includes(n));
+  if (missing.length) throw new Error('This does not look like a flower export. Missing columns: ' + missing.join(', '));
+  const col = Object.fromEntries(header.map((h, i) => [h, i]));
+  const get = (r, n) => (r[col[n]] || '').trim();
+
+  const flowers = [], statClass = {};
+  let skipped = 0;
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    const cls = get(r, 'primary_class');
+    if (!CLASSES.includes(cls) || !get(r, 'primary_stat')) { skipped++; continue; }
+    const levels = {};
+    const add = (stat, c, lvl) => {
+      const n = parseInt(lvl, 10);
+      if (!stat || !(n > 0)) return;
+      levels[stat] = (levels[stat] || 0) + n;
+      if (CLASSES.includes(c)) statClass[stat] = c;
+    };
+    add(get(r, 'primary_stat'), cls, get(r, 'primary_pips'));
+    add(get(r, 'secondary_stat'), get(r, 'secondary_stat_class'), get(r, 'secondary_stat_level'));
+    add(get(r, 'tertiary_stat'), get(r, 'tertiary_stat_class'), get(r, 'tertiary_stat_level'));
+    flowers.push({
+      id: get(r, 'instance_id') || ('row' + (i + 1)),
+      tier: get(r, 'tier'),
+      cls,
+      primary: get(r, 'primary_stat'),
+      levels,
+    });
+  }
+  if (!flowers.length) throw new Error('No usable flowers were found in the file.');
+  // Per-class totals (the "Imago Factor" a flower contributes) and total pips.
+  for (const f of flowers) {
+    f.imago = { Bulwark: 0, Vanguard: 0, Support: 0, Sentinel: 0 };
+    f.pips = 0;
+    for (const [stat, lvl] of Object.entries(f.levels)) {
+      if (statClass[stat]) f.imago[statClass[stat]] += lvl;
+      f.pips += lvl;
+    }
+  }
+  return { flowers, statClass, skipped };
+}
+
+// ---------- Optimiser ----------
+// slotTypes : array of 6 class names (one per slot, in slot order)
+// imagoGoals: { Bulwark, Vanguard, Support, Sentinel } minimum Imago Factor wanted
+// statGoals : [{ stat, level }] minimum total level wanted per stat
+//
+// Objective (strictly in this order):
+//   1. minimise total shortfall (sum over every goal of how far under target we are)
+//   2. then maximise the total pips of the chosen flowers
+// Branch & bound over the slots; exact unless the time limit is hit.
+function solve(flowers, slotTypes, imagoGoals, statGoals, opts = {}) {
+  const timeLimitMs = opts.timeLimitMs || 20000;
+  const t0 = Date.now();
+
+  // Goal dimensions (zero targets are always met, so ignore them).
+  const dims = [];
+  for (const c of CLASSES) {
+    const t = Math.max(0, Math.floor(Number(imagoGoals[c]) || 0));
+    if (t > 0) dims.push({ kind: 'imago', key: c, target: t });
+  }
+  const merged = new Map();
+  for (const g of statGoals) {
+    const t = Math.max(0, Math.floor(Number(g.level) || 0));
+    if (g.stat && t > 0) merged.set(g.stat, Math.max(merged.get(g.stat) || 0, t));
+  }
+  for (const [stat, t] of merged) dims.push({ kind: 'stat', key: stat, target: t });
+  const D = dims.length;
+  const targets = dims.map(d => d.target);
+
+  const slotsPerType = {};
+  for (const t of slotTypes) slotsPerType[t] = (slotsPerType[t] || 0) + 1;
+
+  // Candidate list per type, with dominated flowers removed.
+  const cand = {};
+  for (const type of Object.keys(slotsPerType)) {
+    const k = slotsPerType[type];
+    let list = flowers.filter(f => f.cls === type).map(f => ({
+      f,
+      vec: dims.map(d => d.kind === 'imago' ? f.imago[d.key] : (f.levels[d.key] || 0)),
+      pips: f.pips,
+    }));
+    if (list.length < k) {
+      throw new Error(`You asked for ${k} ${type} flower${k > 1 ? 's' : ''} but the file only has ${list.length}.`);
+    }
+    // A flower can be dropped if at least k others are at least as good on every
+    // dimension (k = slots of this type, so a free replacement always exists).
+    list = list.filter((a, ai) => {
+      let dom = 0;
+      for (let bi = 0; bi < list.length && dom < k; bi++) {
+        if (bi === ai) continue;
+        const b = list[bi];
+        if (b.pips < a.pips) continue;
+        let ge = true, strict = b.pips > a.pips;
+        for (let d = 0; d < D; d++) {
+          if (b.vec[d] < a.vec[d]) { ge = false; break; }
+          if (b.vec[d] > a.vec[d]) strict = true;
+        }
+        if (ge && (strict || bi < ai)) dom++;
+      }
+      return dom < k;
+    });
+    // Promising flowers first so good solutions are found early.
+    const heur = c => {
+      let s = c.pips / 100;
+      for (let d = 0; d < D; d++) s += Math.min(c.vec[d], targets[d]);
+      return s;
+    };
+    list.sort((a, b) => heur(b) - heur(a));
+    cand[type] = list;
+  }
+
+  // Group slots of the same type together; remember each slot's original position.
+  const order = slotTypes.map((type, pos) => ({ type, pos }))
+    .sort((a, b) => cand[a.type].length - cand[b.type].length || a.type.localeCompare(b.type));
+  const n = order.length;
+
+  // Optimistic bound: best any single flower of that type can add, per dimension.
+  const maxVec = {}, maxPips = {};
+  for (const type of Object.keys(cand)) {
+    maxVec[type] = dims.map((_, d) => Math.max(...cand[type].map(c => c.vec[d])));
+    maxPips[type] = Math.max(...cand[type].map(c => c.pips));
+  }
+  const remVec = Array.from({ length: n + 1 }, () => new Array(D).fill(0));
+  const remPips = new Array(n + 1).fill(0);
+  for (let i = n - 1; i >= 0; i--) {
+    for (let d = 0; d < D; d++) remVec[i][d] = remVec[i + 1][d] + maxVec[order[i].type][d];
+    remPips[i] = remPips[i + 1] + maxPips[order[i].type];
+  }
+
+  const SHORT_W = 1000; // > max possible total pips, so shortfall always dominates
+  let bestScore = -Infinity, bestPick = null, nodes = 0, timedOut = false;
+  const pick = new Array(n);
+  const cur = new Array(D).fill(0);
+
+  function dfs(i, pips) {
+    if (timedOut) return;
+    if (i === n) {
+      let short = 0;
+      for (let d = 0; d < D; d++) short += Math.max(0, targets[d] - cur[d]);
+      const score = -SHORT_W * short + pips;
+      if (score > bestScore) { bestScore = score; bestPick = pick.slice(); }
+      return;
+    }
+    const list = cand[order[i].type];
+    const sameAsPrev = i > 0 && order[i - 1].type === order[i].type;
+    // Within one type the order of picks doesn't matter, so only go "forward".
+    const start = sameAsPrev ? pick[i - 1] + 1 : 0;
+    for (let ci = start; ci < list.length; ci++) {
+      if ((++nodes & 8191) === 0 && Date.now() - t0 > timeLimitMs) { timedOut = true; return; }
+      const c = list[ci];
+      let lb = 0;
+      for (let d = 0; d < D; d++) {
+        cur[d] += c.vec[d];
+        const gap = targets[d] - cur[d] - remVec[i + 1][d];
+        if (gap > 0) lb += gap;
+      }
+      const ub = -SHORT_W * lb + pips + c.pips + remPips[i + 1];
+      if (ub > bestScore) { pick[i] = ci; dfs(i + 1, pips + c.pips); }
+      for (let d = 0; d < D; d++) cur[d] -= c.vec[d];
+      if (timedOut) return;
+    }
+  }
+  dfs(0, 0);
+  if (!bestPick) throw new Error('No valid combination of flowers exists for these slots.');
+
+  // Rebuild in original slot order.
+  const chosen = new Array(n);
+  for (let i = 0; i < n; i++) chosen[order[i].pos] = cand[order[i].type][bestPick[i]].f;
+  return { chosen, ...evaluate(chosen, imagoGoals, statGoals), optimal: !timedOut, nodes, ms: Date.now() - t0 };
+}
+
+// Totals and goal status for a set of chosen flowers.
+function evaluate(chosen, imagoGoals, statGoals) {
+  const imago = { Bulwark: 0, Vanguard: 0, Support: 0, Sentinel: 0 };
+  const stats = {};
+  for (const f of chosen) {
+    for (const c of CLASSES) imago[c] += f.imago[c];
+    for (const [s, l] of Object.entries(f.levels)) stats[s] = (stats[s] || 0) + l;
+  }
+  const imagoRows = CLASSES.map(c => {
+    const target = Math.max(0, Math.floor(Number(imagoGoals[c]) || 0));
+    return { name: c, target, got: imago[c], short: Math.max(0, target - imago[c]) };
+  });
+  const merged = new Map();
+  for (const g of statGoals) {
+    const t = Math.max(0, Math.floor(Number(g.level) || 0));
+    if (g.stat && t > 0) merged.set(g.stat, Math.max(merged.get(g.stat) || 0, t));
+  }
+  const statRows = [...merged].map(([name, target]) => {
+    const got = stats[name] || 0;
+    return { name, target, got, short: Math.max(0, target - got) };
+  });
+  const shortfall = [...imagoRows, ...statRows].reduce((a, r) => a + r.short, 0);
+  return { imagoRows, statRows, stats, shortfall, allMet: shortfall === 0 };
+}
+
+// ---------- Screenshot text helpers (used after OCR) ----------
+// Matches a skill row's level badge at the start of a line: "Lv.3", "Lv3", "Ly.3", "Bv:3"...
+const LEVEL_RE = /^[^a-z0-9]*[lbi1][vy][\s.:;\-]*(\d{1,2})\b/i;
+
+// "Lv.3 Attack Boost mam" -> { level: 3, rest: "Attack Boost mam" }, or null when there is no badge.
+function splitLevel(text) {
+  const m = LEVEL_RE.exec(text.trim());
+  return m ? { level: parseInt(m[1], 10), rest: text.trim().slice(m[0].length).trim() } : null;
+}
+
+function normName(s) { return s.toLowerCase().replace(/[^a-z]/g, ''); }
+
+function editDistance(a, b) {
+  const prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    let diag = prev[0]; prev[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = prev[j];
+      prev[j] = Math.min(prev[j] + 1, prev[j - 1] + 1, diag + (a[i - 1] === b[j - 1] ? 0 : 1));
+      diag = tmp;
+    }
+  }
+  return prev[b.length];
+}
+
+// Best known skill for some OCR'd text. OCR often tacks junk on the end (the pip squares),
+// so every leading run of words is tried and the best-scoring one wins.
+// Returns { name, score } (score 0..1) or null.
+function matchSkillName(text, known, minScore = 0.78) {
+  const tokens = text.split(/\s+/).filter(t => /[a-z]{2,}/i.test(t));
+  const targets = known.map(k => [k, normName(k)]);
+  let best = null;
+  for (let n = 1; n <= tokens.length; n++) {
+    const q = normName(tokens.slice(0, n).join(' '));
+    if (!q) continue;
+    for (const [name, nk] of targets) {
+      const score = 1 - editDistance(q, nk) / Math.max(q.length, nk.length);
+      if (!best || score > best.score) best = { name, score };
+    }
+  }
+  return best && best.score >= minScore ? best : null;
+}
+
+// rows: [{ level, text }] (level may be null) -> { matched: [{stat, level, raw}], unmatched: [{level, raw}] }
+// The same skill read twice keeps the higher level.
+function matchSkillRows(rows, known) {
+  const matched = [], unmatched = [], seen = new Map();
+  for (const r of rows) {
+    const m = matchSkillName(r.text, known);
+    if (!m) { unmatched.push({ level: r.level, raw: r.text }); continue; }
+    const level = r.level == null ? 1 : r.level;
+    if (seen.has(m.name)) { const e = seen.get(m.name); e.level = Math.max(e.level, level); continue; }
+    const entry = { stat: m.name, level, raw: r.text, score: m.score, levelGuessed: r.level == null };
+    seen.set(m.name, entry); matched.push(entry);
+  }
+  return { matched, unmatched };
+}
+
+// ---------- Doll list (units.json) ----------
+// Format:  { "schemaVersion": 1, "generatedAt": "2026-12-09T00:00:00Z", "source": "...",
+//            "units": [ { "id": "...", "name": "Doll name",
+//                         "stages": [ { "name": "Embryo", "bulwark": 0, "vanguard": 1, "support": 0, "sentinel": 5 }, ... ] } ] }
+// Returns a cleaned copy, or throws if nothing usable is in it. Bad entries are dropped, not fatal.
+function normalizeUnits(doc) {
+  if (!doc || typeof doc !== 'object' || !Array.isArray(doc.units)) throw new Error('This is not a doll list file.');
+  if (doc.schemaVersion != null && doc.schemaVersion > 1) {
+    throw new Error('The doll list is in a newer format than this version of the app understands. Please get the latest app.');
+  }
+  const num = v => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n >= 0 && n <= 99 ? n : 0; };
+  const units = [];
+  for (const u of doc.units) {
+    if (!u || typeof u.name !== 'string' || !u.name.trim() || !Array.isArray(u.stages)) continue;
+    const stages = u.stages.filter(st => st && typeof st === 'object').map((st, i) => ({
+      name: typeof st.name === 'string' && st.name.trim() ? st.name.trim() : 'Stage ' + (i + 1),
+      Bulwark: num(st.bulwark), Vanguard: num(st.vanguard), Support: num(st.support), Sentinel: num(st.sentinel),
+    }));
+    if (stages.length) units.push({ id: String(u.id ?? u.name), name: u.name.trim(), stages });
+  }
+  if (!units.length) throw new Error('The doll list file has no usable dolls in it.');
+  units.sort((a, b) => a.name.localeCompare(b.name));
+  return { schemaVersion: 1, generatedAt: typeof doc.generatedAt === 'string' ? doc.generatedAt : '', source: typeof doc.source === 'string' ? doc.source : '', units };
+}
+
+if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, solve, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits };

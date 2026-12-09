@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GFL2 Flower Calculator</title>
+<style>
+  :root {
+    --bg: #0a1117; --panel: #111b24; --panel2: #16232e; --line: #243543;
+    --text: #dce7ef; --muted: #8ba2b3; --accent: #2fd0c0; --ok: #3fbf7f; --bad: #ff7a5c;
+    --Bulwark: #4c8dff; --Vanguard: #a770ff; --Support: #3fbf7f; --Sentinel: #ff6a4d;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(1200px 600px at 70% -10%, #12303a 0%, var(--bg) 60%) fixed;
+         color: var(--text); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 20px;
+           border-bottom: 1px solid var(--line); background: rgba(10,17,23,.7); }
+  h1 { font-size: 18px; margin: 0; letter-spacing: .3px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
+  main { padding: 14px 20px 40px; max-width: 1500px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: 250px minmax(0, 1fr) 390px; gap: 16px; align-items: start; }
+  @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  button, select, input { font: inherit; color: var(--text); }
+  button { background: var(--panel2); border: 1px solid var(--line); border-radius: 7px; padding: 7px 14px; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.primary { background: var(--accent); color: #04211e; border-color: var(--accent); font-weight: 700; padding: 9px 34px; font-size: 15px; }
+  button.primary.busy { background: var(--panel2); color: var(--text); border-color: var(--accent); }
+  select, input[type=number], input[type=text] { background: #0c151c; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+  select:focus, input:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  input[type=number] { width: 72px; }
+  #status { color: var(--muted); }
+  #status.err { color: var(--bad); }
+  .drop-hint { outline: 2px dashed var(--accent); outline-offset: -8px; }
+
+  /* Imagoform */
+  .imago-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .imago-row label { flex: 1; font-weight: 600; white-space: nowrap; }
+  .imago-row input { width: 60px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+  .Bulwark { --c: var(--Bulwark); } .Vanguard { --c: var(--Vanguard); }
+  .Support { --c: var(--Support); } .Sentinel { --c: var(--Sentinel); }
+  .dot { background: var(--c); }
+
+  /* Slots */
+  .slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 640px) { .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .slot { background: var(--panel2); border: 1px solid var(--line); border-top: 3px solid var(--c, var(--line)); border-radius: 8px; padding: 7px 8px; min-height: 128px; font-size: 12.5px; }
+  .slot-head { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+  .slot select { padding: 3px 6px; }
+  .slot-head span { color: var(--muted); font-size: 12px; }
+  .slot select { flex: 1; min-width: 0; }
+  .flower .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 11.5px; margin-bottom: 3px; }
+  .tier { border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; color: var(--text); }
+  .flower ul { list-style: none; margin: 0; padding: 0; }
+  .flower li { display: flex; justify-content: space-between; gap: 6px; padding: 2px 0; border-bottom: 1px solid #1c2c39; line-height: 1.25; }
+  .flower li.goal { font-weight: 700; }
+  .flower .id { margin-top: 4px; font: 10px ui-monospace, Menlo, Consolas, monospace; color: var(--muted); word-break: break-all; }
+  .empty { color: var(--muted); font-size: 13px; padding-top: 6px; }
+
+  /* Skill goals */
+  .goal-row { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .goal-row .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+  .goal-row input { width: 58px; }
+  .goal-row .x { padding: 3px 9px; }
+  .goal-row .badge-slot { width: 66px; text-align: center; flex: none; }
+  #goals:empty { display: none; }
+  #goals { margin-bottom: 10px; max-height: 340px; overflow-y: auto; padding-right: 2px; }
+  .unit-pick { display: grid; gap: 6px; margin-bottom: 12px; }
+  .unit-pick input, .unit-pick select { width: 100%; }
+  .sync-row { margin-top: 12px; display: grid; gap: 6px; }
+  .sync-row button { justify-self: start; padding: 5px 12px; }
+  .sync-row .msg { font-size: 12px; }
+  .imago-row .badge-slot { width: 54px; text-align: center; flex: none; }
+  .picker { position: relative; margin-bottom: 8px; }
+  .picker input { width: 100%; padding: 8px 10px; }
+  .pop { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); background: var(--panel2); border: 1px solid var(--accent); border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .chips { display: flex; gap: 5px; padding: 8px 8px 4px; flex-wrap: wrap; }
+  .chip { padding: 2px 9px; font-size: 12px; border-radius: 12px; background: transparent; }
+  .chip[aria-pressed=true] { background: var(--c, var(--accent)); border-color: var(--c, var(--accent)); color: #06121a; font-weight: 700; }
+  .pop ul { list-style: none; margin: 0; padding: 4px; max-height: 250px; overflow-y: auto; }
+  .pop li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 8px; border-radius: 5px; cursor: pointer; }
+  .pop li.active, .pop li:hover { background: #1f3342; }
+  .pop li small { color: var(--muted); }
+  .pop .none { padding: 8px 12px; color: var(--muted); cursor: default; }
+  .shot-hint { font-size: 12px; margin: 8px 0 0; }
+  dialog { background: var(--panel); color: var(--text); border: 1px solid var(--accent); border-radius: 12px; padding: 18px; width: min(560px, 94vw); }
+  dialog::backdrop { background: rgba(0,0,0,.6); }
+  dialog h3 { margin: 0 0 10px; }
+  .found { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid #1c2c39; }
+  .found .name { flex: 1; font-weight: 600; }
+  .found input[type=number] { width: 58px; }
+  .found small, .miss { color: var(--muted); font-size: 12px; }
+  .miss { padding: 3px 0; }
+  .warn { color: var(--bad); }
+  .dlg-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+  progress { width: 100%; accent-color: var(--accent); }
+  .badge { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 10px; white-space: nowrap; border: 1px solid; }
+  .badge.ok { color: var(--ok); border-color: var(--ok); } .badge.bad { color: var(--bad); border-color: var(--bad); }
+
+  /* Results */
+  #results { margin-top: 16px; }
+  #results.stale .body { opacity: .45; }
+  .banner { padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-weight: 600; border: 1px solid; }
+  .banner.ok { color: var(--ok); border-color: var(--ok); background: rgba(63,191,127,.08); }
+  .banner.bad { color: var(--bad); border-color: var(--bad); background: rgba(255,122,92,.08); }
+  .banner small { display: block; font-weight: 400; color: var(--muted); margin-top: 3px; }
+  .totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .totals h3 { font-size: 13px; margin: 0 0 6px; color: var(--c); }
+  .totals div.line { display: flex; justify-content: space-between; padding: 2px 0; border-bottom: 1px solid #1c2c39; }
+  .totals .line.goal { font-weight: 700; }
+  .muted { color: var(--muted); }
+  .center { text-align: center; margin: 14px 0 0; }
+  .stale-note { color: var(--bad); font-weight: 600; margin-left: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>GFL2 Flower Calculator</h1>
+  <button id="loadBtn" type="button">Load flowers CSV…</button>
+  <input id="file" type="file" accept=".csv,text/csv" hidden>
+  <span id="status" role="status">No file loaded. Choose your CSV export, or drop it anywhere on this page.</span>
+</header>
+
+<main>
+  <div class="grid">
+    <section class="panel" aria-labelledby="h-imago">
+      <h2 id="h-imago">Ideal Imagoform</h2>
+      <div class="unit-pick">
+        <input id="unitSearch" type="text" list="unitList" placeholder="Pick a doll to fill these in…" aria-label="Doll" autocomplete="off">
+        <datalist id="unitList"></datalist>
+        <select id="unitStage" aria-label="Imagoform stage" hidden></select>
+      </div>
+      <div id="imago"></div>
+      <p class="muted" style="margin:12px 0 0;font-size:12px">Minimum Imago Factor wanted per class. 0 means no requirement. You can type your own numbers any time.</p>
+      <div class="sync-row">
+        <button id="syncBtn" type="button">Sync doll list</button>
+        <span id="syncMsg" class="muted msg" role="status"></span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-slots">
+      <h2 id="h-slots">Flower slots</h2>
+      <div class="slots" id="slots"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-goals">
+      <h2 id="h-goals">Skill goals</h2>
+      <div id="goals"></div>
+      <div class="picker">
+        <input id="skillSearch" type="text" role="combobox" aria-expanded="false" aria-controls="skillList"
+               aria-autocomplete="list" aria-label="Search skills to add" placeholder="Search skills to add…" autocomplete="off" disabled>
+        <div id="skillPop" class="pop" hidden>
+          <div class="chips" id="chips" role="group" aria-label="Filter by class"></div>
+          <ul id="skillList" role="listbox" aria-label="Skills"></ul>
+        </div>
+      </div>
+      <button id="shotBtn" type="button" disabled>Import from screenshot…</button>
+      <input id="shotFile" type="file" accept="image/*" hidden>
+      <p class="muted shot-hint">Minimum total level wanted, summed across all six flowers. You can also paste or drop a screenshot of the skill list.</p>
+    </section>
+  </div>
+
+  <div class="center">
+    <button id="calc" class="primary" type="button" disabled>Calculate</button>
+    <span id="staleNote" class="stale-note" hidden>Inputs changed, so recalculate.</span>
+  </div>
+
+  <section id="results" class="panel" hidden aria-live="polite">
+    <h2>Result</h2>
+    <div class="body">
+      <div id="banner"></div>
+      <h2 style="margin-top:6px">Build totals</h2>
+      <div class="totals" id="totals"></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="shotDlg" aria-labelledby="shotTitle"></dialog>
+
+<script type="text/plain" id="solver-src">/*SOLVER*/</script>
+<script>
+'use strict';
+const SOLVER_SRC = document.getElementById('solver-src').textContent;
+const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, solve, evaluate, splitLevel, matchSkillRows, normalizeUnits };')();
+const CLASSES = S.CLASSES;
+const $ = id => document.getElementById(id);
+
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === 'class') el.className = v;
+    else if (k === 'text') el.textContent = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat()) if (kid != null) el.append(kid);
+  return el;
+}
+
+// ---------- state ----------
+let data = null;                       // { flowers, statClass, skipped }
+let result = null;                     // last solve result
+const slotTypes = Array(6).fill('');
+const goals = [];                      // [{ stat, level }]
+const imagoVals = { Bulwark: 0, Vanguard: 0, Support: 0, Sentinel: 0 };
+let worker = null;
+
+// ---------- file loading ----------
+function setStatus(msg, err) { const s = $('status'); s.textContent = msg; s.classList.toggle('err', !!err); }
+
+async function loadFile(file) {
+  try {
+    data = S.loadFlowers(await file.text());
+    const counts = CLASSES.map(c => `${data.flowers.filter(f => f.cls === c).length} ${c}`).join(', ');
+    setStatus(`Loaded ${data.flowers.length} flowers from ${file.name} (${counts})` +
+      (data.skipped ? `; ${data.skipped} rows skipped` : ''));
+    // Drop goals whose skill isn't in this file.
+    for (let i = goals.length - 1; i >= 0; i--) if (goals[i].stat && !data.statClass[goals[i].stat]) goals.splice(i, 1);
+    $('skillSearch').disabled = false;
+    $('shotBtn').disabled = false;
+    $('calc').disabled = false;
+    clearResult();
+    renderGoals();
+  } catch (e) {
+    setStatus(e.message, true);
+  }
+}
+$('loadBtn').onclick = () => $('file').click();
+$('file').onchange = e => { if (e.target.files[0]) loadFile(e.target.files[0]); e.target.value = ''; };
+addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('drop-hint'); });
+addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('drop-hint'); });
+addEventListener('drop', e => {
+  e.preventDefault(); document.body.classList.remove('drop-hint');
+  const f = e.dataTransfer.files[0];
+  if (f) f.type.startsWith('image/') ? importScreenshot(f) : loadFile(f);
+});
+addEventListener('paste', e => {
+  const item = [...(e.clipboardData ? e.clipboardData.items : [])].find(i => i.type.startsWith('image/'));
+  if (item) { e.preventDefault(); importScreenshot(item.getAsFile()); }
+});
+
+// ---------- inputs ----------
+function markStale() {
+  if (result) { $('results').classList.add('stale'); $('staleNote').hidden = false; }
+}
+function clearResult() {
+  result = null; $('results').hidden = true; $('results').classList.remove('stale'); $('staleNote').hidden = true;
+  renderImago(); renderSlots(); renderGoals();
+}
+
+function renderImago() {
+  const box = $('imago'); box.replaceChildren();
+  const rowsByName = result ? Object.fromEntries(result.imagoRows.map(r => [r.name, r])) : {};
+  for (const c of CLASSES) {
+    const r = rowsByName[c];
+    box.append(h('div', { class: `imago-row ${c}` },
+      h('label', { for: 'im-' + c }, h('span', { class: 'dot' }), c),
+      h('input', {
+        id: 'im-' + c, type: 'number', min: 0, max: 99, step: 1, value: imagoVals[c],
+        oninput: e => { imagoVals[c] = Math.max(0, parseInt(e.target.value, 10) || 0); markStale(); },
+      }),
+      h('span', { class: 'badge-slot' }, r && r.target > 0 ? h('span', { class: 'badge ' + (r.short ? 'bad' : 'ok'), text: `${r.got} ${r.short ? '✗' : '✓'}` }) : null)));
+  }
+}
+
+function renderSlots() {
+  const box = $('slots'); box.replaceChildren();
+  slotTypes.forEach((type, i) => {
+    const sel = h('select', {
+      'aria-label': `Slot ${i + 1} flower type`,
+      onchange: e => { slotTypes[i] = e.target.value; markStale(); renderSlots(); },
+    }, h('option', { value: '', text: 'Choose type…' }),
+      CLASSES.map(c => h('option', { value: c, text: c, selected: c === type })));
+    const f = result && result.chosen[i];
+    const goalStats = new Set(goals.map(g => g.stat).filter(Boolean));
+    box.append(h('div', { class: `slot ${type}` },
+      h('div', { class: 'slot-head' }, h('span', { text: `#${i + 1}` }), sel),
+      f ? h('div', { class: 'flower' },
+        h('div', { class: 'meta' }, h('span', { class: 'tier', text: f.tier || '—' }), h('span', { text: `${f.pips} pips` })),
+        h('ul', {}, Object.entries(f.levels).map(([stat, lvl]) =>
+          h('li', { class: (goalStats.has(stat) ? 'goal ' : '') + (data.statClass[stat] || '') },
+            h('span', {}, h('span', { class: 'dot' }), stat), h('span', { text: `Lv.${lvl}` })))),
+        h('div', { class: 'id', title: 'instance_id from your CSV', text: f.id }))
+        : h('div', { class: 'empty', text: type ? 'Run Calculate to fill this slot.' : 'Pick a flower type.' })));
+  });
+}
+
+function renderGoals() {
+  const box = $('goals'); box.replaceChildren();
+  const rowsByName = result ? Object.fromEntries(result.statRows.map(r => [r.name, r])) : {};
+  goals.forEach((g, i) => {
+    const r = rowsByName[g.stat];
+    box.append(h('div', { class: 'goal-row ' + (data.statClass[g.stat] || '') },
+      h('span', { class: 'dot' }),
+      h('span', { class: 'name', title: g.stat, text: g.stat }),
+      h('input', {
+        type: 'number', min: 1, max: 99, step: 1, value: g.level, 'aria-label': `Minimum level for ${g.stat}`,
+        oninput: e => { g.level = Math.max(1, parseInt(e.target.value, 10) || 1); markStale(); },
+      }),
+      h('button', { class: 'x', type: 'button', 'aria-label': `Remove ${g.stat}`, text: '✕',
+        onclick: () => { goals.splice(i, 1); markStale(); renderGoals(); renderSlots(); } }),
+      h('span', { class: 'badge-slot' }, r ? h('span', { class: 'badge ' + (r.short ? 'bad' : 'ok'), text: `${r.got}/${r.target} ${r.short ? '✗' : '✓'}` }) : null)));
+  });
+}
+
+function addGoal(stat, level) {
+  const existing = goals.find(g => g.stat === stat);
+  if (existing) existing.level = level; else goals.push({ stat, level });
+  markStale(); renderGoals(); renderSlots();
+}
+
+// ---------- skill search box ----------
+const picker = { filter: '', active: 0, items: [] };
+const sInput = $('skillSearch'), sPop = $('skillPop'), sList = $('skillList');
+
+function pickerItems() {
+  const q = sInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const taken = new Set(goals.map(g => g.stat));
+  return Object.keys(data.statClass)
+    .filter(n => !taken.has(n) && (!picker.filter || data.statClass[n] === picker.filter) &&
+      q.every(t => n.toLowerCase().includes(t)))
+    .sort((a, b) => {
+      const first = q[0] || '';
+      const sa = a.toLowerCase().startsWith(first) ? 0 : 1, sb = b.toLowerCase().startsWith(first) ? 0 : 1;
+      return sa - sb || CLASSES.indexOf(data.statClass[a]) - CLASSES.indexOf(data.statClass[b]) || a.localeCompare(b);
+    });
+}
+function renderPicker() {
+  $('chips').replaceChildren(...CLASSES.map(c => h('button', {
+    type: 'button', class: `chip ${c}`, text: c, 'aria-pressed': picker.filter === c,
+    onmousedown: e => e.preventDefault(),   // keep focus in the search box
+    onclick: () => { picker.filter = picker.filter === c ? '' : c; picker.active = 0; renderPicker(); },
+  })));
+  picker.items = pickerItems();
+  picker.active = Math.min(picker.active, Math.max(0, picker.items.length - 1));
+  sList.replaceChildren(...(picker.items.length ? picker.items.map((n, i) => h('li', {
+    id: 'sk-' + i, role: 'option', class: `${data.statClass[n]}${i === picker.active ? ' active' : ''}`,
+    'aria-selected': i === picker.active,
+    onmousedown: e => { e.preventDefault(); choose(n); },
+  }, h('span', {}, h('span', { class: 'dot' }), n), h('small', { text: data.statClass[n] })))
+    : [h('li', { class: 'none', role: 'presentation', text: 'No matching skills' })]));
+  sInput.setAttribute('aria-activedescendant', picker.items.length ? 'sk-' + picker.active : '');
+}
+function openPicker() { if (!data) return; sPop.hidden = false; sInput.setAttribute('aria-expanded', 'true'); renderPicker(); }
+function closePicker() { sPop.hidden = true; sInput.setAttribute('aria-expanded', 'false'); }
+function choose(stat) {
+  addGoal(stat, 1);
+  sInput.value = ''; picker.active = 0; closePicker();
+  const rows = $('goals').querySelectorAll('.goal-row input');
+  const last = rows[rows.length - 1]; if (last) { last.focus(); last.select(); }   // type the level straight away
+}
+sInput.addEventListener('focus', openPicker);
+sInput.addEventListener('click', openPicker);
+sInput.addEventListener('blur', closePicker);
+sInput.addEventListener('input', () => { picker.active = 0; openPicker(); });
+sInput.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault(); if (sPop.hidden) return openPicker();
+    const n = picker.items.length; if (!n) return;
+    picker.active = (picker.active + (e.key === 'ArrowDown' ? 1 : n - 1)) % n; renderPicker();
+    document.getElementById('sk-' + picker.active).scrollIntoView({ block: 'nearest' });
+  } else if (e.key === 'Enter') {
+    e.preventDefault(); if (!sPop.hidden && picker.items[picker.active]) choose(picker.items[picker.active]);
+  } else if (e.key === 'Escape') closePicker();
+});
+
+// ---------- screenshot import ----------
+// Text recognition (Tesseract.js) is downloaded the first time it's needed, so the app
+// itself stays a small offline file. Everything is read in your browser; the image never leaves it.
+const TESS = Object.assign({ script: 'https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js', options: {} }, window.GFL_TESS || {});
+let tessLoading = null;
+function loadTesseract() {
+  if (window.Tesseract) return Promise.resolve();
+  if (!tessLoading) tessLoading = new Promise((resolve, reject) => {
+    const el = h('script', { src: TESS.script });
+    el.onload = resolve;
+    el.onerror = () => { tessLoading = null; reject(new Error('Could not download the text-reading library. Screenshot import needs an internet connection the first time you use it.')); };
+    document.head.append(el);
+  });
+  return tessLoading;
+}
+
+// Upscale small images, stretch contrast, and flip light-on-dark text to dark-on-light.
+function preprocess(bitmap) {
+  const scale = bitmap.width < 1000 ? 2 : 1;
+  const c = document.createElement('canvas');
+  c.width = bitmap.width * scale; c.height = bitmap.height * scale;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(bitmap, 0, 0, c.width, c.height);
+  const img = ctx.getImageData(0, 0, c.width, c.height), px = img.data;
+  const hist = new Uint32Array(256), gray = new Uint8Array(px.length / 4);
+  for (let i = 0, j = 0; i < px.length; i += 4, j++) { gray[j] = (px[i] * 0.299 + px[i + 1] * 0.587 + px[i + 2] * 0.114) | 0; hist[gray[j]]++; }
+  const pct = p => { let acc = 0; for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= gray.length * p) return v; } return 255; };
+  const lo = pct(0.02), hi = Math.max(lo + 1, pct(0.98));
+  let sum = 0;
+  for (let j = 0; j < gray.length; j++) { gray[j] = Math.max(0, Math.min(255, ((gray[j] - lo) * 255) / (hi - lo))); sum += gray[j]; }
+  const invert = sum / gray.length < 128;
+  for (let i = 0, j = 0; i < px.length; i += 4, j++) { const v = invert ? 255 - gray[j] : gray[j]; px[i] = px[i + 1] = px[i + 2] = v; }
+  ctx.putImageData(img, 0, 0);
+  return c;
+}
+function cropCanvas(src, x0, y0, x1, y1) {
+  x0 = Math.max(0, Math.floor(x0)); y0 = Math.max(0, Math.floor(y0));
+  x1 = Math.min(src.width, Math.ceil(x1)); y1 = Math.min(src.height, Math.ceil(y1));
+  const k = 1.5, pad = 20, w = x1 - x0, hgt = y1 - y0;
+  const c = document.createElement('canvas');
+  c.width = Math.round(w * k) + pad * 2; c.height = Math.round(hgt * k) + pad * 2;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(src, x0, y0, w, hgt, pad, pad, w * k, hgt * k);
+  return c;
+}
+const median = a => { const b = [...a].sort((x, y) => x - y); return b.length ? b[b.length >> 1] : 0; };
+
+// Returns [{ level, text }] — one entry per "Lv.N  Skill name" row found in the image.
+async function readSkillRows(file, progress) {
+  await loadTesseract();
+  const bitmap = await createImageBitmap(file);
+  const canvas = preprocess(bitmap);
+  const worker = await Tesseract.createWorker('eng', 1, { logger: m => progress && progress(m), ...TESS.options });
+  try {
+    const { data: out } = await worker.recognize(canvas, {}, { blocks: true });
+    const lines = [];
+    for (const b of out.blocks || []) for (const p of b.paragraphs) for (const l of p.lines) lines.push(l);
+    lines.sort((a, b) => a.bbox.y0 - b.bbox.y0);
+    if (!lines.length) return (out.text || '').split('\n').map(S.splitLevel).filter(Boolean).map(r => ({ level: r.level, text: r.rest }));
+
+    const withLv = lines.filter(l => S.splitLevel(l.text));
+    const H = median(withLv.map(l => l.bbox.y1 - l.bbox.y0));
+    // Where the skill name starts, relative to the row's left edge (from rows that read cleanly).
+    const nameOffset = median(withLv.filter(l => l.bbox.y1 - l.bbox.y0 <= 1.6 * H).map(l => {
+      const w = l.words.findIndex((x, i) => i > 0 && /^[A-Za-z]{3,}/.test(x.text));
+      return w > 0 ? l.words[w].bbox.x0 - l.bbox.x0 : NaN;
+    }).filter(Number.isFinite));
+
+    const rows = [];
+    for (const l of withLv) {
+      const first = S.splitLevel(l.text);
+      const tall = H && nameOffset && l.bbox.y1 - l.bbox.y0 > 1.6 * H;
+      if (!tall) { rows.push({ level: first.level, text: first.rest }); continue; }
+      // A skill name wrapped onto two lines confuses the first pass, so re-read the level badge
+      // and each line of the name on its own.
+      const { x0, x1, y0, y1 } = l.bbox, nameX0 = x0 + nameOffset - 4, nameX1 = x0 + (x1 - x0) * 0.78;
+      const parts = (y1 - y0) > 3.4 * H ? 3 : 2;   // line spacing makes a 2-line row ~2.8x a 1-line one
+      await worker.setParameters({ tessedit_pageseg_mode: Tesseract.PSM.SINGLE_LINE, tessedit_char_whitelist: 'Lv.0123456789' });
+      const badge = S.splitLevel((await worker.recognize(cropCanvas(canvas, x0, y0 - 4, nameX0, y1 + 4))).data.text);
+      await worker.setParameters({ tessedit_char_whitelist: '' });
+      const bits = [];
+      for (let k = 0; k < parts; k++) {
+        const a = y0 + ((y1 - y0) * k) / parts, b = y0 + ((y1 - y0) * (k + 1)) / parts;
+        bits.push((await worker.recognize(cropCanvas(canvas, nameX0, a - 2, nameX1, b + 2))).data.text.trim());
+      }
+      rows.push({ level: badge ? badge.level : first.level, text: bits.join(' ') });
+      await worker.setParameters({ tessedit_pageseg_mode: Tesseract.PSM.AUTO });
+    }
+    return rows;
+  } finally { await worker.terminate(); }
+}
+
+const dlg = $('shotDlg');
+function openDialog(...kids) { dlg.replaceChildren(...kids.filter(Boolean)); if (!dlg.open) dlg.showModal(); }
+const closeBtn = (label = 'Close') => h('button', { type: 'button', text: label, onclick: () => dlg.close() });
+
+async function importScreenshot(file) {
+  if (!data) { setStatus('Load your flowers CSV first, then import a screenshot.', true); return; }
+  const bar = h('progress', { max: 1, value: 0 }), msg = h('p', { class: 'muted', text: 'Starting…' });
+  openDialog(h('h3', { id: 'shotTitle', text: 'Reading screenshot…' }), msg, bar,
+    h('div', { class: 'dlg-actions' }, closeBtn('Cancel')));
+  let cancelled = false;
+  dlg.addEventListener('close', () => { cancelled = true; }, { once: true });
+  try {
+    const rows = await readSkillRows(file, m => {
+      if (typeof m.progress === 'number') bar.value = m.progress;
+      if (m.status) msg.textContent = m.status.charAt(0).toUpperCase() + m.status.slice(1) + '…';
+    });
+    if (cancelled) return;
+    showFound(S.matchSkillRows(rows, Object.keys(data.statClass)));
+  } catch (e) {
+    if (cancelled) return;
+    openDialog(h('h3', { id: 'shotTitle', text: 'Screenshot import failed' }), h('p', { class: 'warn', text: e.message || String(e) }),
+      h('div', { class: 'dlg-actions' }, closeBtn()));
+  }
+}
+
+function showFound({ matched, unmatched }) {
+  const checks = matched.map(m => ({ m, on: true }));
+  const list = matched.map((m, i) => {
+    const exists = goals.find(g => g.stat === m.stat);
+    return h('div', { class: `found ${data.statClass[m.stat]}` },
+      h('input', { type: 'checkbox', checked: true, 'aria-label': `Add ${m.stat}`, onchange: e => { checks[i].on = e.target.checked; } }),
+      h('span', { class: 'name' }, h('span', { class: 'dot' }), m.stat,
+        exists ? h('small', { text: ` (already added: Lv.${exists.level})` }) : null),
+      m.levelGuessed ? h('small', { class: 'warn', text: 'level?' }) : null,
+      h('input', { type: 'number', min: 1, max: 99, value: m.level, 'aria-label': `Level for ${m.stat}`,
+        oninput: e => { m.level = Math.max(1, parseInt(e.target.value, 10) || 1); } }));
+  });
+  const add = h('button', { type: 'button', class: 'primary', text: 'Add to skill goals', disabled: !matched.length,
+    onclick: () => { checks.forEach(c => c.on && addGoal(c.m.stat, c.m.level)); dlg.close(); } });
+  openDialog(
+    h('h3', { id: 'shotTitle', text: matched.length ? `Found ${matched.length} skill${matched.length === 1 ? '' : 's'}` : 'No skills found' }),
+    matched.length ? h('p', { class: 'muted', text: 'Check these against your screenshot. You can fix a level before adding.' })
+      : h('p', { class: 'muted', text: 'Try a tighter crop of just the skill list, with each row starting with "Lv.".' }),
+    ...list,
+    unmatched.length ? h('div', { style: 'margin-top:10px' },
+      h('p', { class: 'warn', style: 'margin:0 0 4px', text: `Couldn't match ${unmatched.length} row${unmatched.length === 1 ? '' : 's'}. Add ${unmatched.length === 1 ? 'it' : 'them'} with the search box:` }),
+      unmatched.map(u => h('div', { class: 'miss', text: `Lv.${u.level ?? '?'} read as “${u.raw}”` }))) : null,
+    h('div', { class: 'dlg-actions' }, closeBtn('Cancel'), add));
+}
+$('shotBtn').onclick = () => $('shotFile').click();
+$('shotFile').onchange = e => { if (e.target.files[0]) importScreenshot(e.target.files[0]); e.target.value = ''; };
+
+// ---------- doll list ----------
+// The list is a JSON file kept up to date on GitHub. The app only reads it when you press the button,
+// then remembers the last copy in this browser, so it still works offline afterwards.
+const UNITS_URL = window.GFL_UNITS_URL || 'https://raw.githubusercontent.com/stack-overflow-enjoyer/gfl_flower_calc/main/data/units.json';
+const UNITS_KEY = 'gflUnits';
+let units = null;   // normalised doll list, or null if never synced
+
+function loadSavedUnits() {
+  try { const raw = localStorage.getItem(UNITS_KEY); if (raw) units = S.normalizeUnits(JSON.parse(raw)); } catch (_) { units = null; }
+}
+function describeUnits() {
+  if (!units) return 'No doll list yet. Press Sync to download it.';
+  const when = units.generatedAt ? new Date(units.generatedAt).toLocaleDateString() : 'unknown date';
+  return `${units.units.length} dolls, data from ${when}.`;
+}
+function renderUnitList() {
+  $('unitList').replaceChildren(...(units ? units.units.map(u => h('option', { value: u.name })) : []));
+  $('unitSearch').disabled = !units;
+  if (!units) $('unitSearch').placeholder = 'Sync the doll list to pick a doll';
+  else $('unitSearch').placeholder = 'Pick a doll to fill these in…';
+}
+function fillFromStage(stage) {
+  for (const c of CLASSES) imagoVals[c] = stage[c];
+  markStale(); renderImago();
+}
+let chosenName = '';   // doll whose values were last applied, so blur/refocus never overwrites your edits
+const findUnit = name => units && units.units.find(x => x.name.toLowerCase() === String(name).trim().toLowerCase());
+function showStages(u, index) {
+  const sel = $('unitStage');
+  sel.replaceChildren(...u.stages.map((st, i) => h('option', { value: i, text: st.name, selected: i === index })));
+  sel.hidden = false;
+  sel.onchange = () => fillFromStage(u.stages[+sel.value]);
+}
+function onUnitChosen() {
+  const u = findUnit($('unitSearch').value);
+  if (!u) { $('unitStage').hidden = true; chosenName = ''; return; }
+  $('unitSearch').value = u.name;
+  if (u.name === chosenName) return;
+  chosenName = u.name;
+  showStages(u, u.stages.length - 1);
+  fillFromStage(u.stages[u.stages.length - 1]);   // the last stage is the full build
+}
+// After a sync the doll's data may have changed; refresh the stage list but leave the numbers alone.
+function refreshStages() {
+  const u = findUnit(chosenName), sel = $('unitStage');
+  if (!u) { sel.hidden = true; chosenName = ''; return; }
+  showStages(u, Math.min(Math.max(0, +sel.value || 0), u.stages.length - 1));
+}
+$('unitSearch').addEventListener('change', onUnitChosen);
+$('unitSearch').addEventListener('input', onUnitChosen);
+
+async function syncUnits() {
+  const btn = $('syncBtn'), msg = $('syncMsg');
+  btn.disabled = true; msg.classList.remove('warn'); msg.textContent = 'Downloading…';
+  try {
+    const res = await fetch(UNITS_URL + (UNITS_URL.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error(res.status === 404 ? 'The doll list was not found online (404).' : `The server answered ${res.status}.`);
+    const fresh = S.normalizeUnits(await res.json());
+    const before = units ? units.units.length : 0;
+    units = fresh;
+    localStorage.setItem(UNITS_KEY, JSON.stringify(fresh));
+    renderUnitList(); refreshStages();
+    const added = before ? fresh.units.length - before : 0;
+    msg.textContent = describeUnits() + (added > 0 ? ` ${added} new.` : before ? ' Already up to date.' : '');
+  } catch (e) {
+    msg.classList.add('warn');
+    msg.textContent = (e instanceof TypeError ? 'Could not reach the doll list. Check your internet connection.' : e.message) +
+      (units ? ' Using your saved list. ' + describeUnits() : '');
+  } finally { btn.disabled = false; }
+}
+$('syncBtn').onclick = syncUnits;
+loadSavedUnits(); renderUnitList(); $('syncMsg').textContent = describeUnits();
+
+// ---------- calculate ----------
+function runSolver(payload, onDone, onFail) {
+  try {
+    const url = URL.createObjectURL(new Blob([SOLVER_SRC + `
+onmessage = e => {
+  try { const d = e.data; postMessage({ ok: solve(d.flowers, d.slots, d.imago, d.stats) }); }
+  catch (err) { postMessage({ err: err.message }); }
+};`], { type: 'text/javascript' }));
+    worker = new Worker(url);
+    worker.onmessage = e => { worker.terminate(); worker = null; URL.revokeObjectURL(url); e.data.err ? onFail(e.data.err) : onDone(e.data.ok); };
+    worker.onerror = () => { worker && worker.terminate(); worker = null; onFail('The calculation failed to run.'); };
+    worker.postMessage(payload);
+  } catch (_) {
+    // Some setups block workers; fall back to running on the page itself.
+    setTimeout(() => {
+      try { onDone(S.solve(payload.flowers, payload.slots, payload.imago, payload.stats)); }
+      catch (e) { onFail(e.message); }
+    }, 20);
+  }
+}
+
+$('calc').onclick = () => {
+  const btn = $('calc');
+  if (worker) { worker.terminate(); worker = null; btn.textContent = 'Calculate'; btn.classList.remove('busy'); setStatus('Calculation cancelled.'); return; }
+  if (slotTypes.some(t => !t)) { setStatus('Choose a flower type for all six slots first.', true); return; }
+  const stats = goals.filter(g => g.stat).map(g => ({ stat: g.stat, level: g.level }));
+  btn.textContent = 'Calculating… (click to cancel)'; btn.classList.add('busy');
+  runSolver({ flowers: data.flowers, slots: slotTypes.slice(), imago: { ...imagoVals }, stats },
+    res => { btn.textContent = 'Calculate'; btn.classList.remove('busy'); showResult(res); },
+    msg => { btn.textContent = 'Calculate'; btn.classList.remove('busy'); setStatus(msg, true); });
+};
+
+function showResult(res) {
+  result = res;
+  setStatus(`Loaded ${data.flowers.length} flowers.`);
+  $('results').hidden = false; $('results').classList.remove('stale'); $('staleNote').hidden = true;
+  const banner = $('banner');
+  const note = [];
+  if (!res.optimal) note.push('The search hit its time limit, so this is the best found and may not be the absolute best.');
+  note.push(`Searched in ${res.ms} ms.`);
+  banner.replaceChildren(h('div', { class: 'banner ' + (res.allMet ? 'ok' : 'bad') },
+    res.allMet ? 'All goals met.' : `Goals can't all be met. Closest build is ${res.shortfall} level${res.shortfall === 1 ? '' : 's'} short in total.`,
+    h('small', { text: (res.allMet ? 'Ties are broken by choosing the flowers with the most total pips. ' : 'The shortfall is minimised first, then total pips. ') + note.join(' ') })));
+  const goalStats = new Set(res.statRows.map(r => r.name));
+  const totals = $('totals'); totals.replaceChildren();
+  for (const c of CLASSES) {
+    const names = Object.keys(res.stats).filter(s => data.statClass[s] === c).sort((a, b) => res.stats[b] - res.stats[a] || a.localeCompare(b));
+    const imago = res.imagoRows.find(r => r.name === c);
+    totals.append(h('div', { class: c },
+      h('h3', { text: `${c} — Imago Factor ${imago.got}` }),
+      names.length ? names.map(s => h('div', { class: 'line' + (goalStats.has(s) ? ' goal' : '') }, h('span', { text: s }), h('span', { text: `Lv.${res.stats[s]}` })))
+        : h('div', { class: 'muted', text: 'None' })));
+  }
+  renderImago(); renderSlots(); renderGoals();
+  $('results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+renderImago(); renderSlots(); renderGoals();
+</script>
+</body>
+</html>

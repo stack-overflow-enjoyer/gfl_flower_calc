@@ -1,1 +1,31 @@
+# GFL2 Flower Calculator
 
+Open `index.html` in a browser (double-click it). It's one self-contained file that works offline.
+
+1. **Load flowers CSV…** (or drop the file on the page).
+2. Pick a flower type for each of the 6 slots.
+3. Enter the minimum Imago Factor wanted per class (left). On the right, search for skills to add (the class buttons narrow the list), then type the minimum level.
+   Or use **Import from screenshot…** (also works by pasting or dropping an image) to read skills from a picture of the skill list. You review what it found before anything is added.
+4. Press **Calculate**.
+
+## How it scores
+- Imago Factor for a class = sum of the levels of that class's skills across the six flowers.
+- Skill goals = minimum total level of that skill across the six flowers.
+- Best build = smallest total shortfall against all goals; ties are broken by the most total pips.
+- Each flower is used at most once.
+
+## Screenshot import
+Text recognition (Tesseract.js) is downloaded from a CDN the first time you use it, so that step needs internet. The rest of the app is offline. The image is read in your browser and is not uploaded anywhere. Best results come from a screenshot of the skill list where each row starts with "Lv.".
+
+## Doll list (Imagoform presets)
+Pick a doll in the Imagoform panel and its values fill in; pick a stage to change them. **Sync doll list** downloads the latest list from `data/units.json` in the GitHub repo and keeps a copy in the browser for offline use.
+The repo must be **public** for that download to work (the app reads the raw file from GitHub).
+
+`.github/workflows/sync-units.yml` rebuilds `data/units.json` on the 1st and 15th of each month (or on demand from the Actions tab) using `scripts/sync-units.js`. Check the Actions log after the first run: it prints the shape of what it found, and the script may need adjusting if the site's data looks different from what it expects. GitHub can pause scheduled workflows in repos with no activity for 60 days; re-enable it from the Actions tab if that happens.
+
+## Files
+- `index.html`: the app (generated; this is the file to use or share)
+- `template.html`, `solver.js`: sources. Run `node build.js` to regenerate `index.html`
+- `scripts/sync-units.js`, `.github/workflows/sync-units.yml`: the doll-list updater
+- `data/units.json`: created by the updater
+- `example_flowers.csv`: sample export
