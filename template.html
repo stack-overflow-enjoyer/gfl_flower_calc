@@ -19,7 +19,7 @@
   h1 { font-size: 18px; margin: 0; letter-spacing: .3px; }
   h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
   main { padding: 14px 20px 40px; max-width: 1500px; margin: 0 auto; }
-  .grid { display: grid; grid-template-columns: 250px minmax(0, 1fr) 390px; gap: 16px; align-items: start; }
+  .grid { display: grid; grid-template-columns: 290px minmax(0, 1fr) 390px; gap: 16px; align-items: start; }
   @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } }
   .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
   button, select, input { font: inherit; color: var(--text); }
@@ -36,9 +36,24 @@
   .drop-hint { outline: 2px dashed var(--accent); outline-offset: -8px; }
 
   /* Imagoform */
-  .imago-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-  .imago-row label { flex: 1; font-weight: 600; white-space: nowrap; }
-  .imago-row input { width: 60px; }
+  .factor { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 4px; }
+  .imago-row { display: flex; flex-direction: column; align-items: center; gap: 2px; background: var(--panel2); border: 1px solid var(--line); border-bottom: 2px solid var(--c); border-radius: 8px; padding: 6px 2px 4px; min-width: 0; }
+  .imago-row label { font-size: 10.5px; color: var(--muted); }
+  .imago-row input { width: 100%; max-width: 54px; text-align: center; padding: 3px 2px; font-size: 16px; }
+  .cico { width: 20px; height: 20px; display: inline-block; color: var(--c); vertical-align: middle; }
+  .cico svg { width: 100%; height: 100%; display: block; }
+  .stages-title { font-size: 12px; color: var(--muted); margin: 12px 0 6px; text-transform: uppercase; letter-spacing: 1px; }
+  .stages { display: grid; gap: 4px; }
+  .stage { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 6px 8px; border-radius: 6px; background: #0e171e; border: 1px solid #1a2832; color: #5d7282; }
+  .stage .mark { width: 8px; height: 8px; border-radius: 2px; background: #25343f; flex: none; }
+  .stage .sname { flex: 1; font-weight: 600; }
+  .stage .sval { width: 40px; display: inline-flex; align-items: center; gap: 3px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stage .sval .cico { width: 15px; height: 15px; }
+  .stage .sval.zero { visibility: hidden; }
+  .stage.lit { background: linear-gradient(90deg, #12474a, #0f3238); border-color: #2a8c88; color: #e9fbf9; }
+  .stage.lit .mark { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+  .stage.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .stage:hover:not(.lit) { border-color: #2f4655; }
   .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
   .Bulwark { --c: var(--Bulwark); } .Vanguard { --c: var(--Vanguard); }
   .Support { --c: var(--Support); } .Sentinel { --c: var(--Sentinel); }
@@ -78,7 +93,7 @@
   .sync-row { margin-top: 12px; display: grid; gap: 6px; }
   .sync-row button { justify-self: start; padding: 5px 12px; }
   .sync-row .msg { font-size: 12px; }
-  .imago-row .badge-slot { width: 54px; text-align: center; flex: none; }
+  .imago-row .badge-slot { min-height: 18px; text-align: center; font-size: 11px; }
   .picker { position: relative; margin-bottom: 8px; }
   .picker input { width: 100%; padding: 8px 10px; }
   .pop { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); background: var(--panel2); border: 1px solid var(--accent); border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
@@ -139,10 +154,14 @@
         <div id="unitAvatarMissing" class="avatar missing" hidden></div>
         <div class="unit-selects">
           <select id="unitSelect" aria-label="Doll"></select>
-          <select id="unitStage" aria-label="Imagoform stage" hidden></select>
         </div>
       </div>
-      <div id="imago"></div>
+      <div class="stages-title">Imago Factor</div>
+      <div id="imago" class="factor"></div>
+      <div id="stagesBox" hidden>
+        <div class="stages-title">Imagoform <span style="text-transform:none;letter-spacing:0">(click a stage)</span></div>
+        <div id="stages" class="stages" role="radiogroup" aria-label="Imagoform stage"></div>
+      </div>
       <p id="imagoHint" class="muted" style="margin:12px 0 0;font-size:12px"></p>
       <div class="sync-row">
         <button id="syncBtn" type="button">Sync doll list</button>
@@ -262,13 +281,26 @@ function clearResult() {
   renderImago(); renderSlots(); renderGoals();
 }
 
+// Simple self-drawn class icons (not the game's art).
+const ICONS = {
+  Bulwark: '<path d="M12 2 4 5v6c0 5 3.4 9 8 11 4.6-2 8-6 8-11V5z" fill="currentColor"/>',
+  Vanguard: '<path d="M12 2 3 20l9-5 9 5z" fill="currentColor"/>',
+  Support: '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="4"/>',
+  Sentinel: '<path d="M12 2c1 5 6 7 6 13a6 6 0 0 1-12 0c0-3 2-4 3-7 1 1 1 2 2 3 1-3 1-6 1-9z" fill="currentColor"/>',
+};
+function icon(c) {
+  const s = h('span', { class: `cico ${c}`, 'aria-hidden': 'true' });
+  s.innerHTML = `<svg viewBox="0 0 24 24">${ICONS[c]}</svg>`;   // constant strings only
+  return s;
+}
 function renderImago() {
   const box = $('imago'); box.replaceChildren();
   const rowsByName = result ? Object.fromEntries(result.imagoRows.map(r => [r.name, r])) : {};
   for (const c of CLASSES) {
     const r = rowsByName[c];
     box.append(h('div', { class: `imago-row ${c}` },
-      h('label', { for: 'im-' + c }, h('span', { class: 'dot' }), c),
+      icon(c),
+      h('label', { for: 'im-' + c }, c),
       h('input', {
         id: 'im-' + c, type: 'number', min: 0, max: 99, step: 1, value: imagoVals[c],
         readonly: imagoMode !== 'custom', class: imagoMode === 'custom' ? '' : 'locked',
@@ -276,8 +308,9 @@ function renderImago() {
       }),
       h('span', { class: 'badge-slot' }, r && r.target > 0 ? h('span', { class: 'badge ' + (r.short ? 'bad' : 'ok'), text: `${r.got} ${r.short ? '✗' : '✓'}` }) : null)));
   }
+  renderStages();
   $('imagoHint').textContent = imagoMode === 'custom' ? 'Custom: type the minimum Imago Factor you want per class. 0 means no requirement.'
-    : imagoMode === 'doll' ? 'Values come from the doll and stage above. Choose Custom to type your own.'
+    : imagoMode === 'doll' ? 'Pick a stage to aim for. Choose Custom above to type your own numbers.'
     : 'Choose a doll above, or Custom to type your own numbers.';
 }
 
@@ -579,22 +612,31 @@ function fillFromStage(stage) {
   for (const c of CLASSES) imagoVals[c] = stage[c];
   markStale(); renderImago();
 }
-function showStages(u, index) {
-  const sel = $('unitStage');
-  sel.replaceChildren(...u.stages.map((st, i) => h('option', { value: i, text: st.name, selected: i === index })));
-  sel.hidden = false;
-  sel.onchange = () => fillFromStage(u.stages[+sel.value]);
+let stageIndex = 0;
+function renderStages() {
+  const box = $('stages'), u = imagoMode === 'doll' ? findUnit(chosenName) : null;
+  $('stagesBox').hidden = !u;
+  box.replaceChildren();
+  if (!u) return;
+  const used = CLASSES.filter(c => u.stages.some(st => st[c] > 0));
+  u.stages.forEach((st, i) => {
+    const b = h('button', { type: 'button', class: 'stage' + (i <= stageIndex ? ' lit' : '') + (i === stageIndex ? ' sel' : ''),
+      role: 'radio', 'aria-checked': String(i === stageIndex), onclick: () => { stageIndex = i; fillFromStage(st); } },
+      h('span', { class: 'mark' }), h('span', { class: 'sname', text: st.name }),
+      ...used.map(c => { const v = h('span', { class: `sval ${c}` + (st[c] > 0 ? '' : ' zero') }, icon(c), String(st[c])); return v; }));
+    box.append(b);
+  });
 }
 function onUnitSelected() {
-  const v = $('unitSelect').value, stage = $('unitStage'), u = findUnit(v);
+  const v = $('unitSelect').value, u = findUnit(v);
   if (u) {
     imagoMode = 'doll'; chosenName = u.name;
     showAvatar(u);
-    showStages(u, u.stages.length - 1);
-    fillFromStage(u.stages[u.stages.length - 1]);   // the last stage is the full build
+    stageIndex = u.stages.length - 1;   // the last stage is the full build
+    fillFromStage(u.stages[stageIndex]);
     return;
   }
-  chosenName = ''; stage.hidden = true; showAvatar(null);
+  chosenName = ''; showAvatar(null);
   imagoMode = v === CUSTOM ? 'custom' : '';   // Custom keeps whatever numbers are showing as a starting point
   markStale(); renderImago();
 }
@@ -603,9 +645,9 @@ function refreshAfterSync() {
   renderUnitList();
   if (imagoMode !== 'doll') return;
   const u = findUnit(chosenName);
-  if (!u) { imagoMode = ''; chosenName = ''; $('unitStage').hidden = true; showAvatar(null); markStale(); renderImago(); return; }
-  const idx = Math.min(Math.max(0, +$('unitStage').value || 0), u.stages.length - 1);
-  showAvatar(u); showStages(u, idx); fillFromStage(u.stages[idx]);
+  if (!u) { imagoMode = ''; chosenName = ''; showAvatar(null); markStale(); renderImago(); return; }
+  stageIndex = Math.min(Math.max(0, stageIndex), u.stages.length - 1);
+  showAvatar(u); fillFromStage(u.stages[stageIndex]);
 }
 $('unitSelect').addEventListener('change', onUnitSelected);
 
