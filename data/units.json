@@ -1,0 +1,3271 @@
+{
+ "schemaVersion": 1,
+ "generatedAt": "2026-12-09T19:35:36.289Z",
+ "source": "dandegate.net",
+ "units": [
+  {
+   "id": "be745ce1-6391-43a2-9aec-69e02d88e396",
+   "name": "Agent",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 9
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 7,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 8,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "e72f0929-209d-4df7-a7a2-f1684094a737",
+   "name": "Alva",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 0,
+     "support": 5,
+     "sentinel": 1
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 0,
+     "support": 7,
+     "sentinel": 2
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 8,
+     "sentinel": 3
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 0,
+     "support": 11,
+     "sentinel": 4
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 0,
+     "support": 15,
+     "sentinel": 4
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 0,
+     "support": 18,
+     "sentinel": 6
+    }
+   ]
+  },
+  {
+   "id": "d25d393c-a908-45ce-844a-24c637fddf66",
+   "name": "Andoris",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 5,
+     "vanguard": 0,
+     "support": 1,
+     "sentinel": 0
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 7,
+     "vanguard": 0,
+     "support": 2,
+     "sentinel": 1
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 8,
+     "vanguard": 0,
+     "support": 3,
+     "sentinel": 2
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 11,
+     "vanguard": 0,
+     "support": 4,
+     "sentinel": 3
+    },
+    {
+     "name": "Bud",
+     "bulwark": 15,
+     "vanguard": 0,
+     "support": 4,
+     "sentinel": 4
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 18,
+     "vanguard": 0,
+     "support": 6,
+     "sentinel": 5
+    }
+   ]
+  },
+  {
+   "id": "db261202-359e-498c-a189-d7a01bd468ec",
+   "name": "Asteria",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 0,
+     "support": 5,
+     "sentinel": 2
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 0,
+     "support": 8,
+     "sentinel": 3
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 0,
+     "support": 9,
+     "sentinel": 4
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 11,
+     "sentinel": 6
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 15,
+     "sentinel": 7
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 0,
+     "support": 18,
+     "sentinel": 8
+    }
+   ]
+  },
+  {
+   "id": "168d645f-6fc8-4be8-bacb-92706509fa80",
+   "name": "Balthilde",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 5,
+     "sentinel": 0
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 3,
+     "vanguard": 0,
+     "support": 8,
+     "sentinel": 0
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 4,
+     "vanguard": 0,
+     "support": 9,
+     "sentinel": 1
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 6,
+     "vanguard": 0,
+     "support": 11,
+     "sentinel": 2
+    },
+    {
+     "name": "Bud",
+     "bulwark": 7,
+     "vanguard": 0,
+     "support": 15,
+     "sentinel": 2
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 8,
+     "vanguard": 0,
+     "support": 18,
+     "sentinel": 3
+    }
+   ]
+  },
+  {
+   "id": "3c37955a-1a15-4f2d-9ba3-6e60f3217f18",
+   "name": "Basti",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 0,
+     "support": 5,
+     "sentinel": 2
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 0,
+     "support": 8,
+     "sentinel": 3
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 0,
+     "support": 9,
+     "sentinel": 4
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 15,
+     "sentinel": 7
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 15,
+     "sentinel": 5
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 0,
+     "support": 18,
+     "sentinel": 8
+    }
+   ]
+  },
+  {
+   "id": "fb7148a2-e084-4523-aaa4-6e3c0186b6ef",
+   "name": "Belka",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 2
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 3
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 7,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 9,
+     "support": 0,
+     "sentinel": 6
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 13,
+     "support": 0,
+     "sentinel": 6
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 4,
+     "vanguard": 15,
+     "support": 0,
+     "sentinel": 9
+    }
+   ]
+  },
+  {
+   "id": "6a35fcce-3b77-4d8a-9b1a-069d5f504ec4",
+   "name": "Cecilia",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 9
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 7,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 8,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "a7d52f2e-fb9b-441e-9407-9e1cda3c11db",
+   "name": "Centaureissi",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 5,
+     "sentinel": 0
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 3,
+     "vanguard": 0,
+     "support": 8,
+     "sentinel": 0
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 4,
+     "vanguard": 0,
+     "support": 9,
+     "sentinel": 1
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 6,
+     "vanguard": 0,
+     "support": 11,
+     "sentinel": 2
+    },
+    {
+     "name": "Bud",
+     "bulwark": 7,
+     "vanguard": 0,
+     "support": 15,
+     "sentinel": 2
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 8,
+     "vanguard": 0,
+     "support": 18,
+     "sentinel": 3
+    }
+   ]
+  },
+  {
+   "id": "ced1bffb-a71a-477c-858d-acf5e23490d4",
+   "name": "Cheeta",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 0,
+     "support": 5,
+     "sentinel": 1
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 0,
+     "support": 7,
+     "sentinel": 2
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 8,
+     "sentinel": 3
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 0,
+     "support": 11,
+     "sentinel": 4
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 0,
+     "support": 15,
+     "sentinel": 4
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 0,
+     "support": 18,
+     "sentinel": 6
+    }
+   ]
+  },
+  {
+   "id": "a21690f6-cf54-4923-9b22-f13656090dfb",
+   "name": "Cheyanne",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 9
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 7,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 8,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "6e2ca99d-caa5-47a7-9a3e-457f2c9cb8ac",
+   "name": "Colphne",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 5,
+     "sentinel": 0
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 3,
+     "vanguard": 0,
+     "support": 8,
+     "sentinel": 0
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 4,
+     "vanguard": 0,
+     "support": 9,
+     "sentinel": 1
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 6,
+     "vanguard": 0,
+     "support": 11,
+     "sentinel": 2
+    },
+    {
+     "name": "Bud",
+     "bulwark": 7,
+     "vanguard": 0,
+     "support": 15,
+     "sentinel": 2
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 8,
+     "vanguard": 0,
+     "support": 18,
+     "sentinel": 3
+    }
+   ]
+  },
+  {
+   "id": "5f8ba26a-4237-4986-805d-900e23dcf6d8",
+   "name": "Daiyan",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 5,
+     "support": 0,
+     "sentinel": 2
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 8,
+     "support": 0,
+     "sentinel": 3
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 9,
+     "support": 0,
+     "sentinel": 4
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 11,
+     "support": 0,
+     "sentinel": 6
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 15,
+     "support": 0,
+     "sentinel": 7
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 18,
+     "support": 0,
+     "sentinel": 8
+    }
+   ]
+  },
+  {
+   "id": "337d36b6-1264-4ba6-b8fa-bdf1334d141c",
+   "name": "Destroyer",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 9
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 7,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 8,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "2763ec4e-569b-4d20-ae01-7f3f2ac9e264",
+   "name": "Dushevnaya",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 0,
+     "support": 5,
+     "sentinel": 1
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 0,
+     "support": 7,
+     "sentinel": 2
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 8,
+     "sentinel": 3
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 0,
+     "support": 11,
+     "sentinel": 4
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 0,
+     "support": 15,
+     "sentinel": 4
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 0,
+     "support": 18,
+     "sentinel": 6
+    }
+   ]
+  },
+  {
+   "id": "4fa4ca41-9c7f-4fa3-a213-86f782994de6",
+   "name": "Eagletta",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 9
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 7,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 8,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "df7d62c6-a5d6-4229-9398-d69e8cfac318",
+   "name": "Faelynn",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 9
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 7,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 8,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "69acc184-793f-43be-b943-7d83766b35c8",
+   "name": "Faye",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 5,
+     "support": 0,
+     "sentinel": 1
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 7,
+     "support": 0,
+     "sentinel": 2
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 8,
+     "support": 0,
+     "sentinel": 3
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 11,
+     "support": 0,
+     "sentinel": 4
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 15,
+     "support": 0,
+     "sentinel": 4
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 18,
+     "support": 0,
+     "sentinel": 6
+    }
+   ]
+  },
+  {
+   "id": "ad525729-7e67-4954-9919-45168be39953",
+   "name": "Florence",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 4,
+     "sentinel": 0
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 3,
+     "vanguard": 0,
+     "support": 6,
+     "sentinel": 1
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 5,
+     "vanguard": 0,
+     "support": 7,
+     "sentinel": 2
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 6,
+     "vanguard": 0,
+     "support": 9,
+     "sentinel": 3
+    },
+    {
+     "name": "Bud",
+     "bulwark": 6,
+     "vanguard": 0,
+     "support": 13,
+     "sentinel": 4
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 9,
+     "vanguard": 0,
+     "support": 15,
+     "sentinel": 5
+    }
+   ]
+  },
+  {
+   "id": "961c751a-628f-4838-ac02-037d55229bc9",
+   "name": "Groza",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 5,
+     "vanguard": 0,
+     "support": 2,
+     "sentinel": 0
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 8,
+     "vanguard": 0,
+     "support": 3,
+     "sentinel": 0
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 9,
+     "vanguard": 0,
+     "support": 4,
+     "sentinel": 1
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 11,
+     "vanguard": 0,
+     "support": 6,
+     "sentinel": 2
+    },
+    {
+     "name": "Bud",
+     "bulwark": 15,
+     "vanguard": 0,
+     "support": 7,
+     "sentinel": 2
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 18,
+     "vanguard": 0,
+     "support": 8,
+     "sentinel": 3
+    }
+   ]
+  },
+  {
+   "id": "9fb9558c-8962-4e6b-bbc3-e9b7e15b2826",
+   "name": "Harpsy",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 2
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 3
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 7,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 9,
+     "support": 0,
+     "sentinel": 6
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 13,
+     "support": 0,
+     "sentinel": 6
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 15,
+     "support": 0,
+     "sentinel": 9
+    }
+   ]
+  },
+  {
+   "id": "d5487ba5-1db2-43b5-91ec-71856b727346",
+   "name": "Helen",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 4,
+     "vanguard": 0,
+     "support": 0,
+     "sentinel": 2
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 6,
+     "vanguard": 0,
+     "support": 1,
+     "sentinel": 3
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 7,
+     "vanguard": 0,
+     "support": 2,
+     "sentinel": 5
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 9,
+     "vanguard": 0,
+     "support": 3,
+     "sentinel": 6
+    },
+    {
+     "name": "Bud",
+     "bulwark": 13,
+     "vanguard": 0,
+     "support": 4,
+     "sentinel": 6
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 15,
+     "vanguard": 0,
+     "support": 5,
+     "sentinel": 9
+    }
+   ]
+  },
+  {
+   "id": "043006e9-f913-4abc-8111-173eca3575de",
+   "name": "Igla",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 0,
+     "support": 5,
+     "sentinel": 2
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 0,
+     "support": 8,
+     "sentinel": 3
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 0,
+     "support": 9,
+     "sentinel": 4
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 11,
+     "sentinel": 6
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 15,
+     "sentinel": 7
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 0,
+     "support": 18,
+     "sentinel": 8
+    }
+   ]
+  },
+  {
+   "id": "dc4714d2-9d05-4c04-915e-eeeed970e338",
+   "name": "Jiangyu",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 5,
+     "sentinel": 0
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 3,
+     "support": 8,
+     "sentinel": 0
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 0,
+     "vanguard": 4,
+     "support": 9,
+     "sentinel": 1
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 0,
+     "vanguard": 6,
+     "support": 11,
+     "sentinel": 2
+    },
+    {
+     "name": "Bud",
+     "bulwark": 0,
+     "vanguard": 7,
+     "support": 15,
+     "sentinel": 2
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 0,
+     "vanguard": 8,
+     "support": 18,
+     "sentinel": 3
+    }
+   ]
+  },
+  {
+   "id": "20b28f61-f811-46f0-857d-a5a7c2f6a471",
+   "name": "Klukai",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 1,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 7
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "9a197d8d-25bb-45c4-a2e5-1c7d3ef06830",
+   "name": "Koleda",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 5,
+     "support": 0,
+     "sentinel": 2
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 8,
+     "support": 0,
+     "sentinel": 3
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 9,
+     "support": 0,
+     "sentinel": 4
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 11,
+     "support": 0,
+     "sentinel": 6
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 15,
+     "support": 0,
+     "sentinel": 7
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 18,
+     "support": 0,
+     "sentinel": 8
+    }
+   ]
+  },
+  {
+   "id": "cc750023-c814-470d-86a4-789e0a654979",
+   "name": "Krolik",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 5,
+     "support": 0,
+     "sentinel": 1
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 7,
+     "support": 0,
+     "sentinel": 2
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 8,
+     "support": 0,
+     "sentinel": 3
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 11,
+     "support": 0,
+     "sentinel": 4
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 15,
+     "support": 0,
+     "sentinel": 4
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 18,
+     "support": 0,
+     "sentinel": 6
+    }
+   ]
+  },
+  {
+   "id": "d8b3941e-fef9-400d-96b0-b4bbeeae8783",
+   "name": "Ksenia",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 4,
+     "sentinel": 0
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 3,
+     "vanguard": 0,
+     "support": 6,
+     "sentinel": 1
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 5,
+     "vanguard": 0,
+     "support": 7,
+     "sentinel": 2
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 6,
+     "vanguard": 0,
+     "support": 9,
+     "sentinel": 3
+    },
+    {
+     "name": "Bud",
+     "bulwark": 6,
+     "vanguard": 0,
+     "support": 13,
+     "sentinel": 4
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 9,
+     "vanguard": 0,
+     "support": 15,
+     "sentinel": 5
+    }
+   ]
+  },
+  {
+   "id": "1505ba90-8b03-4247-ac9c-98d9d224e66d",
+   "name": "Lainie",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 4
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 6
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 5,
+     "support": 0,
+     "sentinel": 7
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 9
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 13
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 9,
+     "support": 0,
+     "sentinel": 15
+    }
+   ]
+  },
+  {
+   "id": "78f8df8a-c93c-4587-a3ca-37dde4dae5f4",
+   "name": "Lenna",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 0,
+     "support": 5,
+     "sentinel": 1
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 0,
+     "support": 7,
+     "sentinel": 2
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 8,
+     "sentinel": 3
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 0,
+     "support": 11,
+     "sentinel": 4
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 0,
+     "support": 15,
+     "sentinel": 4
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 0,
+     "support": 18,
+     "sentinel": 6
+    }
+   ]
+  },
+  {
+   "id": "8c9d0543-55eb-456e-8ee9-95d116452123",
+   "name": "Leva",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 9
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 7,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 8,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "9f95347c-72a0-4b03-b6fa-2a2474a9f741",
+   "name": "Lewis",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 4
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 6
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 5,
+     "support": 0,
+     "sentinel": 7
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 9
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 13
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 9,
+     "support": 0,
+     "sentinel": 15
+    }
+   ]
+  },
+  {
+   "id": "d9b45a84-2aeb-4b3c-9f3d-4aa46c52d526",
+   "name": "Lind",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 1,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 7
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "03ab3f42-cd35-4508-ab00-3ef2f7229c7f",
+   "name": "Littara",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 4
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 6
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 5,
+     "support": 0,
+     "sentinel": 7
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 9
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 13
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 9,
+     "support": 0,
+     "sentinel": 15
+    }
+   ]
+  },
+  {
+   "id": "6b84c98c-4287-4261-9d21-09c8f286d0a2",
+   "name": "Liushih",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 1,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 7
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "a32d9966-d511-4433-938b-4022af67268b",
+   "name": "Loreley",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 0,
+     "support": 5,
+     "sentinel": 1
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 0,
+     "support": 7,
+     "sentinel": 2
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 8,
+     "sentinel": 3
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 0,
+     "support": 11,
+     "sentinel": 4
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 0,
+     "support": 15,
+     "sentinel": 4
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 0,
+     "support": 18,
+     "sentinel": 6
+    }
+   ]
+  },
+  {
+   "id": "918cc6a2-e08d-4197-9da2-8bda1826dc02",
+   "name": "Lotta",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 1,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 7
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "f88eca4b-5847-4496-a054-bb1361025067",
+   "name": "Makiatto",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 9
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 7,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 8,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "9b9398f7-3f64-4f40-ba54-f71f0c8b3aae",
+   "name": "Mechty",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 4,
+     "sentinel": 0
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 3,
+     "vanguard": 0,
+     "support": 6,
+     "sentinel": 1
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 5,
+     "vanguard": 0,
+     "support": 7,
+     "sentinel": 2
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 6,
+     "vanguard": 0,
+     "support": 9,
+     "sentinel": 3
+    },
+    {
+     "name": "Bud",
+     "bulwark": 6,
+     "vanguard": 0,
+     "support": 13,
+     "sentinel": 4
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 6,
+     "vanguard": 0,
+     "support": 15,
+     "sentinel": 5
+    }
+   ]
+  },
+  {
+   "id": "2a98b6ae-6265-4724-9d97-d6cd0c150ef2",
+   "name": "Mityl",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 1,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 7
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "d654dd95-6d4d-4689-9a52-303ca09e5a8e",
+   "name": "Mosin-Nagant",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 9
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 7,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 8,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "349de042-be53-4d2a-8fc9-58b6d010dcfa",
+   "name": "Nagant",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 4,
+     "sentinel": 0
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 3,
+     "vanguard": 0,
+     "support": 6,
+     "sentinel": 1
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 5,
+     "vanguard": 0,
+     "support": 7,
+     "sentinel": 2
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 6,
+     "vanguard": 0,
+     "support": 9,
+     "sentinel": 3
+    },
+    {
+     "name": "Bud",
+     "bulwark": 6,
+     "vanguard": 0,
+     "support": 13,
+     "sentinel": 4
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 9,
+     "vanguard": 0,
+     "support": 15,
+     "sentinel": 5
+    }
+   ]
+  },
+  {
+   "id": "1adc199f-0ac1-45ec-8574-b1bad2391608",
+   "name": "Nemesis",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 9
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 7,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 8,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "d474bca4-5806-4020-997f-fd6a2ffc3420",
+   "name": "Nemesis Gnosis",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 9
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 7,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 8,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "abe6051b-a519-44c6-ada6-9fa46f45e7bf",
+   "name": "Nikketa",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 9
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 7,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 8,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "2c2a9e47-086e-4bfc-b324-10e600c7f0af",
+   "name": "OTs-14",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 9
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 7,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 8,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "8e89bf02-4375-4a4b-ba5d-bb2334e1369e",
+   "name": "Papasha",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 4
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 6
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 5,
+     "support": 0,
+     "sentinel": 7
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 9
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 13
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 9,
+     "support": 0,
+     "sentinel": 15
+    }
+   ]
+  },
+  {
+   "id": "df3a0cf9-37dc-4391-8fda-eabbd2f75130",
+   "name": "Peri",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 4,
+     "vanguard": 0,
+     "support": 0,
+     "sentinel": 2
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 6,
+     "vanguard": 0,
+     "support": 1,
+     "sentinel": 3
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 7,
+     "vanguard": 0,
+     "support": 2,
+     "sentinel": 5
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 9,
+     "vanguard": 0,
+     "support": 3,
+     "sentinel": 6
+    },
+    {
+     "name": "Bud",
+     "bulwark": 13,
+     "vanguard": 0,
+     "support": 4,
+     "sentinel": 6
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 15,
+     "vanguard": 0,
+     "support": 5,
+     "sentinel": 9
+    }
+   ]
+  },
+  {
+   "id": "4cd55659-d2ba-46ec-9063-0b0effcec2c7",
+   "name": "Peritya",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 4
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 6
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 5,
+     "support": 0,
+     "sentinel": 7
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 9
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 13
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 9,
+     "support": 0,
+     "sentinel": 15
+    }
+   ]
+  },
+  {
+   "id": "9aef13a5-622d-47ad-82e8-633b009028a9",
+   "name": "Phaetusa",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 1,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 7
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "768c75d8-3f1d-444e-af3d-c86c7b2a1d61",
+   "name": "Qiongjiu",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 4
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 6
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 5,
+     "support": 0,
+     "sentinel": 7
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 9
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 13
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 9,
+     "support": 0,
+     "sentinel": 15
+    }
+   ]
+  },
+  {
+   "id": "cbbf11ce-a4fc-4f7e-951c-b0a34c36f584",
+   "name": "Qiuhua",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 5,
+     "support": 0,
+     "sentinel": 2
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 8,
+     "support": 0,
+     "sentinel": 3
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 9,
+     "support": 0,
+     "sentinel": 4
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 11,
+     "support": 0,
+     "sentinel": 6
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 15,
+     "support": 0,
+     "sentinel": 7
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 18,
+     "support": 0,
+     "sentinel": 8
+    }
+   ]
+  },
+  {
+   "id": "56b0768f-a9f0-4e8d-b6b0-1739467297a6",
+   "name": "Robella",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 1,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 7
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "c193fd02-7287-4ccd-8d37-6afaa09fb5a0",
+   "name": "Sabrina",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 4,
+     "vanguard": 0,
+     "support": 2,
+     "sentinel": 0
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 6,
+     "vanguard": 0,
+     "support": 3,
+     "sentinel": 1
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 7,
+     "vanguard": 0,
+     "support": 8,
+     "sentinel": 2
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 9,
+     "vanguard": 0,
+     "support": 6,
+     "sentinel": 3
+    },
+    {
+     "name": "Bud",
+     "bulwark": 13,
+     "vanguard": 0,
+     "support": 6,
+     "sentinel": 4
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 15,
+     "vanguard": 0,
+     "support": 9,
+     "sentinel": 5
+    }
+   ]
+  },
+  {
+   "id": "10c70647-d31f-4edf-8b1d-79629b4e2eca",
+   "name": "Sakura",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 2
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 3
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 7,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 9,
+     "support": 0,
+     "sentinel": 6
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 13,
+     "support": 0,
+     "sentinel": 6
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 15,
+     "support": 0,
+     "sentinel": 9
+    }
+   ]
+  },
+  {
+   "id": "e93b8caf-00b3-4ec9-b1fa-18e047fd8b70",
+   "name": "Sextans",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 0,
+     "support": 5,
+     "sentinel": 2
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 0,
+     "support": 8,
+     "sentinel": 3
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 0,
+     "support": 9,
+     "sentinel": 4
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 11,
+     "sentinel": 6
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 15,
+     "sentinel": 7
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 0,
+     "support": 18,
+     "sentinel": 8
+    }
+   ]
+  },
+  {
+   "id": "3015d8df-67c9-481f-a21e-5887e6f22d74",
+   "name": "Sharkry",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 4
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 6
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 5,
+     "support": 0,
+     "sentinel": 7
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 9
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 13
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 9,
+     "support": 0,
+     "sentinel": 15
+    }
+   ]
+  },
+  {
+   "id": "6a001d4e-fdaa-4726-a6c8-9729dbcc44e9",
+   "name": "Soppo",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 9
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 7,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 8,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "418c84ec-e391-40a8-be86-ba0073d0c6e3",
+   "name": "Springfield",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 5,
+     "sentinel": 0
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 3,
+     "vanguard": 0,
+     "support": 8,
+     "sentinel": 0
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 4,
+     "vanguard": 0,
+     "support": 9,
+     "sentinel": 1
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 6,
+     "vanguard": 0,
+     "support": 11,
+     "sentinel": 2
+    },
+    {
+     "name": "Bud",
+     "bulwark": 7,
+     "vanguard": 0,
+     "support": 15,
+     "sentinel": 2
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 8,
+     "vanguard": 0,
+     "support": 18,
+     "sentinel": 3
+    }
+   ]
+  },
+  {
+   "id": "87ef030c-7830-418d-8f58-8cd5e2bdca1d",
+   "name": "Suomi",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 5,
+     "sentinel": 0
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 3,
+     "vanguard": 0,
+     "support": 8,
+     "sentinel": 0
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 4,
+     "vanguard": 0,
+     "support": 9,
+     "sentinel": 1
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 6,
+     "vanguard": 0,
+     "support": 11,
+     "sentinel": 2
+    },
+    {
+     "name": "Bud",
+     "bulwark": 7,
+     "vanguard": 0,
+     "support": 15,
+     "sentinel": 2
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 8,
+     "vanguard": 0,
+     "support": 18,
+     "sentinel": 3
+    }
+   ]
+  },
+  {
+   "id": "2826b8ee-bb06-45a1-9285-b30928ea04e6",
+   "name": "Tololo",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 1,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 7
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "1172e268-24cf-4fad-9d60-0226bed17635",
+   "name": "Ullrid",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 5,
+     "support": 0,
+     "sentinel": 2
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 8,
+     "support": 0,
+     "sentinel": 3
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 9,
+     "support": 0,
+     "sentinel": 4
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 11,
+     "support": 0,
+     "sentinel": 6
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 15,
+     "support": 0,
+     "sentinel": 7
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 18,
+     "support": 0,
+     "sentinel": 8
+    }
+   ]
+  },
+  {
+   "id": "3f0d59df-2617-48fb-a9f6-28169a5d66c5",
+   "name": "Vector",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 0,
+     "support": 5,
+     "sentinel": 1
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 0,
+     "support": 7,
+     "sentinel": 2
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 8,
+     "sentinel": 3
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 0,
+     "support": 11,
+     "sentinel": 4
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 0,
+     "support": 15,
+     "sentinel": 4
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 0,
+     "support": 18,
+     "sentinel": 6
+    }
+   ]
+  },
+  {
+   "id": "428bf11a-5632-4600-9112-92e644ab0701",
+   "name": "Vepley",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 2
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 3
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 7,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 9,
+     "support": 0,
+     "sentinel": 6
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 13,
+     "support": 0,
+     "sentinel": 6
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 14,
+     "support": 0,
+     "sentinel": 9
+    }
+   ]
+  },
+  {
+   "id": "70f98730-8d03-4244-8173-3578b935538e",
+   "name": "Voymastina",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 1,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 7
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 18
+    }
+   ]
+  },
+  {
+   "id": "5c60db58-69e1-4562-bb35-3e392dca23cb",
+   "name": "Welrod",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 4,
+     "vanguard": 0,
+     "support": 0,
+     "sentinel": 2
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 6,
+     "vanguard": 0,
+     "support": 1,
+     "sentinel": 3
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 7,
+     "vanguard": 0,
+     "support": 2,
+     "sentinel": 5
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 9,
+     "vanguard": 0,
+     "support": 3,
+     "sentinel": 6
+    },
+    {
+     "name": "Bud",
+     "bulwark": 13,
+     "vanguard": 0,
+     "support": 4,
+     "sentinel": 6
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 15,
+     "vanguard": 0,
+     "support": 5,
+     "sentinel": 9
+    }
+   ]
+  },
+  {
+   "id": "c0868034-374c-45e6-9a48-4b617165fa08",
+   "name": "Yoohee",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 0,
+     "support": 5,
+     "sentinel": 2
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 0,
+     "support": 8,
+     "sentinel": 3
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 0,
+     "support": 9,
+     "sentinel": 4
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 11,
+     "sentinel": 6
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 0,
+     "support": 15,
+     "sentinel": 7
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 0,
+     "support": 18,
+     "sentinel": 8
+    }
+   ]
+  },
+  {
+   "id": "5d9eb857-0e5f-474f-9be8-a5f6b6279c25",
+   "name": "Zhaohui",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 5,
+     "support": 0,
+     "sentinel": 1
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 7,
+     "support": 0,
+     "sentinel": 2
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 8,
+     "support": 0,
+     "sentinel": 3
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 11,
+     "support": 0,
+     "sentinel": 4
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 15,
+     "support": 0,
+     "sentinel": 4
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 18,
+     "support": 0,
+     "sentinel": 6
+    }
+   ]
+  }
+ ]
+}
