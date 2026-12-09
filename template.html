@@ -37,10 +37,12 @@
 
   /* Imagoform */
   .factor { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 4px; }
-  .imago-row { display: flex; flex-direction: column; align-items: center; gap: 2px; background: var(--panel2); border: 1px solid var(--line); border-bottom: 2px solid var(--c); border-radius: 8px; padding: 6px 2px 4px; min-width: 0; }
-  .imago-row label { font-size: 10.5px; color: var(--muted); }
-  .imago-row input { width: 100%; max-width: 54px; text-align: center; padding: 3px 2px; font-size: 16px; }
-  .cico { width: 20px; height: 20px; display: inline-block; color: var(--c); vertical-align: middle; }
+  .imago-row { display: grid; justify-items: center; align-content: start; gap: 3px; background: var(--panel2); border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 8px; padding: 8px 2px 6px; min-width: 0; }
+  .imago-row label { font-size: 10.5px; color: var(--muted); letter-spacing: .3px; }
+  .imago-row input, .imago-row .num { width: 100%; max-width: 52px; height: 30px; text-align: center; padding: 0; font-size: 20px; font-weight: 700; line-height: 30px; font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
+  .imago-row .num { display: block; color: var(--text); }
+  .imago-row input::-webkit-outer-spin-button, .imago-row input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .cico { width: 22px; height: 22px; display: inline-block; color: var(--c); vertical-align: middle; }
   .cico svg { width: 100%; height: 100%; display: block; }
   .stages-title { font-size: 12px; color: var(--muted); margin: 12px 0 6px; text-transform: uppercase; letter-spacing: 1px; }
   .stages { display: grid; gap: 4px; }
@@ -52,8 +54,7 @@
   .stage .sval.zero { visibility: hidden; }
   .stage.lit { background: linear-gradient(90deg, #12474a, #0f3238); border-color: #2a8c88; color: #e9fbf9; }
   .stage.lit .mark { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
-  .stage.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-  .stage:hover:not(.lit) { border-color: #2f4655; }
+  
   .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
   .Bulwark { --c: var(--Bulwark); } .Vanguard { --c: var(--Vanguard); }
   .Support { --c: var(--Support); } .Sentinel { --c: var(--Sentinel); }
@@ -89,11 +90,11 @@
   .avatar.missing { display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; color: var(--muted); border-style: dashed; cursor: help; }
   .avatar { width: 56px; height: 56px; flex: none; border-radius: 8px; border: 1px solid var(--line); background: #0c151c; object-fit: cover; object-position: top; }
   .avatar[hidden], .avatar.missing[hidden] { display: none; }   /* must come after the rules above */
-  .imago-row input.locked { background: transparent; border-color: transparent; font-weight: 700; cursor: default; }
   .sync-row { margin-top: 12px; display: grid; gap: 6px; }
   .sync-row button { justify-self: start; padding: 5px 12px; }
   .sync-row .msg { font-size: 12px; }
-  .imago-row .badge-slot { min-height: 18px; text-align: center; font-size: 11px; }
+  .imago-row .badge-slot { min-height: 20px; display: flex; align-items: center; justify-content: center; }
+  .imago-row .badge { font-size: 11px; padding: 1px 6px; white-space: nowrap; }
   .picker { position: relative; margin-bottom: 8px; }
   .picker input { width: 100%; padding: 8px 10px; }
   .pop { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); background: var(--panel2); border: 1px solid var(--accent); border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
@@ -159,8 +160,8 @@
       <div class="stages-title">Imago Factor</div>
       <div id="imago" class="factor"></div>
       <div id="stagesBox" hidden>
-        <div class="stages-title">Imagoform <span style="text-transform:none;letter-spacing:0">(click a stage)</span></div>
-        <div id="stages" class="stages" role="radiogroup" aria-label="Imagoform stage"></div>
+        <div class="stages-title">Imagoform</div>
+        <div id="stages" class="stages" role="list" aria-label="Imagoform stages"></div>
       </div>
       <p id="imagoHint" class="muted" style="margin:12px 0 0;font-size:12px"></p>
       <div class="sync-row">
@@ -301,16 +302,15 @@ function renderImago() {
     box.append(h('div', { class: `imago-row ${c}` },
       icon(c),
       h('label', { for: 'im-' + c }, c),
-      h('input', {
+      imagoMode !== 'custom' ? h('span', { class: 'num', id: 'im-' + c, text: String(imagoVals[c]) }) : h('input', {
         id: 'im-' + c, type: 'number', min: 0, max: 99, step: 1, value: imagoVals[c],
-        readonly: imagoMode !== 'custom', class: imagoMode === 'custom' ? '' : 'locked',
         oninput: e => { imagoVals[c] = Math.max(0, parseInt(e.target.value, 10) || 0); markStale(); },
       }),
       h('span', { class: 'badge-slot' }, r && r.target > 0 ? h('span', { class: 'badge ' + (r.short ? 'bad' : 'ok'), text: `${r.got} ${r.short ? '✗' : '✓'}` }) : null)));
   }
   renderStages();
   $('imagoHint').textContent = imagoMode === 'custom' ? 'Custom: type the minimum Imago Factor you want per class. 0 means no requirement.'
-    : imagoMode === 'doll' ? 'Pick a stage to aim for. Choose Custom above to type your own numbers.'
+    : imagoMode === 'doll' ? 'The target is the final stage. Stages light up after Calculate when reached. Choose Custom above to type your own numbers.'
     : 'Choose a doll above, or Custom to type your own numbers.';
 }
 
@@ -612,19 +612,19 @@ function fillFromStage(stage) {
   for (const c of CLASSES) imagoVals[c] = stage[c];
   markStale(); renderImago();
 }
-let stageIndex = 0;
+// The stage list is display only: a stage lights up when the last Calculate reached its numbers.
 function renderStages() {
   const box = $('stages'), u = imagoMode === 'doll' ? findUnit(chosenName) : null;
   $('stagesBox').hidden = !u;
   box.replaceChildren();
   if (!u) return;
+  const got = result ? Object.fromEntries(result.imagoRows.map(r => [r.name, r.got])) : null;
   const used = CLASSES.filter(c => u.stages.some(st => st[c] > 0));
-  u.stages.forEach((st, i) => {
-    const b = h('button', { type: 'button', class: 'stage' + (i <= stageIndex ? ' lit' : '') + (i === stageIndex ? ' sel' : ''),
-      role: 'radio', 'aria-checked': String(i === stageIndex), onclick: () => { stageIndex = i; fillFromStage(st); } },
+  u.stages.forEach(st => {
+    const lit = !!got && CLASSES.every(c => got[c] >= st[c]);
+    box.append(h('div', { class: 'stage' + (lit ? ' lit' : ''), role: 'listitem', 'data-lit': lit ? '1' : '0' },
       h('span', { class: 'mark' }), h('span', { class: 'sname', text: st.name }),
-      ...used.map(c => { const v = h('span', { class: `sval ${c}` + (st[c] > 0 ? '' : ' zero') }, icon(c), String(st[c])); return v; }));
-    box.append(b);
+      ...used.map(c => h('span', { class: `sval ${c}` + (st[c] > 0 ? '' : ' zero') }, icon(c), String(st[c])))));
   });
 }
 function onUnitSelected() {
@@ -632,8 +632,7 @@ function onUnitSelected() {
   if (u) {
     imagoMode = 'doll'; chosenName = u.name;
     showAvatar(u);
-    stageIndex = u.stages.length - 1;   // the last stage is the full build
-    fillFromStage(u.stages[stageIndex]);
+    fillFromStage(u.stages[u.stages.length - 1]);   // the target is the full build (last stage)
     return;
   }
   chosenName = ''; showAvatar(null);
@@ -646,8 +645,7 @@ function refreshAfterSync() {
   if (imagoMode !== 'doll') return;
   const u = findUnit(chosenName);
   if (!u) { imagoMode = ''; chosenName = ''; showAvatar(null); markStale(); renderImago(); return; }
-  stageIndex = Math.min(Math.max(0, stageIndex), u.stages.length - 1);
-  showAvatar(u); fillFromStage(u.stages[stageIndex]);
+  showAvatar(u); fillFromStage(u.stages[u.stages.length - 1]);
 }
 $('unitSelect').addEventListener('change', onUnitSelected);
 
