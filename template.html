@@ -69,7 +69,8 @@
   #goals:empty { display: none; }
   #goals { margin-bottom: 10px; max-height: 340px; overflow-y: auto; padding-right: 2px; }
   .unit-pick { display: grid; gap: 6px; margin-bottom: 12px; }
-  .unit-pick input, .unit-pick select { width: 100%; }
+  .unit-pick select { width: 100%; }
+  .imago-row input.locked { background: transparent; border-color: transparent; font-weight: 700; cursor: default; }
   .sync-row { margin-top: 12px; display: grid; gap: 6px; }
   .sync-row button { justify-self: start; padding: 5px 12px; }
   .sync-row .msg { font-size: 12px; }
@@ -129,12 +130,11 @@
     <section class="panel" aria-labelledby="h-imago">
       <h2 id="h-imago">Ideal Imagoform</h2>
       <div class="unit-pick">
-        <input id="unitSearch" type="text" list="unitList" placeholder="Pick a doll to fill these in…" aria-label="Doll" autocomplete="off">
-        <datalist id="unitList"></datalist>
+        <select id="unitSelect" aria-label="Doll"></select>
         <select id="unitStage" aria-label="Imagoform stage" hidden></select>
       </div>
       <div id="imago"></div>
-      <p class="muted" style="margin:12px 0 0;font-size:12px">Minimum Imago Factor wanted per class. 0 means no requirement. You can type your own numbers any time.</p>
+      <p id="imagoHint" class="muted" style="margin:12px 0 0;font-size:12px"></p>
       <div class="sync-row">
         <button id="syncBtn" type="button">Sync doll list</button>
         <span id="syncMsg" class="muted msg" role="status"></span>
@@ -260,10 +260,14 @@ function renderImago() {
       h('label', { for: 'im-' + c }, h('span', { class: 'dot' }), c),
       h('input', {
         id: 'im-' + c, type: 'number', min: 0, max: 99, step: 1, value: imagoVals[c],
+        readonly: imagoMode !== 'custom', class: imagoMode === 'custom' ? '' : 'locked',
         oninput: e => { imagoVals[c] = Math.max(0, parseInt(e.target.value, 10) || 0); markStale(); },
       }),
       h('span', { class: 'badge-slot' }, r && r.target > 0 ? h('span', { class: 'badge ' + (r.short ? 'bad' : 'ok'), text: `${r.got} ${r.short ? '✗' : '✓'}` }) : null)));
   }
+  $('imagoHint').textContent = imagoMode === 'custom' ? 'Custom: type the minimum Imago Factor you want per class. 0 means no requirement.'
+    : imagoMode === 'doll' ? 'Values come from the doll and stage above. Choose Custom to type your own.'
+    : 'Choose a doll above, or Custom to type your own numbers.';
 }
 
 function renderSlots() {
@@ -529,41 +533,51 @@ function describeUnits() {
   const when = units.generatedAt ? new Date(units.generatedAt).toLocaleDateString() : 'unknown date';
   return `${units.units.length} dolls, data from ${when}.`;
 }
+const CUSTOM = '__custom__';
+let imagoMode = '';    // '' = nothing chosen yet, 'doll', or 'custom'
+let chosenName = '';   // the doll whose values are showing
+const findUnit = name => units && units.units.find(x => x.name === name);
+
 function renderUnitList() {
-  $('unitList').replaceChildren(...(units ? units.units.map(u => h('option', { value: u.name })) : []));
-  $('unitSearch').disabled = !units;
-  if (!units) $('unitSearch').placeholder = 'Sync the doll list to pick a doll';
-  else $('unitSearch').placeholder = 'Pick a doll to fill these in…';
+  const sel = $('unitSelect'), keep = imagoMode === 'custom' ? CUSTOM : chosenName;
+  sel.replaceChildren(
+    h('option', { value: '', text: units ? 'Choose a doll…' : 'Choose a doll… (sync the list first)', disabled: true }),
+    ...(units ? units.units.map(u => h('option', { value: u.name, text: u.name })) : []),
+    h('option', { value: CUSTOM, text: 'Custom' }));
+  sel.value = [...sel.options].some(o => o.value === keep) ? keep : '';
 }
 function fillFromStage(stage) {
   for (const c of CLASSES) imagoVals[c] = stage[c];
   markStale(); renderImago();
 }
-let chosenName = '';   // doll whose values were last applied, so blur/refocus never overwrites your edits
-const findUnit = name => units && units.units.find(x => x.name.toLowerCase() === String(name).trim().toLowerCase());
 function showStages(u, index) {
   const sel = $('unitStage');
   sel.replaceChildren(...u.stages.map((st, i) => h('option', { value: i, text: st.name, selected: i === index })));
   sel.hidden = false;
   sel.onchange = () => fillFromStage(u.stages[+sel.value]);
 }
-function onUnitChosen() {
-  const u = findUnit($('unitSearch').value);
-  if (!u) { $('unitStage').hidden = true; chosenName = ''; return; }
-  $('unitSearch').value = u.name;
-  if (u.name === chosenName) return;
-  chosenName = u.name;
-  showStages(u, u.stages.length - 1);
-  fillFromStage(u.stages[u.stages.length - 1]);   // the last stage is the full build
+function onUnitSelected() {
+  const v = $('unitSelect').value, stage = $('unitStage'), u = findUnit(v);
+  if (u) {
+    imagoMode = 'doll'; chosenName = u.name;
+    showStages(u, u.stages.length - 1);
+    fillFromStage(u.stages[u.stages.length - 1]);   // the last stage is the full build
+    return;
+  }
+  chosenName = ''; stage.hidden = true;
+  imagoMode = v === CUSTOM ? 'custom' : '';   // Custom keeps whatever numbers are showing as a starting point
+  markStale(); renderImago();
 }
-// After a sync the doll's data may have changed; refresh the stage list but leave the numbers alone.
-function refreshStages() {
-  const u = findUnit(chosenName), sel = $('unitStage');
-  if (!u) { sel.hidden = true; chosenName = ''; return; }
-  showStages(u, Math.min(Math.max(0, +sel.value || 0), u.stages.length - 1));
+// After a sync the chosen doll's numbers may have changed, so re-apply them (same stage if it still exists).
+function refreshAfterSync() {
+  renderUnitList();
+  if (imagoMode !== 'doll') return;
+  const u = findUnit(chosenName);
+  if (!u) { imagoMode = ''; chosenName = ''; $('unitStage').hidden = true; markStale(); renderImago(); return; }
+  const idx = Math.min(Math.max(0, +$('unitStage').value || 0), u.stages.length - 1);
+  showStages(u, idx); fillFromStage(u.stages[idx]);
 }
-$('unitSearch').addEventListener('change', onUnitChosen);
-$('unitSearch').addEventListener('input', onUnitChosen);
+$('unitSelect').addEventListener('change', onUnitSelected);
 
 async function syncUnits() {
   const btn = $('syncBtn'), msg = $('syncMsg');
@@ -571,11 +585,12 @@ async function syncUnits() {
   try {
     const res = await fetch(UNITS_URL + (UNITS_URL.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error(res.status === 404 ? 'The doll list was not found online (404).' : `The server answered ${res.status}.`);
-    const fresh = S.normalizeUnits(await res.json());
+    const raw = await res.json();
+    const fresh = S.normalizeUnits(raw);
     const before = units ? units.units.length : 0;
     units = fresh;
-    localStorage.setItem(UNITS_KEY, JSON.stringify(fresh));
-    renderUnitList(); refreshStages();
+    localStorage.setItem(UNITS_KEY, JSON.stringify(raw));   // keep the file as downloaded
+    refreshAfterSync();
     const added = before ? fresh.units.length - before : 0;
     msg.textContent = describeUnits() + (added > 0 ? ` ${added} new.` : before ? ' Already up to date.' : '');
   } catch (e) {
@@ -585,7 +600,7 @@ async function syncUnits() {
   } finally { btn.disabled = false; }
 }
 $('syncBtn').onclick = syncUnits;
-loadSavedUnits(); renderUnitList(); $('syncMsg').textContent = describeUnits();
+loadSavedUnits(); renderUnitList(); renderImago(); $('syncMsg').textContent = describeUnits();
 
 // ---------- calculate ----------
 function runSolver(payload, onDone, onFail) {

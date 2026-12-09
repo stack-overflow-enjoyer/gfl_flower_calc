@@ -307,7 +307,9 @@ function normalizeUnits(doc) {
     if (!u || typeof u.name !== 'string' || !u.name.trim() || !Array.isArray(u.stages)) continue;
     const stages = u.stages.filter(st => st && typeof st === 'object').map((st, i) => ({
       name: typeof st.name === 'string' && st.name.trim() ? st.name.trim() : 'Stage ' + (i + 1),
-      Bulwark: num(st.bulwark), Vanguard: num(st.vanguard), Support: num(st.support), Sentinel: num(st.sentinel),
+      // accept lower-case (the file format) or capitalised (an already-cleaned copy) so cleaning twice is safe
+      Bulwark: num(st.bulwark ?? st.Bulwark), Vanguard: num(st.vanguard ?? st.Vanguard),
+      Support: num(st.support ?? st.Support), Sentinel: num(st.sentinel ?? st.Sentinel),
     }));
     if (stages.length) units.push({ id: String(u.id ?? u.name), name: u.name.trim(), stages });
   }
