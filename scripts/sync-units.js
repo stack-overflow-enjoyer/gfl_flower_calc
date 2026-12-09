@@ -74,12 +74,21 @@ function stagesFromPattern(pattern) {
     }));
 }
 
+// How many flowers of each type the doll can equip: `coreSlots` = { bulwark, support, sentinel, vanguard }.
+// Only trusted when it adds up to the six flower slots; otherwise null (the app then leaves the slots alone).
+function slotsFromPattern(pattern) {
+  const cs = pattern && pattern.coreSlots;
+  if (!cs || typeof cs !== 'object' || Array.isArray(cs)) return null;
+  const slots = { bulwark: num(cs.bulwark), vanguard: num(cs.vanguard), support: num(cs.support), sentinel: num(cs.sentinel) };
+  return slots.bulwark + slots.vanguard + slots.support + slots.sentinel === 6 ? slots : null;
+}
+
 function buildDoc(units, now = new Date()) {
   units = [...units].sort((a, b) => a.name.localeCompare(b.name));
   return { schemaVersion: 1, generatedAt: now.toISOString(), source: 'dandegate.net', units };
 }
 const sameUnits = (a, b) => JSON.stringify(a && a.units) === JSON.stringify(b && b.units);
-module.exports = { asList, dollSlug, stagesFromPattern, STAGE_ORDER, buildDoc, sameUnits, imageSourceOf, fileNameFor, makeThumb, fetchThumb };
+module.exports = { slotsFromPattern, asList, dollSlug, stagesFromPattern, STAGE_ORDER, buildDoc, sameUnits, imageSourceOf, fileNameFor, makeThumb, fetchThumb };
 
 // ---- main ----
 if (require.main === module) main().catch(e => { console.error('SYNC FAILED:', e.message); process.exit(1); });
@@ -130,7 +139,9 @@ async function main() {
         console.log('Sample imagoform entry:', JSON.stringify(body.data.imagoforms[0])); sampleLogged = true;
       }
       if (stages.length) {
-        const unit = { id: String(d.id), name: String(name), stages };
+        const slots = slotsFromPattern(body.data) || (prevById.get(String(d.id)) || {}).slots;   // keep the old value if this run lacked it
+        const unit = { id: String(d.id), name: String(name), stages, ...(slots ? { slots } : {}) };
+        if (!slots) console.log(`${name}: no flower type counts (coreSlots) found`);
         // Thumbnail: skip the download when the source URL hasn't changed and the file is there.
         const src = imageSourceOf(d);
         if (src) {
@@ -165,6 +176,7 @@ async function main() {
 
   const byCount = {}; for (const u of units) byCount[u.stages.length] = (byCount[u.stages.length] || 0) + 1;
   console.log('Dolls by number of stages found:', JSON.stringify(byCount));
+  console.log(`Flower type counts: ${units.filter(u => u.slots).length} of ${units.length} dolls.`);
   console.log(`Images: ${imgNew} downloaded, ${imgKept} unchanged, ${units.filter(u => !u.avatar).length} dolls without one.`);
   if (imgFails >= MAX_CONSECUTIVE_FAILS) console.log('WARNING: image downloads kept failing, so some images were not fetched this run.');
 

@@ -314,7 +314,14 @@ function normalizeUnits(doc) {
     }));
     // `avatar` is a path relative to the list file (e.g. "DollAvatar/agent.png"); anything else is ignored.
     const avatar = typeof u.avatar === 'string' && /^[A-Za-z0-9][A-Za-z0-9._\-\/]*\.(png|webp|jpe?g)$/i.test(u.avatar) && !u.avatar.includes('..') ? u.avatar : undefined;
-    if (stages.length) units.push({ id: String(u.id ?? u.name), name: u.name.trim(), stages, ...(avatar ? { avatar } : {}) });
+    // `slots` = how many flowers of each type the doll equips; kept only if it adds up to the six slots.
+    let slots;
+    if (u.slots && typeof u.slots === 'object') {
+      const s = { Bulwark: num(u.slots.bulwark ?? u.slots.Bulwark), Vanguard: num(u.slots.vanguard ?? u.slots.Vanguard),
+                  Support: num(u.slots.support ?? u.slots.Support), Sentinel: num(u.slots.sentinel ?? u.slots.Sentinel) };
+      if (s.Bulwark + s.Vanguard + s.Support + s.Sentinel === 6) slots = s;
+    }
+    if (stages.length) units.push({ id: String(u.id ?? u.name), name: u.name.trim(), stages, ...(avatar ? { avatar } : {}), ...(slots ? { slots } : {}) });
   }
   if (!units.length) throw new Error('The doll list file has no usable dolls in it.');
   units.sort((a, b) => a.name.localeCompare(b.name));

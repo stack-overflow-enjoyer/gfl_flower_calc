@@ -525,7 +525,14 @@ function normalizeUnits(doc) {
     }));
     // `avatar` is a path relative to the list file (e.g. "DollAvatar/agent.png"); anything else is ignored.
     const avatar = typeof u.avatar === 'string' && /^[A-Za-z0-9][A-Za-z0-9._\-\/]*\.(png|webp|jpe?g)$/i.test(u.avatar) && !u.avatar.includes('..') ? u.avatar : undefined;
-    if (stages.length) units.push({ id: String(u.id ?? u.name), name: u.name.trim(), stages, ...(avatar ? { avatar } : {}) });
+    // `slots` = how many flowers of each type the doll equips; kept only if it adds up to the six slots.
+    let slots;
+    if (u.slots && typeof u.slots === 'object') {
+      const s = { Bulwark: num(u.slots.bulwark ?? u.slots.Bulwark), Vanguard: num(u.slots.vanguard ?? u.slots.Vanguard),
+                  Support: num(u.slots.support ?? u.slots.Support), Sentinel: num(u.slots.sentinel ?? u.slots.Sentinel) };
+      if (s.Bulwark + s.Vanguard + s.Support + s.Sentinel === 6) slots = s;
+    }
+    if (stages.length) units.push({ id: String(u.id ?? u.name), name: u.name.trim(), stages, ...(avatar ? { avatar } : {}), ...(slots ? { slots } : {}) });
   }
   if (!units.length) throw new Error('The doll list file has no usable dolls in it.');
   units.sort((a, b) => a.name.localeCompare(b.name));
@@ -536,7 +543,7 @@ if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlo
 </script>
 <script>
 'use strict';
-const BUILD = '2026-12-09 20:20 UTC';
+const BUILD = '2026-12-09 21:15 UTC';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
 const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, solve, evaluate, splitLevel, matchSkillRows, normalizeUnits };')();
 const CLASSES = S.CLASSES;
@@ -634,7 +641,7 @@ function renderImago() {
   }
   renderStages();
   $('imagoHint').textContent = imagoMode === 'custom' ? 'Custom: type the minimum Imago Factor you want per class. 0 means no requirement.'
-    : imagoMode === 'doll' ? 'The target is the final stage. Stages light up after Calculate when reached. Choose Custom above to type your own numbers.'
+    : imagoMode === 'doll' ? 'The slots are set to the flower types of the doll, and the target is the final stage. Stages light up after Calculate when reached. Choose Custom above to type your own numbers.'
     : 'Choose a doll above, or Custom to type your own numbers.';
 }
 
@@ -951,11 +958,20 @@ function renderStages() {
       ...used.map(c => h('span', { class: `sval ${c}` + (st[c] > 0 ? '' : ' zero') }, icon(c), String(st[c])))));
   });
 }
+// Set the six flower slots to the doll's types (e.g. 4 Sentinel + 2 Vanguard), in the order Bulwark, Vanguard, Support, Sentinel.
+function applyDollSlots(u) {
+  if (!u.slots) return;
+  const types = CLASSES.flatMap(c => Array(u.slots[c]).fill(c));
+  if (types.length !== 6) return;
+  types.forEach((t, i) => { slotTypes[i] = t; });
+  renderSlots();
+}
 function onUnitSelected() {
   const v = $('unitSelect').value, u = findUnit(v);
   if (u) {
     imagoMode = 'doll'; chosenName = u.name;
     showAvatar(u);
+    applyDollSlots(u);
     fillFromStage(u.stages[u.stages.length - 1]);   // the target is the full build (last stage)
     return;
   }
