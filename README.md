@@ -17,6 +17,9 @@ Open `FlowerCalc.html` in a browser (double-click it). It's one self-contained f
 ## Screenshot import
 Text recognition (Tesseract.js) is downloaded from a CDN the first time you use it, so that step needs internet. The rest of the app is offline. The image is read in your browser and is not uploaded anywhere. Best results come from a screenshot of the skill list where each row starts with "Lv.".
 
+## Screen size
+The layout is designed for about 1500px of width. **Size: Auto** (top bar) scales the whole page up on larger windows, up to 200% (about 1.7x on a 1440p screen at 100% display scaling, 2x on 4K). Pick a fixed 100%-200% from the menu to override it; the choice is remembered. Browser zoom (Ctrl +/-) also works and Auto adapts to it.
+
 ## Update notice
 When the page opens it fetches the small `version.json` from GitHub and compares its fingerprint with the one baked into the page. If they differ, a banner says a new version is available, with a link to the repo (Dismiss hides it until the next release). It stays silent when offline. `node build.js` writes both `FlowerCalc.html` and `version.json`, so always commit them together. Copies downloaded before this feature existed have no fingerprint and never show the banner.
 

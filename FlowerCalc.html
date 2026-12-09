@@ -20,7 +20,7 @@
   h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
   main { padding: 14px 20px 40px; max-width: 1500px; margin: 0 auto; }
   .grid { display: grid; grid-template-columns: 290px minmax(0, 1fr) 390px; gap: 16px; align-items: start; }
-  @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } }
+  html.narrow .grid { grid-template-columns: 1fr; }   /* set by the size script below, which accounts for page zoom */
   .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
   button, select, input { font: inherit; color: var(--text); }
   button { background: var(--panel2); border: 1px solid var(--line); border-radius: 7px; padding: 7px 14px; cursor: pointer; }
@@ -62,7 +62,7 @@
 
   /* Slots */
   .slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  @media (max-width: 640px) { .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  html.xnarrow .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .slot { background: var(--panel2); border: 1px solid var(--line); border-top: 3px solid var(--c, var(--line)); border-radius: 8px; padding: 7px 8px; min-height: 128px; font-size: 12.5px; }
   .slot-head { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
   .slot select { padding: 3px 6px; }
@@ -146,6 +146,12 @@
   <h1>GFL2 Flower Calculator</h1>
   <button id="loadBtn" type="button">Load flowers CSV…</button>
   <input id="file" type="file" accept=".csv,text/csv" hidden>
+  <label class="muted" style="font-size:12px">Size
+    <select id="scaleSel" aria-label="Interface size">
+      <option value="auto">Auto</option><option value="1">100%</option><option value="1.25">125%</option>
+      <option value="1.5">150%</option><option value="1.75">175%</option><option value="2">200%</option>
+    </select>
+  </label>
   <span id="build" class="muted" style="font-size:12px" title="Which version of the app this is"></span>
   <span id="status" role="status">No file loaded. Choose your CSV export, or drop it anywhere on this page.</span>
 </header>
@@ -552,13 +558,31 @@ if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlo
 </script>
 <script>
 'use strict';
-const BUILD = '2026-12-09 21:36 UTC';
-const HASH = 'fd62fbc27988';
+const BUILD = '2026-12-09 21:47 UTC';
+const HASH = '16f2a910ea00';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
 const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, solve, evaluate, splitLevel, matchSkillRows, normalizeUnits };')();
 const CLASSES = S.CLASSES;
 const $ = id => document.getElementById(id);
 $('build').textContent = 'Build ' + BUILD;
+
+// Interface size. The layout is built for about 1500px of width, so on big screens (1440p, 4K) everything
+// looked small. Auto scales the whole page up to fit the window; the Size menu overrides it and is remembered.
+// (CSS `zoom`; browsers without it just show the normal size.) Layout breakpoints use the width after zoom.
+const SCALE_KEY = 'gflScale';
+function applyScale() {
+  let pref = 'auto'; try { pref = localStorage.getItem(SCALE_KEY) || 'auto'; } catch (_) {}
+  const auto = Math.min(innerWidth / 1500, innerHeight / 850);   // innerWidth/Height are already in CSS px at the current browser zoom
+  const z = pref === 'auto' ? Math.min(2, Math.max(1, Math.round(auto * 20) / 20)) : (+pref || 1);
+  document.documentElement.style.zoom = z === 1 ? '' : String(z);
+  const eff = innerWidth / z;
+  document.documentElement.classList.toggle('narrow', eff <= 1100);
+  document.documentElement.classList.toggle('xnarrow', eff <= 640);
+  $('scaleSel').value = [...$('scaleSel').options].some(o => o.value === pref) ? pref : 'auto';
+}
+$('scaleSel').onchange = e => { try { localStorage.setItem(SCALE_KEY, e.target.value); } catch (_) {} applyScale(); };
+addEventListener('resize', applyScale);
+applyScale();
 
 // Update check: compare this page's fingerprint with version.json on GitHub. Any failure (offline,
 // blocked, not built by build.js) is silent. Dismissing hides it until the newer version changes again.
