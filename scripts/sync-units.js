@@ -2,7 +2,9 @@
 // and reading the data the pages load for themselves (like any visitor would).
 //
 // Run by .github/workflows/sync-units.yml roughly every two weeks. Run it yourself with:
-//   npm i --no-save playwright && npx playwright install chromium && node scripts/sync-units.js
+//   npm i --no-save playwright sharp && npx playwright install chromium && node scripts/sync-units.js
+//
+// It also saves a small square thumbnail of each doll to data/DollAvatar/ (only when new or changed).
 //
 // Be gentle: ~1 page per doll, spaced out. It stops if the site refuses or shows a challenge,
 // and it never overwrites units.json with a result that looks broken.
@@ -10,8 +12,9 @@
 const fs = require('fs');
 const path = require('path');
 
-const SITE = 'https://dandegate.net';
-const OUT = path.join(__dirname, '..', 'data', 'units.json');
+const SITE = process.env.SYNC_SITE || 'https://dandegate.net';          // overridable for tests
+const DATA_DIR = process.env.SYNC_DATA_DIR || path.join(__dirname, '..', 'data');   // overridable for tests
+const OUT = path.join(DATA_DIR, 'units.json');
 const DELAY_MS = 1500;                 // pause between doll pages
 const MAX_CONSECUTIVE_FAILS = 3;
 
@@ -24,6 +27,40 @@ const num = v => { const n = Math.floor(Number(v)); return Number.isFinite(n) &&
 // pattern: the `data` object of /api/remolding-patterns/{id}. Its `imagoforms` list has one row per
 // remold stage: { stage: 'Embryo', coreLevel, bulwarkFactors, vanguardFactors, supportFactors, sentinelFactors, effect }.
 // The site shows the stages in this fixed order, so we do too (unknown stage names go last).
+// ---- doll thumbnails ----
+const IMG_DIR = path.join(DATA_DIR, 'DollAvatar');
+const THUMB_PX = 128;                    // stored size; the app shows it smaller
+const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
+const isUrlish = v => typeof v === 'string' && /^(https?:\/\/|\/)/i.test(v.trim());
+
+// Where a doll's picture lives: its avatarUrl, else its Chibi image. Absolute or site-relative.
+function imageSourceOf(d) {
+  const chibi = ((d && d.dollImages) || []).find(i => i && i.category === 'Chibi');
+  const pick = [d && d.avatarUrl, chibi && chibi.imageUrl].find(isUrlish);
+  return pick ? new URL(pick.trim(), SITE + '/').href : null;
+}
+const baseFileName = name => (String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'doll');
+// One file per doll; if two names would collide, the later one gets part of its id.
+function fileNameFor(name, id, taken) {
+  let f = baseFileName(name) + '.png';
+  if (taken.has(f)) f = baseFileName(name) + '-' + String(id).replace(/[^a-z0-9]/gi, '').slice(0, 6).toLowerCase() + '.png';
+  taken.add(f); return f;
+}
+// Square crop from the top (where faces are, matching how the site frames these), shrunk to THUMB_PX.
+async function makeThumb(buffer) {
+  const sharp = require('sharp');
+  return sharp(buffer).resize(THUMB_PX, THUMB_PX, { fit: 'cover', position: 'top' }).png({ compressionLevel: 9, palette: true }).toBuffer();
+}
+// Downloads one image with a Playwright request context and returns the thumbnail bytes.
+async function fetchThumb(request, url) {
+  const res = await request.get(url, { timeout: 30000 });
+  if (!res.ok()) throw new Error(`HTTP ${res.status()}`);
+  if (!/^image\//i.test(res.headers()['content-type'] || '')) throw new Error('not an image');
+  const body = await res.body();
+  if (body.length > MAX_IMAGE_BYTES) throw new Error('image too large');
+  return makeThumb(body);
+}
+
 const STAGE_ORDER = ['Embryo', 'Seedling', 'Sprout', 'Shoot', 'Bud', 'Blossom'];
 function stagesFromPattern(pattern) {
   const list = ((pattern && pattern.imagoforms) || []).filter(e => e && typeof e === 'object');
@@ -42,7 +79,7 @@ function buildDoc(units, now = new Date()) {
   return { schemaVersion: 1, generatedAt: now.toISOString(), source: 'dandegate.net', units };
 }
 const sameUnits = (a, b) => JSON.stringify(a && a.units) === JSON.stringify(b && b.units);
-module.exports = { asList, dollSlug, stagesFromPattern, STAGE_ORDER, buildDoc, sameUnits };
+module.exports = { asList, dollSlug, stagesFromPattern, STAGE_ORDER, buildDoc, sameUnits, imageSourceOf, fileNameFor, makeThumb, fetchThumb };
 
 // ---- main ----
 if (require.main === module) main().catch(e => { console.error('SYNC FAILED:', e.message); process.exit(1); });
@@ -51,7 +88,8 @@ async function main() {
   const { chromium } = require('playwright');
   const browser = await chromium.launch();
   const ua = `Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${browser.version()} Safari/537.36 gfl-flower-calc-sync (+https://github.com/stack-overflow-enjoyer/gfl_flower_calc)`;
-  const page = await (await browser.newContext({ userAgent: ua })).newPage();
+  const context = await browser.newContext({ userAgent: ua });
+  const page = await context.newPage();
 
   const guard = r => { if (r && [403, 429, 503].includes(r.status())) throw new Error(`Site answered ${r.status()}; stopping rather than pushing on.`); };
 
@@ -74,6 +112,10 @@ async function main() {
 
   // 2. Each doll's remolding page, which loads /api/remolding-patterns/{id}.
   const units = []; let fails = 0, sampleLogged = false;
+  const prevDoc = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
+  const prevById = new Map(((prevDoc && prevDoc.units) || []).map(u => [u.id, u]));
+  const takenFiles = new Set(); let imgFails = 0, imgNew = 0, imgKept = 0;
+  fs.mkdirSync(IMG_DIR, { recursive: true });
   for (const d of dolls) {
     const name = d.name || d.displayName;
     if (!d.id || !name) { console.log('Skipping an entry with no id/name'); continue; }
@@ -88,7 +130,27 @@ async function main() {
         console.log('Sample imagoform entry:', JSON.stringify(body.data.imagoforms[0])); sampleLogged = true;
       }
       if (stages.length) {
-        units.push({ id: String(d.id), name: String(name), stages });
+        const unit = { id: String(d.id), name: String(name), stages };
+        // Thumbnail: skip the download when the source URL hasn't changed and the file is there.
+        const src = imageSourceOf(d);
+        if (src) {
+          const file = fileNameFor(name, d.id, takenFiles), target = path.join(IMG_DIR, file), prev = prevById.get(unit.id);
+          if (prev && prev.avatarSrc === src && fs.existsSync(target)) { unit.avatar = 'DollAvatar/' + file; unit.avatarSrc = src; imgKept++; }
+          else if (imgFails < MAX_CONSECUTIVE_FAILS) {
+            try {
+              fs.writeFileSync(target, await fetchThumb(context.request, src));
+              unit.avatar = 'DollAvatar/' + file; unit.avatarSrc = src; imgNew++; imgFails = 0;
+            } catch (e) {
+              console.log(`${name}: image skipped (${e.message.split('\n')[0]})`);
+              imgFails++;
+            }
+          }
+          // Whatever went wrong, don't lose a picture we already have.
+          if (!unit.avatar && prev && prev.avatar && fs.existsSync(path.join(DATA_DIR, prev.avatar))) {
+            unit.avatar = prev.avatar; unit.avatarSrc = prev.avatarSrc;
+          }
+        } else console.log(`${name}: no image address`);
+        units.push(unit);
         if (stages.length !== STAGE_ORDER.length) console.log(`${name}: ${stages.length} stage(s) found: ${stages.map(x => x.name).join(', ')}`);
       } else console.log(`${name}: no imagoform data, skipped`);
       fails = 0;
@@ -103,9 +165,11 @@ async function main() {
 
   const byCount = {}; for (const u of units) byCount[u.stages.length] = (byCount[u.stages.length] || 0) + 1;
   console.log('Dolls by number of stages found:', JSON.stringify(byCount));
+  console.log(`Images: ${imgNew} downloaded, ${imgKept} unchanged, ${units.filter(u => !u.avatar).length} dolls without one.`);
+  if (imgFails >= MAX_CONSECUTIVE_FAILS) console.log('WARNING: image downloads kept failing, so some images were not fetched this run.');
 
   // 3. Sanity checks before touching the file.
-  const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
+  const prev = prevDoc;
   if (!units.length) throw new Error('Found no dolls with imagoform data; leaving units.json alone.');
   if (prev && units.length < prev.units.length * 0.5) throw new Error(`Only ${units.length} dolls vs ${prev.units.length} before; leaving units.json alone.`);
 

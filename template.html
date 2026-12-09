@@ -68,8 +68,10 @@
   .goal-row .badge-slot { width: 66px; text-align: center; flex: none; }
   #goals:empty { display: none; }
   #goals { margin-bottom: 10px; max-height: 340px; overflow-y: auto; padding-right: 2px; }
-  .unit-pick { display: grid; gap: 6px; margin-bottom: 12px; }
-  .unit-pick select { width: 100%; }
+  .unit-pick { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
+  .unit-selects { display: grid; gap: 6px; flex: 1; min-width: 0; }
+  .unit-selects select { width: 100%; }
+  .avatar { width: 56px; height: 56px; flex: none; border-radius: 8px; border: 1px solid var(--line); background: #0c151c; object-fit: cover; object-position: top; }
   .imago-row input.locked { background: transparent; border-color: transparent; font-weight: 700; cursor: default; }
   .sync-row { margin-top: 12px; display: grid; gap: 6px; }
   .sync-row button { justify-self: start; padding: 5px 12px; }
@@ -130,8 +132,11 @@
     <section class="panel" aria-labelledby="h-imago">
       <h2 id="h-imago">Ideal Imagoform</h2>
       <div class="unit-pick">
-        <select id="unitSelect" aria-label="Doll"></select>
-        <select id="unitStage" aria-label="Imagoform stage" hidden></select>
+        <img id="unitAvatar" class="avatar" width="56" height="56" alt="" hidden>
+        <div class="unit-selects">
+          <select id="unitSelect" aria-label="Doll"></select>
+          <select id="unitStage" aria-label="Imagoform stage" hidden></select>
+        </div>
       </div>
       <div id="imago"></div>
       <p id="imagoHint" class="muted" style="margin:12px 0 0;font-size:12px"></p>
@@ -546,6 +551,16 @@ function renderUnitList() {
     h('option', { value: CUSTOM, text: 'Custom' }));
   sel.value = [...sel.options].some(o => o.value === keep) ? keep : '';
 }
+// The picture is a small file next to the doll list on GitHub. It is only a nicety: if it can't load
+// (offline, missing), it just stays hidden.
+const avatarEl = $('unitAvatar');
+avatarEl.onerror = () => { avatarEl.hidden = true; };
+function showAvatar(u) {
+  if (!u || !u.avatar) { avatarEl.hidden = true; return; }
+  avatarEl.alt = u.name;
+  avatarEl.hidden = false;
+  avatarEl.src = new URL(u.avatar, UNITS_URL).href;
+}
 function fillFromStage(stage) {
   for (const c of CLASSES) imagoVals[c] = stage[c];
   markStale(); renderImago();
@@ -560,11 +575,12 @@ function onUnitSelected() {
   const v = $('unitSelect').value, stage = $('unitStage'), u = findUnit(v);
   if (u) {
     imagoMode = 'doll'; chosenName = u.name;
+    showAvatar(u);
     showStages(u, u.stages.length - 1);
     fillFromStage(u.stages[u.stages.length - 1]);   // the last stage is the full build
     return;
   }
-  chosenName = ''; stage.hidden = true;
+  chosenName = ''; stage.hidden = true; showAvatar(null);
   imagoMode = v === CUSTOM ? 'custom' : '';   // Custom keeps whatever numbers are showing as a starting point
   markStale(); renderImago();
 }
@@ -573,9 +589,9 @@ function refreshAfterSync() {
   renderUnitList();
   if (imagoMode !== 'doll') return;
   const u = findUnit(chosenName);
-  if (!u) { imagoMode = ''; chosenName = ''; $('unitStage').hidden = true; markStale(); renderImago(); return; }
+  if (!u) { imagoMode = ''; chosenName = ''; $('unitStage').hidden = true; showAvatar(null); markStale(); renderImago(); return; }
   const idx = Math.min(Math.max(0, +$('unitStage').value || 0), u.stages.length - 1);
-  showStages(u, idx); fillFromStage(u.stages[idx]);
+  showAvatar(u); showStages(u, idx); fillFromStage(u.stages[idx]);
 }
 $('unitSelect').addEventListener('change', onUnitSelected);
 

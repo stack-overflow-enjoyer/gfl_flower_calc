@@ -21,11 +21,13 @@ Text recognition (Tesseract.js) is downloaded from a CDN the first time you use 
 Choose a doll from the dropdown in the Imagoform panel and its values fill in (read-only); pick a stage to change them. Choose **Custom** at the bottom of the list to type your own numbers instead. **Sync doll list** downloads the latest list from `data/units.json` in the GitHub repo and keeps a copy in the browser for offline use.
 The repo must be **public** for that download to work (the app reads the raw file from GitHub).
 
+Each doll also gets a small picture next to the dropdown. The updater saves a 128x128 square thumbnail (cropped from the top, where the face is) to `data/DollAvatar/` and only downloads images that are new or changed. The art belongs to its owners (see dandegate.net's notice); if you would rather not host copies, delete `data/DollAvatar/` and the `imageSourceOf` use in `scripts/sync-units.js`, and the app simply shows no pictures.
+
 `.github/workflows/sync-units.yml` rebuilds `data/units.json` on the 1st and 15th of each month (or on demand from the Actions tab) using `scripts/sync-units.js`. Check the Actions log after the first run: it prints the shape of what it found, and the script may need adjusting if the site's data looks different from what it expects. GitHub can pause scheduled workflows in repos with no activity for 60 days; re-enable it from the Actions tab if that happens.
 
 ## Files
 - `index.html`: the app (generated; this is the file to use or share)
 - `template.html`, `solver.js`: sources. Run `node build.js` to regenerate `index.html`
 - `scripts/sync-units.js`, `.github/workflows/sync-units.yml`: the doll-list updater
-- `data/units.json`: created by the updater
+- `data/units.json`, `data/DollAvatar/`: created by the updater
 - `example_flowers.csv`: sample export

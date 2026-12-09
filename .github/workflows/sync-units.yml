@@ -23,18 +23,18 @@ jobs:
           node-version: 22
       - name: Install a headless browser
         run: |
-          npm i --no-save playwright
+          npm i --no-save playwright sharp
           npx playwright install --with-deps chromium
       - name: Read doll data from dandegate.net
         run: node scripts/sync-units.js
-      - name: Commit if the list changed
+      - name: Commit if the list or images changed
         run: |
-          if git diff --quiet -- data/units.json && [ -z "$(git ls-files --others --exclude-standard data/units.json)" ]; then
+          if [ -z "$(git status --porcelain data)" ]; then
             echo "No changes to commit."
           else
             git config user.name  "units-sync[bot]"
             git config user.email "units-sync@users.noreply.github.com"
-            git add data/units.json
+            git add data
             git commit -m "Update doll list"
             git push
           fi

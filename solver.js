@@ -294,6 +294,7 @@ function matchSkillRows(rows, known) {
 // ---------- Doll list (units.json) ----------
 // Format:  { "schemaVersion": 1, "generatedAt": "2026-12-09T00:00:00Z", "source": "...",
 //            "units": [ { "id": "...", "name": "Doll name",
+//                         "avatar": "DollAvatar/doll-name.png",   (optional, relative to this file)
 //                         "stages": [ { "name": "Embryo", "bulwark": 0, "vanguard": 1, "support": 0, "sentinel": 5 }, ... ] } ] }
 // Returns a cleaned copy, or throws if nothing usable is in it. Bad entries are dropped, not fatal.
 function normalizeUnits(doc) {
@@ -311,7 +312,9 @@ function normalizeUnits(doc) {
       Bulwark: num(st.bulwark ?? st.Bulwark), Vanguard: num(st.vanguard ?? st.Vanguard),
       Support: num(st.support ?? st.Support), Sentinel: num(st.sentinel ?? st.Sentinel),
     }));
-    if (stages.length) units.push({ id: String(u.id ?? u.name), name: u.name.trim(), stages });
+    // `avatar` is a path relative to the list file (e.g. "DollAvatar/agent.png"); anything else is ignored.
+    const avatar = typeof u.avatar === 'string' && /^[A-Za-z0-9][A-Za-z0-9._\-\/]*\.(png|webp|jpe?g)$/i.test(u.avatar) && !u.avatar.includes('..') ? u.avatar : undefined;
+    if (stages.length) units.push({ id: String(u.id ?? u.name), name: u.name.trim(), stages, ...(avatar ? { avatar } : {}) });
   }
   if (!units.length) throw new Error('The doll list file has no usable dolls in it.');
   units.sort((a, b) => a.name.localeCompare(b.name));
