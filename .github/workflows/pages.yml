@@ -5,7 +5,12 @@ name: Web version (GitHub Pages)
 on:
   push:
     branches: [main]
-    paths: ['FlowerCalc.html', 'version.json', 'web/**', '.github/workflows/pages.yml']
+    paths: ['FlowerCalc.html', 'version.json', 'web/**', 'data/units.json', 'data/DollAvatar/**', '.github/workflows/pages.yml']
+  # The doll-list updater commits with the built-in token, which does not start other workflows by itself, so listen for it.
+  workflow_run:
+    workflows: ['Sync doll list']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -19,6 +24,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
@@ -32,6 +38,9 @@ jobs:
           cp FlowerCalc.html _site/index.html
           cp version.json _site/version.json
           cp web/sw.js web/manifest.webmanifest web/icon.svg _site/
+          mkdir -p _site/data
+          cp data/units.json _site/data/
+          cp -r data/DollAvatar _site/data/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
