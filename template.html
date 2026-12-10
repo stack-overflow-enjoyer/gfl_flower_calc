@@ -145,8 +145,19 @@
   .sync-row .msg { font-size: 12px; }
   .imago-row .badge-slot { min-height: 20px; display: flex; align-items: center; justify-content: center; }
   .imago-row .badge { font-size: 11px; padding: 1px 6px; white-space: nowrap; }
-  .picker { position: relative; margin-bottom: 8px; }
-  .picker input { width: 100%; padding: 8px 10px; }
+  .skills-panel { position: relative; overflow: hidden; }
+  .add-sec { width: 100%; margin-bottom: 8px; border-style: dashed; }
+  .drawer { position: absolute; inset: 0; background: var(--panel); padding: 14px; transform: translateX(102%); transition: transform .2s; overflow-y: auto; z-index: 5; visibility: hidden; }
+  .drawer.open { transform: none; visibility: visible; }
+  .dr-top { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+  .dr-top input { flex: 1; min-width: 0; padding: 8px 10px; }
+  .dr-top .primary { padding: 7px 16px; }
+  .pick { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); border-radius: 14px; padding: 3px 10px; margin: 0 4px 5px 0; font-size: 12.5px; cursor: pointer; background: #0e171e; }
+  .pick .dot { width: 9px; height: 9px; border-radius: 3px; background: var(--c); }
+  .pick:hover { border-color: var(--c); }
+  .pick.added { border-color: var(--c); background: #12303a; }
+  .pick.added::after { content: "✓"; color: var(--c); }
+  @media (prefers-reduced-motion: reduce) { .drawer { transition: none; } }
   .pop { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); background: var(--panel2); border: 1px solid var(--accent); border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
   .chips { display: flex; gap: 5px; padding: 8px 8px 4px; flex-wrap: wrap; }
   .chip { padding: 2px 9px; font-size: 12px; border-radius: 12px; background: transparent; }
@@ -293,7 +304,7 @@
       <div class="slots" id="slots"></div>
     </section>
 
-    <section class="panel" aria-labelledby="h-goals">
+    <section class="panel skills-panel" aria-labelledby="h-goals">
       <h2 id="h-goals">Skill goals</h2>
       <div class="tpl-bar">
         <button id="tplBtn" type="button">Templates…</button>
@@ -306,17 +317,16 @@
       <label class="manual" id="manualBox" hidden><input type="checkbox" id="manualChk"> <b>Manual weighting</b> <small>set each weight yourself</small></label>
       <div class="expl" id="expl"></div>
       <div id="goals"></div>
-      <div class="picker">
-        <input id="skillSearch" type="text" role="combobox" aria-expanded="false" aria-controls="skillList"
-               aria-autocomplete="list" aria-label="Search skills to add" placeholder="Search secondary skills to add…" autocomplete="off" disabled>
-        <div id="skillPop" class="pop" hidden>
-          <div class="chips" id="chips" role="group" aria-label="Filter by class"></div>
-          <ul id="skillList" role="listbox" aria-label="Skills"></ul>
-        </div>
-      </div>
+      <button id="addSec" class="add-sec" type="button" disabled>+ Add secondary skills…</button>
       <button id="shotBtn" type="button" disabled>Import from screenshot…</button>
       <input id="shotFile" type="file" accept="image/*" hidden>
       <p class="muted shot-hint">Minimum total level wanted, summed across all six flowers. Click pips to set a level. You can also paste or drop a screenshot of the skill list.</p>
+      <div class="drawer" id="secDrawer" role="dialog" aria-label="Add secondary skills" aria-hidden="true">
+        <div class="dr-top"><input id="secQ" type="text" placeholder="Search secondary skills…" aria-label="Search secondary skills" autocomplete="off">
+          <button id="secDone" type="button" class="primary">Done</button></div>
+        <p class="muted shot-hint">Click skills to add or remove them. New ones join the bottom of your ranking; drag them up afterwards.</p>
+        <div id="secPicks"></div>
+      </div>
     </section>
   </div>
 
@@ -433,7 +443,7 @@ async function loadFile(file) {
     // Drop goals whose skill isn't in this file.
     for (const list of [goals, cfgs.single.goals, ...cfgs.formation.map(c => c.goals)])
       for (let i = list.length - 1; i >= 0; i--) if (list[i].stat && !data.statClass[list[i].stat]) list.splice(i, 1);
-    $('skillSearch').disabled = false;
+    $('addSec').disabled = false;
     $('calcOne').disabled = false;
     $('shotBtn').disabled = false;
     $('calc').disabled = false;
@@ -673,58 +683,29 @@ function addGoal(stat, level) {
   setSecOrder(secOf(goals)); touch(); renderGoals(); renderSlots();
 }
 
-// ---------- skill search box ----------
-const picker = { filter: '', active: 0, items: [] };
-const sInput = $('skillSearch'), sPop = $('skillPop'), sList = $('skillList');
-
-function pickerItems() {
-  const q = sInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const taken = new Set(goals.map(g => g.stat));
-  return Object.keys(data.statClass)
-    .filter(n => !isPrim(n) && !taken.has(n) && (!picker.filter || data.statClass[n] === picker.filter) &&
-      q.every(t => n.toLowerCase().includes(t)))
-    .sort((a, b) => {
-      const first = q[0] || '';
-      const sa = a.toLowerCase().startsWith(first) ? 0 : 1, sb = b.toLowerCase().startsWith(first) ? 0 : 1;
-      return sa - sb || CLASSES.indexOf(data.statClass[a]) - CLASSES.indexOf(data.statClass[b]) || a.localeCompare(b);
-    });
+// ---------- add-secondary drawer ----------
+const drawer = $('secDrawer');
+function renderPicks() {
+  if (!data) return;
+  const q = $('secQ').value.trim().toLowerCase().split(/\s+/).filter(Boolean), have = new Set(goals.map(g => g.stat));
+  $('secPicks').replaceChildren(...CLASSES.map(c => {
+    const names = Object.keys(data.statClass).filter(n => !isPrim(n) && data.statClass[n] === c && q.every(t => n.toLowerCase().includes(t))).sort();
+    return names.length ? h('div', { class: `sk-cls ${c}` }, h('div', { class: 'sk-clshead', text: c.toUpperCase() }),
+      names.map(n => h('button', { type: 'button', class: `pick${have.has(n) ? ' added' : ''}`, 'aria-pressed': String(have.has(n)),
+        onclick: () => toggleSecondary(n) }, h('span', { class: 'dot' }), n))) : null;
+  }));
 }
-function renderPicker() {
-  $('chips').replaceChildren(...CLASSES.map(c => h('button', {
-    type: 'button', class: `chip ${c}`, text: c, 'aria-pressed': picker.filter === c,
-    onmousedown: e => e.preventDefault(),   // keep focus in the search box
-    onclick: () => { picker.filter = picker.filter === c ? '' : c; picker.active = 0; renderPicker(); },
-  })));
-  picker.items = pickerItems();
-  picker.active = Math.min(picker.active, Math.max(0, picker.items.length - 1));
-  sList.replaceChildren(...(picker.items.length ? picker.items.map((n, i) => h('li', {
-    id: 'sk-' + i, role: 'option', class: `${data.statClass[n]}${i === picker.active ? ' active' : ''}`,
-    'aria-selected': i === picker.active,
-    onmousedown: e => { e.preventDefault(); choose(n); },
-  }, h('span', {}, h('span', { class: 'dot' }), n), h('small', { text: data.statClass[n] })))
-    : [h('li', { class: 'none', role: 'presentation', text: 'No matching skills' })]));
-  sInput.setAttribute('aria-activedescendant', picker.items.length ? 'sk-' + picker.active : '');
+function toggleSecondary(stat) {
+  const i = goals.findIndex(g => g.stat === stat);
+  if (i >= 0) { goals.splice(i, 1); touch(); renderGoals(); renderSlots(); }
+  else addGoal(stat, 1);
+  renderPicks();
 }
-function openPicker() { if (!data) return; sPop.hidden = false; sInput.setAttribute('aria-expanded', 'true'); renderPicker(); }
-function closePicker() { sPop.hidden = true; sInput.setAttribute('aria-expanded', 'false'); }
-function choose(stat) {
-  addGoal(stat, 1);
-  sInput.value = ''; picker.active = 0; closePicker();
-}
-sInput.addEventListener('focus', openPicker);
-sInput.addEventListener('click', openPicker);
-sInput.addEventListener('blur', closePicker);
-sInput.addEventListener('input', () => { picker.active = 0; openPicker(); });
-sInput.addEventListener('keydown', e => {
-  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-    e.preventDefault(); if (sPop.hidden) return openPicker();
-    const n = picker.items.length; if (!n) return;
-    picker.active = (picker.active + (e.key === 'ArrowDown' ? 1 : n - 1)) % n; renderPicker();
-    document.getElementById('sk-' + picker.active).scrollIntoView({ block: 'nearest' });
-  } else if (e.key === 'Enter') {
-    e.preventDefault(); if (!sPop.hidden && picker.items[picker.active]) choose(picker.items[picker.active]);
-  } else if (e.key === 'Escape') closePicker();
-});
+function openDrawer() { if (!data) return; renderPicks(); drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); drawer.scrollTop = 0; $('secQ').focus(); }
+function closeDrawer() { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); $('addSec').focus(); }
+$('addSec').onclick = openDrawer; $('secDone').onclick = closeDrawer;
+$('secQ').oninput = renderPicks;
+drawer.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); closeDrawer(); } });
 
 // ---------- screenshot import ----------
 // Text recognition (Tesseract.js) is downloaded the first time it's needed, so the app
