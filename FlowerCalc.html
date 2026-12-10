@@ -19,7 +19,8 @@
   h1 { font-size: 18px; margin: 0; letter-spacing: .3px; }
   h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
   main { padding: 14px 20px 40px; max-width: 1500px; margin: 0 auto; }
-  .grid { display: grid; grid-template-columns: 290px minmax(0, 1fr) 390px; gap: 16px; align-items: start; }
+  .grid { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .main-col { display: grid; gap: 16px; min-width: 0; }
   html.narrow .grid { grid-template-columns: 1fr; }   /* set by the size script below, which accounts for page zoom */
   .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
   button, select, input { font: inherit; color: var(--text); }
@@ -65,7 +66,17 @@
 
   /* Slots */
   .slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  html.xnarrow .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.wide .slots { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  html.xnarrow .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* after .wide, but never both */
+  .sk-head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+  .sk-head h2 { margin: 0; }
+  .sk-head .tpl-bar { margin: 0; }
+  .sk-cols { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  html.narrow .sk-cols { grid-template-columns: 1fr; }
+  #primary { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 4px 14px; align-items: start; }
+  #primary > p { grid-column: 1 / -1; }
+  .sk-foot { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 6px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .sk-foot .shot-hint { margin: 0; }
   .slot { background: var(--panel2); border: 1px solid var(--line); border-top: 3px solid var(--c, var(--line)); border-radius: 8px; padding: 7px 8px; min-height: 128px; font-size: 12.5px; }
   .slot-head { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
   .slot select { padding: 3px 6px; }
@@ -253,7 +264,7 @@
     </select>
   </label>
   <span id="build" class="muted" style="font-size:12px" title="Which version of the app this is"></span>
-  <span id="status" role="status">No file loaded. Choose your CSV export, or drop it anywhere on this page.</span>
+  <span id="status" role="status">No flowers CSV loaded (only Calculate needs it). Drop it on this page any time.</span>
 </header>
 <div id="updateBar" role="status" hidden>
   <span>A new version of the calculator is available.</span>
@@ -300,28 +311,39 @@
       </div>
     </section>
 
+    <div class="main-col">
     <section class="panel" aria-labelledby="h-slots">
       <h2 id="h-slots">Flower slots</h2>
       <div class="slots" id="slots"></div>
     </section>
 
     <section class="panel skills-panel" aria-labelledby="h-goals">
-      <h2 id="h-goals">Skill goals</h2>
-      <div class="tpl-bar">
-        <button id="tplBtn" type="button">Templates…</button>
-        <span id="tplMsg" class="muted msg" role="status"></span>
+      <div class="sk-head">
+        <h2 id="h-goals">Skill goals</h2>
+        <div class="tpl-bar">
+          <button id="tplBtn" type="button">Templates…</button>
+          <span id="tplMsg" class="muted msg" role="status"></span>
+        </div>
       </div>
-      <h3 class="sk-h">Primary skills <small>always met first</small></h3>
-      <div id="primary"></div>
-      <h3 class="sk-h">Secondary skills <small>can roll on any flower</small></h3>
-      <div class="modes" id="modes" role="group" aria-label="How secondary skills are scored"></div>
-      <label class="manual" id="manualBox" hidden><input type="checkbox" id="manualChk"> <b>Manual weighting</b> <small>set each weight yourself</small></label>
-      <div class="expl" id="expl"></div>
-      <div id="goals"></div>
-      <button id="addSec" class="add-sec" type="button" disabled>+ Add secondary skills…</button>
-      <button id="shotBtn" type="button" disabled>Import from screenshot…</button>
-      <input id="shotFile" type="file" accept="image/*" hidden>
-      <p class="muted shot-hint">Minimum total level wanted, summed across all six flowers. Click pips to set a level. You can also paste or drop a screenshot of the skill list.</p>
+      <div class="sk-cols">
+        <div>
+          <h3 class="sk-h">Primary skills <small>always met first</small></h3>
+          <div id="primary"></div>
+        </div>
+        <div>
+          <h3 class="sk-h">Secondary skills <small>can roll on any flower</small></h3>
+          <div class="modes" id="modes" role="group" aria-label="How secondary skills are scored"></div>
+          <label class="manual" id="manualBox" hidden><input type="checkbox" id="manualChk"> <b>Manual weighting</b> <small>set each weight yourself</small></label>
+          <div class="expl" id="expl"></div>
+          <div id="goals"></div>
+          <button id="addSec" class="add-sec" type="button">+ Add secondary skills…</button>
+        </div>
+      </div>
+      <div class="sk-foot">
+        <button id="shotBtn" type="button">Import from screenshot…</button>
+        <input id="shotFile" type="file" accept="image/*" hidden>
+        <p class="muted shot-hint">Minimum total level wanted, summed across all six flowers. Click pips to set a level. You can also paste or drop a screenshot of the skill list.</p>
+      </div>
       <div class="drawer" id="secDrawer" role="dialog" aria-label="Add secondary skills" aria-hidden="true">
         <div class="dr-top"><b class="dr-title">Add secondary skills</b><input id="secQ" type="text" placeholder="Search…" aria-label="Search secondary skills" autocomplete="off">
           <button id="secDone" type="button" class="primary">Done</button></div>
@@ -329,6 +351,7 @@
         <div id="secPicks"></div>
       </div>
     </section>
+    </div>
   </div>
 
   <div class="center">
@@ -336,6 +359,7 @@
     <button id="calcOne" type="button" hidden disabled>Calculate this doll only</button>
     <label id="prioWrap" class="muted" hidden style="margin-left:10px"><input id="prio" type="checkbox" checked> Earlier dolls win ties</label>
     <button id="sendBtn" type="button" style="margin-left:10px">Send to formation…</button>
+    <span id="needCsv" class="muted" style="margin-left:10px">Load your flowers CSV to calculate.</span>
     <span id="staleNote" class="stale-note" hidden>Inputs changed, so recalculate.</span>
   </div>
 
@@ -937,10 +961,11 @@ function parseTemplates(text) {
 
 if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeFormationTemplate, normalizeAnyTemplate, parseTemplates };
 </script>
+<script type="application/json" id="skills-src">{"schemaVersion":1,"primary":{"Bulwark":["Annular Defense","Defense Boost","HP Boost","Pinpoint Defense"],"Vanguard":["Area Smite","Beheading Blade","Precision Blow","Smite Boost"],"Support":["Attack Unity","Fighting Spirit","HP Unity","Healing Boost"],"Sentinel":["Area Specialization","Attack Boost","Pinpoint Specialization","Thronebreaker"]},"secondary":{"Bulwark":["Boss Countermeasures","Breakout Countermeasures","Burn Resistance","Corrosion Resistance","Electric Resistance","Freeze Resistance","Hydro Resistance","Lex Talionis","Lone Rider Countermeasures","Melee Countermeasures","Physical Resistance"],"Vanguard":["Ambush Mastery","Bloodthirst","Burning Smite","CQC Elite","Corrosive Smite","Electric Smite","Freezing Smite","Hydro Smite","Onslaught Mastery","Physical Smite","Shock and Awe"],"Support":["Burn Unity","Corrosion Unity","Electric Unity","Equilibrium Recovery","Freeze Unity","Hydro Unity","Ichor Conversion","Ichor Resonance","Life Recovery","Physical Unity","Purification Feedback"],"Sentinel":["Burn Boost","Corrosion Boost","Critical Boost","Electric Boost","Follow-Up Strike","Freeze Boost","Headhunter","Hydro Boost","Onslaught Stance","Physical Boost","Raid Stance"]}}</script>
 <script>
 'use strict';
-const BUILD = '2026-12-10 18:46 UTC';
-const HASH = '523d445ec08b';
+const BUILD = '2026-12-10 18:56 UTC';
+const HASH = '28567f693d65';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
 const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates };')();
 const CLASSES = S.CLASSES;
@@ -959,6 +984,7 @@ function applyScale() {
   const eff = innerWidth / z;
   document.documentElement.classList.toggle('narrow', eff <= 1100);
   document.documentElement.classList.toggle('xnarrow', eff <= 640);
+  document.documentElement.classList.toggle('wide', eff >= 1380);   // room for all six flower slots in one row
   $('scaleSel').value = [...$('scaleSel').options].some(o => o.value === pref) ? pref : 'auto';
 }
 $('scaleSel').onchange = e => { try { localStorage.setItem(SCALE_KEY, e.target.value); } catch (_) {} applyScale(); };
@@ -996,7 +1022,16 @@ function h(tag, attrs, ...kids) {
 }
 
 // ---------- state ----------
-let data = null;                       // { flowers, statClass, skipped }
+let data = null;                       // { flowers, statClass, primaryClass, skipped }: only set once a flowers CSV is loaded
+// The skill list, so everything except Calculate works without a CSV. Skills found in a loaded CSV are added to it.
+const CAT = { statClass: {}, primaryClass: {} };
+try {
+  const sk = JSON.parse(document.getElementById('skills-src').textContent);
+  for (const c of CLASSES) {
+    for (const n of sk.primary[c] || []) { CAT.statClass[n] = c; CAT.primaryClass[n] = c; }
+    for (const n of sk.secondary[c] || []) CAT.statClass[n] = c;
+  }
+} catch (_) {}
 let result = null;                     // last solve result
 const slotTypes = Array(6).fill('');
 const goals = [];                      // [{ stat, level, w? }]: primaries (any order), then secondaries in rank order
@@ -1020,13 +1055,12 @@ async function loadFile(file) {
     const counts = CLASSES.map(c => `${data.flowers.filter(f => f.cls === c).length} ${c}`).join(', ');
     setStatus(`Loaded ${data.flowers.length} flowers from ${file.name} (${counts})` +
       (data.skipped ? `; ${data.skipped} rows skipped` : ''));
-    // Drop goals whose skill isn't in this file.
-    for (const list of [goals, cfgs.single.goals, ...cfgs.formation.map(c => c.goals)])
-      for (let i = list.length - 1; i >= 0; i--) if (list[i].stat && !data.statClass[list[i].stat]) list.splice(i, 1);
+    // Skills this file has that the built-in list lacks (new in the game) are added to it.
+    Object.assign(CAT.statClass, data.statClass); Object.assign(CAT.primaryClass, data.primaryClass);
     $('addSec').disabled = false;
     $('calcOne').disabled = false;
     $('shotBtn').disabled = false;
-    $('calc').disabled = false;
+    $('calc').disabled = false; $('needCsv').hidden = true;
     clearResult();
     renderGoals();
   } catch (e) {
@@ -1108,12 +1142,12 @@ function renderSlots() {
       f ? h('div', { class: 'flower' },
         h('div', { class: 'meta' }, h('span', { class: 'tier', text: f.tier || '—' }), h('span', { text: `${f.pips} pips` })),
         h('ul', {}, Object.entries(f.levels).map(([stat, lvl]) =>
-          h('li', { class: (goalStats.has(stat) ? 'goal ' : '') + (data.statClass[stat] || '') },
+          h('li', { class: (goalStats.has(stat) ? 'goal ' : '') + (CAT.statClass[stat] || '') },
             h('span', {}, h('span', { class: 'dot' }), stat), h('span', { text: `Lv.${lvl}` })))),
         h('div', { class: 'id', title: 'instance_id from your CSV', text: f.id }))
         : h('div', { class: 'empty', text: type ? 'Run Calculate to fill this slot.' : 'Pick a flower type.' })));
   });
-  if (data) renderGoals();   // the primary skills shown depend on the slot types
+  renderGoals();   // the primary skills shown depend on the slot types
   if (tab === 'formation') renderStrip();
 }
 
@@ -1123,13 +1157,13 @@ const PRIMARY_MAX = 6, PER_FLOWER = 3;   // most pips a primary can reach / what
 const SEC_MAX2 = ['Boss Countermeasures', 'Shock and Awe', 'Equilibrium Recovery', 'Follow-Up Strike'];
 const SEC_MAX3 = ['Melee Countermeasures', 'Lex Talionis', 'CQC Elite', 'Bloodthirst', 'Life Recovery', 'Purification Feedback', 'Headhunter', 'Critical Boost'];
 const secMax = n => SEC_MAX2.includes(n) ? 2 : SEC_MAX3.includes(n) ? 3 : 5;
-const isPrim = stat => !!(data && data.primaryClass[stat]);
+const isPrim = stat => !!CAT.primaryClass[stat];
 const goalMax = stat => isPrim(stat) ? PRIMARY_MAX : secMax(stat);
 const fmtW = w => String(Math.round(w * 10) / 10);
 // The goals as the solver wants them. Primary goals for flower types the doll does not use are ignored.
 function solverGoals(list, slots) {
   const chosen = slots.filter(Boolean), all = slots.every(Boolean);
-  return list.filter(g => g.stat && data.statClass[g.stat]).filter(g => !isPrim(g.stat) || !all || chosen.includes(data.primaryClass[g.stat]))
+  return list.filter(g => g.stat && CAT.statClass[g.stat]).filter(g => !isPrim(g.stat) || !all || chosen.includes(CAT.primaryClass[g.stat]))
     .map(g => isPrim(g.stat) ? { stat: g.stat, level: g.level } : { stat: g.stat, level: g.level, pool: 'secondary', w: g.w });
 }
 const secOf = list => list.filter(g => g.stat && !isPrim(g.stat));
@@ -1164,7 +1198,7 @@ function renderPrimary(rowsByName) {
   const show = active.length ? active : CLASSES;
   if (!active.length) box.append(h('p', { class: 'muted shot-hint', text: 'Choose flower types for the slots (or a doll) to show only their primary skills.' }));
   for (const c of show) {
-    const names = Object.keys(data.primaryClass).filter(n => data.primaryClass[n] === c).sort();
+    const names = Object.keys(CAT.primaryClass).filter(n => CAT.primaryClass[n] === c).sort();
     const n = slotTypes.filter(t => t === c).length, cap = n * PER_FLOWER;
     const used = names.reduce((a, nm) => a + ((goals.find(g => g.stat === nm) || {}).level || 0), 0), over = n > 0 && used > cap;
     const g = h('div', { class: `sk-cls ${c}` });
@@ -1184,7 +1218,7 @@ function renderPrimary(rowsByName) {
     }
     box.append(g);
   }
-  const hidden = goals.filter(g => isPrim(g.stat) && set.length === 6 && !set.includes(data.primaryClass[g.stat]));
+  const hidden = goals.filter(g => isPrim(g.stat) && set.length === 6 && !set.includes(CAT.primaryClass[g.stat]));
   if (hidden.length) box.append(h('p', { class: 'muted shot-hint', text: `${hidden.length} goal${hidden.length === 1 ? '' : 's'} on flower types this doll does not use ${hidden.length === 1 ? 'is' : 'are'} kept but ignored.` }));
 }
 
@@ -1204,7 +1238,7 @@ function renderSecondary(rowsByName) {
   secs.forEach((g, i) => {
     const max = secMax(g.stat); g.level = Math.min(g.level, max);
     if (man && !(g.w > 0)) g.w = secs.length - i;
-    const row = h('div', { class: `sk-row set ${data.statClass[g.stat] || ''}` + (man ? ' man' : '') });
+    const row = h('div', { class: `sk-row set ${CAT.statClass[g.stat] || ''}` + (man ? ' man' : '') });
     const handle = h('button', { type: 'button', class: 'sk-handle', title: 'Drag to reorder (or focus and press ↑ ↓)', 'aria-label': `Reorder ${g.stat}`, text: '⋮⋮',
       onmousedown: () => { row.draggable = true; }, onmouseup: () => { row.draggable = false; },
       onkeydown: e => {
@@ -1251,7 +1285,6 @@ $('manualChk').onchange = e => {
 };
 
 function renderGoals() {
-  if (!data) { $('primary').replaceChildren(); $('goals').replaceChildren(); return; }
   const rowsByName = result ? Object.fromEntries(result.statRows.map(r => [r.name, r])) : {};
   renderPrimary(rowsByName); renderSecondary(rowsByName);
 }
@@ -1266,10 +1299,9 @@ function addGoal(stat, level) {
 // ---------- add-secondary drawer ----------
 const drawer = $('secDrawer');
 function renderPicks() {
-  if (!data) return;
   const q = $('secQ').value.trim().toLowerCase().split(/\s+/).filter(Boolean), have = new Set(goals.map(g => g.stat));
   $('secPicks').replaceChildren(...CLASSES.map(c => {
-    const names = Object.keys(data.statClass).filter(n => !isPrim(n) && data.statClass[n] === c && q.every(t => n.toLowerCase().includes(t))).sort();
+    const names = Object.keys(CAT.statClass).filter(n => !isPrim(n) && CAT.statClass[n] === c && q.every(t => n.toLowerCase().includes(t))).sort();
     return names.length ? h('div', { class: `sk-cls ${c}` }, h('div', { class: 'sk-clshead', text: c.toUpperCase() }),
       names.map(n => h('button', { type: 'button', class: `pick${have.has(n) ? ' added' : ''}`, 'aria-pressed': String(have.has(n)),
         onclick: () => toggleSecondary(n) }, h('span', { class: 'dot' }), n))) : null;
@@ -1281,7 +1313,7 @@ function toggleSecondary(stat) {
   else addGoal(stat, 1);
   renderPicks();
 }
-function openDrawer() { if (!data) return; renderPicks(); drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); drawer.scrollTop = 0; $('secQ').focus(); }
+function openDrawer() { renderPicks(); drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); drawer.scrollTop = 0; $('secQ').focus(); }
 function closeDrawer() { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); $('addSec').focus(); }
 $('addSec').onclick = openDrawer; $('secDone').onclick = closeDrawer;
 $('secQ').oninput = renderPicks;
@@ -1387,7 +1419,6 @@ function openDialog(...kids) { dlg.replaceChildren(...kids.filter(Boolean)); if 
 const closeBtn = (label = 'Close') => h('button', { type: 'button', text: label, onclick: () => dlg.close() });
 
 async function importScreenshot(file) {
-  if (!data) { setStatus('Load your flowers CSV first, then import a screenshot.', true); return; }
   const bar = h('progress', { max: 1, value: 0 }), msg = h('p', { class: 'muted', text: 'Starting…' });
   openDialog(h('h3', { id: 'shotTitle', text: 'Reading screenshot…' }), msg, bar,
     h('div', { class: 'dlg-actions' }, closeBtn('Cancel')));
@@ -1399,7 +1430,7 @@ async function importScreenshot(file) {
       if (m.status) msg.textContent = m.status.charAt(0).toUpperCase() + m.status.slice(1) + '…';
     });
     if (cancelled) return;
-    showFound(S.matchSkillRows(rows, Object.keys(data.statClass)));
+    showFound(S.matchSkillRows(rows, Object.keys(CAT.statClass)));
   } catch (e) {
     if (cancelled) return;
     openDialog(h('h3', { id: 'shotTitle', text: 'Screenshot import failed' }), h('p', { class: 'warn', text: e.message || String(e) }),
@@ -1411,7 +1442,7 @@ function showFound({ matched, unmatched }) {
   const checks = matched.map(m => ({ m, on: true }));
   const list = matched.map((m, i) => {
     const exists = goals.find(g => g.stat === m.stat);
-    return h('div', { class: `found ${data.statClass[m.stat]}` },
+    return h('div', { class: `found ${CAT.statClass[m.stat]}` },
       h('input', { type: 'checkbox', checked: true, 'aria-label': `Add ${m.stat}`, onchange: e => { checks[i].on = e.target.checked; } }),
       h('span', { class: 'name' }, h('span', { class: 'dot' }), m.stat,
         exists ? h('small', { text: ` (already added: Lv.${exists.level})` }) : null),
@@ -1462,7 +1493,7 @@ const tplSecOpts = (mode, manual) => mode === 'weighted' ? { mode, ...(manual ? 
 // Match a template's skill names to the ones in the player's own CSV (exact, else close spelling).
 const orderGoals = list => [...list.filter(g => isPrim(g.stat)), ...list.filter(g => !isPrim(g.stat))];   // primaries first, secondaries keep their rank order
 function matchTemplateSkills(skills) {
-  const known = Object.keys(data.statClass), list = [], missing = [];
+  const known = Object.keys(CAT.statClass), list = [], missing = [];
   for (const sk of skills) {
     const exact = known.find(k => k.toLowerCase() === sk.name.toLowerCase());
     const m = exact ? { name: exact } : S.matchSkillName(sk.name, known, 0.85);
@@ -1476,7 +1507,6 @@ function matchTemplateSkills(skills) {
 
 // Replace the whole formation with a template's dolls (formation tab only).
 function applyFormationTemplate(t) {
-  if (!data) { tplMsg('Load your flowers CSV first, then load a template.', true); return false; }
   cancelCalc();
   const next = Array.from({ length: 6 }, newCfg), missing = new Set(), noDoll = [];
   t.dolls.forEach((d, i) => {
@@ -1496,7 +1526,7 @@ function applyFormationTemplate(t) {
   $('prio').checked = t.priority !== false;
   stale.formation = false;
   loadCfg(cfgs.formation[0]); persistSoon();
-  const note = (missing.size ? ` Not in your flowers file: ${[...missing].join(', ')}.` : '') +
+  const note = (missing.size ? ` Unknown skills (skipped): ${[...missing].join(', ')}.` : '') +
     (noDoll.length ? ` Not in your doll list, loaded as Custom: ${noDoll.join(', ')}.` : '');
   tplMsg(`Loaded formation "${t.name}": ${t.dolls.length} doll${t.dolls.length === 1 ? '' : 's'}.` + note, !!note);
   setStatus(`Loaded formation "${t.name}".` + note, !!note);
@@ -1506,7 +1536,6 @@ function applyFormationTemplate(t) {
 // Fill the skill goals (and the doll, if the template names one and it is in the doll list). Needs the flowers CSV so
 // skill names can be matched to the ones in the player's own export.
 function applyTemplate(t) {
-  if (!data) { tplMsg('Load your flowers CSV first, then load a template.', true); return false; }
   const { list, missing } = matchTemplateSkills(t.skills);
   goals.length = 0; goals.push(...orderGoals(list));
   skillMode = t.mode === 'weighted' ? 'weighted' : 'strict'; manualW = skillMode === 'weighted' && t.manual === true;
@@ -1520,7 +1549,7 @@ function applyTemplate(t) {
   }
   markStale(); renderGoals(); renderSlots();
   tplMsg(`Loaded "${t.name}": ${goals.length} skill${goals.length === 1 ? '' : 's'}.` +
-    (missing.length ? ` Not in your flowers file: ${missing.join(', ')}.` : '') + note, !!(missing.length || note));
+    (missing.length ? ` Unknown skills (skipped): ${missing.join(', ')}.` : '') + note, !!(missing.length || note));
   return true;
 }
 
@@ -1550,7 +1579,7 @@ function tplRow(t, ...buttons) {
       t.description ? h('small', { class: 'muted', text: t.description }) : null),
     h('div', { class: 'tpl-actions' }, ...buttons));
 }
-const loadBtn = t => h('button', { type: 'button', text: 'Load', disabled: !data, title: data ? '' : 'Load your flowers CSV first',
+const loadBtn = t => h('button', { type: 'button', text: 'Load',
   onclick: () => { if (isForm(t) ? applyFormationTemplate(t) : applyTemplate(t)) dlg.close(); } });
 
 function currentFormationTemplate() {
@@ -1592,8 +1621,7 @@ function renderTemplates() {
 
   const frag = [
     h('h3', { id: 'shotTitle', text: formMode ? 'Formation templates' : 'Skill templates' }),
-    h('p', { class: 'muted', style: 'margin:0', text: !data ? 'Load your flowers CSV first to use a template. You can still browse them.'
-      : formMode ? 'Loading a template replaces all six dolls in the formation (doll, slot types and skill goals).' : 'Loading a template replaces the skill goals of the doll you are editing.' }),
+    h('p', { class: 'muted', style: 'margin:0', text: formMode ? 'Loading a template replaces all six dolls in the formation (doll, slot types and skill goals).' : 'Loading a template replaces the skill goals of the doll you are editing.' }),
 
     h('h4', { text: 'Shared templates' }),
     h('div', { style: 'display:flex;gap:8px;align-items:center' },
@@ -1832,7 +1860,7 @@ function renderResultPanel() {
   const goalStats = new Set(res.statRows.map(r => r.name));
   const totals = $('totals'); totals.replaceChildren();
   for (const c of CLASSES) {
-    const names = Object.keys(res.stats).filter(s => data.statClass[s] === c).sort((a, b) => res.stats[b] - res.stats[a] || a.localeCompare(b));
+    const names = Object.keys(res.stats).filter(s => CAT.statClass[s] === c).sort((a, b) => res.stats[b] - res.stats[a] || a.localeCompare(b));
     const imago = res.imagoRows.find(r => r.name === c);
     totals.append(h('div', { class: c },
       h('h3', { text: `${c} — Imago Factor ${imago.got}` }),

@@ -2,7 +2,7 @@
 
 Open `FlowerCalc.html` in a browser (double-click it). It's one self-contained file that works offline.
 
-1. **Load flowers CSV…** (or drop the file on the page).
+1. **Load flowers CSV…** (or drop the file on the page). This is only needed for **Calculate**: you can pick dolls, set flower types, choose skills and browse or load templates without it.
 2. Pick a flower type for each of the 6 slots.
 3. Choose a doll for the Imagoform (left), or Custom to type your own minimums. On the right, click the pips of the **primary skills** you want, and search for **secondary skills** to add (the class buttons narrow the list), then click pips to set each level.
    Or use **Import from screenshot…** (also works by pasting or dropping an image) to read skills from a picture of the skill list. You review what it found before anything is added.
@@ -67,10 +67,14 @@ Each doll also gets a small picture next to the dropdown. The updater saves a 12
 
 Girls' Frontline 2 and its art belong to their respective owners. This is an unofficial fan tool.
 
+## Skill list
+`data/skills.json` lists every skill by flower type (primary and secondary), so the page works before a CSV is loaded. `build.js` embeds it. If the game adds skills, run `node scripts/skills-from-csv.js your_flowers.csv` then `node build.js`. Skills found in a loaded CSV are also added on the fly.
+
 ## Files
 - `FlowerCalc.html`, `version.json`: the app and its version fingerprint (both generated; the app is the file to use or share)
 - `template.html`, `solver.js`: sources. Run `node build.js` to regenerate `FlowerCalc.html`
 - `scripts/templates.js`, `.github/workflows/templates.yml`: validates templates and rebuilds `data/flower_templates/index.json`
 - `scripts/sync-units.js`, `.github/workflows/sync-units.yml`: the doll-list updater
 - `data/units.json`, `data/DollAvatar/`: created by the updater
+- `data/skills.json`, `scripts/skills-from-csv.js`: the built-in skill list and the script that regenerates it
 - `example_flowers.csv`: sample export
