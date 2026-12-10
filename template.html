@@ -34,6 +34,10 @@
   input[type=number] { width: 72px; }
   #status { color: var(--muted); }
   #status.err { color: var(--bad); }
+  .csv-help { margin-left: auto; font-size: 12px; color: var(--muted); text-align: right; line-height: 1.35; }
+  .csv-help b { color: var(--text); font-weight: 600; }
+  .csv-help a { color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .csv-help a:hover { text-decoration: underline; }
   .drop-hint { outline: 2px dashed var(--accent); outline-offset: -8px; }
 
   /* Imagoform */
@@ -267,7 +271,8 @@
     </select>
   </label>
   <span id="build" class="muted" style="font-size:12px" title="Which version of the app this is"></span>
-  <span id="status" role="status">No flowers CSV loaded (only Calculate needs it). Drop it on this page any time.</span>
+  <span id="status" role="status">No flowers CSV loaded (only Calculate needs it).</span>
+  <span class="csv-help"><b>Need your flowers .csv?</b><br>Generate one with <a href="https://github.com/stack-overflow-enjoyer/personal_logger" target="_blank" rel="noopener">the logger tool on GitHub ↗</a></span>
 </header>
 <div id="updateBar" role="status" hidden>
   <span>A new version of the calculator is available.</span>
