@@ -208,6 +208,7 @@
   <div id="formBar" hidden>
     <div class="strip" id="strip" role="group" aria-label="Formation dolls"></div>
     <div class="form-tools">
+      <button id="fTplBtn" type="button">Formation templates…</button>
       <button id="fClear" type="button">Clear this doll</button>
       <button id="fLeft" type="button" title="Higher priority">◀ Earlier</button>
       <button id="fRight" type="button" title="Lower priority">Later ▶</button>
@@ -774,6 +775,41 @@ function normalizeTemplate(t) {
   if (doll) out.doll = doll;
   return out;
 }
+// A whole formation: { kind: 'formation', name, author?, description?, priority?, dolls: [1..6 x
+//   { doll?, slots: [6 classes], imago: {Bulwark..Sentinel}, skills: [{ name, level }] }] }
+function normalizeFormationTemplate(t) {
+  if (!t || typeof t !== 'object' || Array.isArray(t) || !Array.isArray(t.dolls)) throw new Error('This is not a formation template.');
+  if (t.schemaVersion != null && t.schemaVersion > 1) throw new Error('This template is in a newer format than this version of the app understands.');
+  const clean = (v, max) => typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : '';
+  const name = clean(t.name, TEMPLATE_LIMITS.name);
+  if (!name) throw new Error('The template has no name.');
+  if (!t.dolls.length) throw new Error('The formation has no dolls.');
+  if (t.dolls.length > 6) throw new Error('A formation has at most 6 dolls.');
+  const dolls = t.dolls.map((d, i) => {
+    if (!d || typeof d !== 'object') throw new Error(`Doll ${i + 1} is not valid.`);
+    if (!Array.isArray(d.slots) || d.slots.length !== 6 || d.slots.some(c => !CLASSES.includes(c))) throw new Error(`Doll ${i + 1} needs six flower types.`);
+    const imago = {};
+    for (const c of CLASSES) imago[c] = Math.min(99, Math.max(0, Math.floor(Number(d.imago && d.imago[c])) || 0));
+    const byName = new Map();
+    for (const sk of Array.isArray(d.skills) ? d.skills : []) {
+      if (!sk || typeof sk !== 'object') continue;
+      const n = clean(sk.name ?? sk.stat, TEMPLATE_LIMITS.skillName), lv = Math.floor(Number(sk.level));
+      if (n && Number.isFinite(lv) && lv >= 1) byName.set(n, Math.max(byName.get(n) || 0, Math.min(99, lv)));
+    }
+    if (byName.size > TEMPLATE_LIMITS.skills) throw new Error(`Doll ${i + 1} has more than ${TEMPLATE_LIMITS.skills} skills.`);
+    const out = { slots: d.slots.slice(), imago, skills: [...byName].map(([n, level]) => ({ name: n, level })) };
+    const doll = clean(d.doll, TEMPLATE_LIMITS.doll);
+    if (doll) out.doll = doll;
+    return out;
+  });
+  const out = { schemaVersion: 1, kind: 'formation', name, dolls };
+  const author = clean(t.author, TEMPLATE_LIMITS.author), description = clean(t.description, TEMPLATE_LIMITS.description);
+  if (author) out.author = author;
+  if (description) out.description = description;
+  if (typeof t.priority === 'boolean') out.priority = t.priority;
+  return out;
+}
+const normalizeAnyTemplate = t => t && typeof t === 'object' && Array.isArray(t.dolls) ? normalizeFormationTemplate(t) : normalizeTemplate(t);
 // Text from a file or a paste: one template, an array of them, or a { templates: [...] } index.
 // Returns { templates, errors }; bad entries are reported, not fatal, unless nothing is usable.
 function parseTemplates(text) {
@@ -785,19 +821,19 @@ function parseTemplates(text) {
   }
   const list = Array.isArray(raw) ? raw : [raw];
   const templates = [], errors = [];
-  list.forEach((t, i) => { try { const n = normalizeTemplate(t); if (t && typeof t.id === 'string' && /^[A-Za-z0-9._-]{1,80}$/.test(t.id)) n.id = t.id; templates.push(n); } catch (e) { errors.push(`#${i + 1}: ${e.message}`); } });
+  list.forEach((t, i) => { try { const n = normalizeAnyTemplate(t); if (t && typeof t.id === 'string' && /^[A-Za-z0-9._-]{1,80}$/.test(t.id)) n.id = t.id; templates.push(n); } catch (e) { errors.push(`#${i + 1}: ${e.message}`); } });
   if (!templates.length) throw new Error(errors[0] ? errors[0].replace(/^#\d+: /, '') : 'No templates found.');
   return { templates, errors };
 }
 
-if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, parseTemplates };
+if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeFormationTemplate, normalizeAnyTemplate, parseTemplates };
 </script>
 <script>
 'use strict';
-const BUILD = '2026-12-10 16:31 UTC';
-const HASH = '929c5e44e1ec';
+const BUILD = '2026-12-10 16:44 UTC';
+const HASH = 'ec8477df4517';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
-const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, parseTemplates };')();
+const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates };')();
 const CLASSES = S.CLASSES;
 const $ = id => document.getElementById(id);
 $('build').textContent = 'Build ' + BUILD + (/^[0-9a-f]{12}$/.test(HASH) ? ' · ' + HASH.slice(0, 6) : '');
@@ -1205,7 +1241,8 @@ const readTpl = key => { try { const r = localStorage.getItem(key); return r ? S
 sharedTpl = readTpl(SHARED_KEY); myTpl = readTpl(MINE_KEY);
 const saveMine = () => { try { localStorage.setItem(MINE_KEY, JSON.stringify(myTpl)); } catch (_) {} };
 const tplMsg = (text, warn) => { const m = $('tplMsg'); m.textContent = text; m.classList.toggle('warn', !!warn); };
-let tplImportNote = '';
+let tplImportNote = '', tplMode = 'doll';   // 'doll' = single-doll templates, 'formation' = whole formations
+const isForm = t => Array.isArray(t.dolls);
 const tplForm = { name: '', author: '', description: '', withDoll: true };
 
 function currentTemplate() {
@@ -1214,19 +1251,49 @@ function currentTemplate() {
     skills: goals.filter(g => g.stat).map(g => ({ name: g.stat, level: g.level })) };
 }
 
+// Match a template's skill names to the ones in the player's own CSV (exact, else close spelling).
+function matchTemplateSkills(skills) {
+  const known = Object.keys(data.statClass), list = [], missing = [];
+  for (const sk of skills) {
+    const exact = known.find(k => k.toLowerCase() === sk.name.toLowerCase());
+    const m = exact ? { name: exact } : S.matchSkillName(sk.name, known, 0.85);
+    if (!m) { missing.push(sk.name); continue; }
+    const e = list.find(g => g.stat === m.name);
+    if (e) e.level = Math.max(e.level, sk.level); else list.push({ stat: m.name, level: sk.level });
+  }
+  return { list, missing };
+}
+
+// Replace the whole formation with a template's dolls (formation tab only).
+function applyFormationTemplate(t) {
+  if (!data) { tplMsg('Load your flowers CSV first, then load a template.', true); return false; }
+  cancelCalc();
+  const next = Array.from({ length: 6 }, newCfg), missing = new Set(), noDoll = [];
+  t.dolls.forEach((d, i) => {
+    const c = next[i], u = d.doll && units && findUnit(d.doll);
+    c.slotTypes = d.slots.slice();
+    if (u) { c.imagoMode = 'doll'; c.chosenName = u.name; Object.assign(c.imago, u.stages[u.stages.length - 1]); }
+    else { c.imagoMode = 'custom'; c.imago = { ...d.imago }; if (d.doll) noDoll.push(d.doll); }
+    const m = matchTemplateSkills(d.skills);
+    c.goals = m.list; m.missing.forEach(x => missing.add(x));
+  });
+  cfgs.formation.splice(0, 6, ...next); fIdx = 0;
+  $('prio').checked = t.priority !== false;
+  stale.formation = false;
+  loadCfg(cfgs.formation[0]); persistSoon();
+  const note = (missing.size ? ` Not in your flowers file: ${[...missing].join(', ')}.` : '') +
+    (noDoll.length ? ` Not in your doll list, loaded as Custom: ${noDoll.join(', ')}.` : '');
+  tplMsg(`Loaded formation "${t.name}": ${t.dolls.length} doll${t.dolls.length === 1 ? '' : 's'}.` + note, !!note);
+  setStatus(`Loaded formation "${t.name}".` + note, !!note);
+  return true;
+}
+
 // Fill the skill goals (and the doll, if the template names one and it is in the doll list). Needs the flowers CSV so
 // skill names can be matched to the ones in the player's own export.
 function applyTemplate(t) {
   if (!data) { tplMsg('Load your flowers CSV first, then load a template.', true); return false; }
-  const known = Object.keys(data.statClass), missing = [];
-  goals.length = 0;
-  for (const sk of t.skills) {
-    const exact = known.find(k => k.toLowerCase() === sk.name.toLowerCase());
-    const m = exact ? { name: exact } : S.matchSkillName(sk.name, known, 0.85);
-    if (!m) { missing.push(sk.name); continue; }
-    const e = goals.find(g => g.stat === m.name);
-    if (e) e.level = Math.max(e.level, sk.level); else goals.push({ stat: m.name, level: sk.level });
-  }
+  const { list, missing } = matchTemplateSkills(t.skills);
+  goals.length = 0; goals.push(...list);
   let note = '';
   if (t.doll) {
     if (units && findUnit(t.doll)) { $('unitSelect').value = t.doll; onUnitSelected(); }
@@ -1256,23 +1323,35 @@ async function fetchShared() {
 
 const slugFile = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'template';
 function tplRow(t, ...buttons) {
-  const bits = [`${t.skills.length} skill${t.skills.length === 1 ? '' : 's'}`, t.doll ? 'doll: ' + t.doll : '', t.author ? 'by ' + t.author : ''].filter(Boolean).join(' · ');
+  const bits = (isForm(t)
+    ? [`${t.dolls.length} doll${t.dolls.length === 1 ? '' : 's'}: ` + t.dolls.map(d => d.doll || 'custom').join(', ')]
+    : [`${t.skills.length} skill${t.skills.length === 1 ? '' : 's'}`, t.doll ? 'doll: ' + t.doll : '']).concat(t.author ? 'by ' + t.author : '').filter(Boolean).join(' · ');
   return h('div', { class: 'tpl' },
     h('div', { class: 'tpl-info' }, h('span', { class: 'tpl-name', text: t.name }), h('small', { class: 'muted', text: bits }),
       t.description ? h('small', { class: 'muted', text: t.description }) : null),
     h('div', { class: 'tpl-actions' }, ...buttons));
 }
 const loadBtn = t => h('button', { type: 'button', text: 'Load', disabled: !data, title: data ? '' : 'Load your flowers CSV first',
-  onclick: () => { if (applyTemplate(t)) dlg.close(); } });
+  onclick: () => { if (isForm(t) ? applyFormationTemplate(t) : applyTemplate(t)) dlg.close(); } });
+
+function currentFormationTemplate() {
+  saveActive();
+  const members = cfgs.formation.map((c, i) => ({ c, i })).filter(({ c }) => !cfgEmpty(c));
+  for (const { c, i } of members) if (c.slotTypes.some(t => !t)) throw new Error(`${dollLabel(c, i)}: choose a flower type for all six slots first.`);
+  return { schemaVersion: 1, name: tplForm.name, author: tplForm.author, description: tplForm.description, priority: $('prio').checked,
+    dolls: members.map(({ c }) => ({ doll: c.imagoMode === 'doll' ? c.chosenName : '', slots: c.slotTypes.slice(), imago: { ...c.imago },
+      skills: c.goals.filter(g => g.stat).map(g => ({ name: g.stat, level: g.level })) })) };
+}
 
 function renderTemplates() {
+  const mode = tplMode, formMode = mode === 'formation';
   const out = h('textarea', { readonly: true, hidden: true, 'aria-label': 'Template text', rows: 6 });
   const showText = text => { out.hidden = false; out.value = text; out.focus(); out.select(); };
   const bind = (key, input) => { input.oninput = () => { tplForm[key] = input.value; }; return input; };
-  const hasGoals = goals.some(g => g.stat);
+  const hasGoals = formMode ? (saveActive(), cfgs.formation.some(c => !cfgEmpty(c))) : goals.some(g => g.stat);
   const built = () => {
     if (!tplForm.name.trim()) { showText('Give the template a name first.'); return null; }
-    try { return S.normalizeTemplate(currentTemplate()); } catch (e) { showText(e.message); return null; }
+    try { return S.normalizeAnyTemplate(formMode ? currentFormationTemplate() : currentTemplate()); } catch (e) { showText(e.message); return null; }
   };
   const pasted = h('textarea', { 'aria-label': 'Paste template text', placeholder: 'Paste template text here…', rows: 3 });
   const importMsg = h('p', { class: 'muted', style: 'margin:4px 0 0;font-size:12px', text: tplImportNote }); tplImportNote = '';
@@ -1281,7 +1360,9 @@ function renderTemplates() {
       const { templates, errors } = S.parseTemplates(text);
       templates.forEach(t => { const { id, ...body } = t; const i = myTpl.findIndex(x => x.name === body.name); if (i >= 0) myTpl[i] = body; else myTpl.push(body); });
       saveMine();
-      tplImportNote = `Added ${templates.length} to My templates.` + (errors.length ? ` Skipped ${errors.length} that could not be read.` : '');
+      const other = templates.filter(t => isForm(t) !== formMode).length;
+      tplImportNote = `Added ${templates.length} to My templates.` + (errors.length ? ` Skipped ${errors.length} that could not be read.` : '') +
+        (other ? ` ${other} ${formMode ? 'single-doll' : 'formation'} template${other === 1 ? ' is' : 's are'} listed under ${formMode ? 'Templates… in the Skill goals panel' : 'Formation templates… on the Formation tab'}.` : '');
       renderTemplates();
       return '';
     } catch (e) { return e.message; }
@@ -1291,27 +1372,28 @@ function renderTemplates() {
     const msg = importText(await f.text()); importMsg.textContent = msg; }});
 
   const frag = [
-    h('h3', { id: 'shotTitle', text: 'Skill templates' }),
-    h('p', { class: 'muted', style: 'margin:0', text: data ? 'Loading a template replaces your current skill goals.' : 'Load your flowers CSV first to use a template. You can still browse them.' }),
+    h('h3', { id: 'shotTitle', text: formMode ? 'Formation templates' : 'Skill templates' }),
+    h('p', { class: 'muted', style: 'margin:0', text: !data ? 'Load your flowers CSV first to use a template. You can still browse them.'
+      : formMode ? 'Loading a template replaces all six dolls in the formation (doll, slot types and skill goals).' : 'Loading a template replaces the skill goals of the doll you are editing.' }),
 
     h('h4', { text: 'Shared templates' }),
     h('div', { style: 'display:flex;gap:8px;align-items:center' },
       h('button', { type: 'button', text: 'Refresh', onclick: fetchShared }),
       h('span', { class: 'muted', style: 'font-size:12px', text: sharedNote || (sharedTpl.length ? `${sharedTpl.length} saved.` : '') })),
-    ...(sharedTpl.length ? sharedTpl.map(t => tplRow(t, loadBtn(t))) : [h('p', { class: 'muted', style: 'margin:6px 0 0', text: 'None yet.' })]),
+    ...(sharedTpl.some(t => isForm(t) === formMode) ? sharedTpl.filter(t => isForm(t) === formMode).map(t => tplRow(t, loadBtn(t))) : [h('p', { class: 'muted', style: 'margin:6px 0 0', text: 'None yet.' })]),
 
     h('h4', { text: 'My templates' }),
-    ...(myTpl.length ? myTpl.map((t, i) => tplRow(t, loadBtn(t),
+    ...(myTpl.some(t => isForm(t) === formMode) ? myTpl.map((t, i) => [t, i]).filter(([t]) => isForm(t) === formMode).map(([t, i]) => tplRow(t, loadBtn(t),
       h('button', { type: 'button', text: 'Export', onclick: () => download(t) }),
       h('button', { type: 'button', text: '✕', 'aria-label': `Delete ${t.name}`, onclick: () => { myTpl.splice(i, 1); saveMine(); renderTemplates(); } })))
       : [h('p', { class: 'muted', style: 'margin:6px 0 0', text: 'Nothing saved yet.' })]),
 
-    h('h4', { text: 'Save the current skill goals' }),
+    h('h4', { text: formMode ? 'Save the whole formation' : 'Save the current skill goals' }),
     h('div', { class: 'tpl-form' },
       bind('name', h('input', { type: 'text', placeholder: 'Template name', maxlength: 60, value: tplForm.name, 'aria-label': 'Template name' })),
       bind('author', h('input', { type: 'text', placeholder: 'Your name (optional)', maxlength: 40, value: tplForm.author, 'aria-label': 'Author' })),
       bind('description', h('input', { type: 'text', placeholder: 'Short description (optional)', maxlength: 300, value: tplForm.description, 'aria-label': 'Description' })),
-      imagoMode === 'doll' ? h('label', { class: 'muted' }, h('input', { type: 'checkbox', checked: tplForm.withDoll, onchange: e => { tplForm.withDoll = e.target.checked; } }), ` Include the doll (${chosenName})`) : null,
+      !formMode && imagoMode === 'doll' ? h('label', { class: 'muted' }, h('input', { type: 'checkbox', checked: tplForm.withDoll, onchange: e => { tplForm.withDoll = e.target.checked; } }), ` Include the doll (${chosenName})`) : null,
       h('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' },
         h('button', { type: 'button', class: 'primary', style: 'padding:5px 14px;font-size:14px', text: 'Save to My templates', disabled: !hasGoals,
           onclick: () => { const t = built(); if (!t) return; const i = myTpl.findIndex(x => x.name === t.name); if (i >= 0) myTpl[i] = t; else myTpl.push(t); saveMine(); tplForm.name = ''; renderTemplates(); } }),
@@ -1319,7 +1401,7 @@ function renderTemplates() {
         h('button', { type: 'button', text: 'Copy text', disabled: !hasGoals, onclick: async () => {
           const t = built(); if (!t) return; const text = JSON.stringify(t, null, 1);
           try { await navigator.clipboard.writeText(text); showText(text); importMsg.textContent = ''; } catch (_) { showText(text); } } })),
-      hasGoals ? null : h('small', { class: 'muted', text: 'Add some skill goals first.' }),
+      hasGoals ? null : h('small', { class: 'muted', text: formMode ? 'Set up at least one doll first.' : 'Add some skill goals first.' }),
       out),
 
     h('h4', { text: 'Import a template from a friend' }),
@@ -1340,8 +1422,9 @@ function download(t) {
   const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ schemaVersion: 1, ...body }, null, 1) + '\n'], { type: 'application/json' })), download: slugFile(t.name) + '.json' });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-$('tplBtn').onclick = () => { renderTemplates(); if (!sharedFetched) fetchShared(); };
+$('tplBtn').onclick = () => { tplMode = 'doll'; renderTemplates(); if (!sharedFetched) fetchShared(); };
 dlg.addEventListener('close', () => { delete dlg.dataset.kind; });
+$('fTplBtn').onclick = () => { tplMode = 'formation'; renderTemplates(); if (!sharedFetched) fetchShared(); };
 
 // ---------- doll list ----------
 // The list is a JSON file kept up to date on GitHub. The app only reads it when you press the button,

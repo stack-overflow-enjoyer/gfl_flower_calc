@@ -5,7 +5,7 @@
 // The app reads index.json only (it contains every template), because a browser cannot list a folder.
 const fs = require('fs');
 const path = require('path');
-const { normalizeTemplate, parseTemplates } = require('../solver.js');
+const { normalizeAnyTemplate, parseTemplates } = require('../solver.js');
 
 const DIR = process.env.TEMPLATES_DIR || path.join(__dirname, '..', 'data', 'flower_templates');
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'template';
@@ -16,7 +16,7 @@ function build({ check }) {
   const templates = [], problems = [];
   for (const f of fs.readdirSync(DIR).filter(isTemplateFile).sort()) {
     try {
-      const t = normalizeTemplate(JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')));
+      const t = normalizeAnyTemplate(JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')));
       t.id = f.replace(/\.json$/i, '');
       templates.push(t);
     } catch (e) { problems.push(`${f}: ${e.message}`); }

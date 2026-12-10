@@ -483,6 +483,41 @@ function normalizeTemplate(t) {
   if (doll) out.doll = doll;
   return out;
 }
+// A whole formation: { kind: 'formation', name, author?, description?, priority?, dolls: [1..6 x
+//   { doll?, slots: [6 classes], imago: {Bulwark..Sentinel}, skills: [{ name, level }] }] }
+function normalizeFormationTemplate(t) {
+  if (!t || typeof t !== 'object' || Array.isArray(t) || !Array.isArray(t.dolls)) throw new Error('This is not a formation template.');
+  if (t.schemaVersion != null && t.schemaVersion > 1) throw new Error('This template is in a newer format than this version of the app understands.');
+  const clean = (v, max) => typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : '';
+  const name = clean(t.name, TEMPLATE_LIMITS.name);
+  if (!name) throw new Error('The template has no name.');
+  if (!t.dolls.length) throw new Error('The formation has no dolls.');
+  if (t.dolls.length > 6) throw new Error('A formation has at most 6 dolls.');
+  const dolls = t.dolls.map((d, i) => {
+    if (!d || typeof d !== 'object') throw new Error(`Doll ${i + 1} is not valid.`);
+    if (!Array.isArray(d.slots) || d.slots.length !== 6 || d.slots.some(c => !CLASSES.includes(c))) throw new Error(`Doll ${i + 1} needs six flower types.`);
+    const imago = {};
+    for (const c of CLASSES) imago[c] = Math.min(99, Math.max(0, Math.floor(Number(d.imago && d.imago[c])) || 0));
+    const byName = new Map();
+    for (const sk of Array.isArray(d.skills) ? d.skills : []) {
+      if (!sk || typeof sk !== 'object') continue;
+      const n = clean(sk.name ?? sk.stat, TEMPLATE_LIMITS.skillName), lv = Math.floor(Number(sk.level));
+      if (n && Number.isFinite(lv) && lv >= 1) byName.set(n, Math.max(byName.get(n) || 0, Math.min(99, lv)));
+    }
+    if (byName.size > TEMPLATE_LIMITS.skills) throw new Error(`Doll ${i + 1} has more than ${TEMPLATE_LIMITS.skills} skills.`);
+    const out = { slots: d.slots.slice(), imago, skills: [...byName].map(([n, level]) => ({ name: n, level })) };
+    const doll = clean(d.doll, TEMPLATE_LIMITS.doll);
+    if (doll) out.doll = doll;
+    return out;
+  });
+  const out = { schemaVersion: 1, kind: 'formation', name, dolls };
+  const author = clean(t.author, TEMPLATE_LIMITS.author), description = clean(t.description, TEMPLATE_LIMITS.description);
+  if (author) out.author = author;
+  if (description) out.description = description;
+  if (typeof t.priority === 'boolean') out.priority = t.priority;
+  return out;
+}
+const normalizeAnyTemplate = t => t && typeof t === 'object' && Array.isArray(t.dolls) ? normalizeFormationTemplate(t) : normalizeTemplate(t);
 // Text from a file or a paste: one template, an array of them, or a { templates: [...] } index.
 // Returns { templates, errors }; bad entries are reported, not fatal, unless nothing is usable.
 function parseTemplates(text) {
@@ -494,9 +529,9 @@ function parseTemplates(text) {
   }
   const list = Array.isArray(raw) ? raw : [raw];
   const templates = [], errors = [];
-  list.forEach((t, i) => { try { const n = normalizeTemplate(t); if (t && typeof t.id === 'string' && /^[A-Za-z0-9._-]{1,80}$/.test(t.id)) n.id = t.id; templates.push(n); } catch (e) { errors.push(`#${i + 1}: ${e.message}`); } });
+  list.forEach((t, i) => { try { const n = normalizeAnyTemplate(t); if (t && typeof t.id === 'string' && /^[A-Za-z0-9._-]{1,80}$/.test(t.id)) n.id = t.id; templates.push(n); } catch (e) { errors.push(`#${i + 1}: ${e.message}`); } });
   if (!templates.length) throw new Error(errors[0] ? errors[0].replace(/^#\d+: /, '') : 'No templates found.');
   return { templates, errors };
 }
 
-if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, parseTemplates };
+if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeFormationTemplate, normalizeAnyTemplate, parseTemplates };

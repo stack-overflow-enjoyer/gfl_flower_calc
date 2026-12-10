@@ -22,6 +22,12 @@ Text recognition (Tesseract.js) is downloaded from a CDN the first time you use 
 - Tile order is priority. **Earlier dolls win ties** (on by default) makes doll 1's goals count first, then doll 2's, and so on; untick it to minimise the total shortfall instead. **Earlier/Later** move the selected doll, **Clear this doll** empties it.
 - The result table lists every doll's six flowers and whether its goals are met; click a row to open that doll.
 - **Send to formation…** (Single doll tab) copies the current doll, slot types and goals into a formation slot.
+- **Formation templates…** saves or loads the whole formation (all dolls, their flower types, Imago targets, skill goals and the priority setting) as one template. It works like the single-doll templates: save to *My templates*, **Download file** / **Copy text** to share with a group, **Open file…** / **Add pasted text** to import. Loading one replaces all six dolls. A doll that isn't in your synced doll list loads as Custom with the saved numbers. In the shared folder (`data/flower_templates/`) a formation template is a file with a `dolls` list instead of `skills`:
+  ```json
+  { "schemaVersion": 1, "name": "Team A", "priority": true,
+    "dolls": [ { "doll": "Agent", "slots": ["Sentinel","Sentinel","Sentinel","Sentinel","Vanguard","Vanguard"],
+                 "imago": { "Sentinel": 18, "Vanguard": 6 }, "skills": [ { "name": "Attack Boost", "level": 6 } ] } ] }
+  ```
 - Your setup (not the results) is remembered in the browser between visits.
 - A single doll is solved exactly. With several dolls the app solves them one after another, then swaps flowers between dolls to cut the shortfall. That gives a very good split but is not proven to be the single best one.
 
