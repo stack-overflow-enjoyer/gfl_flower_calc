@@ -312,7 +312,7 @@
       </div>
       <p id="imagoHint" class="muted" style="margin:12px 0 0;font-size:12px"></p>
       <div class="sync-row">
-        <button id="syncBtn" type="button">Sync doll list</button>
+        <button id="syncBtn" type="button">Refresh doll list</button>
         <span id="syncMsg" class="muted msg" role="status"></span>
       </div>
     </section>
@@ -1131,17 +1131,20 @@ dlg.addEventListener('close', () => { delete dlg.dataset.kind; });
 $('fTplBtn').onclick = () => { tplMode = 'formation'; renderTemplates(); if (!sharedFetched) fetchShared(); };
 
 // ---------- doll list ----------
-// The list is a JSON file kept up to date on GitHub. The app only reads it when you press the button,
-// then remembers the last copy in this browser, so it still works offline afterwards.
-const UNITS_URL = window.GFL_UNITS_URL || 'https://raw.githubusercontent.com/stack-overflow-enjoyer/gfl_flower_calc/main/data/units.json';
+// The list is a JSON file kept up to date on GitHub. The page reads it when it opens (the web version reads the copy
+// published next to the page, a downloaded file reads GitHub) and remembers the last copy in this browser, so it still
+// works offline afterwards. The "Refresh" button on a downloaded file just repeats the check.
+const UNITS_URL = window.GFL_UNITS_URL || (ON_WEB ? new URL('data/units.json', location.href).href
+  : 'https://raw.githubusercontent.com/stack-overflow-enjoyer/gfl_flower_calc/main/data/units.json');
 const UNITS_KEY = 'gflUnits';
-let units = null;   // normalised doll list, or null if never synced
+let units = null;   // normalised doll list, or null if not loaded yet
+let unitsLoading = true;
 
 function loadSavedUnits() {
   try { const raw = localStorage.getItem(UNITS_KEY); if (raw) units = S.normalizeUnits(JSON.parse(raw)); } catch (_) { units = null; }
 }
 function describeUnits() {
-  if (!units) return 'No doll list yet. Press Sync to download it.';
+  if (!units) return unitsLoading ? 'Loading the doll list…' : 'No doll list yet. Could not download it.' + (ON_WEB ? ' Reload the page to try again.' : ' Press Refresh to try again.');
   const when = units.generatedAt ? new Date(units.generatedAt).toLocaleDateString() : 'unknown date';
   return `${units.units.length} dolls, data from ${when}.`;
 }
@@ -1153,7 +1156,7 @@ const findUnit = name => units && units.units.find(x => x.name === name);
 function renderUnitList() {
   const sel = $('unitSelect'), keep = imagoMode === 'custom' ? CUSTOM : chosenName;
   sel.replaceChildren(
-    h('option', { value: '', text: units ? 'Choose a doll…' : 'Choose a doll… (sync the list first)', disabled: true }),
+    h('option', { value: '', text: units ? 'Choose a doll…' : unitsLoading ? 'Choose a doll… (loading)' : 'Choose a doll… (list unavailable)', disabled: true }),
     ...(units ? units.units.map(u => h('option', { value: u.name, text: u.name })) : []),
     h('option', { value: CUSTOM, text: 'Custom' }));
   sel.value = [...sel.options].some(o => o.value === keep) ? keep : '';
@@ -1232,28 +1235,35 @@ function refreshAfterSync() {
 }
 $('unitSelect').addEventListener('change', onUnitSelected);
 
-async function syncUnits() {
+// auto = the check when the page opens: quiet when nothing changed, and it never touches the chosen doll unless the list changed.
+async function syncUnits(auto) {
   const btn = $('syncBtn'), msg = $('syncMsg');
-  btn.disabled = true; msg.classList.remove('warn'); msg.textContent = 'Downloading…';
+  btn.disabled = true; msg.classList.remove('warn'); msg.textContent = auto ? describeUnits() : 'Downloading…';
   try {
     const res = await fetch(UNITS_URL + (UNITS_URL.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error(res.status === 404 ? 'The doll list was not found online (404).' : `The server answered ${res.status}.`);
     const raw = await res.json();
     const fresh = S.normalizeUnits(raw);
     const before = units ? units.units.length : 0;
-    units = fresh;
-    localStorage.setItem(UNITS_KEY, JSON.stringify(raw));   // keep the file as downloaded
-    refreshAfterSync();
+    const text = JSON.stringify(raw);
+    let saved = null; try { saved = localStorage.getItem(UNITS_KEY); } catch (_) {}
+    const changed = text !== saved || !units;
+    units = fresh; unitsLoading = false;
+    try { localStorage.setItem(UNITS_KEY, text); } catch (_) {}   // keep the file as downloaded
+    if (changed) refreshAfterSync();
     const added = before ? fresh.units.length - before : 0;
-    msg.textContent = describeUnits() + (added > 0 ? ` ${added} new.` : before ? ' Already up to date.' : '');
+    msg.textContent = describeUnits() + (added > 0 ? ` ${added} new.` : before && !auto ? ' Already up to date.' : '');
   } catch (e) {
+    unitsLoading = false; renderUnitList();
     msg.classList.add('warn');
     msg.textContent = (e instanceof TypeError ? 'Could not reach the doll list. Check your internet connection.' : e.message) +
       (units ? ' Using your saved list. ' + describeUnits() : '');
   } finally { btn.disabled = false; }
 }
-$('syncBtn').onclick = syncUnits;
+$('syncBtn').onclick = () => syncUnits(false);
+if (ON_WEB) $('syncBtn').hidden = true; else $('syncBtn').textContent = 'Refresh doll list';
 loadSavedUnits(); renderUnitList(); renderImago(); $('syncMsg').textContent = describeUnits();
+syncUnits(true);   // pick up new dolls automatically
 
 // ---------- calculate ----------
 function runSolver(payload, onDone, onFail) {
