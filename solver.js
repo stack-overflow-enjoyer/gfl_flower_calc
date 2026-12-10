@@ -208,6 +208,133 @@ function solve(flowers, slotTypes, imagoGoals, statGoals, opts = {}) {
   return { chosen, ...evaluate(chosen, imagoGoals, statGoals), optimal: !timedOut, nodes, ms: Date.now() - t0 };
 }
 
+// ---------- Formation (several dolls sharing one pool of flowers) ----------
+// dolls: [{ slots: [6 class names], imago: {Bulwark..}, stats: [{stat, level}] }] in priority order.
+// Each flower can be used once across the whole formation. Not an exact search (36 slots is too many):
+//   1. solve the dolls one after another, each from the flowers the earlier ones left (exact per doll);
+//   2. then hill-climb: swap flowers between dolls, or replace one with an unused flower, as long as that
+//      lowers the shortfall (priority mode: doll 1 first, then doll 2...; balanced mode: the total).
+// With a single doll this is exactly solve().
+function goalDims(imagoGoals, statGoals) {
+  const dims = [];
+  for (const c of CLASSES) {
+    const t = Math.max(0, Math.floor(Number(imagoGoals[c]) || 0));
+    if (t > 0) dims.push({ kind: 'imago', key: c, target: t });
+  }
+  const merged = new Map();
+  for (const g of statGoals) {
+    const t = Math.max(0, Math.floor(Number(g.level) || 0));
+    if (g.stat && t > 0) merged.set(g.stat, Math.max(merged.get(g.stat) || 0, t));
+  }
+  for (const [stat, t] of merged) dims.push({ kind: 'stat', key: stat, target: t });
+  return dims;
+}
+
+function solveFormation(flowers, dolls, opts = {}) {
+  const t0 = Date.now(), priority = opts.priority !== false, totalMs = opts.timeLimitMs || 25000;
+  const n = dolls.length;
+  if (!n) throw new Error('No dolls to calculate.');
+  const used = new Set(), solved = [];
+  const perDollMs = Math.max(1500, Math.floor(totalMs * 0.5 / n));
+  for (let i = 0; i < n; i++) {
+    const d = dolls[i];
+    const pool = flowers.filter(f => !used.has(f));
+    let res;
+    try { res = solve(pool, d.slots, d.imago, d.stats, { timeLimitMs: perDollMs }); }
+    catch (e) { throw new Error(`${d.label || 'Doll ' + (i + 1)}: ${e.message}`); }
+    res.chosen.forEach(f => used.add(f));
+    solved.push(res);
+    if (opts.onProgress) opts.onProgress(i + 1, n);
+  }
+  const chosen = solved.map(r => r.chosen.slice());
+  const finish = () => {
+    const out = chosen.map((c, i) => ({ chosen: c, ...evaluate(c, dolls[i].imago, dolls[i].stats), optimal: n === 1 && solved[0].optimal, nodes: 0, ms: 0 }));
+    return { dolls: out, shortfall: out.reduce((a, r) => a + r.shortfall, 0), metCount: out.filter(r => r.allMet).length,
+      exact: n === 1 && solved[0].optimal, ms: Date.now() - t0 };
+  };
+  if (n === 1) { const r = finish(); r.dolls[0].nodes = solved[0].nodes; r.dolls[0].ms = solved[0].ms; return r; }
+
+  // ----- hill climbing over the whole formation -----
+  const dims = dolls.map(d => goalDims(d.imago, d.stats));
+  const caches = dims.map(() => new Map());
+  const vec = (di, f) => {
+    let v = caches[di].get(f);
+    if (!v) { v = dims[di].map(g => g.kind === 'imago' ? f.imago[g.key] : (f.levels[g.key] || 0)); caches[di].set(f, v); }
+    return v;
+  };
+  const shortOf = (di, arr) => {
+    let s = 0;
+    for (let k = 0; k < dims[di].length; k++) {
+      let sum = 0;
+      for (let j = 0; j < arr.length; j++) sum += vec(di, arr[j])[k];
+      if (sum < dims[di][k].target) s += dims[di][k].target - sum;
+    }
+    return s;
+  };
+  const sf = chosen.map((c, i) => shortOf(i, c));
+  let pips = chosen.reduce((a, c) => a + c.reduce((x, f) => x + f.pips, 0), 0);
+  const inUse = new Set(); chosen.forEach(c => c.forEach(f => inUse.add(f)));
+  const free = {}; for (const c of CLASSES) free[c] = flowers.filter(f => f.cls === c && !inUse.has(f));
+  // Is (newSf, newPips) better than the current state? Lexicographic in priority mode, summed otherwise.
+  const better = (nsf, npips) => {
+    if (priority) {
+      for (let i = 0; i < n; i++) if (nsf[i] !== sf[i]) return nsf[i] < sf[i];
+    } else {
+      const a = nsf.reduce((x, y) => x + y, 0), b = sf.reduce((x, y) => x + y, 0);
+      if (a !== b) return a < b;
+    }
+    return npips > pips;
+  };
+  const deadline = t0 + totalMs;
+  let improved = true, guard = 0;
+  const apply = (nsf, npips) => { for (let i = 0; i < n; i++) sf[i] = nsf[i]; pips = npips; };
+  while (improved && Date.now() < deadline && guard++ < 200) {
+    improved = false;
+    for (let d1 = 0; d1 < n && Date.now() < deadline; d1++) {
+      for (let s1 = 0; s1 < chosen[d1].length; s1++) {
+        const cur = chosen[d1][s1];
+        // (a) replace with an unused flower of the same class
+        const fl = free[cur.cls];
+        for (let k = 0; k < fl.length; k++) {
+          const g = fl[k];
+          chosen[d1][s1] = g;
+          const nsf = sf.slice(); nsf[d1] = shortOf(d1, chosen[d1]);
+          if (better(nsf, pips - cur.pips + g.pips)) { apply(nsf, pips - cur.pips + g.pips); fl[k] = cur; improved = true; break; }
+          chosen[d1][s1] = cur;
+        }
+        const now = chosen[d1][s1];
+        // (b) swap with another doll's flower of the same class; (c) the same, but the doll giving it up takes an unused one
+        for (let d2 = 0; d2 < n; d2++) {
+          if (d2 === d1) continue;
+          for (let s2 = 0; s2 < chosen[d2].length; s2++) {
+            const other = chosen[d2][s2];
+            if (other.cls !== now.cls) continue;
+            chosen[d1][s1] = other; chosen[d2][s2] = now;
+            const nsf = sf.slice(); nsf[d1] = shortOf(d1, chosen[d1]); nsf[d2] = shortOf(d2, chosen[d2]);
+            if (better(nsf, pips)) { apply(nsf, pips); improved = true; break; }
+            // (c) d1 takes `other`, d2 gets a fresh unused flower g instead of `now`
+            chosen[d1][s1] = other; chosen[d2][s2] = now;   // (restored below if nothing fits)
+            const fl2 = free[now.cls];
+            let done = false;
+            // d2 loses `other` and takes `g`; d1 takes `other` and releases `now`
+            for (let k = 0; k < fl2.length && !done; k++) {
+              const g = fl2[k];
+              chosen[d1][s1] = other; chosen[d2][s2] = g;
+              const nsf2 = sf.slice(); nsf2[d1] = shortOf(d1, chosen[d1]); nsf2[d2] = shortOf(d2, chosen[d2]);
+              const np = pips - now.pips + g.pips;
+              if (better(nsf2, np)) { apply(nsf2, np); fl2[k] = now; improved = done = true; }
+            }
+            if (done) break;
+            chosen[d1][s1] = now; chosen[d2][s2] = other;
+          }
+          if (chosen[d1][s1] !== now) break;
+        }
+      }
+    }
+  }
+  return finish();
+}
+
 // Totals and goal status for a set of chosen flowers.
 function evaluate(chosen, imagoGoals, statGoals) {
   const imago = { Bulwark: 0, Vanguard: 0, Support: 0, Sentinel: 0 };
@@ -372,4 +499,4 @@ function parseTemplates(text) {
   return { templates, errors };
 }
 
-if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, solve, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, parseTemplates };
+if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, parseTemplates };

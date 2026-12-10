@@ -17,6 +17,14 @@ Open `FlowerCalc.html` in a browser (double-click it). It's one self-contained f
 ## Screenshot import
 Text recognition (Tesseract.js) is downloaded from a CDN the first time you use it, so that step needs internet. The rest of the app is offline. The image is read in your browser and is not uploaded anywhere. Best results come from a screenshot of the skill list where each row starts with "Lv.".
 
+## Formation tab
+**Single doll** is the original page. **Formation** holds up to six dolls: pick a tile, and the editor below is the same page (doll, flower slot types, Imago targets, skill goals) for that doll. **Calculate formation** solves every doll that has been set up, using each flower **once** across the whole formation. **Calculate this doll only** re-solves the selected doll from the flowers the other dolls are not holding.
+- Tile order is priority. **Earlier dolls win ties** (on by default) makes doll 1's goals count first, then doll 2's, and so on; untick it to minimise the total shortfall instead. **Earlier/Later** move the selected doll, **Clear this doll** empties it.
+- The result table lists every doll's six flowers and whether its goals are met; click a row to open that doll.
+- **Send to formation…** (Single doll tab) copies the current doll, slot types and goals into a formation slot.
+- Your setup (not the results) is remembered in the browser between visits.
+- A single doll is solved exactly. With several dolls the app solves them one after another, then swaps flowers between dolls to cut the shortfall. That gives a very good split but is not proven to be the single best one.
+
 ## Skill templates
 The **Templates…** button (Skill goals panel) opens a dialog:
 - **Shared templates** come from `data/flower_templates/` in the repo (the app reads `index.json`, refreshed when the dialog opens, cached for offline use). **Load** replaces your skill goals, and if the template names a doll that is in your doll list it selects that doll too (which sets the flower slots and Imagoform). Then press Calculate. Skill names are matched against your own CSV; any it can't find are listed.

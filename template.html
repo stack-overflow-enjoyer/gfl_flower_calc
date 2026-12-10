@@ -150,6 +150,32 @@
   #updateBar[hidden] { display: none; }
   #updateBar a { color: var(--accent); font-weight: 600; }
   #updateBar button { margin-left: auto; padding: 2px 10px; }
+  .tabs { display: flex; gap: 4px; padding: 10px 20px 0; border-bottom: 1px solid var(--line); }
+  .tab { padding: 8px 18px; border: 1px solid var(--line); border-bottom: none; border-radius: 8px 8px 0 0; background: #0e171e; color: var(--muted); cursor: pointer; }
+  .tab:hover { border-color: var(--accent); }
+  .tab[aria-selected=true] { background: var(--bg); color: var(--text); border-color: var(--accent); margin-bottom: -1px; border-bottom: 1px solid var(--bg); }
+  #formBar { margin-bottom: 14px; }
+  .strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  html.narrow .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html.xnarrow .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile { display: flex; gap: 8px; align-items: center; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px; min-width: 0; }
+  .tile.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .tile.empty { color: var(--muted); border-style: dashed; background: transparent; }
+  .tile .t { min-width: 0; flex: 1; display: grid; gap: 2px; }
+  .tile .t b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+  .tile .badge { justify-self: start; }
+  .tile .mini { display: flex; gap: 2px; }
+  .tile .mini i { width: 9px; height: 9px; border-radius: 2px; background: var(--c, #25343f); }
+  .tile .tav { width: 36px; height: 36px; flex: none; border-radius: 7px; border: 1px solid var(--line); background: #0c151c; object-fit: cover; object-position: top; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--muted); }
+  .form-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; font-size: 12px; }
+  .form-tools button { padding: 3px 10px; }
+  #formResult table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  #formResult th, #formResult td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; }
+  #formResult th { background: var(--panel2); }
+  #formResult td.f { border-left: 3px solid var(--c); }
+  #formResult tbody tr { cursor: pointer; }
+  #formResult tbody tr:hover { background: #162631; }
+  #formResult.stale { opacity: .55; }
   .stale-note { color: var(--bad); font-weight: 600; margin-left: 10px; }
 </style>
 </head>
@@ -173,7 +199,21 @@
   <button id="updateClose" type="button" aria-label="Dismiss">Dismiss</button>
 </div>
 
+<div class="tabs" role="tablist">
+  <button class="tab" id="tabSingle" type="button" role="tab" aria-selected="true">Single doll</button>
+  <button class="tab" id="tabForm" type="button" role="tab" aria-selected="false">Formation</button>
+</div>
+
 <main>
+  <div id="formBar" hidden>
+    <div class="strip" id="strip" role="group" aria-label="Formation dolls"></div>
+    <div class="form-tools">
+      <button id="fClear" type="button">Clear this doll</button>
+      <button id="fLeft" type="button" title="Higher priority">◀ Earlier</button>
+      <button id="fRight" type="button" title="Lower priority">Later ▶</button>
+      <span class="muted">Tile order is the priority order. Each flower is used by one doll only.</span>
+    </div>
+  </div>
   <div class="grid">
     <section class="panel" aria-labelledby="h-imago">
       <h2 id="h-imago">Ideal Imagoform</h2>
@@ -225,8 +265,17 @@
 
   <div class="center">
     <button id="calc" class="primary" type="button" disabled>Calculate</button>
+    <button id="calcOne" type="button" hidden disabled>Calculate this doll only</button>
+    <label id="prioWrap" class="muted" hidden style="margin-left:10px"><input id="prio" type="checkbox" checked> Earlier dolls win ties</label>
+    <button id="sendBtn" type="button" style="margin-left:10px">Send to formation…</button>
     <span id="staleNote" class="stale-note" hidden>Inputs changed, so recalculate.</span>
   </div>
+
+  <section id="formResult" class="panel" hidden aria-live="polite" style="margin-bottom:14px">
+    <h2>Formation result</h2>
+    <div id="formBanner"></div>
+    <div style="overflow-x:auto"><table id="formTable"></table></div>
+  </section>
 
   <section id="results" class="panel" hidden aria-live="polite">
     <h2>Result</h2>
@@ -246,7 +295,7 @@
 const BUILD = '/*BUILD*/';
 const HASH = '/*HASH*/';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
-const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, solve, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, parseTemplates };')();
+const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, parseTemplates };')();
 const CLASSES = S.CLASSES;
 const $ = id => document.getElementById(id);
 $('build').textContent = 'Build ' + BUILD + (/^[0-9a-f]{12}$/.test(HASH) ? ' · ' + HASH.slice(0, 6) : '');
@@ -306,6 +355,12 @@ const slotTypes = Array(6).fill('');
 const goals = [];                      // [{ stat, level }]
 const imagoVals = { Bulwark: 0, Vanguard: 0, Support: 0, Sentinel: 0 };
 let worker = null;
+// One set of inputs per doll. The editor always edits the "live" globals above; switching tab or tile saves
+// them into their config object and loads the other one (see switchTab / selectDoll below).
+const newCfg = () => ({ slotTypes: Array(6).fill(''), goals: [], imago: { Bulwark: 0, Vanguard: 0, Support: 0, Sentinel: 0 }, imagoMode: '', chosenName: '', result: null });
+const cfgs = { single: newCfg(), formation: Array.from({ length: 6 }, newCfg) };
+let tab = 'single', fIdx = 0;
+const stale = { single: false, formation: false };
 
 // ---------- file loading ----------
 function setStatus(msg, err) { const s = $('status'); s.textContent = msg; s.classList.toggle('err', !!err); }
@@ -317,8 +372,10 @@ async function loadFile(file) {
     setStatus(`Loaded ${data.flowers.length} flowers from ${file.name} (${counts})` +
       (data.skipped ? `; ${data.skipped} rows skipped` : ''));
     // Drop goals whose skill isn't in this file.
-    for (let i = goals.length - 1; i >= 0; i--) if (goals[i].stat && !data.statClass[goals[i].stat]) goals.splice(i, 1);
+    for (const list of [goals, cfgs.single.goals, ...cfgs.formation.map(c => c.goals)])
+      for (let i = list.length - 1; i >= 0; i--) if (list[i].stat && !data.statClass[list[i].stat]) list.splice(i, 1);
     $('skillSearch').disabled = false;
+    $('calcOne').disabled = false;
     $('shotBtn').disabled = false;
     $('calc').disabled = false;
     clearResult();
@@ -342,11 +399,15 @@ addEventListener('paste', e => {
 });
 
 // ---------- inputs ----------
-function markStale() {
-  if (result) { $('results').classList.add('stale'); $('staleNote').hidden = false; }
+const anyResult = () => tab === 'single' ? !!result : cfgs.formation.some((c, i) => i === fIdx ? !!result : !!c.result);
+function applyStale() {
+  $('results').classList.toggle('stale', stale[tab]); $('formResult').classList.toggle('stale', stale[tab]);
+  $('staleNote').hidden = !stale[tab];
 }
+function markStale() { if (anyResult()) { stale[tab] = true; applyStale(); } }
 function clearResult() {
-  result = null; $('results').hidden = true; $('results').classList.remove('stale'); $('staleNote').hidden = true;
+  result = null; cfgs.single.result = null; cfgs.formation.forEach(c => { c.result = null; });
+  stale.single = stale.formation = false; $('results').hidden = true; $('formResult').hidden = true; applyStale();
   renderImago(); renderSlots(); renderGoals();
 }
 
@@ -380,6 +441,7 @@ function renderImago() {
   $('imagoHint').textContent = imagoMode === 'custom' ? 'Custom: type the minimum Imago Factor you want per class. 0 means no requirement.'
     : imagoMode === 'doll' ? 'The slots are set to the flower types of the doll, and the target is the final stage. Stages light up after Calculate when reached. Choose Custom above to type your own numbers.'
     : 'Choose a doll above, or Custom to type your own numbers.';
+  if (tab === 'formation') renderStrip();
 }
 
 function renderSlots() {
@@ -402,6 +464,7 @@ function renderSlots() {
         h('div', { class: 'id', title: 'instance_id from your CSV', text: f.id }))
         : h('div', { class: 'empty', text: type ? 'Run Calculate to fill this slot.' : 'Pick a flower type.' })));
   });
+  if (tab === 'formation') renderStrip();
 }
 
 function renderGoals() {
@@ -409,7 +472,7 @@ function renderGoals() {
   const rowsByName = result ? Object.fromEntries(result.statRows.map(r => [r.name, r])) : {};
   goals.forEach((g, i) => {
     const r = rowsByName[g.stat];
-    box.append(h('div', { class: 'goal-row ' + (data.statClass[g.stat] || '') },
+    box.append(h('div', { class: 'goal-row ' + ((data && data.statClass[g.stat]) || '') },
       h('span', { class: 'dot' }),
       h('span', { class: 'name', title: g.stat, text: g.stat }),
       h('input', {
@@ -902,8 +965,10 @@ function runSolver(payload, onDone, onFail) {
   try {
     const url = URL.createObjectURL(new Blob([SOLVER_SRC + `
 onmessage = e => {
-  try { const d = e.data; postMessage({ ok: solve(d.flowers, d.slots, d.imago, d.stats) }); }
-  catch (err) { postMessage({ err: err.message }); }
+  try {
+    const d = e.data;
+    postMessage({ ok: d.kind === 'formation' ? solveFormation(d.flowers, d.dolls, { priority: d.priority }) : solve(d.flowers, d.slots, d.imago, d.stats) });
+  } catch (err) { postMessage({ err: err.message }); }
 };`], { type: 'text/javascript' }));
     worker = new Worker(url);
     worker.onmessage = e => { worker.terminate(); worker = null; URL.revokeObjectURL(url); e.data.err ? onFail(e.data.err) : onDone(e.data.ok); };
@@ -912,31 +977,43 @@ onmessage = e => {
   } catch (_) {
     // Some setups block workers; fall back to running on the page itself.
     setTimeout(() => {
-      try { onDone(S.solve(payload.flowers, payload.slots, payload.imago, payload.stats)); }
-      catch (e) { onFail(e.message); }
+      try {
+        onDone(payload.kind === 'formation' ? S.solveFormation(payload.flowers, payload.dolls, { priority: payload.priority })
+          : S.solve(payload.flowers, payload.slots, payload.imago, payload.stats));
+      } catch (e) { onFail(e.message); }
     }, 20);
   }
 }
 
-$('calc').onclick = () => {
-  const btn = $('calc');
-  if (worker) { worker.terminate(); worker = null; btn.textContent = 'Calculate'; btn.classList.remove('busy'); setStatus('Calculation cancelled.'); return; }
+const calcLabel = () => tab === 'formation' ? 'Calculate formation' : 'Calculate';
+function setBusy(on, which) {
+  const b = which === 'one' ? $('calcOne') : $('calc');
+  if (on) { b.textContent = 'Calculating… (click to cancel)'; b.classList.add('busy'); }
+  else { $('calc').textContent = calcLabel(); $('calc').classList.remove('busy'); $('calcOne').textContent = 'Calculate this doll only'; $('calcOne').classList.remove('busy'); }
+}
+function cancelCalc() { if (worker) { worker.terminate(); worker = null; setBusy(false); return true; } return false; }
+
+function calcSingle() {
+  if (cancelCalc()) { setStatus('Calculation cancelled.'); return; }
   if (slotTypes.some(t => !t)) { setStatus('Choose a flower type for all six slots first.', true); return; }
   const stats = goals.filter(g => g.stat).map(g => ({ stat: g.stat, level: g.level }));
-  btn.textContent = 'Calculating… (click to cancel)'; btn.classList.add('busy');
+  setBusy(true);
   runSolver({ flowers: data.flowers, slots: slotTypes.slice(), imago: { ...imagoVals }, stats },
-    res => { btn.textContent = 'Calculate'; btn.classList.remove('busy'); showResult(res); },
-    msg => { btn.textContent = 'Calculate'; btn.classList.remove('busy'); setStatus(msg, true); });
-};
+    res => { setBusy(false); showResult(res); },
+    msg => { setBusy(false); setStatus(msg, true); });
+}
+$('calc').onclick = () => tab === 'single' ? calcSingle() : calcFormation(false);
+$('calcOne').onclick = () => calcFormation(true);
 
-function showResult(res) {
-  result = res;
-  setStatus(`Loaded ${data.flowers.length} flowers.`);
-  $('results').hidden = false; $('results').classList.remove('stale'); $('staleNote').hidden = true;
+function renderResultPanel() {
+  const res = result;
+  if (!res || !data) { $('results').hidden = true; return; }
+  $('results').hidden = false;
   const banner = $('banner');
   const note = [];
-  if (!res.optimal) note.push('The search hit its time limit, so this is the best found and may not be the absolute best.');
-  note.push(`Searched in ${res.ms} ms.`);
+  if (!res.optimal && tab === 'single') note.push('The search hit its time limit, so this is the best found and may not be the absolute best.');
+  if (tab === 'single') note.push(`Searched in ${res.ms} ms.`);
+  if (tab === 'formation') note.push('Flowers are shared across the formation, so this doll was solved together with the others.');
   banner.replaceChildren(h('div', { class: 'banner ' + (res.allMet ? 'ok' : 'bad') },
     res.allMet ? 'All goals met.' : `Goals can't all be met. Closest build is ${res.shortfall} level${res.shortfall === 1 ? '' : 's'} short in total.`,
     h('small', { text: (res.allMet ? 'Ties are broken by choosing the flowers with the most total pips. ' : 'The shortfall is minimised first, then total pips. ') + note.join(' ') })));
@@ -950,9 +1027,177 @@ function showResult(res) {
       names.length ? names.map(s => h('div', { class: 'line' + (goalStats.has(s) ? ' goal' : '') }, h('span', { text: s }), h('span', { text: `Lv.${res.stats[s]}` })))
         : h('div', { class: 'muted', text: 'None' })));
   }
+}
+function showResult(res) {
+  result = res;
+  setStatus(`Loaded ${data.flowers.length} flowers.`);
+  stale[tab] = false; applyStale();
+  renderResultPanel();
   renderImago(); renderSlots(); renderGoals();
   $('results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
+
+// ---------- formation ----------
+const cfgEmpty = c => c.imagoMode === '' && !c.goals.length && c.slotTypes.every(t => !t);
+const dollLabel = (c, i) => `Doll ${i + 1}` + (c.imagoMode === 'doll' && c.chosenName ? ` (${c.chosenName})` : '');
+let formNote = '';
+
+function saveActive() {
+  const c = activeCfg();
+  c.slotTypes = slotTypes.slice(); c.goals = goals.map(g => ({ ...g })); c.imago = { ...imagoVals };
+  c.imagoMode = imagoMode; c.chosenName = chosenName; c.result = result;
+  persistSoon();
+}
+function activeCfg() { return tab === 'single' ? cfgs.single : cfgs.formation[fIdx]; }
+function loadCfg(c) {
+  slotTypes.splice(0, 6, ...c.slotTypes); goals.splice(0, goals.length, ...c.goals.map(g => ({ ...g }))); Object.assign(imagoVals, c.imago);
+  imagoMode = c.imagoMode; chosenName = c.chosenName; result = c.result;
+  renderUnitList(); showAvatar(imagoMode === 'doll' ? findUnit(chosenName) : null);
+  renderImago(); renderSlots(); renderGoals(); renderResultPanel();
+  $('h-imago').textContent = tab === 'formation' ? `Doll ${fIdx + 1}: Imagoform` : 'Ideal Imagoform';
+  renderFormationSummary(); applyStale();
+}
+function switchTab(t) {
+  if (t === tab) return;
+  cancelCalc(); saveActive(); tab = t;
+  $('tabSingle').setAttribute('aria-selected', String(t === 'single')); $('tabForm').setAttribute('aria-selected', String(t === 'formation'));
+  $('formBar').hidden = t !== 'formation';
+  $('calcOne').hidden = $('prioWrap').hidden = t !== 'formation'; $('sendBtn').hidden = t === 'formation';
+  $('calc').textContent = calcLabel();
+  loadCfg(activeCfg());
+}
+function selectDoll(i) { if (i === fIdx) return; cancelCalc(); saveActive(); fIdx = i; loadCfg(activeCfg()); }
+$('tabSingle').onclick = () => switchTab('single');
+$('tabForm').onclick = () => switchTab('formation');
+
+function tileAvatar(u, c) {
+  const letter = () => h('div', { class: 'tav', text: (c.imagoMode === 'doll' ? c.chosenName : c.imagoMode === 'custom' ? '✎' : '+').charAt(0).toUpperCase() });
+  if (!u || !u.avatar) return letter();
+  const img = h('img', { class: 'tav', alt: '', src: new URL(u.avatar, UNITS_URL).href });
+  img.onerror = () => img.replaceWith(letter());
+  return img;
+}
+function renderStrip() {
+  saveActive();
+  $('strip').replaceChildren(...cfgs.formation.map((c, i) => {
+    const empty = cfgEmpty(c);
+    const name = c.imagoMode === 'doll' ? c.chosenName : c.imagoMode === 'custom' ? 'Custom' : empty ? 'empty' : 'No doll';
+    const r = c.result;
+    return h('button', { type: 'button', class: 'tile' + (i === fIdx ? ' sel' : '') + (empty ? ' empty' : ''), 'aria-pressed': String(i === fIdx),
+      onclick: () => selectDoll(i) },
+      tileAvatar(c.imagoMode === 'doll' ? findUnit(c.chosenName) : null, c),
+      h('span', { class: 't' },
+        h('b', { text: `${i + 1}. ${name}` }),
+        r ? h('span', { class: 'badge ' + (r.allMet ? 'ok' : 'bad'), text: r.allMet ? '✓ met' : `✗ short ${r.shortfall}` }) : null,
+        h('span', { class: 'mini' }, c.slotTypes.map(t => h('i', { class: t, title: t || 'no type' })))));
+  }));
+}
+$('fClear').onclick = () => {
+  cfgs.formation[fIdx] = newCfg(); loadCfg(cfgs.formation[fIdx]); markStale(); renderFormationSummary();
+};
+function moveDoll(dir) {
+  const j = fIdx + dir; if (j < 0 || j > 5) return;
+  saveActive();
+  [cfgs.formation[fIdx], cfgs.formation[j]] = [cfgs.formation[j], cfgs.formation[fIdx]];
+  fIdx = j; loadCfg(activeCfg()); markStale();
+}
+$('fLeft').onclick = () => moveDoll(-1);
+$('fRight').onclick = () => moveDoll(1);
+
+function calcFormation(oneOnly) {
+  if (cancelCalc()) { setStatus('Calculation cancelled.'); return; }
+  saveActive();
+  const members = cfgs.formation.map((c, i) => ({ c, i })).filter(({ c, i }) => oneOnly ? i === fIdx : !cfgEmpty(c));
+  if (!members.length) { setStatus('Add at least one doll to the formation first.', true); return; }
+  for (const { c, i } of members) {
+    if (c.slotTypes.some(t => !t)) { setStatus(`${dollLabel(c, i)}: choose a flower type for all six slots first.`, true); return; }
+  }
+  let flowers = data.flowers;
+  if (oneOnly) {   // keep the other dolls' flowers where they are
+    const taken = new Set(); cfgs.formation.forEach((c, i) => { if (i !== fIdx && c.result) c.result.chosen.forEach(f => taken.add(f.id)); });
+    flowers = flowers.filter(f => !taken.has(f.id));
+  }
+  const dolls = members.map(({ c, i }) => ({ label: dollLabel(c, i), slots: c.slotTypes.slice(), imago: { ...c.imago },
+    stats: c.goals.filter(g => g.stat).map(g => ({ stat: g.stat, level: g.level })) }));
+  setBusy(true, oneOnly ? 'one' : 'all');
+  runSolver({ kind: 'formation', flowers, dolls, priority: $('prio').checked },
+    res => {
+      setBusy(false);
+      members.forEach(({ i }, k) => { cfgs.formation[i].result = res.dolls[k]; });
+      if (!oneOnly) cfgs.formation.forEach((c, i) => { if (!members.some(m => m.i === i)) c.result = null; });
+      formNote = members.length === 1 ? (res.exact ? 'This doll was solved exactly.' : '') : `Solved together in ${res.ms} ms.`;
+      result = cfgs.formation[fIdx].result;
+      stale.formation = false; applyStale(); setStatus(`Loaded ${data.flowers.length} flowers.`);
+      renderResultPanel(); renderImago(); renderSlots(); renderGoals(); renderFormationSummary();
+      $('formResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    },
+    msg => { setBusy(false); setStatus(msg, true); });
+}
+
+function renderFormationSummary() {
+  saveActive();
+  const rows = cfgs.formation.map((c, i) => ({ c, i })).filter(({ c }) => c.result);
+  $('formResult').hidden = !(tab === 'formation' && rows.length);
+  if ($('formResult').hidden) return;
+  const met = rows.filter(({ c }) => c.result.allMet).length, short = rows.reduce((a, { c }) => a + c.result.shortfall, 0);
+  const all = met === rows.length;
+  $('formBanner').replaceChildren(h('div', { class: 'banner ' + (all ? 'ok' : 'bad'),
+    text: all ? `All ${rows.length} doll${rows.length === 1 ? '' : 's'} fully met.` : `${met} of ${rows.length} dolls fully met (${short} level${short === 1 ? '' : 's'} short in total).` },
+    h('small', { text: (rows.length > 1 ? 'With several dolls the app looks for a very good split of the flowers, which is not proven to be the single best. ' : '') + formNote })));
+  const head = h('tr', {}, h('th', { text: 'Doll' }), [1, 2, 3, 4, 5, 6].map(n => h('th', { text: 'Flower ' + n })), h('th', { text: 'Status' }));
+  const body = rows.map(({ c, i }) => h('tr', { onclick: () => { selectDoll(i); $('slots').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, title: 'Click to edit this doll' },
+    h('td', {}, h('b', { text: `${i + 1}. ` + (c.imagoMode === 'doll' ? c.chosenName : c.imagoMode === 'custom' ? 'Custom' : '—') })),
+    c.result.chosen.map(f => h('td', { class: `f ${f.cls}`, title: Object.entries(f.levels).map(([s, l]) => `${s} Lv.${l}`).join(', ') }, `${f.cls} ${f.id}`)),
+    h('td', {}, h('span', { class: 'badge ' + (c.result.allMet ? 'ok' : 'bad'), text: c.result.allMet ? '✓ met' : `✗ short ${c.result.shortfall}` }))));
+  $('formTable').replaceChildren(h('thead', {}, head), h('tbody', {}, body));
+}
+
+// Send what is on the single-doll tab into one of the formation slots.
+$('sendBtn').onclick = () => {
+  saveActive();
+  const pick = k => {
+    const src = cfgs.single;
+    cfgs.formation[k] = { slotTypes: src.slotTypes.slice(), goals: src.goals.map(g => ({ ...g })), imago: { ...src.imago }, imagoMode: src.imagoMode, chosenName: src.chosenName, result: null };
+    dlg.close(); setStatus(`Sent to formation slot ${k + 1}.`);
+  };
+  openDialog(h('h3', { id: 'shotTitle', text: 'Send to formation' }),
+    h('p', { class: 'muted', text: 'Which slot should receive this doll, its slot types and its skill goals? It replaces what is there.' }),
+    h('div', { style: 'display:grid;gap:6px' }, cfgs.formation.map((c, k) =>
+      h('button', { type: 'button', text: `Slot ${k + 1}: ` + (cfgEmpty(c) ? 'empty' : c.imagoMode === 'doll' ? c.chosenName : 'custom'), onclick: () => pick(k) }))),
+    h('div', { class: 'dlg-actions' }, closeBtn('Cancel')));
+};
+
+// Remember the setup between visits (inputs only, never results).
+const FORM_KEY = 'gflSetup';
+let persistTimer = 0;
+function persistNow() {
+  clearTimeout(persistTimer);
+  const strip = c => ({ slotTypes: c.slotTypes, goals: c.goals, imago: c.imago, imagoMode: c.imagoMode, chosenName: c.chosenName });
+  try { localStorage.setItem(FORM_KEY, JSON.stringify({ v: 1, single: strip(cfgs.single), formation: cfgs.formation.map(strip), prio: $('prio').checked })); } catch (_) {}
+}
+function persistSoon() { clearTimeout(persistTimer); persistTimer = setTimeout(persistNow, 400); }
+function cleanCfg(raw) {
+  const c = newCfg();
+  if (!raw || typeof raw !== 'object') return c;
+  if (Array.isArray(raw.slotTypes) && raw.slotTypes.length === 6) c.slotTypes = raw.slotTypes.map(t => CLASSES.includes(t) ? t : '');
+  if (Array.isArray(raw.goals)) c.goals = raw.goals.filter(g => g && typeof g.stat === 'string' && g.stat.length < 80 && Number.isFinite(+g.level))
+    .map(g => ({ stat: g.stat, level: Math.min(99, Math.max(1, Math.floor(+g.level))) }));
+  if (raw.imago && typeof raw.imago === 'object') for (const k of CLASSES) c.imago[k] = Math.min(99, Math.max(0, Math.floor(+raw.imago[k]) || 0));
+  if (['doll', 'custom'].includes(raw.imagoMode)) c.imagoMode = raw.imagoMode;
+  if (typeof raw.chosenName === 'string') c.chosenName = raw.chosenName.slice(0, 80);
+  return c;
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(FORM_KEY) || 'null');
+  if (saved && saved.v === 1) {
+    cfgs.single = cleanCfg(saved.single);
+    if (Array.isArray(saved.formation)) saved.formation.slice(0, 6).forEach((c, i) => { cfgs.formation[i] = cleanCfg(c); });
+    if (saved.prio === false) $('prio').checked = false;
+  }
+} catch (_) {}
+$('prio').onchange = persistSoon;
+addEventListener('pagehide', () => { saveActive(); persistNow(); });
+loadCfg(cfgs.single);
 
 renderImago(); renderSlots(); renderGoals();
 </script>
