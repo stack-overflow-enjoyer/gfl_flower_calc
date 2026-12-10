@@ -1,0 +1,181 @@
+<!doctype html><html><head><meta charset=utf-8><title>Mock: skills pane</title><style>:root{--bg:#0a1117;--panel:#111b24;--panel2:#16232e;--line:#243543;--text:#dce7ef;--muted:#8ba2b3;--accent:#2fd0c0;--ok:#3fbf7f;--bad:#ff7a5c;--Bulwark:#4c8dff;--Vanguard:#a770ff;--Support:#3fbf7f;--Sentinel:#ff6a4d}
+*{box-sizing:border-box}html{background:var(--bg)}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 70% -10%,#12303a 0%,var(--bg) 60%) fixed;color:var(--text);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px 20px;border-bottom:1px solid var(--line);background:rgba(10,17,23,.7)}
+h1{font-size:18px;margin:0}h2{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0 0 10px;font-weight:600}
+main{padding:14px 20px 40px;max-width:1500px;margin:0 auto}
+button,select,input{font:inherit;color:var(--text)}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:6px 12px;cursor:pointer}button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:#04211e;border-color:var(--accent);font-weight:700;padding:9px 30px;font-size:15px}
+select,input[type=text],input[type=number]{background:#0c151c;border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.muted{color:var(--muted)}.tabs{display:flex;gap:4px;padding:10px 20px 0;border-bottom:1px solid var(--line)}
+.tab{padding:8px 18px;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;background:#0e171e;color:var(--muted);cursor:pointer}
+.tab.on{background:var(--panel);color:var(--text);border-color:var(--accent);border-bottom:1px solid var(--panel);margin-bottom:-1px}
+.Bulwark{--c:var(--Bulwark)}.Vanguard{--c:var(--Vanguard)}.Support{--c:var(--Support)}.Sentinel{--c:var(--Sentinel)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+.avatar{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:linear-gradient(135deg,#1d3a46,#12222c);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted);flex:none}
+.factor{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.fb{background:var(--panel2);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:8px;text-align:center;padding:4px 2px}
+.fb small{display:block;color:var(--muted);font-size:10px}.fb b{font-size:18px}
+.badge{font-size:11px;padding:1px 6px;border-radius:9px;border:1px solid}.ok{color:var(--ok);border-color:var(--ok)}.bad{color:var(--bad);border-color:var(--bad)}
+.chip{display:inline-block;width:22px;height:22px;border-radius:6px;background:var(--c);opacity:.9}
+.goal{display:flex;align-items:center;gap:6px;margin-bottom:5px}.goal .n{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.goal input{width:50px}
+.stage{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;background:#0e171e;border:1px solid #1a2832;color:#5d7282;margin-bottom:4px}
+.stage.lit{background:linear-gradient(90deg,#12474a,#0f3238);border-color:#2a8c88;color:#e9fbf9}.stage b{flex:1}
+.note{position:fixed;right:14px;bottom:14px;background:#1d2d39;border:1px solid var(--accent);border-radius:8px;padding:8px 12px;font-size:12px;max-width:300px;z-index:9}
+
+.grid{display:grid;grid-template-columns:260px minmax(0,1fr) 470px;gap:16px;align-items:start}
+.ghost{opacity:.35;pointer-events:none;min-height:420px}.ghost h2{margin-bottom:6px}
+.pane{position:relative;overflow:hidden}
+.ctx{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 10px;font-size:12px;color:var(--muted)}
+.tchip{border:1px solid var(--line);border-radius:12px;padding:2px 10px;background:transparent;cursor:pointer;font-size:12px}
+.tchip.on{background:var(--c);border-color:var(--c);color:#06121a;font-weight:700}
+h3{margin:16px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+h3 small{text-transform:none;letter-spacing:0;font-weight:400}
+.cls{margin-bottom:8px}.clshead{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--c);font-weight:700;margin:8px 0 3px}
+.clshead::after{content:"";flex:1;height:1px;background:var(--line)}
+.row{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:7px;background:#0e171e;border:1px solid #1a2832;margin-bottom:3px}
+.row.set{background:linear-gradient(90deg,#12303a,#0f2530);border-color:#2a6a73}
+.lv{min-width:42px;text-align:center;border-radius:4px;background:#1b2c37;color:#6d8394;font-weight:700;font-size:12px;padding:2px 0}
+.sec .nm{white-space:normal;line-height:1.2}.sec .lv{min-width:38px}
+.row.set .lv{background:#1e4d57;color:#e9fbf9}
+.nm{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pips{display:flex;gap:3px;align-items:center;flex:none;margin-left:auto}.pips i{width:15px;height:15px;border-radius:3px;background:#2a3a45;cursor:pointer;display:block}
+.pips i.on{background:var(--c)}.pips:hover i.pre{background:var(--c);opacity:.55}
+.pips i:hover{outline:1px solid #fff4}
+.x{padding:0 7px;line-height:20px;font-size:12px}
+.handle{background:none;border:none;padding:0 2px;cursor:grab;color:var(--muted);user-select:none;letter-spacing:-2px}
+.rank{width:20px;text-align:center;color:var(--muted);font-weight:700;font-size:12px}
+.drop{outline:2px dashed var(--accent);outline-offset:1px}.dragging{opacity:.4}
+.mode{display:flex;gap:6px;margin:4px 0 8px}.mode label{flex:1;border:1px solid var(--line);border-radius:8px;padding:6px 8px;cursor:pointer;font-size:12px;background:#0e171e}
+.mode label.on{border-color:var(--accent);background:#12303a}.mode b{display:block;font-size:12.5px}
+.empty{color:var(--muted);font-size:12px;padding:6px 2px}
+.add{width:100%;margin-top:4px;border-style:dashed}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:100%;background:var(--panel);padding:14px;transform:translateX(102%);transition:transform .2s;overflow:auto;z-index:5}
+.drawer.open{transform:none}.drawer .top{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.drawer input[type=text]{flex:1}
+.pick{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:14px;padding:3px 10px;margin:0 4px 5px 0;font-size:12.5px;cursor:pointer;background:#0e171e}
+.pick:hover{border-color:var(--c)}.pick.added{border-color:var(--c);background:#12303a}.pick.added::after{content:"✓";color:var(--c)}
+/* budget + weights + alternatives */
+.bud{margin-left:auto;font-weight:600;color:var(--muted);font-size:11px;text-transform:none;letter-spacing:0}.bud.over{color:var(--bad)}
+.budbar{height:4px;background:#1b2c37;border-radius:2px;overflow:hidden;margin:0 0 4px}.budbar i{display:block;height:100%;background:var(--c)}.budbar.over i{background:var(--bad)}
+.overbox{display:flex;gap:8px;align-items:flex-start;background:rgba(255,90,60,.18);border:1px solid var(--bad);border-left:4px solid var(--bad);border-radius:7px;padding:7px 10px;margin:2px 0 6px;color:#ffd9d0;font-weight:700;font-size:12.5px;line-height:1.35}
+.overbox .ic{font-size:15px;line-height:1.2;color:var(--bad)}.overbox small{display:block;font-weight:500;color:#ffb9a9;font-size:11.5px;margin-top:1px}
+.stp{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#0c151c}
+.stp button{border:none;border-radius:0;padding:0 7px;line-height:22px;background:#16232e}.stp b{min-width:38px;text-align:center;font-size:12.5px}
+.row.man{flex-wrap:wrap}.row.man .pips{order:9;flex-basis:100%;margin:0 0 0 68px;justify-content:flex-start}.row.man .nm{min-width:110px}
+.stp input{width:46px;text-align:center;background:transparent;border:none;color:inherit;font:600 12.5px inherit;-moz-appearance:textfield}.stp input::-webkit-outer-spin-button,.stp input::-webkit-inner-spin-button{-webkit-appearance:none}
+.altrow{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:12.5px}.altrow button{padding:2px 9px}.altrow button.on{background:var(--accent);color:#06222b;border-color:var(--accent)}
+.alt.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.sh{font-size:10.5px;color:var(--muted);min-width:30px;text-align:right}
+.manual[hidden]{display:none}
+.manual{display:flex;gap:8px;align-items:center;margin:0 0 8px;font-size:12.5px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#0e171e}
+.manual input{accent-color:var(--accent)}.manual small{color:var(--muted);margin-left:auto}
+.w{font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:9px;padding:0 6px}
+.pct{font-size:10.5px;color:var(--muted);min-width:34px;text-align:right}
+.alt{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px;background:#0e171e;font-size:12.5px}
+.alt b{color:var(--accent)}.alt small{color:var(--muted);display:block}
+.phold{font-size:11px;color:var(--bad);margin-top:4px}
+.hint{font-size:11.5px;color:var(--muted);margin:2px 0 8px}
+.expl{font-size:12px;color:var(--muted);border-left:3px solid var(--accent);padding:4px 10px;margin:6px 0 8px;background:#0e171e;border-radius:0 6px 6px 0}
+</style></head><body>
+<header><h1>GFL2 Flower Calculator</h1><span class=muted>MOCK: skills pane overhaul (inputs and Calculate are not wired up)</span></header>
+<main><div class=grid>
+<section class="panel ghost"><h2>Ideal Imagoform</h2><div style="height:300px;border:2px dashed var(--line);border-radius:8px"></div><p class=muted>(unchanged)</p></section>
+<section class="panel ghost"><h2>Flower slots</h2><div style="height:300px;border:2px dashed var(--line);border-radius:8px"></div><p class=muted>(unchanged)</p></section>
+<section class="panel pane" id="pane">
+ <h2>Skills</h2>
+ <div class=ctx><span>Flower types for this doll (set by the doll or the slots):</span><span id=tchips></span></div>
+
+ <h3>Primary skills <small>every flower has exactly one</small></h3>
+ <div class=hint>Click pips to set the minimum level (max 6). Click the last lit pip again to clear. Only types you are using are shown. The meter shows how many primary pips your flowers of that type can hold.</div>
+ <div id=primary></div>
+
+ <h3>Secondary skills <small>can roll on any flower</small></h3>
+ <div class=mode id=mode></div>
+ <label class=manual id=manualBox hidden><input type=checkbox id=manualChk> <b>Manual weighting</b> <small>set each weight yourself</small></label>
+ <div class=expl id=expl></div>
+ <div id=sec class=sec></div>
+ <button class=add id=addBtn>+ Add secondary skills…</button>
+ 
+
+ <div class=drawer id=drawer>
+  <div class=top><b>Add secondary skills</b><input type=text id=q placeholder="Search…"><button id=closeD>Done</button></div>
+  <div class=hint>Click to add or remove. They join the bottom of your ranking; drag them up afterwards.</div>
+  <div id=picks></div>
+ </div>
+</section></div></main>
+<script>
+const P={Bulwark:['Defense Boost','HP Boost','Pinpoint Defense','Annular Defense'],Vanguard:['Beheading Blade','Smite Boost','Precision Blow','Area Smite'],Support:['HP Unity','Fighting Spirit','Healing Boost','Attack Unity'],Sentinel:['Attack Boost','Thronebreaker','Pinpoint Specialization','Area Specialization']};
+const SEC={Vanguard:['Burning Smite','Bloodthirst','Electric Smite','Ambush Mastery','Hydro Smite','Corrosive Smite','Shock and Awe','Onslaught Mastery','Physical Smite','CQC Elite','Freezing Smite'],
+Support:['Equilibrium Recovery','Ichor Conversion','Purification Feedback','Ichor Resonance','Electric Unity','Corrosion Unity','Physical Unity','Burn Unity','Life Recovery','Freeze Unity','Hydro Unity'],
+Sentinel:['Physical Boost','Corrosion Boost','Freeze Boost','Raid Stance','Electric Boost','Burn Boost','Hydro Boost','Headhunter','Onslaught Stance','Critical Boost','Follow-Up Strike'],
+Bulwark:['Lone Rider Countermeasures','Burn Resistance','Freeze Resistance','Physical Resistance','Electric Resistance','Corrosion Resistance','Lex Talionis','Hydro Resistance','Melee Countermeasures','Boss Countermeasures','Breakout Countermeasures']};
+const C=['Bulwark','Vanguard','Support','Sentinel'];const clsOf={};for(const c of C){P[c].forEach(n=>clsOf[n]=c);SEC[c].forEach(n=>clsOf[n]=c)}
+const types={Bulwark:false,Vanguard:true,Support:false,Sentinel:true};
+const slots={Bulwark:2,Vanguard:2,Support:2,Sentinel:4};   // illustrative flower counts per type
+const PERFLOWER=3;   // best primary pips one flower showed in your CSV
+// Max pips for secondaries: 5 by default, with these exceptions (from the game).
+const MAX2=['Boss Countermeasures','Shock and Awe','Equilibrium Recovery','Follow-Up Strike'];
+const MAX3=['Melee Countermeasures','Lex Talionis','CQC Elite','Bloodthirst','Life Recovery','Purification Feedback','Headhunter','Critical Boost'];
+const secMax=n=>MAX2.includes(n)?2:MAX3.includes(n)?3:5;
+const prim={'Attack Boost':6,'Area Specialization':6,'Thronebreaker':3,'Smite Boost':3};
+let sec=[{name:'Corrosion Boost',level:4},{name:'Critical Boost',level:2},{name:'Freezing Smite',level:3},{name:'Follow-Up Strike',level:1},{name:'Onslaught Stance',level:5}];
+let mode='strict',manual=false;
+const $=id=>document.getElementById(id);
+function pips(level,set,max){const d=document.createElement('div');d.className='pips';
+ for(let i=1;i<=max;i++){const p=document.createElement('i');if(i<=level)p.className='on';
+  p.title='Level '+i;p.onmouseenter=()=>{[...d.children].forEach((x,k)=>x.classList.toggle('pre',k<i&&k>=level))};p.onmouseleave=()=>[...d.children].forEach(x=>x.classList.remove('pre'));
+  p.onclick=e=>{e.stopPropagation();set(i==level?0:i)};d.append(p)}return d}
+function render(){
+ $('tchips').innerHTML=C.map(c=>`<button class="tchip ${c} ${types[c]?'on':''}" data-c=${c}>${c}</button>`).join(' ');
+ $('tchips').querySelectorAll('button').forEach(b=>b.onclick=()=>{types[b.dataset.c]=!types[b.dataset.c];render()});
+ const pr=$('primary');pr.innerHTML='';
+ const active=C.filter(c=>types[c]);if(!active.length)pr.innerHTML='<div class=empty>Pick flower types to see their primary skills.</div>';
+ for(const c of active){const g=document.createElement('div');g.className='cls '+c;
+   const used=P[c].reduce((a,n)=>a+(prim[n]||0),0),cap=slots[c]*PERFLOWER,over=used>cap;
+   g.innerHTML=`<div class=clshead>${c.toUpperCase()} <span class="bud ${over?'over':''}">${used} / ${cap} primary pips (${slots[c]} flowers)</span></div><div class="budbar ${over?'over':''}"><i style="width:${Math.min(100,cap?used/cap*100:0)}%"></i></div>`+(over?`<div class=overbox role=alert><span class=ic>⚠</span><span>Not possible: ${c} goals need ${used} pips, but ${slots[c]} ${c} flowers hold at most ${cap}.<small>Lower a ${c} goal by ${used-cap} pip${used-cap==1?'':'s'}, or use more ${c} flowers. Calculate will get as close as it can.</small></span></div>`:'');
+  for(const n of P[c]){const lv=prim[n]||0;const r=document.createElement('div');r.className='row '+c+(lv?' set':'');
+   r.innerHTML=`<span class=lv>${lv?'Lv.'+lv:'—'}</span><span class=nm>${n}</span>`;r.append(pips(lv,v=>{if(v)prim[n]=v;else delete prim[n];render()},6));g.append(r)}pr.append(g)}
+ const hidden=Object.keys(prim).filter(n=>!types[clsOf[n]]);
+ if(hidden.length){const w=document.createElement('div');w.className='hint';w.textContent=hidden.length+' goal(s) on hidden types are kept but ignored.';pr.append(w)}
+ // mode
+ $('mode').innerHTML=`<label class="${mode=='strict'?'on':''}" data-m=strict><b>Strict order</b>Rank 1 is satisfied first, then rank 2, and so on.</label><label class="${mode=='weighted'?'on':''}" data-m=weighted><b>Weighted</b>Higher ranks count more, but trade-offs are allowed.</label>`;
+ $('mode').querySelectorAll('label').forEach(l=>l.onclick=()=>{mode=l.dataset.m;render()});
+ $('manualBox').hidden=mode!='weighted';$('manualChk').checked=manual;
+ $('manualChk').onchange=e=>{manual=e.target.checked;if(manual){sec.forEach((it,i)=>{if(it.w==null)it.w=sec.length-i})}render()};
+ $('expl').innerHTML=(mode=='weighted'&&manual)?'Your <b>primary skills are always met first</b>. Each secondary earns <b>its weight × the share of its pips reached</b>. Set any weight from 0.5 to 10 (decimals like 2.5 are fine). Drag still reorders the list; the weights, not the order, decide the score. The percentage is that skill\'s share of your total score.':(mode=='strict'?'Your <b>primary skills are always met first</b> (they are guaranteed rolls). Then #1 is maximised towards its pips, then #2 with what is left, and so on. A lower rank never beats a higher one.':'Your <b>primary skills are always met first</b> in both modes. Among secondaries, each earns <b>weight × the share of its pips reached</b> (2 of 3 pips counts as 67%), so a small miss on #1 can be worth a big win on #4.')+' Unreachable goals still score what they reach.';
+ const s=$('sec');s.innerHTML='';if(!sec.length)s.innerHTML='<div class=empty>No secondary skills yet.</div>';
+ sec.forEach((it,i)=>{const c=clsOf[it.name];const r=document.createElement('div');r.className='row set '+c;r.draggable=false;
+  r.innerHTML=`<button class=handle title="Drag to reorder (or focus and press ↑ ↓)">⋮⋮</button><span class=rank>${i+1}</span><span class=lv>Lv.${it.level}</span><span class=nm><span class=dot></span>${it.name}</span>`;
+  r.querySelector('.handle').onkeydown=e=>{const j=e.key=='ArrowUp'?i-1:e.key=='ArrowDown'?i+1:-1;if(j<0||j>=sec.length)return;e.preventDefault();[sec[i],sec[j]]=[sec[j],sec[i]];render();document.querySelectorAll('#sec .handle')[j].focus()};
+  const mx=secMax(it.name);it.level=Math.min(it.level,mx);
+  const isW=mode=='weighted',man=isW&&manual;
+  if(isW&&!man){const wt=document.createElement('span');wt.className='w';wt.textContent='×'+(sec.length-i);wt.title='Weight from rank';r.querySelector('.nm').after(wt)}
+  if(man){if(it.w==null)it.w=sec.length-i;it.w=+it.w;const tot=sec.reduce((a,x)=>a+(x.w||0),0);
+   const sh=document.createElement('span');sh.className='sh';sh.textContent=Math.round(it.w/tot*100)+'%';sh.title='Share of total score';
+   const st=document.createElement('span');st.className='stp';st.title='Weight (0.5-10, decimals allowed)';
+   const setW=x=>{it.w=Math.max(.5,Math.min(10,Math.round(x*10)/10));render()};
+   const mi=document.createElement('button');mi.textContent='−';mi.disabled=it.w<=.5;mi.onclick=()=>setW(it.w-.5);
+   const pl=document.createElement('button');pl.textContent='+';pl.disabled=it.w>=10;pl.onclick=()=>setW(it.w+.5);
+   const v=document.createElement('input');v.type='number';v.step='0.1';v.min='.5';v.max='10';v.value=it.w;v.title='Click to type an exact weight';
+   v.onchange=()=>setW(parseFloat(v.value)||1);v.onclick=e=>e.target.select();
+   const xx=document.createElement('b');xx.textContent='×';xx.style.minWidth='0';xx.style.paddingLeft='6px';st.append(mi,xx,v,pl);
+   st.onwheel=e=>{e.preventDefault();setW(it.w+(e.deltaY<0?.5:-.5))};
+   r.querySelector('.nm').after(sh,st);
+   r.classList.add('man')}
+  r.append(pips(it.level,v=>{if(v)it.level=v;else sec.splice(i,1);render()},mx));
+  const x=document.createElement('button');x.className='x';x.textContent='✕';x.onclick=()=>{sec.splice(i,1);render()};r.append(x);
+  r.draggable=true
+  r.ondragstart=e=>{e.dataTransfer.setData('text/plain',i);r.classList.add('dragging')};r.ondragend=()=>r.classList.remove('dragging');
+  r.ondragover=e=>{e.preventDefault();r.classList.add('drop')};r.ondragleave=()=>r.classList.remove('drop');
+  r.ondrop=e=>{e.preventDefault();const from=+e.dataTransfer.getData('text/plain');const [m]=sec.splice(from,1);sec.splice(i,0,m);render()};
+  s.append(r)});
+ // picker
+ const q=$('q').value.toLowerCase();$('picks').innerHTML=C.map(c=>`<div class="cls ${c}"><div class=clshead>${c.toUpperCase()}</div>`+SEC[c].filter(n=>n.toLowerCase().includes(q)).map(n=>`<span class="pick ${c} ${sec.some(x=>x.name==n)?'added':''}" data-n="${n}"><span class=dot></span>${n}</span>`).join('')+'</div>').join('');
+ $('picks').querySelectorAll('.pick').forEach(p=>p.onclick=()=>{const n=p.dataset.n;const k=sec.findIndex(x=>x.name==n);if(k>=0)sec.splice(k,1);else sec.push({name:n,level:1,w:5});render()});
+}
+$('addBtn').onclick=()=>$('drawer').classList.add('open');$('closeD').onclick=()=>$('drawer').classList.remove('open');$('q').oninput=render;
+render();
+</script></body></html>
