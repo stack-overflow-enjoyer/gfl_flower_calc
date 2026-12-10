@@ -80,13 +80,60 @@
   .empty { color: var(--muted); font-size: 13px; padding-top: 6px; }
 
   /* Skill goals */
-  .goal-row { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
-  .goal-row .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
-  .goal-row input { width: 58px; }
-  .goal-row .x { padding: 3px 9px; }
-  .goal-row .badge-slot { width: 66px; text-align: center; flex: none; }
   #goals:empty { display: none; }
-  #goals { margin-bottom: 10px; max-height: 340px; overflow-y: auto; padding-right: 2px; }
+  #goals { margin-bottom: 10px; }
+  .sk-h { margin: 14px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .sk-h small { text-transform: none; letter-spacing: 0; font-weight: 400; text-align: right; }
+  .sk-cls { margin-bottom: 8px; }
+  .sk-clshead { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--c); font-weight: 700; margin: 8px 0 3px; }
+  .sk-clshead::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .sk-clshead .bud { order: 2; font-weight: 600; color: var(--muted); font-size: 11px; }
+  .sk-clshead .bud.over { color: var(--bad); }
+  .sk-clshead::after { order: 1; }
+  .budbar { height: 4px; background: #1b2c37; border-radius: 2px; overflow: hidden; margin: 0 0 4px; }
+  .budbar i { display: block; height: 100%; background: var(--c); }
+  .budbar.over i { background: var(--bad); }
+  .overbox { display: flex; gap: 8px; align-items: flex-start; background: rgba(255,90,60,.18); border: 1px solid var(--bad); border-left: 4px solid var(--bad); border-radius: 7px; padding: 7px 10px; margin: 2px 0 6px; color: #ffd9d0; font-weight: 700; font-size: 12.5px; line-height: 1.35; }
+  .overbox .ic { font-size: 15px; line-height: 1.2; color: var(--bad); }
+  .overbox small { display: block; font-weight: 500; color: #ffb9a9; font-size: 11.5px; margin-top: 1px; }
+  .sk-row { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 7px; background: #0e171e; border: 1px solid #1a2832; margin-bottom: 3px; }
+  .sk-row.set { background: linear-gradient(90deg, #12303a, #0f2530); border-color: #2a6a73; }
+  .sk-lv { min-width: 40px; text-align: center; border-radius: 4px; background: #1b2c37; color: #6d8394; font-weight: 700; font-size: 12px; padding: 2px 0; flex: none; }
+  .sk-row.set .sk-lv { background: #1e4d57; color: #e9fbf9; }
+  .sk-nm { flex: 1; min-width: 0; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+  .sk-nm .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 6px; }
+  .sk-row .badge { flex: none; white-space: nowrap; font-size: 11px; padding: 1px 6px; }
+  .pips { display: flex; gap: 3px; align-items: center; flex: none; margin-left: auto; }
+  .pips i { width: 15px; height: 15px; border-radius: 3px; background: #2a3a45; cursor: pointer; display: block; }
+  .pips i.on { background: var(--c); }
+  .pips i.pre { background: var(--c); opacity: .55; }
+  .pips i:hover { outline: 1px solid #fff4; }
+  .pips i:focus-visible { outline: 2px solid var(--accent); }
+  .sk-x { padding: 0 7px; line-height: 20px; font-size: 12px; flex: none; }
+  .sk-handle { background: none; border: none; padding: 0 2px; cursor: grab; color: var(--muted); user-select: none; letter-spacing: -2px; flex: none; }
+  .sk-rank { width: 18px; text-align: center; color: var(--muted); font-weight: 700; font-size: 12px; flex: none; }
+  .sk-row.drop { outline: 2px dashed var(--accent); outline-offset: 1px; }
+  .sk-row.dragging { opacity: .4; }
+  .sk-row.man { flex-direction: column; align-items: stretch; gap: 5px; }
+  .sk-line { display: flex; align-items: center; gap: 8px; }
+  .sk-row.man .sk-l2 .pips { margin: 0 auto 0 0; }
+  .modes { display: flex; gap: 6px; margin: 4px 0 8px; }
+  .modes button { flex: 1; text-align: left; border-radius: 8px; padding: 6px 8px; font-size: 12px; background: #0e171e; }
+  .modes button[aria-pressed=true] { border-color: var(--accent); background: #12303a; }
+  .modes b { display: block; font-size: 12.5px; }
+  .manual { display: flex; gap: 8px; align-items: center; margin: 0 0 8px; font-size: 12.5px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #0e171e; }
+  .manual[hidden] { display: none; }
+  .manual input { accent-color: var(--accent); }
+  .manual small { color: var(--muted); margin-left: auto; }
+  .expl { font-size: 12px; color: var(--muted); margin: 0 0 8px; padding: 6px 8px; border-left: 3px solid var(--accent); background: #0e171e; border-radius: 0 6px 6px 0; }
+  .expl b { color: var(--text); font-weight: 600; }
+  .wchip { font-size: 10.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 9px; padding: 0 6px; flex: none; }
+  .stp { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: #0c151c; flex: none; }
+  .stp button { border: none; border-radius: 0; padding: 0 7px; line-height: 22px; background: #16232e; }
+  .stp span { padding-left: 6px; font-weight: 600; font-size: 12.5px; }
+  .stp input { width: 44px; text-align: center; background: transparent; border: none; padding: 2px; -moz-appearance: textfield; }
+  .stp input::-webkit-outer-spin-button, .stp input::-webkit-inner-spin-button { -webkit-appearance: none; }
+  .sk-share { font-size: 10.5px; color: var(--muted); min-width: 30px; text-align: right; flex: none; }
   .unit-pick { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
   .unit-selects { display: grid; gap: 6px; flex: 1; min-width: 0; }
   .unit-selects select { width: 100%; }
@@ -252,10 +299,16 @@
         <button id="tplBtn" type="button">Templates…</button>
         <span id="tplMsg" class="muted msg" role="status"></span>
       </div>
+      <h3 class="sk-h">Primary skills <small>always met first</small></h3>
+      <div id="primary"></div>
+      <h3 class="sk-h">Secondary skills <small>can roll on any flower</small></h3>
+      <div class="modes" id="modes" role="group" aria-label="How secondary skills are scored"></div>
+      <label class="manual" id="manualBox" hidden><input type="checkbox" id="manualChk"> <b>Manual weighting</b> <small>set each weight yourself</small></label>
+      <div class="expl" id="expl"></div>
       <div id="goals"></div>
       <div class="picker">
         <input id="skillSearch" type="text" role="combobox" aria-expanded="false" aria-controls="skillList"
-               aria-autocomplete="list" aria-label="Search skills to add" placeholder="Search skills to add…" autocomplete="off" disabled>
+               aria-autocomplete="list" aria-label="Search skills to add" placeholder="Search secondary skills to add…" autocomplete="off" disabled>
         <div id="skillPop" class="pop" hidden>
           <div class="chips" id="chips" role="group" aria-label="Filter by class"></div>
           <ul id="skillList" role="listbox" aria-label="Skills"></ul>
@@ -263,7 +316,7 @@
       </div>
       <button id="shotBtn" type="button" disabled>Import from screenshot…</button>
       <input id="shotFile" type="file" accept="image/*" hidden>
-      <p class="muted shot-hint">Minimum total level wanted, summed across all six flowers. You can also paste or drop a screenshot of the skill list.</p>
+      <p class="muted shot-hint">Minimum total level wanted, summed across all six flowers. Click pips to set a level. You can also paste or drop a screenshot of the skill list.</p>
     </section>
   </div>
 
@@ -322,7 +375,8 @@ function parseCSV(text) {
   return rows;
 }
 
-// Turns CSV text into { flowers, statClass, skipped }.
+// Turns CSV text into { flowers, statClass, primaryClass, skipped }. `primaryClass` lists the primary (guaranteed) stats;
+// every other stat is a secondary.
 // A flower's `levels` maps stat name -> total level (primary + secondary + tertiary).
 function loadFlowers(text) {
   const rows = parseCSV(text);
@@ -336,7 +390,7 @@ function loadFlowers(text) {
   const col = Object.fromEntries(header.map((h, i) => [h, i]));
   const get = (r, n) => (r[col[n]] || '').trim();
 
-  const flowers = [], statClass = {};
+  const flowers = [], statClass = {}, primaryClass = {};
   let skipped = 0;
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i];
@@ -350,6 +404,7 @@ function loadFlowers(text) {
       if (CLASSES.includes(c)) statClass[stat] = c;
     };
     add(get(r, 'primary_stat'), cls, get(r, 'primary_pips'));
+    primaryClass[get(r, 'primary_stat')] = cls;
     add(get(r, 'secondary_stat'), get(r, 'secondary_stat_class'), get(r, 'secondary_stat_level'));
     add(get(r, 'tertiary_stat'), get(r, 'tertiary_stat_class'), get(r, 'tertiary_stat_level'));
     flowers.push({
@@ -370,36 +425,80 @@ function loadFlowers(text) {
       f.pips += lvl;
     }
   }
-  return { flowers, statClass, skipped };
+  return { flowers, statClass, primaryClass, skipped };
 }
 
 // ---------- Optimiser ----------
 // slotTypes : array of 6 class names (one per slot, in slot order)
 // imagoGoals: { Bulwark, Vanguard, Support, Sentinel } minimum Imago Factor wanted
-// statGoals : [{ stat, level }] minimum total level wanted per stat
+// statGoals : [{ stat, level, pool?, w? }] minimum total level wanted per stat. pool 'secondary' marks a ranked,
+//             optional goal (list order = rank); anything else is a required one (primary skills).
+// sec       : { mode: 'strict' | 'weighted', manual: bool } how secondaries are scored (default strict).
 //
-// Objective (strictly in this order):
-//   1. minimise total shortfall (sum over every goal of how far under target we are)
-//   2. then maximise the total pips of the chosen flowers
+// Objective, in this order:
+//   1. minimise the shortfall on required goals (Imago Factor + primary skills)
+//   2. maximise the secondary score: strict = rank 1 first, then rank 2 ...; weighted = sum of weight x share of
+//      the goal's pips reached (unreachable goals still earn what they reach)
+//   3. then maximise the total pips of the chosen flowers
 // Branch & bound over the slots; exact unless the time limit is hit.
+
+// Splits the goals into required and secondary dimensions. dims = [imago..., required stats..., secondary stats (rank order)].
+function buildGoals(imagoGoals, statGoals, sec) {
+  const dims = [];
+  for (const c of CLASSES) {
+    const t = Math.max(0, Math.floor(Number(imagoGoals[c]) || 0));
+    if (t > 0) dims.push({ kind: 'imago', key: c, target: t, req: true });
+  }
+  const req = new Map(), secs = new Map();
+  for (const g of statGoals) {
+    const t = Math.max(0, Math.floor(Number(g.level) || 0));
+    if (!g.stat || t <= 0) continue;
+    if (g.pool === 'secondary') { if (!secs.has(g.stat)) secs.set(g.stat, { t, w: Number(g.w) > 0 ? Number(g.w) : 1 }); else secs.get(g.stat).t = Math.max(secs.get(g.stat).t, t); }
+    else req.set(g.stat, Math.max(req.get(g.stat) || 0, t));
+  }
+  for (const [stat, t] of req) dims.push({ kind: 'stat', key: stat, target: t, req: true });
+  const mode = sec && sec.mode === 'weighted' ? 'weighted' : 'strict', manual = !!(sec && sec.manual);
+  const list = [...secs].filter(([stat]) => !req.has(stat));
+  list.forEach(([stat, o], i) => {
+    // weighted + automatic: the ranks step down one at a time (N, N-1 ... 1). Strict ignores weights; the report still uses the ladder.
+    const w = mode === 'weighted' && manual ? o.w : list.length - i;
+    dims.push({ kind: 'stat', key: stat, target: o.t, req: false, w });
+  });
+  const reqIdx = [], secIdx = [];
+  dims.forEach((d, i) => (d.req ? reqIdx : secIdx).push(i));
+  return { dims, reqIdx, secIdx, strict: mode === 'strict' };
+}
+// Fills out[] with the objective vector (compare lexicographically, bigger is better). `rem` is what the remaining
+// slots could still add at best (omit it for a finished pick).
+function objective(G, cur, rem, pips, out) {
+  let k = 0, short = 0;
+  for (const i of G.reqIdx) { const gap = G.dims[i].target - cur[i] - (rem ? rem[i] : 0); if (gap > 0) short += gap; }
+  out[k++] = -short;
+  if (G.strict) {
+    for (const i of G.secIdx) out[k++] = Math.min(G.dims[i].target, cur[i] + (rem ? rem[i] : 0));
+  } else if (G.secIdx.length) {
+    let sum = 0;
+    for (const i of G.secIdx) { const d = G.dims[i]; sum += d.w * Math.min(d.target, cur[i] + (rem ? rem[i] : 0)) / d.target; }
+    out[k++] = sum;
+  }
+  out[k++] = pips;
+  return out;
+}
+const EPS = 1e-9;
+function lexGreater(a, b) {
+  for (let i = 0; i < a.length; i++) { if (a[i] > b[i] + EPS) return true; if (a[i] < b[i] - EPS) return false; }
+  return false;
+}
+
 function solve(flowers, slotTypes, imagoGoals, statGoals, opts = {}) {
   const timeLimitMs = opts.timeLimitMs || 20000;
   const t0 = Date.now();
 
-  // Goal dimensions (zero targets are always met, so ignore them).
-  const dims = [];
-  for (const c of CLASSES) {
-    const t = Math.max(0, Math.floor(Number(imagoGoals[c]) || 0));
-    if (t > 0) dims.push({ kind: 'imago', key: c, target: t });
-  }
-  const merged = new Map();
-  for (const g of statGoals) {
-    const t = Math.max(0, Math.floor(Number(g.level) || 0));
-    if (g.stat && t > 0) merged.set(g.stat, Math.max(merged.get(g.stat) || 0, t));
-  }
-  for (const [stat, t] of merged) dims.push({ kind: 'stat', key: stat, target: t });
+  const G = buildGoals(imagoGoals, statGoals, opts.sec);
+  const dims = G.dims;
   const D = dims.length;
   const targets = dims.map(d => d.target);
+  const K = objective(G, new Array(D).fill(0), null, 0, []).length;
 
   const slotsPerType = {};
   for (const t of slotTypes) slotsPerType[t] = (slotsPerType[t] || 0) + 1;
@@ -461,18 +560,16 @@ function solve(flowers, slotTypes, imagoGoals, statGoals, opts = {}) {
     remPips[i] = remPips[i + 1] + maxPips[order[i].type];
   }
 
-  const SHORT_W = 1000; // > max possible total pips, so shortfall always dominates
-  let bestScore = -Infinity, bestPick = null, nodes = 0, timedOut = false;
+  let bestVec = new Array(K).fill(-Infinity), bestPick = null, nodes = 0, timedOut = false;
   const pick = new Array(n);
   const cur = new Array(D).fill(0);
+  const tmp = new Array(K).fill(0);
 
   function dfs(i, pips) {
     if (timedOut) return;
     if (i === n) {
-      let short = 0;
-      for (let d = 0; d < D; d++) short += Math.max(0, targets[d] - cur[d]);
-      const score = -SHORT_W * short + pips;
-      if (score > bestScore) { bestScore = score; bestPick = pick.slice(); }
+      objective(G, cur, null, pips, tmp);
+      if (lexGreater(tmp, bestVec)) { bestVec = tmp.slice(); bestPick = pick.slice(); }
       return;
     }
     const list = cand[order[i].type];
@@ -482,14 +579,9 @@ function solve(flowers, slotTypes, imagoGoals, statGoals, opts = {}) {
     for (let ci = start; ci < list.length; ci++) {
       if ((++nodes & 8191) === 0 && Date.now() - t0 > timeLimitMs) { timedOut = true; return; }
       const c = list[ci];
-      let lb = 0;
-      for (let d = 0; d < D; d++) {
-        cur[d] += c.vec[d];
-        const gap = targets[d] - cur[d] - remVec[i + 1][d];
-        if (gap > 0) lb += gap;
-      }
-      const ub = -SHORT_W * lb + pips + c.pips + remPips[i + 1];
-      if (ub > bestScore) { pick[i] = ci; dfs(i + 1, pips + c.pips); }
+      for (let d = 0; d < D; d++) cur[d] += c.vec[d];
+      objective(G, cur, remVec[i + 1], pips + c.pips + remPips[i + 1], tmp);   // optimistic bound
+      if (lexGreater(tmp, bestVec)) { pick[i] = ci; dfs(i + 1, pips + c.pips); }
       for (let d = 0; d < D; d++) cur[d] -= c.vec[d];
       if (timedOut) return;
     }
@@ -500,7 +592,7 @@ function solve(flowers, slotTypes, imagoGoals, statGoals, opts = {}) {
   // Rebuild in original slot order.
   const chosen = new Array(n);
   for (let i = 0; i < n; i++) chosen[order[i].pos] = cand[order[i].type][bestPick[i]].f;
-  return { chosen, ...evaluate(chosen, imagoGoals, statGoals), optimal: !timedOut, nodes, ms: Date.now() - t0 };
+  return { chosen, ...evaluate(chosen, imagoGoals, statGoals, opts.sec), optimal: !timedOut, nodes, ms: Date.now() - t0 };
 }
 
 // ---------- Formation (several dolls sharing one pool of flowers) ----------
@@ -510,21 +602,6 @@ function solve(flowers, slotTypes, imagoGoals, statGoals, opts = {}) {
 //   2. then hill-climb: swap flowers between dolls, or replace one with an unused flower, as long as that
 //      lowers the shortfall (priority mode: doll 1 first, then doll 2...; balanced mode: the total).
 // With a single doll this is exactly solve().
-function goalDims(imagoGoals, statGoals) {
-  const dims = [];
-  for (const c of CLASSES) {
-    const t = Math.max(0, Math.floor(Number(imagoGoals[c]) || 0));
-    if (t > 0) dims.push({ kind: 'imago', key: c, target: t });
-  }
-  const merged = new Map();
-  for (const g of statGoals) {
-    const t = Math.max(0, Math.floor(Number(g.level) || 0));
-    if (g.stat && t > 0) merged.set(g.stat, Math.max(merged.get(g.stat) || 0, t));
-  }
-  for (const [stat, t] of merged) dims.push({ kind: 'stat', key: stat, target: t });
-  return dims;
-}
-
 function solveFormation(flowers, dolls, opts = {}) {
   const t0 = Date.now(), priority = opts.priority !== false, totalMs = opts.timeLimitMs || 25000;
   const n = dolls.length;
@@ -535,7 +612,7 @@ function solveFormation(flowers, dolls, opts = {}) {
     const d = dolls[i];
     const pool = flowers.filter(f => !used.has(f));
     let res;
-    try { res = solve(pool, d.slots, d.imago, d.stats, { timeLimitMs: perDollMs }); }
+    try { res = solve(pool, d.slots, d.imago, d.stats, { timeLimitMs: perDollMs, sec: d.sec }); }
     catch (e) { throw new Error(`${d.label || 'Doll ' + (i + 1)}: ${e.message}`); }
     res.chosen.forEach(f => used.add(f));
     solved.push(res);
@@ -543,46 +620,47 @@ function solveFormation(flowers, dolls, opts = {}) {
   }
   const chosen = solved.map(r => r.chosen.slice());
   const finish = () => {
-    const out = chosen.map((c, i) => ({ chosen: c, ...evaluate(c, dolls[i].imago, dolls[i].stats), optimal: n === 1 && solved[0].optimal, nodes: 0, ms: 0 }));
+    const out = chosen.map((c, i) => ({ chosen: c, ...evaluate(c, dolls[i].imago, dolls[i].stats, dolls[i].sec), optimal: n === 1 && solved[0].optimal, nodes: 0, ms: 0 }));
     return { dolls: out, shortfall: out.reduce((a, r) => a + r.shortfall, 0), metCount: out.filter(r => r.allMet).length,
+      secScore: out.reduce((a, r) => a + r.secScore, 0) / n,
       exact: n === 1 && solved[0].optimal, ms: Date.now() - t0 };
   };
   if (n === 1) { const r = finish(); r.dolls[0].nodes = solved[0].nodes; r.dolls[0].ms = solved[0].ms; return r; }
 
   // ----- hill climbing over the whole formation -----
-  const dims = dolls.map(d => goalDims(d.imago, d.stats));
+  const Gs = dolls.map(d => buildGoals(d.imago, d.stats, d.sec));
+  const dims = Gs.map(G => G.dims);
   const caches = dims.map(() => new Map());
   const vec = (di, f) => {
     let v = caches[di].get(f);
     if (!v) { v = dims[di].map(g => g.kind === 'imago' ? f.imago[g.key] : (f.levels[g.key] || 0)); caches[di].set(f, v); }
     return v;
   };
-  const shortOf = (di, arr) => {
-    let s = 0;
-    for (let k = 0; k < dims[di].length; k++) {
-      let sum = 0;
-      for (let j = 0; j < arr.length; j++) sum += vec(di, arr[j])[k];
-      if (sum < dims[di][k].target) s += dims[di][k].target - sum;
-    }
-    return s;
+  // Quality of one doll's picks: the objective vector without the pips entry (bigger is better).
+  const qOf = (di, arr) => {
+    const cur = new Array(dims[di].length).fill(0);
+    for (let j = 0; j < arr.length; j++) { const v = vec(di, arr[j]); for (let k = 0; k < cur.length; k++) cur[k] += v[k]; }
+    const out = objective(Gs[di], cur, null, 0, []); out.pop(); return out;
   };
-  const sf = chosen.map((c, i) => shortOf(i, c));
+  const q = chosen.map((c, i) => qOf(i, c));
   let pips = chosen.reduce((a, c) => a + c.reduce((x, f) => x + f.pips, 0), 0);
   const inUse = new Set(); chosen.forEach(c => c.forEach(f => inUse.add(f)));
   const free = {}; for (const c of CLASSES) free[c] = flowers.filter(f => f.cls === c && !inUse.has(f));
-  // Is (newSf, newPips) better than the current state? Lexicographic in priority mode, summed otherwise.
-  const better = (nsf, npips) => {
+  const sumQ = qs => { const m = Math.max(...qs.map(x => x.length)); const o = new Array(m).fill(0); qs.forEach(x => x.forEach((v, k) => { o[k] += v; })); return o; };
+  const sameQ = (a, b) => a.length === b.length && a.every((v, k) => Math.abs(v - b[k]) <= EPS);
+  // Is (nq, npips) better than the current state? Lexicographic doll by doll in priority mode, summed otherwise.
+  const better = (nq, npips) => {
     if (priority) {
-      for (let i = 0; i < n; i++) if (nsf[i] !== sf[i]) return nsf[i] < sf[i];
+      for (let i = 0; i < n; i++) if (!sameQ(nq[i], q[i])) return lexGreater(nq[i], q[i]);
     } else {
-      const a = nsf.reduce((x, y) => x + y, 0), b = sf.reduce((x, y) => x + y, 0);
-      if (a !== b) return a < b;
+      const a = sumQ(nq), b = sumQ(q);
+      if (!sameQ(a, b)) return lexGreater(a, b);
     }
     return npips > pips;
   };
   const deadline = t0 + totalMs;
   let improved = true, guard = 0;
-  const apply = (nsf, npips) => { for (let i = 0; i < n; i++) sf[i] = nsf[i]; pips = npips; };
+  const apply = (nq, npips) => { for (let i = 0; i < n; i++) q[i] = nq[i]; pips = npips; };
   while (improved && Date.now() < deadline && guard++ < 200) {
     improved = false;
     for (let d1 = 0; d1 < n && Date.now() < deadline; d1++) {
@@ -593,7 +671,7 @@ function solveFormation(flowers, dolls, opts = {}) {
         for (let k = 0; k < fl.length; k++) {
           const g = fl[k];
           chosen[d1][s1] = g;
-          const nsf = sf.slice(); nsf[d1] = shortOf(d1, chosen[d1]);
+          const nsf = q.slice(); nsf[d1] = qOf(d1, chosen[d1]);
           if (better(nsf, pips - cur.pips + g.pips)) { apply(nsf, pips - cur.pips + g.pips); fl[k] = cur; improved = true; break; }
           chosen[d1][s1] = cur;
         }
@@ -605,7 +683,7 @@ function solveFormation(flowers, dolls, opts = {}) {
             const other = chosen[d2][s2];
             if (other.cls !== now.cls) continue;
             chosen[d1][s1] = other; chosen[d2][s2] = now;
-            const nsf = sf.slice(); nsf[d1] = shortOf(d1, chosen[d1]); nsf[d2] = shortOf(d2, chosen[d2]);
+            const nsf = q.slice(); nsf[d1] = qOf(d1, chosen[d1]); nsf[d2] = qOf(d2, chosen[d2]);
             if (better(nsf, pips)) { apply(nsf, pips); improved = true; break; }
             // (c) d1 takes `other`, d2 gets a fresh unused flower g instead of `now`
             chosen[d1][s1] = other; chosen[d2][s2] = now;   // (restored below if nothing fits)
@@ -615,7 +693,7 @@ function solveFormation(flowers, dolls, opts = {}) {
             for (let k = 0; k < fl2.length && !done; k++) {
               const g = fl2[k];
               chosen[d1][s1] = other; chosen[d2][s2] = g;
-              const nsf2 = sf.slice(); nsf2[d1] = shortOf(d1, chosen[d1]); nsf2[d2] = shortOf(d2, chosen[d2]);
+              const nsf2 = q.slice(); nsf2[d1] = qOf(d1, chosen[d1]); nsf2[d2] = qOf(d2, chosen[d2]);
               const np = pips - now.pips + g.pips;
               if (better(nsf2, np)) { apply(nsf2, np); fl2[k] = now; improved = done = true; }
             }
@@ -631,7 +709,9 @@ function solveFormation(flowers, dolls, opts = {}) {
 }
 
 // Totals and goal status for a set of chosen flowers.
-function evaluate(chosen, imagoGoals, statGoals) {
+// shortfall counts only the required goals (Imago Factor + primary skills); secondary goals are reported in
+// secShort / secScore (0..1, share of the total weight reached, with unreachable goals earning partial credit).
+function evaluate(chosen, imagoGoals, statGoals, sec) {
   const imago = { Bulwark: 0, Vanguard: 0, Support: 0, Sentinel: 0 };
   const stats = {};
   for (const f of chosen) {
@@ -642,17 +722,19 @@ function evaluate(chosen, imagoGoals, statGoals) {
     const target = Math.max(0, Math.floor(Number(imagoGoals[c]) || 0));
     return { name: c, target, got: imago[c], short: Math.max(0, target - imago[c]) };
   });
-  const merged = new Map();
-  for (const g of statGoals) {
-    const t = Math.max(0, Math.floor(Number(g.level) || 0));
-    if (g.stat && t > 0) merged.set(g.stat, Math.max(merged.get(g.stat) || 0, t));
-  }
-  const statRows = [...merged].map(([name, target]) => {
-    const got = stats[name] || 0;
-    return { name, target, got, short: Math.max(0, target - got) };
+  const G = buildGoals(imagoGoals, statGoals, sec);
+  const statRows = G.dims.filter(d => d.kind === 'stat').map(d => {
+    const got = stats[d.key] || 0;
+    const row = { name: d.key, target: d.target, got, short: Math.max(0, d.target - got), pool: d.req ? 'primary' : 'secondary' };
+    if (!d.req) { row.w = d.w; row.frac = Math.min(1, got / d.target); }
+    return row;
   });
-  const shortfall = [...imagoRows, ...statRows].reduce((a, r) => a + r.short, 0);
-  return { imagoRows, statRows, stats, shortfall, allMet: shortfall === 0 };
+  const shortfall = [...imagoRows, ...statRows.filter(r => r.pool === 'primary')].reduce((a, r) => a + r.short, 0);
+  const secRows = statRows.filter(r => r.pool === 'secondary');
+  const secShort = secRows.reduce((a, r) => a + r.short, 0);
+  const wTotal = secRows.reduce((a, r) => a + r.w, 0);
+  const secScore = wTotal ? secRows.reduce((a, r) => a + r.w * r.frac, 0) / wTotal : 1;
+  return { imagoRows, statRows, stats, shortfall, secShort, secScore, allMet: shortfall === 0 && secShort === 0, reqMet: shortfall === 0 };
 }
 
 // ---------- Screenshot text helpers (used after OCR) ----------
@@ -754,6 +836,25 @@ function normalizeUnits(doc) {
 // One template = { schemaVersion: 1, name, author?, description?, doll?, skills: [{ name, level }] }.
 // Templates come from other people (shared files), so everything is cleaned and length-limited here.
 const TEMPLATE_LIMITS = { name: 60, author: 40, description: 300, doll: 60, skills: 40, skillName: 60 };
+// Skill list of a template: order is kept (secondary skills are ranked by it); optional weight `w` (0.5-10).
+function cleanSkillList(list, clean) {
+  const byName = new Map();
+  for (const sk of Array.isArray(list) ? list : []) {
+    if (!sk || typeof sk !== 'object') continue;
+    const n = clean(sk.name ?? sk.stat, TEMPLATE_LIMITS.skillName), lv = Math.floor(Number(sk.level));
+    if (!n || !Number.isFinite(lv) || lv < 1) continue;
+    const e = byName.get(n) || { name: n, level: 0 };
+    e.level = Math.max(e.level, Math.min(99, lv));
+    const w = Number(sk.w);
+    if (w > 0) e.w = Math.min(10, Math.max(0.5, Math.round(w * 10) / 10));
+    byName.set(n, e);
+  }
+  return [...byName.values()];
+}
+// Scoring options shared by both template kinds: mode 'weighted' (default strict) and manual weights.
+function applySecOptions(out, t) {
+  if (t.mode === 'weighted') { out.mode = 'weighted'; if (t.manual === true) out.manual = true; }
+}
 function normalizeTemplate(t) {
   if (!t || typeof t !== 'object' || Array.isArray(t)) throw new Error('This is not a template.');
   if (t.schemaVersion != null && t.schemaVersion > 1) throw new Error('This template is in a newer format than this version of the app understands.');
@@ -761,17 +862,11 @@ function normalizeTemplate(t) {
   const name = clean(t.name, TEMPLATE_LIMITS.name);
   if (!name) throw new Error('The template has no name.');
   if (!Array.isArray(t.skills)) throw new Error('The template has no skill list.');
-  const byName = new Map();
-  for (const sk of t.skills) {
-    if (!sk || typeof sk !== 'object') continue;
-    const n = clean(sk.name ?? sk.stat, TEMPLATE_LIMITS.skillName);
-    const lv = Math.floor(Number(sk.level));
-    if (!n || !Number.isFinite(lv) || lv < 1) continue;
-    byName.set(n, Math.max(byName.get(n) || 0, Math.min(99, lv)));
-  }
-  if (!byName.size) throw new Error('The template has no usable skills.');
-  if (byName.size > TEMPLATE_LIMITS.skills) throw new Error(`The template has more than ${TEMPLATE_LIMITS.skills} skills.`);
-  const out = { schemaVersion: 1, name, skills: [...byName].map(([n, level]) => ({ name: n, level })) };
+  const skills = cleanSkillList(t.skills, clean);
+  if (!skills.length) throw new Error('The template has no usable skills.');
+  if (skills.length > TEMPLATE_LIMITS.skills) throw new Error(`The template has more than ${TEMPLATE_LIMITS.skills} skills.`);
+  const out = { schemaVersion: 1, name, skills };
+  applySecOptions(out, t);
   const author = clean(t.author, TEMPLATE_LIMITS.author), description = clean(t.description, TEMPLATE_LIMITS.description), doll = clean(t.doll, TEMPLATE_LIMITS.doll);
   if (author) out.author = author;
   if (description) out.description = description;
@@ -795,14 +890,10 @@ function normalizeFormationTemplate(t) {
     if (!Array.isArray(d.slots) || d.slots.length !== 6 || d.slots.some(c => !CLASSES.includes(c))) throw new Error(`Doll ${i + 1} needs six flower types.`);
     const imago = {};
     for (const c of CLASSES) imago[c] = Math.min(99, Math.max(0, Math.floor(Number(d.imago && d.imago[c])) || 0));
-    const byName = new Map();
-    for (const sk of Array.isArray(d.skills) ? d.skills : []) {
-      if (!sk || typeof sk !== 'object') continue;
-      const n = clean(sk.name ?? sk.stat, TEMPLATE_LIMITS.skillName), lv = Math.floor(Number(sk.level));
-      if (n && Number.isFinite(lv) && lv >= 1) byName.set(n, Math.max(byName.get(n) || 0, Math.min(99, lv)));
-    }
-    if (byName.size > TEMPLATE_LIMITS.skills) throw new Error(`Doll ${i + 1} has more than ${TEMPLATE_LIMITS.skills} skills.`);
-    const out = { slots: d.slots.slice(), imago, skills: [...byName].map(([n, level]) => ({ name: n, level })) };
+    const skills = cleanSkillList(d.skills, clean);
+    if (skills.length > TEMPLATE_LIMITS.skills) throw new Error(`Doll ${i + 1} has more than ${TEMPLATE_LIMITS.skills} skills.`);
+    const out = { slots: d.slots.slice(), imago, skills };
+    applySecOptions(out, d);
     const doll = clean(d.doll, TEMPLATE_LIMITS.doll);
     if (doll) out.doll = doll;
     const stage = Math.floor(Number(d.stage));
@@ -833,14 +924,14 @@ function parseTemplates(text) {
   return { templates, errors };
 }
 
-if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeFormationTemplate, normalizeAnyTemplate, parseTemplates };
+if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeFormationTemplate, normalizeAnyTemplate, parseTemplates };
 </script>
 <script>
 'use strict';
-const BUILD = '2026-12-10 17:19 UTC';
-const HASH = 'cd5fc5dc4108';
+const BUILD = '2026-12-10 18:40 UTC';
+const HASH = 'fe1428071f1a';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
-const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates };')();
+const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates };')();
 const CLASSES = S.CLASSES;
 const $ = id => document.getElementById(id);
 $('build').textContent = 'Build ' + BUILD + (/^[0-9a-f]{12}$/.test(HASH) ? ' · ' + HASH.slice(0, 6) : '');
@@ -897,13 +988,14 @@ function h(tag, attrs, ...kids) {
 let data = null;                       // { flowers, statClass, skipped }
 let result = null;                     // last solve result
 const slotTypes = Array(6).fill('');
-const goals = [];                      // [{ stat, level }]
+const goals = [];                      // [{ stat, level, w? }]: primaries (any order), then secondaries in rank order
+let skillMode = 'strict', manualW = false;   // how secondaries are scored: 'strict' | 'weighted', and whether weights are typed by hand
 const imagoVals = { Bulwark: 0, Vanguard: 0, Support: 0, Sentinel: 0 };
 let worker = null;
 let stageIndex = -1;                   // chosen Imagoform stage of the doll (-1 = the last one)
 // One set of inputs per doll. The editor always edits the "live" globals above; switching tab or tile saves
 // them into their config object and loads the other one (see switchTab / selectDoll below).
-const newCfg = () => ({ slotTypes: Array(6).fill(''), goals: [], imago: { Bulwark: 0, Vanguard: 0, Support: 0, Sentinel: 0 }, imagoMode: '', chosenName: '', stage: -1, result: null });
+const newCfg = () => ({ slotTypes: Array(6).fill(''), goals: [], mode: 'strict', manual: false, imago: { Bulwark: 0, Vanguard: 0, Support: 0, Sentinel: 0 }, imagoMode: '', chosenName: '', stage: -1, result: null });
 const cfgs = { single: newCfg(), formation: Array.from({ length: 6 }, newCfg) };
 let tab = 'single', fIdx = 0;
 const stale = { single: false, formation: false };
@@ -1010,31 +1102,154 @@ function renderSlots() {
         h('div', { class: 'id', title: 'instance_id from your CSV', text: f.id }))
         : h('div', { class: 'empty', text: type ? 'Run Calculate to fill this slot.' : 'Pick a flower type.' })));
   });
+  if (data) renderGoals();   // the primary skills shown depend on the slot types
   if (tab === 'formation') renderStrip();
 }
 
-function renderGoals() {
+// ---- skills pane: primary (guaranteed) skills as clickable pips, secondary skills as a ranked list ----
+const PRIMARY_MAX = 6, PER_FLOWER = 3;   // most pips a primary can reach / what one gold flower gives of a primary
+// Secondary skills top out at 5 pips, except these.
+const SEC_MAX2 = ['Boss Countermeasures', 'Shock and Awe', 'Equilibrium Recovery', 'Follow-Up Strike'];
+const SEC_MAX3 = ['Melee Countermeasures', 'Lex Talionis', 'CQC Elite', 'Bloodthirst', 'Life Recovery', 'Purification Feedback', 'Headhunter', 'Critical Boost'];
+const secMax = n => SEC_MAX2.includes(n) ? 2 : SEC_MAX3.includes(n) ? 3 : 5;
+const isPrim = stat => !!(data && data.primaryClass[stat]);
+const goalMax = stat => isPrim(stat) ? PRIMARY_MAX : secMax(stat);
+const fmtW = w => String(Math.round(w * 10) / 10);
+// The goals as the solver wants them. Primary goals for flower types the doll does not use are ignored.
+function solverGoals(list, slots) {
+  const chosen = slots.filter(Boolean), all = slots.every(Boolean);
+  return list.filter(g => g.stat && data.statClass[g.stat]).filter(g => !isPrim(g.stat) || !all || chosen.includes(data.primaryClass[g.stat]))
+    .map(g => isPrim(g.stat) ? { stat: g.stat, level: g.level } : { stat: g.stat, level: g.level, pool: 'secondary', w: g.w });
+}
+const secOf = list => list.filter(g => g.stat && !isPrim(g.stat));
+function setSecOrder(secs) { const prim = goals.filter(g => isPrim(g.stat)); goals.splice(0, goals.length, ...prim, ...secs); }
+const touch = () => { markStale(); persistSoon(); };
+
+function pipsEl(level, max, set, label, c) {
+  const d = h('div', { class: 'pips', role: 'group', 'aria-label': label });
+  const show = n => [...d.children].forEach((x, k) => x.classList.toggle('pre', k < n && k >= level));
+  for (let i = 1; i <= max; i++) {
+    d.append(h('i', { class: i <= level ? 'on' : '', role: 'button', tabindex: 0, 'aria-label': `${label}: level ${i}`,
+      title: c === 'primary' && i > PER_FLOWER && i < PRIMARY_MAX ? `Level ${i} (gold flowers give ${PER_FLOWER} of a primary, so this needs weaker flowers)` : `Level ${i}`,
+      onmouseenter: () => show(i), onmouseleave: () => show(0),
+      onclick: e => { e.stopPropagation(); set(i === level ? 0 : i); },
+      onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(i === level ? 0 : i); } } }));
+  }
+  return d;
+}
+function resultBadge(r) {
+  return r ? h('span', { class: 'badge ' + (r.short ? 'bad' : 'ok'), text: `${r.got}/${r.target} ${r.short ? '✗' : '✓'}` }) : null;
+}
+function setPrimary(stat, lv) {
+  const i = goals.findIndex(g => g.stat === stat);
+  if (lv <= 0) { if (i >= 0) goals.splice(i, 1); }
+  else if (i >= 0) goals[i].level = lv; else goals.push({ stat, level: lv });
+  setSecOrder(secOf(goals)); touch(); renderGoals(); renderSlots();
+}
+
+function renderPrimary(rowsByName) {
+  const box = $('primary'); box.replaceChildren();
+  const set = slotTypes.filter(Boolean), active = CLASSES.filter(c => set.includes(c));
+  const show = active.length ? active : CLASSES;
+  if (!active.length) box.append(h('p', { class: 'muted shot-hint', text: 'Choose flower types for the slots (or a doll) to show only their primary skills.' }));
+  for (const c of show) {
+    const names = Object.keys(data.primaryClass).filter(n => data.primaryClass[n] === c).sort();
+    const n = slotTypes.filter(t => t === c).length, cap = n * PER_FLOWER;
+    const used = names.reduce((a, nm) => a + ((goals.find(g => g.stat === nm) || {}).level || 0), 0), over = n > 0 && used > cap;
+    const g = h('div', { class: `sk-cls ${c}` });
+    if (n) g.append(h('div', { class: 'sk-clshead' }, c.toUpperCase(), h('span', { class: 'bud' + (over ? ' over' : ''), text: `${used} / ${cap} primary pips (${n} flower${n === 1 ? '' : 's'})` })),
+      h('div', { class: 'budbar' + (over ? ' over' : '') }, h('i', { style: `width:${Math.min(100, cap ? used / cap * 100 : 0)}%` })));
+    else g.append(h('div', { class: 'sk-clshead', text: c.toUpperCase() }));
+    if (over) g.append(h('div', { class: 'overbox', role: 'alert' }, h('span', { class: 'ic', text: '⚠' }),
+      h('span', {}, `Not possible: ${c} goals need ${used} pips, but ${n} ${c} flower${n === 1 ? '' : 's'} hold at most ${cap}.`,
+        h('small', { text: `Lower a ${c} goal by ${used - cap} pip${used - cap === 1 ? '' : 's'}, or use more ${c} flowers. Calculate will get as close as it can.` }))));
+    for (const nm of names) {
+      const goal = goals.find(x => x.stat === nm), lv = goal ? Math.min(goal.level, PRIMARY_MAX) : 0;
+      if (goal) goal.level = lv;
+      g.append(h('div', { class: 'sk-row ' + (lv ? 'set' : '') },
+        h('span', { class: 'sk-lv', text: lv ? 'Lv.' + lv : '—' }), h('span', { class: 'sk-nm', text: nm }),
+        lv ? resultBadge(rowsByName[nm]) : null,
+        pipsEl(lv, PRIMARY_MAX, v => setPrimary(nm, v), nm, 'primary')));
+    }
+    box.append(g);
+  }
+  const hidden = goals.filter(g => isPrim(g.stat) && set.length === 6 && !set.includes(data.primaryClass[g.stat]));
+  if (hidden.length) box.append(h('p', { class: 'muted shot-hint', text: `${hidden.length} goal${hidden.length === 1 ? '' : 's'} on flower types this doll does not use ${hidden.length === 1 ? 'is' : 'are'} kept but ignored.` }));
+}
+
+function renderSecondary(rowsByName) {
+  const weighted = skillMode === 'weighted', man = weighted && manualW;
+  $('modes').replaceChildren(
+    h('button', { type: 'button', 'aria-pressed': String(!weighted), onclick: () => { skillMode = 'strict'; touch(); renderGoals(); } }, h('b', { text: 'Strict order' }), 'Rank 1 is satisfied first, then rank 2, and so on.'),
+    h('button', { type: 'button', 'aria-pressed': String(weighted), onclick: () => { skillMode = 'weighted'; touch(); renderGoals(); } }, h('b', { text: 'Weighted' }), 'Higher ranks count more, but trade-offs are allowed.'));
+  $('manualBox').hidden = !weighted; $('manualChk').checked = manualW;
+  $('expl').textContent = '';
+  $('expl').append(...(man
+    ? ['Each secondary earns ', h('b', { text: 'its weight × the share of its pips reached' }), '. Set any weight from 0.5 to 10 (decimals are fine). Drag still reorders the list; the weights, not the order, decide the score. The percentage is that skill\'s share of your total score.']
+    : weighted ? ['Among secondaries, each earns ', h('b', { text: 'weight × the share of its pips reached' }), ' (2 of 3 pips counts as 67%), so a small miss on #1 can be worth a big win on #4. Weights step down one per rank.']
+    : ['Then #1 is maximised towards its pips, then #2 with what is left, and so on. A lower rank never beats a higher one. ', h('b', { text: 'Primary skills are always met first.' })]));
   const box = $('goals'); box.replaceChildren();
-  const rowsByName = result ? Object.fromEntries(result.statRows.map(r => [r.name, r])) : {};
-  goals.forEach((g, i) => {
-    const r = rowsByName[g.stat];
-    box.append(h('div', { class: 'goal-row ' + ((data && data.statClass[g.stat]) || '') },
-      h('span', { class: 'dot' }),
-      h('span', { class: 'name', title: g.stat, text: g.stat }),
-      h('input', {
-        type: 'number', min: 1, max: 99, step: 1, value: g.level, 'aria-label': `Minimum level for ${g.stat}`,
-        oninput: e => { g.level = Math.max(1, parseInt(e.target.value, 10) || 1); markStale(); },
-      }),
-      h('button', { class: 'x', type: 'button', 'aria-label': `Remove ${g.stat}`, text: '✕',
-        onclick: () => { goals.splice(i, 1); markStale(); renderGoals(); renderSlots(); } }),
-      h('span', { class: 'badge-slot' }, r ? h('span', { class: 'badge ' + (r.short ? 'bad' : 'ok'), text: `${r.got}/${r.target} ${r.short ? '✗' : '✓'}` }) : null)));
+  const secs = secOf(goals), tot = secs.reduce((a, g) => a + (g.w || 0), 0);
+  secs.forEach((g, i) => {
+    const max = secMax(g.stat); g.level = Math.min(g.level, max);
+    if (man && !(g.w > 0)) g.w = secs.length - i;
+    const row = h('div', { class: `sk-row set ${data.statClass[g.stat] || ''}` + (man ? ' man' : '') });
+    const handle = h('button', { type: 'button', class: 'sk-handle', title: 'Drag to reorder (or focus and press ↑ ↓)', 'aria-label': `Reorder ${g.stat}`, text: '⋮⋮',
+      onmousedown: () => { row.draggable = true; }, onmouseup: () => { row.draggable = false; },
+      onkeydown: e => {
+        const j = e.key === 'ArrowUp' ? i - 1 : e.key === 'ArrowDown' ? i + 1 : -1;
+        if (j < 0 || j >= secs.length) return;
+        e.preventDefault(); [secs[i], secs[j]] = [secs[j], secs[i]]; setSecOrder(secs); touch(); renderGoals();
+        $('goals').querySelectorAll('.sk-handle')[j].focus();
+      } });
+    const l1 = man ? h('div', { class: 'sk-line' }) : row, l2 = man ? h('div', { class: 'sk-line sk-l2' }) : row;
+    l1.append(handle, h('span', { class: 'sk-rank', text: String(i + 1) }), h('span', { class: 'sk-lv', text: 'Lv.' + g.level }),
+      h('span', { class: 'sk-nm' }, h('span', { class: 'dot' }), g.stat));
+    if (weighted && !man) l1.append(h('span', { class: 'wchip', title: 'Weight from rank', text: '×' + (secs.length - i) }));
+    const rb = resultBadge(rowsByName[g.stat]); if (rb) l1.append(rb);
+    const pipsNode = pipsEl(g.level, max, v => { if (v) g.level = v; else secs.splice(i, 1); setSecOrder(secs); touch(); renderGoals(); }, g.stat, 'secondary');
+    const xBtn = h('button', { class: 'sk-x', type: 'button', 'aria-label': `Remove ${g.stat}`, text: '✕', onclick: () => { secs.splice(i, 1); setSecOrder(secs); touch(); renderGoals(); renderSlots(); } });
+    if (man) {
+      const setW = x => { g.w = Math.max(.5, Math.min(10, Math.round(x * 10) / 10)); touch(); renderGoals(); };
+      l1.append(xBtn);
+      l2.append(pipsNode, h('span', { class: 'sk-share', title: 'Share of total score', text: Math.round((g.w || 0) / tot * 100) + '%' }),
+        h('span', { class: 'stp', title: 'Weight (0.5 to 10, decimals allowed)', onwheel: e => { e.preventDefault(); setW(g.w + (e.deltaY < 0 ? .5 : -.5)); } },
+          h('button', { type: 'button', text: '−', disabled: g.w <= .5, 'aria-label': `Lower weight of ${g.stat}`, onclick: () => setW(g.w - .5) }),
+          h('span', { text: '×' }),
+          h('input', { type: 'number', step: '0.1', min: '0.5', max: '10', value: fmtW(g.w), 'aria-label': `Weight of ${g.stat}`,
+            onclick: e => e.target.select(), onchange: e => setW(parseFloat(e.target.value) || 1) }),
+          h('button', { type: 'button', text: '+', disabled: g.w >= 10, 'aria-label': `Raise weight of ${g.stat}`, onclick: () => setW(g.w + .5) })));
+      row.append(l1, l2);
+    } else row.append(pipsNode, xBtn);
+    row.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', String(i)); e.dataTransfer.effectAllowed = 'move'; row.classList.add('dragging'); });
+    row.addEventListener('dragend', () => { row.draggable = false; row.classList.remove('dragging'); });
+    row.addEventListener('dragover', e => { e.preventDefault(); row.classList.add('drop'); });
+    row.addEventListener('dragleave', () => row.classList.remove('drop'));
+    row.addEventListener('drop', e => {
+      e.preventDefault(); e.stopPropagation(); const from = parseInt(e.dataTransfer.getData('text/plain'), 10);
+      if (!(from >= 0 && from < secs.length) || from === i) { row.classList.remove('drop'); return; }
+      const [m] = secs.splice(from, 1); secs.splice(i, 0, m); setSecOrder(secs); touch(); renderGoals();
+    });
+    box.append(row);
   });
+}
+$('manualChk').onchange = e => {
+  manualW = e.target.checked;
+  if (manualW) secOf(goals).forEach((g, i, a) => { if (!(g.w > 0)) g.w = a.length - i; });   // start from the rank ladder
+  touch(); renderGoals();
+};
+
+function renderGoals() {
+  if (!data) { $('primary').replaceChildren(); $('goals').replaceChildren(); return; }
+  const rowsByName = result ? Object.fromEntries(result.statRows.map(r => [r.name, r])) : {};
+  renderPrimary(rowsByName); renderSecondary(rowsByName);
 }
 
 function addGoal(stat, level) {
+  const lv = Math.max(1, Math.min(goalMax(stat), Math.floor(level) || 1));
   const existing = goals.find(g => g.stat === stat);
-  if (existing) existing.level = level; else goals.push({ stat, level });
-  markStale(); renderGoals(); renderSlots();
+  if (existing) existing.level = lv; else goals.push(isPrim(stat) ? { stat, level: lv } : { stat, level: lv, w: 1 });
+  setSecOrder(secOf(goals)); touch(); renderGoals(); renderSlots();
 }
 
 // ---------- skill search box ----------
@@ -1045,7 +1260,7 @@ function pickerItems() {
   const q = sInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const taken = new Set(goals.map(g => g.stat));
   return Object.keys(data.statClass)
-    .filter(n => !taken.has(n) && (!picker.filter || data.statClass[n] === picker.filter) &&
+    .filter(n => !isPrim(n) && !taken.has(n) && (!picker.filter || data.statClass[n] === picker.filter) &&
       q.every(t => n.toLowerCase().includes(t)))
     .sort((a, b) => {
       const first = q[0] || '';
@@ -1074,8 +1289,6 @@ function closePicker() { sPop.hidden = true; sInput.setAttribute('aria-expanded'
 function choose(stat) {
   addGoal(stat, 1);
   sInput.value = ''; picker.active = 0; closePicker();
-  const rows = $('goals').querySelectorAll('.goal-row input');
-  const last = rows[rows.length - 1]; if (last) { last.focus(); last.select(); }   // type the level straight away
 }
 sInput.addEventListener('focus', openPicker);
 sInput.addEventListener('click', openPicker);
@@ -1258,10 +1471,14 @@ function currentTemplate() {
   return { schemaVersion: 1, name: tplForm.name, author: tplForm.author, description: tplForm.description,
     doll: tplForm.withDoll && imagoMode === 'doll' ? chosenName : '',
     stage: tplForm.withDoll && imagoMode === 'doll' ? stageNumber(findUnit(chosenName), stageIndex) : undefined,
-    skills: goals.filter(g => g.stat).map(g => ({ name: g.stat, level: g.level })) };
+    ...tplSecOpts(skillMode, manualW), skills: tplSkills(goals, manualW) };
 }
+// Skills in saved order (the order ranks the secondaries); manual weights are only saved when they are in use.
+const tplSkills = (list, manual) => list.filter(g => g.stat).map(g => ({ name: g.stat, level: g.level, ...(manual && g.w > 0 && !isPrim(g.stat) ? { w: g.w } : {}) }));
+const tplSecOpts = (mode, manual) => mode === 'weighted' ? { mode, ...(manual ? { manual: true } : {}) } : {};
 
 // Match a template's skill names to the ones in the player's own CSV (exact, else close spelling).
+const orderGoals = list => [...list.filter(g => isPrim(g.stat)), ...list.filter(g => !isPrim(g.stat))];   // primaries first, secondaries keep their rank order
 function matchTemplateSkills(skills) {
   const known = Object.keys(data.statClass), list = [], missing = [];
   for (const sk of skills) {
@@ -1269,7 +1486,8 @@ function matchTemplateSkills(skills) {
     const m = exact ? { name: exact } : S.matchSkillName(sk.name, known, 0.85);
     if (!m) { missing.push(sk.name); continue; }
     const e = list.find(g => g.stat === m.name);
-    if (e) e.level = Math.max(e.level, sk.level); else list.push({ stat: m.name, level: sk.level });
+    if (e) e.level = Math.max(e.level, sk.level);
+    else list.push({ stat: m.name, level: Math.min(sk.level, goalMax(m.name)), ...(sk.w ? { w: sk.w } : {}) });
   }
   return { list, missing };
 }
@@ -1289,7 +1507,8 @@ function applyFormationTemplate(t) {
     }
     else { c.imagoMode = 'custom'; c.imago = { ...d.imago }; if (d.doll) noDoll.push(d.doll); }
     const m = matchTemplateSkills(d.skills);
-    c.goals = m.list; m.missing.forEach(x => missing.add(x));
+    c.goals = orderGoals(m.list); m.missing.forEach(x => missing.add(x));
+    c.mode = d.mode === 'weighted' ? 'weighted' : 'strict'; c.manual = c.mode === 'weighted' && d.manual === true;
   });
   cfgs.formation.splice(0, 6, ...next); fIdx = 0;
   $('prio').checked = t.priority !== false;
@@ -1307,7 +1526,8 @@ function applyFormationTemplate(t) {
 function applyTemplate(t) {
   if (!data) { tplMsg('Load your flowers CSV first, then load a template.', true); return false; }
   const { list, missing } = matchTemplateSkills(t.skills);
-  goals.length = 0; goals.push(...list);
+  goals.length = 0; goals.push(...orderGoals(list));
+  skillMode = t.mode === 'weighted' ? 'weighted' : 'strict'; manualW = skillMode === 'weighted' && t.manual === true;
   let note = '';
   if (t.doll) {
     if (units && findUnit(t.doll)) {
@@ -1356,8 +1576,8 @@ function currentFormationTemplate() {
   const members = cfgs.formation.map((c, i) => ({ c, i })).filter(({ c }) => !cfgEmpty(c));
   for (const { c, i } of members) if (c.slotTypes.some(t => !t)) throw new Error(`${dollLabel(c, i)}: choose a flower type for all six slots first.`);
   return { schemaVersion: 1, name: tplForm.name, author: tplForm.author, description: tplForm.description, priority: $('prio').checked,
-    dolls: members.map(({ c }) => ({ doll: c.imagoMode === 'doll' ? c.chosenName : '', stage: c.imagoMode === 'doll' ? stageNumber(findUnit(c.chosenName), c.stage) : undefined, slots: c.slotTypes.slice(), imago: { ...c.imago },
-      skills: c.goals.filter(g => g.stat).map(g => ({ name: g.stat, level: g.level })) })) };
+    dolls: members.map(({ c }) => ({ ...tplSecOpts(c.mode, c.manual), doll: c.imagoMode === 'doll' ? c.chosenName : '', stage: c.imagoMode === 'doll' ? stageNumber(findUnit(c.chosenName), c.stage) : undefined, slots: c.slotTypes.slice(), imago: { ...c.imago },
+      skills: tplSkills(c.goals, c.manual) })) };
 }
 
 function renderTemplates() {
@@ -1575,7 +1795,7 @@ function runSolver(payload, onDone, onFail) {
 onmessage = e => {
   try {
     const d = e.data;
-    postMessage({ ok: d.kind === 'formation' ? solveFormation(d.flowers, d.dolls, { priority: d.priority }) : solve(d.flowers, d.slots, d.imago, d.stats) });
+    postMessage({ ok: d.kind === 'formation' ? solveFormation(d.flowers, d.dolls, { priority: d.priority }) : solve(d.flowers, d.slots, d.imago, d.stats, { sec: d.sec }) });
   } catch (err) { postMessage({ err: err.message }); }
 };`], { type: 'text/javascript' }));
     worker = new Worker(url);
@@ -1587,7 +1807,7 @@ onmessage = e => {
     setTimeout(() => {
       try {
         onDone(payload.kind === 'formation' ? S.solveFormation(payload.flowers, payload.dolls, { priority: payload.priority })
-          : S.solve(payload.flowers, payload.slots, payload.imago, payload.stats));
+          : S.solve(payload.flowers, payload.slots, payload.imago, payload.stats, { sec: payload.sec }));
       } catch (e) { onFail(e.message); }
     }, 20);
   }
@@ -1604,9 +1824,9 @@ function cancelCalc() { if (worker) { worker.terminate(); worker = null; setBusy
 function calcSingle() {
   if (cancelCalc()) { setStatus('Calculation cancelled.'); return; }
   if (slotTypes.some(t => !t)) { setStatus('Choose a flower type for all six slots first.', true); return; }
-  const stats = goals.filter(g => g.stat).map(g => ({ stat: g.stat, level: g.level }));
+  const stats = solverGoals(goals, slotTypes);
   setBusy(true);
-  runSolver({ flowers: data.flowers, slots: slotTypes.slice(), imago: { ...imagoVals }, stats },
+  runSolver({ flowers: data.flowers, slots: slotTypes.slice(), imago: { ...imagoVals }, stats, sec: { mode: skillMode, manual: manualW } },
     res => { setBusy(false); showResult(res); },
     msg => { setBusy(false); setStatus(msg, true); });
 }
@@ -1622,9 +1842,11 @@ function renderResultPanel() {
   if (!res.optimal && tab === 'single') note.push('The search hit its time limit, so this is the best found and may not be the absolute best.');
   if (tab === 'single') note.push(`Searched in ${res.ms} ms.`);
   if (tab === 'formation') note.push('Flowers are shared across the formation, so this doll was solved together with the others.');
-  banner.replaceChildren(h('div', { class: 'banner ' + (res.allMet ? 'ok' : 'bad') },
-    res.allMet ? 'All goals met.' : `Goals can't all be met. Closest build is ${res.shortfall} level${res.shortfall === 1 ? '' : 's'} short in total.`,
-    h('small', { text: (res.allMet ? 'Ties are broken by choosing the flowers with the most total pips. ' : 'The shortfall is minimised first, then total pips. ') + note.join(' ') })));
+  const secRows = res.statRows.filter(r => r.pool === 'secondary'), pct = Math.round(res.secScore * 100);
+  banner.replaceChildren(h('div', { class: 'banner ' + (res.reqMet ? 'ok' : 'bad') },
+    res.allMet ? 'All goals met.' : res.reqMet ? `Imago and primary goals met. Secondary goals: ${secRows.filter(r => !r.short).length} of ${secRows.length} fully met (score ${pct}%).`
+      : `Imago and primary goals can't all be met. Closest build is ${res.shortfall} level${res.shortfall === 1 ? '' : 's'} short in total.`,
+    h('small', { text: (res.reqMet ? 'Secondary goals come next, then total pips as the tie-break. ' : 'The shortfall is minimised first, then secondary goals, then total pips. ') + note.join(' ') })));
   const goalStats = new Set(res.statRows.map(r => r.name));
   const totals = $('totals'); totals.replaceChildren();
   for (const c of CLASSES) {
@@ -1646,19 +1868,22 @@ function showResult(res) {
 }
 
 // ---------- formation ----------
+const statusBadge = r => h('span', { class: 'badge ' + (r.reqMet ? 'ok' : 'bad'),
+  title: r.reqMet && !r.allMet ? 'Imago and primary goals met; secondary goals partly reached' : '',
+  text: r.allMet ? '✓ met' : r.reqMet ? `✓ ${Math.round(r.secScore * 100)}% sec` : `✗ short ${r.shortfall}` });
 const cfgEmpty = c => c.imagoMode === '' && !c.goals.length && c.slotTypes.every(t => !t);
 const dollLabel = (c, i) => `Doll ${i + 1}` + (c.imagoMode === 'doll' && c.chosenName ? ` (${c.chosenName})` : '');
 let formNote = '';
 
 function saveActive() {
   const c = activeCfg();
-  c.slotTypes = slotTypes.slice(); c.goals = goals.map(g => ({ ...g })); c.imago = { ...imagoVals };
+  c.slotTypes = slotTypes.slice(); c.goals = goals.map(g => ({ ...g })); c.mode = skillMode; c.manual = manualW; c.imago = { ...imagoVals };
   c.imagoMode = imagoMode; c.chosenName = chosenName; c.stage = stageIndex; c.result = result;
   persistSoon();
 }
 function activeCfg() { return tab === 'single' ? cfgs.single : cfgs.formation[fIdx]; }
 function loadCfg(c) {
-  slotTypes.splice(0, 6, ...c.slotTypes); goals.splice(0, goals.length, ...c.goals.map(g => ({ ...g }))); Object.assign(imagoVals, c.imago);
+  slotTypes.splice(0, 6, ...c.slotTypes); goals.splice(0, goals.length, ...c.goals.map(g => ({ ...g }))); skillMode = c.mode || 'strict'; manualW = !!c.manual; Object.assign(imagoVals, c.imago);
   imagoMode = c.imagoMode; chosenName = c.chosenName; stageIndex = c.stage; result = c.result;
   renderUnitList(); showAvatar(imagoMode === 'doll' ? findUnit(chosenName) : null);
   renderImago(); renderSlots(); renderGoals(); renderResultPanel();
@@ -1696,7 +1921,7 @@ function renderStrip() {
       tileAvatar(c.imagoMode === 'doll' ? findUnit(c.chosenName) : null, c),
       h('span', { class: 't' },
         h('b', { text: `${i + 1}. ${name}` }),
-        r ? h('span', { class: 'badge ' + (r.allMet ? 'ok' : 'bad'), text: r.allMet ? '✓ met' : `✗ short ${r.shortfall}` }) : null,
+        r ? statusBadge(r) : null,
         h('span', { class: 'mini' }, c.slotTypes.map(t => h('i', { class: t, title: t || 'no type' })))));
   }));
 }
@@ -1726,7 +1951,7 @@ function calcFormation(oneOnly) {
     flowers = flowers.filter(f => !taken.has(f.id));
   }
   const dolls = members.map(({ c, i }) => ({ label: dollLabel(c, i), slots: c.slotTypes.slice(), imago: { ...c.imago },
-    stats: c.goals.filter(g => g.stat).map(g => ({ stat: g.stat, level: g.level })) }));
+    stats: solverGoals(c.goals, c.slotTypes), sec: { mode: c.mode, manual: c.manual } }));
   setBusy(true, oneOnly ? 'one' : 'all');
   runSolver({ kind: 'formation', flowers, dolls, priority: $('prio').checked },
     res => {
@@ -1747,16 +1972,17 @@ function renderFormationSummary() {
   const rows = cfgs.formation.map((c, i) => ({ c, i })).filter(({ c }) => c.result);
   $('formResult').hidden = !(tab === 'formation' && rows.length);
   if ($('formResult').hidden) return;
-  const met = rows.filter(({ c }) => c.result.allMet).length, short = rows.reduce((a, { c }) => a + c.result.shortfall, 0);
-  const all = met === rows.length;
-  $('formBanner').replaceChildren(h('div', { class: 'banner ' + (all ? 'ok' : 'bad'),
-    text: all ? `All ${rows.length} doll${rows.length === 1 ? '' : 's'} fully met.` : `${met} of ${rows.length} dolls fully met (${short} level${short === 1 ? '' : 's'} short in total).` },
+  const met = rows.filter(({ c }) => c.result.allMet).length, short = rows.reduce((a, { c }) => a + c.result.shortfall, 0), reqOk = rows.filter(({ c }) => c.result.reqMet).length;
+  const all = met === rows.length, reqAll = reqOk === rows.length;
+  $('formBanner').replaceChildren(h('div', { class: 'banner ' + (reqAll ? 'ok' : 'bad'),
+    text: all ? `All ${rows.length} doll${rows.length === 1 ? '' : 's'} fully met.` : reqAll ? `Imago and primary goals met for all ${rows.length} doll${rows.length === 1 ? '' : 's'}; ${met} fully met including secondaries.`
+      : `${reqOk} of ${rows.length} dolls meet their Imago and primary goals (${short} level${short === 1 ? '' : 's'} short in total).` },
     h('small', { text: (rows.length > 1 ? 'With several dolls the app looks for a very good split of the flowers, which is not proven to be the single best. ' : '') + formNote })));
   const head = h('tr', {}, h('th', { text: 'Doll' }), [1, 2, 3, 4, 5, 6].map(n => h('th', { text: 'Flower ' + n })), h('th', { text: 'Status' }));
   const body = rows.map(({ c, i }) => h('tr', { onclick: () => { selectDoll(i); $('slots').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, title: 'Click to edit this doll' },
     h('td', {}, h('b', { text: `${i + 1}. ` + (c.imagoMode === 'doll' ? c.chosenName : c.imagoMode === 'custom' ? 'Custom' : '—') })),
     c.result.chosen.map(f => h('td', { class: `f ${f.cls}`, title: Object.entries(f.levels).map(([s, l]) => `${s} Lv.${l}`).join(', ') }, `${f.cls} ${f.id}`)),
-    h('td', {}, h('span', { class: 'badge ' + (c.result.allMet ? 'ok' : 'bad'), text: c.result.allMet ? '✓ met' : `✗ short ${c.result.shortfall}` }))));
+    h('td', {}, statusBadge(c.result))));
   $('formTable').replaceChildren(h('thead', {}, head), h('tbody', {}, body));
 }
 
@@ -1765,7 +1991,7 @@ $('sendBtn').onclick = () => {
   saveActive();
   const pick = k => {
     const src = cfgs.single;
-    cfgs.formation[k] = { slotTypes: src.slotTypes.slice(), goals: src.goals.map(g => ({ ...g })), imago: { ...src.imago }, imagoMode: src.imagoMode, chosenName: src.chosenName, stage: src.stage, result: null };
+    cfgs.formation[k] = { slotTypes: src.slotTypes.slice(), goals: src.goals.map(g => ({ ...g })), mode: src.mode, manual: src.manual, imago: { ...src.imago }, imagoMode: src.imagoMode, chosenName: src.chosenName, stage: src.stage, result: null };
     dlg.close(); setStatus(`Sent to formation slot ${k + 1}.`);
   };
   openDialog(h('h3', { id: 'shotTitle', text: 'Send to formation' }),
@@ -1780,7 +2006,7 @@ const FORM_KEY = 'gflSetup';
 let persistTimer = 0;
 function persistNow() {
   clearTimeout(persistTimer);
-  const strip = c => ({ slotTypes: c.slotTypes, goals: c.goals, imago: c.imago, imagoMode: c.imagoMode, chosenName: c.chosenName, stage: c.stage });
+  const strip = c => ({ slotTypes: c.slotTypes, goals: c.goals, mode: c.mode, manual: c.manual, imago: c.imago, imagoMode: c.imagoMode, chosenName: c.chosenName, stage: c.stage });
   try { localStorage.setItem(FORM_KEY, JSON.stringify({ v: 1, single: strip(cfgs.single), formation: cfgs.formation.map(strip), prio: $('prio').checked })); } catch (_) {}
 }
 function persistSoon() { clearTimeout(persistTimer); persistTimer = setTimeout(persistNow, 400); }
@@ -1789,7 +2015,9 @@ function cleanCfg(raw) {
   if (!raw || typeof raw !== 'object') return c;
   if (Array.isArray(raw.slotTypes) && raw.slotTypes.length === 6) c.slotTypes = raw.slotTypes.map(t => CLASSES.includes(t) ? t : '');
   if (Array.isArray(raw.goals)) c.goals = raw.goals.filter(g => g && typeof g.stat === 'string' && g.stat.length < 80 && Number.isFinite(+g.level))
-    .map(g => ({ stat: g.stat, level: Math.min(99, Math.max(1, Math.floor(+g.level))) }));
+    .map(g => ({ stat: g.stat, level: Math.min(99, Math.max(1, Math.floor(+g.level))), ...(+g.w > 0 ? { w: Math.min(10, Math.round(+g.w * 10) / 10) } : {}) }));
+  if (raw.mode === 'weighted') c.mode = 'weighted';
+  c.manual = raw.manual === true;
   if (raw.imago && typeof raw.imago === 'object') for (const k of CLASSES) c.imago[k] = Math.min(99, Math.max(0, Math.floor(+raw.imago[k]) || 0));
   if (['doll', 'custom'].includes(raw.imagoMode)) c.imagoMode = raw.imagoMode;
   if (typeof raw.chosenName === 'string') c.chosenName = raw.chosenName.slice(0, 80);

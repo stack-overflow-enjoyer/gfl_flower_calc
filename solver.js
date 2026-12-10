@@ -27,7 +27,8 @@ function parseCSV(text) {
   return rows;
 }
 
-// Turns CSV text into { flowers, statClass, skipped }.
+// Turns CSV text into { flowers, statClass, primaryClass, skipped }. `primaryClass` lists the primary (guaranteed) stats;
+// every other stat is a secondary.
 // A flower's `levels` maps stat name -> total level (primary + secondary + tertiary).
 function loadFlowers(text) {
   const rows = parseCSV(text);
@@ -41,7 +42,7 @@ function loadFlowers(text) {
   const col = Object.fromEntries(header.map((h, i) => [h, i]));
   const get = (r, n) => (r[col[n]] || '').trim();
 
-  const flowers = [], statClass = {};
+  const flowers = [], statClass = {}, primaryClass = {};
   let skipped = 0;
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i];
@@ -55,6 +56,7 @@ function loadFlowers(text) {
       if (CLASSES.includes(c)) statClass[stat] = c;
     };
     add(get(r, 'primary_stat'), cls, get(r, 'primary_pips'));
+    primaryClass[get(r, 'primary_stat')] = cls;
     add(get(r, 'secondary_stat'), get(r, 'secondary_stat_class'), get(r, 'secondary_stat_level'));
     add(get(r, 'tertiary_stat'), get(r, 'tertiary_stat_class'), get(r, 'tertiary_stat_level'));
     flowers.push({
@@ -75,36 +77,80 @@ function loadFlowers(text) {
       f.pips += lvl;
     }
   }
-  return { flowers, statClass, skipped };
+  return { flowers, statClass, primaryClass, skipped };
 }
 
 // ---------- Optimiser ----------
 // slotTypes : array of 6 class names (one per slot, in slot order)
 // imagoGoals: { Bulwark, Vanguard, Support, Sentinel } minimum Imago Factor wanted
-// statGoals : [{ stat, level }] minimum total level wanted per stat
+// statGoals : [{ stat, level, pool?, w? }] minimum total level wanted per stat. pool 'secondary' marks a ranked,
+//             optional goal (list order = rank); anything else is a required one (primary skills).
+// sec       : { mode: 'strict' | 'weighted', manual: bool } how secondaries are scored (default strict).
 //
-// Objective (strictly in this order):
-//   1. minimise total shortfall (sum over every goal of how far under target we are)
-//   2. then maximise the total pips of the chosen flowers
+// Objective, in this order:
+//   1. minimise the shortfall on required goals (Imago Factor + primary skills)
+//   2. maximise the secondary score: strict = rank 1 first, then rank 2 ...; weighted = sum of weight x share of
+//      the goal's pips reached (unreachable goals still earn what they reach)
+//   3. then maximise the total pips of the chosen flowers
 // Branch & bound over the slots; exact unless the time limit is hit.
+
+// Splits the goals into required and secondary dimensions. dims = [imago..., required stats..., secondary stats (rank order)].
+function buildGoals(imagoGoals, statGoals, sec) {
+  const dims = [];
+  for (const c of CLASSES) {
+    const t = Math.max(0, Math.floor(Number(imagoGoals[c]) || 0));
+    if (t > 0) dims.push({ kind: 'imago', key: c, target: t, req: true });
+  }
+  const req = new Map(), secs = new Map();
+  for (const g of statGoals) {
+    const t = Math.max(0, Math.floor(Number(g.level) || 0));
+    if (!g.stat || t <= 0) continue;
+    if (g.pool === 'secondary') { if (!secs.has(g.stat)) secs.set(g.stat, { t, w: Number(g.w) > 0 ? Number(g.w) : 1 }); else secs.get(g.stat).t = Math.max(secs.get(g.stat).t, t); }
+    else req.set(g.stat, Math.max(req.get(g.stat) || 0, t));
+  }
+  for (const [stat, t] of req) dims.push({ kind: 'stat', key: stat, target: t, req: true });
+  const mode = sec && sec.mode === 'weighted' ? 'weighted' : 'strict', manual = !!(sec && sec.manual);
+  const list = [...secs].filter(([stat]) => !req.has(stat));
+  list.forEach(([stat, o], i) => {
+    // weighted + automatic: the ranks step down one at a time (N, N-1 ... 1). Strict ignores weights; the report still uses the ladder.
+    const w = mode === 'weighted' && manual ? o.w : list.length - i;
+    dims.push({ kind: 'stat', key: stat, target: o.t, req: false, w });
+  });
+  const reqIdx = [], secIdx = [];
+  dims.forEach((d, i) => (d.req ? reqIdx : secIdx).push(i));
+  return { dims, reqIdx, secIdx, strict: mode === 'strict' };
+}
+// Fills out[] with the objective vector (compare lexicographically, bigger is better). `rem` is what the remaining
+// slots could still add at best (omit it for a finished pick).
+function objective(G, cur, rem, pips, out) {
+  let k = 0, short = 0;
+  for (const i of G.reqIdx) { const gap = G.dims[i].target - cur[i] - (rem ? rem[i] : 0); if (gap > 0) short += gap; }
+  out[k++] = -short;
+  if (G.strict) {
+    for (const i of G.secIdx) out[k++] = Math.min(G.dims[i].target, cur[i] + (rem ? rem[i] : 0));
+  } else if (G.secIdx.length) {
+    let sum = 0;
+    for (const i of G.secIdx) { const d = G.dims[i]; sum += d.w * Math.min(d.target, cur[i] + (rem ? rem[i] : 0)) / d.target; }
+    out[k++] = sum;
+  }
+  out[k++] = pips;
+  return out;
+}
+const EPS = 1e-9;
+function lexGreater(a, b) {
+  for (let i = 0; i < a.length; i++) { if (a[i] > b[i] + EPS) return true; if (a[i] < b[i] - EPS) return false; }
+  return false;
+}
+
 function solve(flowers, slotTypes, imagoGoals, statGoals, opts = {}) {
   const timeLimitMs = opts.timeLimitMs || 20000;
   const t0 = Date.now();
 
-  // Goal dimensions (zero targets are always met, so ignore them).
-  const dims = [];
-  for (const c of CLASSES) {
-    const t = Math.max(0, Math.floor(Number(imagoGoals[c]) || 0));
-    if (t > 0) dims.push({ kind: 'imago', key: c, target: t });
-  }
-  const merged = new Map();
-  for (const g of statGoals) {
-    const t = Math.max(0, Math.floor(Number(g.level) || 0));
-    if (g.stat && t > 0) merged.set(g.stat, Math.max(merged.get(g.stat) || 0, t));
-  }
-  for (const [stat, t] of merged) dims.push({ kind: 'stat', key: stat, target: t });
+  const G = buildGoals(imagoGoals, statGoals, opts.sec);
+  const dims = G.dims;
   const D = dims.length;
   const targets = dims.map(d => d.target);
+  const K = objective(G, new Array(D).fill(0), null, 0, []).length;
 
   const slotsPerType = {};
   for (const t of slotTypes) slotsPerType[t] = (slotsPerType[t] || 0) + 1;
@@ -166,18 +212,16 @@ function solve(flowers, slotTypes, imagoGoals, statGoals, opts = {}) {
     remPips[i] = remPips[i + 1] + maxPips[order[i].type];
   }
 
-  const SHORT_W = 1000; // > max possible total pips, so shortfall always dominates
-  let bestScore = -Infinity, bestPick = null, nodes = 0, timedOut = false;
+  let bestVec = new Array(K).fill(-Infinity), bestPick = null, nodes = 0, timedOut = false;
   const pick = new Array(n);
   const cur = new Array(D).fill(0);
+  const tmp = new Array(K).fill(0);
 
   function dfs(i, pips) {
     if (timedOut) return;
     if (i === n) {
-      let short = 0;
-      for (let d = 0; d < D; d++) short += Math.max(0, targets[d] - cur[d]);
-      const score = -SHORT_W * short + pips;
-      if (score > bestScore) { bestScore = score; bestPick = pick.slice(); }
+      objective(G, cur, null, pips, tmp);
+      if (lexGreater(tmp, bestVec)) { bestVec = tmp.slice(); bestPick = pick.slice(); }
       return;
     }
     const list = cand[order[i].type];
@@ -187,14 +231,9 @@ function solve(flowers, slotTypes, imagoGoals, statGoals, opts = {}) {
     for (let ci = start; ci < list.length; ci++) {
       if ((++nodes & 8191) === 0 && Date.now() - t0 > timeLimitMs) { timedOut = true; return; }
       const c = list[ci];
-      let lb = 0;
-      for (let d = 0; d < D; d++) {
-        cur[d] += c.vec[d];
-        const gap = targets[d] - cur[d] - remVec[i + 1][d];
-        if (gap > 0) lb += gap;
-      }
-      const ub = -SHORT_W * lb + pips + c.pips + remPips[i + 1];
-      if (ub > bestScore) { pick[i] = ci; dfs(i + 1, pips + c.pips); }
+      for (let d = 0; d < D; d++) cur[d] += c.vec[d];
+      objective(G, cur, remVec[i + 1], pips + c.pips + remPips[i + 1], tmp);   // optimistic bound
+      if (lexGreater(tmp, bestVec)) { pick[i] = ci; dfs(i + 1, pips + c.pips); }
       for (let d = 0; d < D; d++) cur[d] -= c.vec[d];
       if (timedOut) return;
     }
@@ -205,7 +244,7 @@ function solve(flowers, slotTypes, imagoGoals, statGoals, opts = {}) {
   // Rebuild in original slot order.
   const chosen = new Array(n);
   for (let i = 0; i < n; i++) chosen[order[i].pos] = cand[order[i].type][bestPick[i]].f;
-  return { chosen, ...evaluate(chosen, imagoGoals, statGoals), optimal: !timedOut, nodes, ms: Date.now() - t0 };
+  return { chosen, ...evaluate(chosen, imagoGoals, statGoals, opts.sec), optimal: !timedOut, nodes, ms: Date.now() - t0 };
 }
 
 // ---------- Formation (several dolls sharing one pool of flowers) ----------
@@ -215,21 +254,6 @@ function solve(flowers, slotTypes, imagoGoals, statGoals, opts = {}) {
 //   2. then hill-climb: swap flowers between dolls, or replace one with an unused flower, as long as that
 //      lowers the shortfall (priority mode: doll 1 first, then doll 2...; balanced mode: the total).
 // With a single doll this is exactly solve().
-function goalDims(imagoGoals, statGoals) {
-  const dims = [];
-  for (const c of CLASSES) {
-    const t = Math.max(0, Math.floor(Number(imagoGoals[c]) || 0));
-    if (t > 0) dims.push({ kind: 'imago', key: c, target: t });
-  }
-  const merged = new Map();
-  for (const g of statGoals) {
-    const t = Math.max(0, Math.floor(Number(g.level) || 0));
-    if (g.stat && t > 0) merged.set(g.stat, Math.max(merged.get(g.stat) || 0, t));
-  }
-  for (const [stat, t] of merged) dims.push({ kind: 'stat', key: stat, target: t });
-  return dims;
-}
-
 function solveFormation(flowers, dolls, opts = {}) {
   const t0 = Date.now(), priority = opts.priority !== false, totalMs = opts.timeLimitMs || 25000;
   const n = dolls.length;
@@ -240,7 +264,7 @@ function solveFormation(flowers, dolls, opts = {}) {
     const d = dolls[i];
     const pool = flowers.filter(f => !used.has(f));
     let res;
-    try { res = solve(pool, d.slots, d.imago, d.stats, { timeLimitMs: perDollMs }); }
+    try { res = solve(pool, d.slots, d.imago, d.stats, { timeLimitMs: perDollMs, sec: d.sec }); }
     catch (e) { throw new Error(`${d.label || 'Doll ' + (i + 1)}: ${e.message}`); }
     res.chosen.forEach(f => used.add(f));
     solved.push(res);
@@ -248,46 +272,47 @@ function solveFormation(flowers, dolls, opts = {}) {
   }
   const chosen = solved.map(r => r.chosen.slice());
   const finish = () => {
-    const out = chosen.map((c, i) => ({ chosen: c, ...evaluate(c, dolls[i].imago, dolls[i].stats), optimal: n === 1 && solved[0].optimal, nodes: 0, ms: 0 }));
+    const out = chosen.map((c, i) => ({ chosen: c, ...evaluate(c, dolls[i].imago, dolls[i].stats, dolls[i].sec), optimal: n === 1 && solved[0].optimal, nodes: 0, ms: 0 }));
     return { dolls: out, shortfall: out.reduce((a, r) => a + r.shortfall, 0), metCount: out.filter(r => r.allMet).length,
+      secScore: out.reduce((a, r) => a + r.secScore, 0) / n,
       exact: n === 1 && solved[0].optimal, ms: Date.now() - t0 };
   };
   if (n === 1) { const r = finish(); r.dolls[0].nodes = solved[0].nodes; r.dolls[0].ms = solved[0].ms; return r; }
 
   // ----- hill climbing over the whole formation -----
-  const dims = dolls.map(d => goalDims(d.imago, d.stats));
+  const Gs = dolls.map(d => buildGoals(d.imago, d.stats, d.sec));
+  const dims = Gs.map(G => G.dims);
   const caches = dims.map(() => new Map());
   const vec = (di, f) => {
     let v = caches[di].get(f);
     if (!v) { v = dims[di].map(g => g.kind === 'imago' ? f.imago[g.key] : (f.levels[g.key] || 0)); caches[di].set(f, v); }
     return v;
   };
-  const shortOf = (di, arr) => {
-    let s = 0;
-    for (let k = 0; k < dims[di].length; k++) {
-      let sum = 0;
-      for (let j = 0; j < arr.length; j++) sum += vec(di, arr[j])[k];
-      if (sum < dims[di][k].target) s += dims[di][k].target - sum;
-    }
-    return s;
+  // Quality of one doll's picks: the objective vector without the pips entry (bigger is better).
+  const qOf = (di, arr) => {
+    const cur = new Array(dims[di].length).fill(0);
+    for (let j = 0; j < arr.length; j++) { const v = vec(di, arr[j]); for (let k = 0; k < cur.length; k++) cur[k] += v[k]; }
+    const out = objective(Gs[di], cur, null, 0, []); out.pop(); return out;
   };
-  const sf = chosen.map((c, i) => shortOf(i, c));
+  const q = chosen.map((c, i) => qOf(i, c));
   let pips = chosen.reduce((a, c) => a + c.reduce((x, f) => x + f.pips, 0), 0);
   const inUse = new Set(); chosen.forEach(c => c.forEach(f => inUse.add(f)));
   const free = {}; for (const c of CLASSES) free[c] = flowers.filter(f => f.cls === c && !inUse.has(f));
-  // Is (newSf, newPips) better than the current state? Lexicographic in priority mode, summed otherwise.
-  const better = (nsf, npips) => {
+  const sumQ = qs => { const m = Math.max(...qs.map(x => x.length)); const o = new Array(m).fill(0); qs.forEach(x => x.forEach((v, k) => { o[k] += v; })); return o; };
+  const sameQ = (a, b) => a.length === b.length && a.every((v, k) => Math.abs(v - b[k]) <= EPS);
+  // Is (nq, npips) better than the current state? Lexicographic doll by doll in priority mode, summed otherwise.
+  const better = (nq, npips) => {
     if (priority) {
-      for (let i = 0; i < n; i++) if (nsf[i] !== sf[i]) return nsf[i] < sf[i];
+      for (let i = 0; i < n; i++) if (!sameQ(nq[i], q[i])) return lexGreater(nq[i], q[i]);
     } else {
-      const a = nsf.reduce((x, y) => x + y, 0), b = sf.reduce((x, y) => x + y, 0);
-      if (a !== b) return a < b;
+      const a = sumQ(nq), b = sumQ(q);
+      if (!sameQ(a, b)) return lexGreater(a, b);
     }
     return npips > pips;
   };
   const deadline = t0 + totalMs;
   let improved = true, guard = 0;
-  const apply = (nsf, npips) => { for (let i = 0; i < n; i++) sf[i] = nsf[i]; pips = npips; };
+  const apply = (nq, npips) => { for (let i = 0; i < n; i++) q[i] = nq[i]; pips = npips; };
   while (improved && Date.now() < deadline && guard++ < 200) {
     improved = false;
     for (let d1 = 0; d1 < n && Date.now() < deadline; d1++) {
@@ -298,7 +323,7 @@ function solveFormation(flowers, dolls, opts = {}) {
         for (let k = 0; k < fl.length; k++) {
           const g = fl[k];
           chosen[d1][s1] = g;
-          const nsf = sf.slice(); nsf[d1] = shortOf(d1, chosen[d1]);
+          const nsf = q.slice(); nsf[d1] = qOf(d1, chosen[d1]);
           if (better(nsf, pips - cur.pips + g.pips)) { apply(nsf, pips - cur.pips + g.pips); fl[k] = cur; improved = true; break; }
           chosen[d1][s1] = cur;
         }
@@ -310,7 +335,7 @@ function solveFormation(flowers, dolls, opts = {}) {
             const other = chosen[d2][s2];
             if (other.cls !== now.cls) continue;
             chosen[d1][s1] = other; chosen[d2][s2] = now;
-            const nsf = sf.slice(); nsf[d1] = shortOf(d1, chosen[d1]); nsf[d2] = shortOf(d2, chosen[d2]);
+            const nsf = q.slice(); nsf[d1] = qOf(d1, chosen[d1]); nsf[d2] = qOf(d2, chosen[d2]);
             if (better(nsf, pips)) { apply(nsf, pips); improved = true; break; }
             // (c) d1 takes `other`, d2 gets a fresh unused flower g instead of `now`
             chosen[d1][s1] = other; chosen[d2][s2] = now;   // (restored below if nothing fits)
@@ -320,7 +345,7 @@ function solveFormation(flowers, dolls, opts = {}) {
             for (let k = 0; k < fl2.length && !done; k++) {
               const g = fl2[k];
               chosen[d1][s1] = other; chosen[d2][s2] = g;
-              const nsf2 = sf.slice(); nsf2[d1] = shortOf(d1, chosen[d1]); nsf2[d2] = shortOf(d2, chosen[d2]);
+              const nsf2 = q.slice(); nsf2[d1] = qOf(d1, chosen[d1]); nsf2[d2] = qOf(d2, chosen[d2]);
               const np = pips - now.pips + g.pips;
               if (better(nsf2, np)) { apply(nsf2, np); fl2[k] = now; improved = done = true; }
             }
@@ -336,7 +361,9 @@ function solveFormation(flowers, dolls, opts = {}) {
 }
 
 // Totals and goal status for a set of chosen flowers.
-function evaluate(chosen, imagoGoals, statGoals) {
+// shortfall counts only the required goals (Imago Factor + primary skills); secondary goals are reported in
+// secShort / secScore (0..1, share of the total weight reached, with unreachable goals earning partial credit).
+function evaluate(chosen, imagoGoals, statGoals, sec) {
   const imago = { Bulwark: 0, Vanguard: 0, Support: 0, Sentinel: 0 };
   const stats = {};
   for (const f of chosen) {
@@ -347,17 +374,19 @@ function evaluate(chosen, imagoGoals, statGoals) {
     const target = Math.max(0, Math.floor(Number(imagoGoals[c]) || 0));
     return { name: c, target, got: imago[c], short: Math.max(0, target - imago[c]) };
   });
-  const merged = new Map();
-  for (const g of statGoals) {
-    const t = Math.max(0, Math.floor(Number(g.level) || 0));
-    if (g.stat && t > 0) merged.set(g.stat, Math.max(merged.get(g.stat) || 0, t));
-  }
-  const statRows = [...merged].map(([name, target]) => {
-    const got = stats[name] || 0;
-    return { name, target, got, short: Math.max(0, target - got) };
+  const G = buildGoals(imagoGoals, statGoals, sec);
+  const statRows = G.dims.filter(d => d.kind === 'stat').map(d => {
+    const got = stats[d.key] || 0;
+    const row = { name: d.key, target: d.target, got, short: Math.max(0, d.target - got), pool: d.req ? 'primary' : 'secondary' };
+    if (!d.req) { row.w = d.w; row.frac = Math.min(1, got / d.target); }
+    return row;
   });
-  const shortfall = [...imagoRows, ...statRows].reduce((a, r) => a + r.short, 0);
-  return { imagoRows, statRows, stats, shortfall, allMet: shortfall === 0 };
+  const shortfall = [...imagoRows, ...statRows.filter(r => r.pool === 'primary')].reduce((a, r) => a + r.short, 0);
+  const secRows = statRows.filter(r => r.pool === 'secondary');
+  const secShort = secRows.reduce((a, r) => a + r.short, 0);
+  const wTotal = secRows.reduce((a, r) => a + r.w, 0);
+  const secScore = wTotal ? secRows.reduce((a, r) => a + r.w * r.frac, 0) / wTotal : 1;
+  return { imagoRows, statRows, stats, shortfall, secShort, secScore, allMet: shortfall === 0 && secShort === 0, reqMet: shortfall === 0 };
 }
 
 // ---------- Screenshot text helpers (used after OCR) ----------
@@ -459,6 +488,25 @@ function normalizeUnits(doc) {
 // One template = { schemaVersion: 1, name, author?, description?, doll?, skills: [{ name, level }] }.
 // Templates come from other people (shared files), so everything is cleaned and length-limited here.
 const TEMPLATE_LIMITS = { name: 60, author: 40, description: 300, doll: 60, skills: 40, skillName: 60 };
+// Skill list of a template: order is kept (secondary skills are ranked by it); optional weight `w` (0.5-10).
+function cleanSkillList(list, clean) {
+  const byName = new Map();
+  for (const sk of Array.isArray(list) ? list : []) {
+    if (!sk || typeof sk !== 'object') continue;
+    const n = clean(sk.name ?? sk.stat, TEMPLATE_LIMITS.skillName), lv = Math.floor(Number(sk.level));
+    if (!n || !Number.isFinite(lv) || lv < 1) continue;
+    const e = byName.get(n) || { name: n, level: 0 };
+    e.level = Math.max(e.level, Math.min(99, lv));
+    const w = Number(sk.w);
+    if (w > 0) e.w = Math.min(10, Math.max(0.5, Math.round(w * 10) / 10));
+    byName.set(n, e);
+  }
+  return [...byName.values()];
+}
+// Scoring options shared by both template kinds: mode 'weighted' (default strict) and manual weights.
+function applySecOptions(out, t) {
+  if (t.mode === 'weighted') { out.mode = 'weighted'; if (t.manual === true) out.manual = true; }
+}
 function normalizeTemplate(t) {
   if (!t || typeof t !== 'object' || Array.isArray(t)) throw new Error('This is not a template.');
   if (t.schemaVersion != null && t.schemaVersion > 1) throw new Error('This template is in a newer format than this version of the app understands.');
@@ -466,17 +514,11 @@ function normalizeTemplate(t) {
   const name = clean(t.name, TEMPLATE_LIMITS.name);
   if (!name) throw new Error('The template has no name.');
   if (!Array.isArray(t.skills)) throw new Error('The template has no skill list.');
-  const byName = new Map();
-  for (const sk of t.skills) {
-    if (!sk || typeof sk !== 'object') continue;
-    const n = clean(sk.name ?? sk.stat, TEMPLATE_LIMITS.skillName);
-    const lv = Math.floor(Number(sk.level));
-    if (!n || !Number.isFinite(lv) || lv < 1) continue;
-    byName.set(n, Math.max(byName.get(n) || 0, Math.min(99, lv)));
-  }
-  if (!byName.size) throw new Error('The template has no usable skills.');
-  if (byName.size > TEMPLATE_LIMITS.skills) throw new Error(`The template has more than ${TEMPLATE_LIMITS.skills} skills.`);
-  const out = { schemaVersion: 1, name, skills: [...byName].map(([n, level]) => ({ name: n, level })) };
+  const skills = cleanSkillList(t.skills, clean);
+  if (!skills.length) throw new Error('The template has no usable skills.');
+  if (skills.length > TEMPLATE_LIMITS.skills) throw new Error(`The template has more than ${TEMPLATE_LIMITS.skills} skills.`);
+  const out = { schemaVersion: 1, name, skills };
+  applySecOptions(out, t);
   const author = clean(t.author, TEMPLATE_LIMITS.author), description = clean(t.description, TEMPLATE_LIMITS.description), doll = clean(t.doll, TEMPLATE_LIMITS.doll);
   if (author) out.author = author;
   if (description) out.description = description;
@@ -500,14 +542,10 @@ function normalizeFormationTemplate(t) {
     if (!Array.isArray(d.slots) || d.slots.length !== 6 || d.slots.some(c => !CLASSES.includes(c))) throw new Error(`Doll ${i + 1} needs six flower types.`);
     const imago = {};
     for (const c of CLASSES) imago[c] = Math.min(99, Math.max(0, Math.floor(Number(d.imago && d.imago[c])) || 0));
-    const byName = new Map();
-    for (const sk of Array.isArray(d.skills) ? d.skills : []) {
-      if (!sk || typeof sk !== 'object') continue;
-      const n = clean(sk.name ?? sk.stat, TEMPLATE_LIMITS.skillName), lv = Math.floor(Number(sk.level));
-      if (n && Number.isFinite(lv) && lv >= 1) byName.set(n, Math.max(byName.get(n) || 0, Math.min(99, lv)));
-    }
-    if (byName.size > TEMPLATE_LIMITS.skills) throw new Error(`Doll ${i + 1} has more than ${TEMPLATE_LIMITS.skills} skills.`);
-    const out = { slots: d.slots.slice(), imago, skills: [...byName].map(([n, level]) => ({ name: n, level })) };
+    const skills = cleanSkillList(d.skills, clean);
+    if (skills.length > TEMPLATE_LIMITS.skills) throw new Error(`Doll ${i + 1} has more than ${TEMPLATE_LIMITS.skills} skills.`);
+    const out = { slots: d.slots.slice(), imago, skills };
+    applySecOptions(out, d);
     const doll = clean(d.doll, TEMPLATE_LIMITS.doll);
     if (doll) out.doll = doll;
     const stage = Math.floor(Number(d.stage));
@@ -538,4 +576,4 @@ function parseTemplates(text) {
   return { templates, errors };
 }
 
-if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeFormationTemplate, normalizeAnyTemplate, parseTemplates };
+if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeFormationTemplate, normalizeAnyTemplate, parseTemplates };
