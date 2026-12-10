@@ -50,8 +50,11 @@ The **Templates…** button (Skill goals panel) opens a dialog:
 ## Screen size
 The layout is designed for about 1500px of width. **Size: Auto** (top bar) scales the whole page up on larger windows, up to 200% (about 1.7x on a 1440p screen at 100% display scaling, 2x on 4K). Pick a fixed 100%-200% from the menu to override it; the choice is remembered. Browser zoom (Ctrl +/-) also works and Auto adapts to it.
 
-## Update notice
-When the page opens it fetches the small `version.json` from GitHub and compares its fingerprint with the one baked into the page. If they differ, a banner says a new version is available, with a link to the repo (Dismiss hides it until the next release). It stays silent when offline. `node build.js` writes both `FlowerCalc.html` and `version.json`, so always commit them together. Copies downloaded before this feature existed have no fingerprint and never show the banner.
+## Web version and updates
+The app can be opened as a web page (GitHub Pages), with nothing to download. It still runs entirely in your browser: your CSV and settings stay on your computer, and each visitor has their own saved data. A small service worker keeps a copy so the page also opens offline, and browsers that support it can install it as an app.
+- **One-time setup (maintainer):** repository Settings → Pages → Build and deployment → Source: **GitHub Actions**. After that the *Web version* workflow publishes the app whenever `main` changes (or run it from the Actions tab). The address is `https://<user>.github.io/gfl_flower_calc/`.
+- **Update notice:** the page compares its fingerprint with `version.json`. On the web version the banner offers **Update now** (reloads the newest copy; your setup is kept). On a downloaded file it offers **Download new version** (saves the new `FlowerCalc.html`; replace your old file with it) and a link to the web version. Dismissing hides it until the next version.
+- Saved data belongs to the address it was used at, so the web version and a downloaded file do not share settings.
 
 ## Doll list (Imagoform presets)
 Choose a doll from the dropdown in the Imagoform panel and its target numbers (its final stage by default) fill in, and the six stages are listed below them. **Click a stage** to aim for a lower one instead: every stage up to it gets a green check, and the numbers above change to match. After **Calculate**, each stage also lights up (teal) if your result reaches its numbers, even stages beyond your target. Templates remember the chosen stage. Choose **Custom** at the bottom of the list to type your own numbers instead. **Sync doll list** downloads the latest list from `data/units.json` in the GitHub repo and keeps a copy in the browser for offline use.
@@ -76,5 +79,6 @@ Girls' Frontline 2 and its art belong to their respective owners. This is an uno
 - `scripts/templates.js`, `.github/workflows/templates.yml`: validates templates and rebuilds `data/flower_templates/index.json`
 - `scripts/sync-units.js`, `.github/workflows/sync-units.yml`: the doll-list updater
 - `data/units.json`, `data/DollAvatar/`: created by the updater
+- `web/`, `.github/workflows/pages.yml`: the web version (service worker, manifest, icon, publish workflow)
 - `data/skills.json`, `scripts/skills-from-csv.js`: the built-in skill list and the script that regenerates it
 - `example_flowers.csv`: sample export
