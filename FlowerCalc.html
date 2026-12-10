@@ -151,6 +151,7 @@
   .drawer.open { transform: none; visibility: visible; }
   .dr-top { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
   .dr-top input { flex: 1; min-width: 0; padding: 8px 10px; }
+  .dr-title { max-width: 90px; line-height: 1.2; }
   .dr-top .primary { padding: 7px 16px; }
   .pick { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); border-radius: 14px; padding: 3px 10px; margin: 0 4px 5px 0; font-size: 12.5px; cursor: pointer; background: #0e171e; }
   .pick .dot { width: 9px; height: 9px; border-radius: 3px; background: var(--c); }
@@ -322,7 +323,7 @@
       <input id="shotFile" type="file" accept="image/*" hidden>
       <p class="muted shot-hint">Minimum total level wanted, summed across all six flowers. Click pips to set a level. You can also paste or drop a screenshot of the skill list.</p>
       <div class="drawer" id="secDrawer" role="dialog" aria-label="Add secondary skills" aria-hidden="true">
-        <div class="dr-top"><input id="secQ" type="text" placeholder="Search secondary skills…" aria-label="Search secondary skills" autocomplete="off">
+        <div class="dr-top"><b class="dr-title">Add secondary skills</b><input id="secQ" type="text" placeholder="Search…" aria-label="Search secondary skills" autocomplete="off">
           <button id="secDone" type="button" class="primary">Done</button></div>
         <p class="muted shot-hint">Click skills to add or remove them. New ones join the bottom of your ranking; drag them up afterwards.</p>
         <div id="secPicks"></div>
@@ -938,8 +939,8 @@ if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlo
 </script>
 <script>
 'use strict';
-const BUILD = '2026-12-10 18:43 UTC';
-const HASH = 'd10e1d93897e';
+const BUILD = '2026-12-10 18:46 UTC';
+const HASH = '523d445ec08b';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
 const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates };')();
 const CLASSES = S.CLASSES;
