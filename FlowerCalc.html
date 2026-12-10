@@ -47,13 +47,16 @@
   .stages-title { font-size: 12px; color: var(--muted); margin: 12px 0 6px; text-transform: uppercase; letter-spacing: 1px; }
   .stages { display: grid; gap: 4px; }
   .stage { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 6px 8px; border-radius: 6px; background: #0e171e; border: 1px solid #1a2832; color: #5d7282; }
-  .stage .mark { width: 8px; height: 8px; border-radius: 2px; background: #25343f; flex: none; }
+  .stage .mark { width: 16px; height: 16px; border-radius: 4px; background: #25343f; flex: none; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; line-height: 1; color: transparent; }
+  .stage { cursor: pointer; font: inherit; }
+  .stage:hover { border-color: #2f4655; }
+  .stage.on .mark { background: var(--ok); color: #05210f; }
+  .stage.sel { box-shadow: 0 0 0 1px var(--accent); }
   .stage .sname { flex: 1; font-weight: 600; }
   .stage .sval { width: 40px; display: inline-flex; align-items: center; gap: 3px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .stage .sval .cico { width: 15px; height: 15px; }
   .stage .sval.zero { visibility: hidden; }
   .stage.lit { background: linear-gradient(90deg, #12474a, #0f3238); border-color: #2a8c88; color: #e9fbf9; }
-  .stage.lit .mark { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
   
   .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
   .Bulwark { --c: var(--Bulwark); } .Vanguard { --c: var(--Vanguard); }
@@ -773,6 +776,8 @@ function normalizeTemplate(t) {
   if (author) out.author = author;
   if (description) out.description = description;
   if (doll) out.doll = doll;
+  const stage = Math.floor(Number(t.stage));
+  if (doll && stage >= 1 && stage <= 6) out.stage = stage;
   return out;
 }
 // A whole formation: { kind: 'formation', name, author?, description?, priority?, dolls: [1..6 x
@@ -800,6 +805,8 @@ function normalizeFormationTemplate(t) {
     const out = { slots: d.slots.slice(), imago, skills: [...byName].map(([n, level]) => ({ name: n, level })) };
     const doll = clean(d.doll, TEMPLATE_LIMITS.doll);
     if (doll) out.doll = doll;
+    const stage = Math.floor(Number(d.stage));
+    if (doll && stage >= 1 && stage <= 6) out.stage = stage;
     return out;
   });
   const out = { schemaVersion: 1, kind: 'formation', name, dolls };
@@ -830,8 +837,8 @@ if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlo
 </script>
 <script>
 'use strict';
-const BUILD = '2026-12-10 16:44 UTC';
-const HASH = 'ec8477df4517';
+const BUILD = '2026-12-10 17:19 UTC';
+const HASH = 'cd5fc5dc4108';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
 const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates };')();
 const CLASSES = S.CLASSES;
@@ -893,9 +900,10 @@ const slotTypes = Array(6).fill('');
 const goals = [];                      // [{ stat, level }]
 const imagoVals = { Bulwark: 0, Vanguard: 0, Support: 0, Sentinel: 0 };
 let worker = null;
+let stageIndex = -1;                   // chosen Imagoform stage of the doll (-1 = the last one)
 // One set of inputs per doll. The editor always edits the "live" globals above; switching tab or tile saves
 // them into their config object and loads the other one (see switchTab / selectDoll below).
-const newCfg = () => ({ slotTypes: Array(6).fill(''), goals: [], imago: { Bulwark: 0, Vanguard: 0, Support: 0, Sentinel: 0 }, imagoMode: '', chosenName: '', result: null });
+const newCfg = () => ({ slotTypes: Array(6).fill(''), goals: [], imago: { Bulwark: 0, Vanguard: 0, Support: 0, Sentinel: 0 }, imagoMode: '', chosenName: '', stage: -1, result: null });
 const cfgs = { single: newCfg(), formation: Array.from({ length: 6 }, newCfg) };
 let tab = 'single', fIdx = 0;
 const stale = { single: false, formation: false };
@@ -977,7 +985,7 @@ function renderImago() {
   }
   renderStages();
   $('imagoHint').textContent = imagoMode === 'custom' ? 'Custom: type the minimum Imago Factor you want per class. 0 means no requirement.'
-    : imagoMode === 'doll' ? 'The slots are set to the flower types of the doll, and the target is the final stage. Stages light up after Calculate when reached. Choose Custom above to type your own numbers.'
+    : imagoMode === 'doll' ? 'The slots are set to the flower types of the doll. Click a stage to aim for it (green checks show the target; the last stage is the default). Stages light up after Calculate when reached. Choose Custom above to type your own numbers.'
     : 'Choose a doll above, or Custom to type your own numbers.';
   if (tab === 'formation') renderStrip();
 }
@@ -1245,9 +1253,11 @@ let tplImportNote = '', tplMode = 'doll';   // 'doll' = single-doll templates, '
 const isForm = t => Array.isArray(t.dolls);
 const tplForm = { name: '', author: '', description: '', withDoll: true };
 
+const stageNumber = (u, idx) => u ? (idx < 0 ? u.stages.length : Math.min(idx, u.stages.length - 1) + 1) : undefined;   // 1-based, as stored in templates
 function currentTemplate() {
   return { schemaVersion: 1, name: tplForm.name, author: tplForm.author, description: tplForm.description,
     doll: tplForm.withDoll && imagoMode === 'doll' ? chosenName : '',
+    stage: tplForm.withDoll && imagoMode === 'doll' ? stageNumber(findUnit(chosenName), stageIndex) : undefined,
     skills: goals.filter(g => g.stat).map(g => ({ name: g.stat, level: g.level })) };
 }
 
@@ -1272,7 +1282,11 @@ function applyFormationTemplate(t) {
   t.dolls.forEach((d, i) => {
     const c = next[i], u = d.doll && units && findUnit(d.doll);
     c.slotTypes = d.slots.slice();
-    if (u) { c.imagoMode = 'doll'; c.chosenName = u.name; Object.assign(c.imago, u.stages[u.stages.length - 1]); }
+    if (u) {
+      c.imagoMode = 'doll'; c.chosenName = u.name;
+      c.stage = !d.stage || d.stage >= u.stages.length ? -1 : d.stage - 1;
+      const st = u.stages[c.stage < 0 ? u.stages.length - 1 : c.stage]; for (const k of CLASSES) c.imago[k] = st[k];
+    }
     else { c.imagoMode = 'custom'; c.imago = { ...d.imago }; if (d.doll) noDoll.push(d.doll); }
     const m = matchTemplateSkills(d.skills);
     c.goals = m.list; m.missing.forEach(x => missing.add(x));
@@ -1296,7 +1310,10 @@ function applyTemplate(t) {
   goals.length = 0; goals.push(...list);
   let note = '';
   if (t.doll) {
-    if (units && findUnit(t.doll)) { $('unitSelect').value = t.doll; onUnitSelected(); }
+    if (units && findUnit(t.doll)) {
+      $('unitSelect').value = t.doll; onUnitSelected();
+      if (t.stage) { const u = findUnit(t.doll); stageIndex = t.stage >= u.stages.length ? -1 : t.stage - 1; fillFromStage(u.stages[curStage(u)]); }
+    }
     else note = units ? ` The doll "${t.doll}" is not in your doll list.` : ` The doll "${t.doll}" needs the doll list (press Sync doll list).`;
   }
   markStale(); renderGoals(); renderSlots();
@@ -1339,7 +1356,7 @@ function currentFormationTemplate() {
   const members = cfgs.formation.map((c, i) => ({ c, i })).filter(({ c }) => !cfgEmpty(c));
   for (const { c, i } of members) if (c.slotTypes.some(t => !t)) throw new Error(`${dollLabel(c, i)}: choose a flower type for all six slots first.`);
   return { schemaVersion: 1, name: tplForm.name, author: tplForm.author, description: tplForm.description, priority: $('prio').checked,
-    dolls: members.map(({ c }) => ({ doll: c.imagoMode === 'doll' ? c.chosenName : '', slots: c.slotTypes.slice(), imago: { ...c.imago },
+    dolls: members.map(({ c }) => ({ doll: c.imagoMode === 'doll' ? c.chosenName : '', stage: c.imagoMode === 'doll' ? stageNumber(findUnit(c.chosenName), c.stage) : undefined, slots: c.slotTypes.slice(), imago: { ...c.imago },
       skills: c.goals.filter(g => g.stat).map(g => ({ name: g.stat, level: g.level })) })) };
 }
 
@@ -1476,18 +1493,23 @@ function fillFromStage(stage) {
   for (const c of CLASSES) imagoVals[c] = stage[c];
   markStale(); renderImago();
 }
-// The stage list is display only: a stage lights up when the last Calculate reached its numbers.
+// The Imagoform stages work like the game's list. Click a stage to make it the target (all stages up to it get a green
+// check; the final stage is the default). A row also lights up, separately, once the last Calculate reached its numbers.
+const curStage = u => stageIndex < 0 ? u.stages.length - 1 : Math.min(stageIndex, u.stages.length - 1);
 function renderStages() {
   const box = $('stages'), u = imagoMode === 'doll' ? findUnit(chosenName) : null;
   $('stagesBox').hidden = !u;
   box.replaceChildren();
   if (!u) return;
+  const sel = curStage(u);
   const got = result ? Object.fromEntries(result.imagoRows.map(r => [r.name, r.got])) : null;
   const used = CLASSES.filter(c => u.stages.some(st => st[c] > 0));
-  u.stages.forEach(st => {
+  u.stages.forEach((st, i) => {
     const lit = !!got && CLASSES.every(c => got[c] >= st[c]);
-    box.append(h('div', { class: 'stage' + (lit ? ' lit' : ''), role: 'listitem', 'data-lit': lit ? '1' : '0' },
-      h('span', { class: 'mark' }), h('span', { class: 'sname', text: st.name }),
+    box.append(h('button', { type: 'button', class: 'stage' + (lit ? ' lit' : '') + (i <= sel ? ' on' : '') + (i === sel ? ' sel' : ''),
+      'aria-pressed': String(i === sel), 'data-lit': lit ? '1' : '0', title: `Aim for ${st.name}`,
+      onclick: () => { stageIndex = i === u.stages.length - 1 ? -1 : i; fillFromStage(st); } },
+      h('span', { class: 'mark', text: '✓' }), h('span', { class: 'sname', text: st.name }),
       ...used.map(c => h('span', { class: `sval ${c}` + (st[c] > 0 ? '' : ' zero') }, icon(c), String(st[c])))));
   });
 }
@@ -1505,7 +1527,8 @@ function onUnitSelected() {
     imagoMode = 'doll'; chosenName = u.name;
     showAvatar(u);
     applyDollSlots(u);
-    fillFromStage(u.stages[u.stages.length - 1]);   // the target is the full build (last stage)
+    stageIndex = -1;   // start at the full build (last stage); click a stage to aim lower
+    fillFromStage(u.stages[u.stages.length - 1]);
     return;
   }
   chosenName = ''; showAvatar(null);
@@ -1518,7 +1541,7 @@ function refreshAfterSync() {
   if (imagoMode !== 'doll') return;
   const u = findUnit(chosenName);
   if (!u) { imagoMode = ''; chosenName = ''; showAvatar(null); markStale(); renderImago(); return; }
-  showAvatar(u); fillFromStage(u.stages[u.stages.length - 1]);
+  showAvatar(u); fillFromStage(u.stages[curStage(u)]);
 }
 $('unitSelect').addEventListener('change', onUnitSelected);
 
@@ -1630,13 +1653,13 @@ let formNote = '';
 function saveActive() {
   const c = activeCfg();
   c.slotTypes = slotTypes.slice(); c.goals = goals.map(g => ({ ...g })); c.imago = { ...imagoVals };
-  c.imagoMode = imagoMode; c.chosenName = chosenName; c.result = result;
+  c.imagoMode = imagoMode; c.chosenName = chosenName; c.stage = stageIndex; c.result = result;
   persistSoon();
 }
 function activeCfg() { return tab === 'single' ? cfgs.single : cfgs.formation[fIdx]; }
 function loadCfg(c) {
   slotTypes.splice(0, 6, ...c.slotTypes); goals.splice(0, goals.length, ...c.goals.map(g => ({ ...g }))); Object.assign(imagoVals, c.imago);
-  imagoMode = c.imagoMode; chosenName = c.chosenName; result = c.result;
+  imagoMode = c.imagoMode; chosenName = c.chosenName; stageIndex = c.stage; result = c.result;
   renderUnitList(); showAvatar(imagoMode === 'doll' ? findUnit(chosenName) : null);
   renderImago(); renderSlots(); renderGoals(); renderResultPanel();
   $('h-imago').textContent = tab === 'formation' ? `Doll ${fIdx + 1}: Imagoform` : 'Ideal Imagoform';
@@ -1742,7 +1765,7 @@ $('sendBtn').onclick = () => {
   saveActive();
   const pick = k => {
     const src = cfgs.single;
-    cfgs.formation[k] = { slotTypes: src.slotTypes.slice(), goals: src.goals.map(g => ({ ...g })), imago: { ...src.imago }, imagoMode: src.imagoMode, chosenName: src.chosenName, result: null };
+    cfgs.formation[k] = { slotTypes: src.slotTypes.slice(), goals: src.goals.map(g => ({ ...g })), imago: { ...src.imago }, imagoMode: src.imagoMode, chosenName: src.chosenName, stage: src.stage, result: null };
     dlg.close(); setStatus(`Sent to formation slot ${k + 1}.`);
   };
   openDialog(h('h3', { id: 'shotTitle', text: 'Send to formation' }),
@@ -1757,7 +1780,7 @@ const FORM_KEY = 'gflSetup';
 let persistTimer = 0;
 function persistNow() {
   clearTimeout(persistTimer);
-  const strip = c => ({ slotTypes: c.slotTypes, goals: c.goals, imago: c.imago, imagoMode: c.imagoMode, chosenName: c.chosenName });
+  const strip = c => ({ slotTypes: c.slotTypes, goals: c.goals, imago: c.imago, imagoMode: c.imagoMode, chosenName: c.chosenName, stage: c.stage });
   try { localStorage.setItem(FORM_KEY, JSON.stringify({ v: 1, single: strip(cfgs.single), formation: cfgs.formation.map(strip), prio: $('prio').checked })); } catch (_) {}
 }
 function persistSoon() { clearTimeout(persistTimer); persistTimer = setTimeout(persistNow, 400); }
@@ -1770,6 +1793,7 @@ function cleanCfg(raw) {
   if (raw.imago && typeof raw.imago === 'object') for (const k of CLASSES) c.imago[k] = Math.min(99, Math.max(0, Math.floor(+raw.imago[k]) || 0));
   if (['doll', 'custom'].includes(raw.imagoMode)) c.imagoMode = raw.imagoMode;
   if (typeof raw.chosenName === 'string') c.chosenName = raw.chosenName.slice(0, 80);
+  if (Number.isInteger(raw.stage) && raw.stage >= -1 && raw.stage <= 5) c.stage = raw.stage;
   return c;
 }
 try {

@@ -481,6 +481,8 @@ function normalizeTemplate(t) {
   if (author) out.author = author;
   if (description) out.description = description;
   if (doll) out.doll = doll;
+  const stage = Math.floor(Number(t.stage));
+  if (doll && stage >= 1 && stage <= 6) out.stage = stage;
   return out;
 }
 // A whole formation: { kind: 'formation', name, author?, description?, priority?, dolls: [1..6 x
@@ -508,6 +510,8 @@ function normalizeFormationTemplate(t) {
     const out = { slots: d.slots.slice(), imago, skills: [...byName].map(([n, level]) => ({ name: n, level })) };
     const doll = clean(d.doll, TEMPLATE_LIMITS.doll);
     if (doll) out.doll = doll;
+    const stage = Math.floor(Number(d.stage));
+    if (doll && stage >= 1 && stage <= 6) out.stage = stage;
     return out;
   });
   const out = { schemaVersion: 1, kind: 'formation', name, dolls };
