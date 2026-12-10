@@ -1,0 +1,3 @@
+{ "name": "GFL2 Flower Calculator", "short_name": "Flower Calc", "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#0a1117", "theme_color": "#0a1117",
+  "icons": [ { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" } ] }

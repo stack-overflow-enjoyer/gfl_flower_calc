@@ -1,0 +1,83 @@
+{
+ "schemaVersion": 1,
+ "primary": {
+  "Bulwark": [
+   "Annular Defense",
+   "Defense Boost",
+   "HP Boost",
+   "Pinpoint Defense"
+  ],
+  "Vanguard": [
+   "Area Smite",
+   "Beheading Blade",
+   "Precision Blow",
+   "Smite Boost"
+  ],
+  "Support": [
+   "Attack Unity",
+   "Fighting Spirit",
+   "HP Unity",
+   "Healing Boost"
+  ],
+  "Sentinel": [
+   "Area Specialization",
+   "Attack Boost",
+   "Pinpoint Specialization",
+   "Thronebreaker"
+  ]
+ },
+ "secondary": {
+  "Bulwark": [
+   "Boss Countermeasures",
+   "Breakout Countermeasures",
+   "Burn Resistance",
+   "Corrosion Resistance",
+   "Electric Resistance",
+   "Freeze Resistance",
+   "Hydro Resistance",
+   "Lex Talionis",
+   "Lone Rider Countermeasures",
+   "Melee Countermeasures",
+   "Physical Resistance"
+  ],
+  "Vanguard": [
+   "Ambush Mastery",
+   "Bloodthirst",
+   "Burning Smite",
+   "CQC Elite",
+   "Corrosive Smite",
+   "Electric Smite",
+   "Freezing Smite",
+   "Hydro Smite",
+   "Onslaught Mastery",
+   "Physical Smite",
+   "Shock and Awe"
+  ],
+  "Support": [
+   "Burn Unity",
+   "Corrosion Unity",
+   "Electric Unity",
+   "Equilibrium Recovery",
+   "Freeze Unity",
+   "Hydro Unity",
+   "Ichor Conversion",
+   "Ichor Resonance",
+   "Life Recovery",
+   "Physical Unity",
+   "Purification Feedback"
+  ],
+  "Sentinel": [
+   "Burn Boost",
+   "Corrosion Boost",
+   "Critical Boost",
+   "Electric Boost",
+   "Follow-Up Strike",
+   "Freeze Boost",
+   "Headhunter",
+   "Hydro Boost",
+   "Onslaught Stance",
+   "Physical Boost",
+   "Raid Stance"
+  ]
+ }
+}
