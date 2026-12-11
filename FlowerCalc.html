@@ -230,6 +230,48 @@
   #updateBar .primary { padding: 3px 14px; font-size: 13px; }
   #updateBar #updateClose { margin-left: auto; }
   #updateBar [hidden] { display: none; }
+
+  /* ---- Keys tab ---- */
+  main.keys-on > :not(#keysView) { display: none !important; }
+  #keysView[hidden] { display: none; }
+  .kbar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+  .kbar + .kbar { margin-top: 12px; }
+  .kstats { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; }
+  .kstats b { font-size: 18px; display: block; line-height: 1.1; }
+  .kstats span { font-size: 11px; color: var(--muted); }
+  .ksep { width: 1px; height: 22px; background: var(--line); }
+  .chip { border: 1px solid var(--line); border-radius: 14px; padding: 3px 11px; font-size: 12px; background: transparent; }
+  .chip[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #04211e; font-weight: 700; }
+  #keyQ { width: 210px; background: #0c151c; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+  .kgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+  .ktile { position: relative; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 6px 6px; text-align: center; cursor: default; }
+  .ktile:hover, .ktile.pin { border-color: var(--accent); }
+  .ktile img { width: 76px; height: 76px; object-fit: contain; display: block; margin: 0 auto 4px; }
+  .ktile .dn { font-size: 12px; font-weight: 600; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ktile .kn { font-size: 10.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ktile.off img, .ktile.off .dn, .ktile.off .kn { opacity: .32; filter: grayscale(.9); }
+  .ktile.off:hover img, .ktile.off:hover .dn, .ktile.off:hover .kn { opacity: .65; }
+  .kbadge { position: absolute; top: 5px; right: 5px; width: 18px; height: 18px; border-radius: 4px; background: #1b6f78; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #e9fbf9; }
+  .kpill { position: absolute; top: 5px; left: 5px; font-size: 10px; border-radius: 9px; padding: 0 6px; border: 1px solid var(--line); background: #0c151c; color: var(--muted); }
+  .kpill.other { border-color: #a77a1c; color: #f2d98a; }
+  .kdup { position: absolute; bottom: 26px; right: 6px; font-size: 10px; background: #a77a1c; color: #1a1400; border-radius: 8px; padding: 0 5px; font-weight: 700; }
+  #keyTip { position: fixed; z-index: 50; width: 340px; max-width: calc(100vw - 16px); background: linear-gradient(180deg, #1a242c, #10181e); border: 1px solid #3d5566; border-radius: 6px; padding: 14px 16px; box-shadow: 0 12px 40px rgba(0,0,0,.6); pointer-events: none; display: none; }
+  #keyTip.pinned { pointer-events: auto; }
+  #keyTip h4 { margin: 0 0 2px; font-size: 18px; line-height: 1.15; }
+  #keyTip .sub { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+  #keyTip .ksl { margin: 8px 0; }
+  #keyTip .ksl .r { display: flex; justify-content: space-between; font-weight: 600; font-size: 14px; }
+  #keyTip .ksl.unk .r { color: #6d7f8c; }
+  #keyTip .ksl .ic { display: inline-block; width: 15px; height: 15px; border-radius: 3px; background: #1b8f98; color: #dffcff; font-size: 10px; text-align: center; line-height: 15px; margin-left: 6px; }
+  #keyTip .ksl .b { height: 4px; background: #2a3a45; margin-top: 3px; position: relative; }
+  #keyTip .ksl .b i { position: absolute; left: 0; top: 0; bottom: 0; background: #fff; }
+  #keyTip .ksl.upg .b i { background: var(--orange, #f08a2c); }
+  #keyTip .ksl.upg .r span:last-child { color: var(--orange, #f08a2c); }
+  #keyTip .ef { margin-top: 10px; font-size: 14px; }
+  #keyTip .own { margin-top: 8px; color: var(--muted); font-size: 12.5px; }
+  #keyTip .own b { color: var(--orange, #f08a2c); }
+  .knote { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+  .knote.warn { color: #f2d98a; }
   .tabs { display: flex; gap: 4px; padding: 10px 20px 0; border-bottom: 1px solid var(--line); }
   .tab { padding: 8px 18px; border: 1px solid var(--line); border-bottom: none; border-radius: 8px 8px 0 0; background: #0e171e; color: var(--muted); cursor: pointer; }
   .tab:hover { border-color: var(--accent); }
@@ -286,6 +328,7 @@
 <div class="tabs" role="tablist">
   <button class="tab" id="tabSingle" type="button" role="tab" aria-selected="true">Single doll</button>
   <button class="tab" id="tabForm" type="button" role="tab" aria-selected="false">Formation</button>
+  <button class="tab" id="tabKeys" type="button" role="tab" aria-selected="false">Keys</button>
 </div>
 
 <main>
@@ -388,6 +431,35 @@
       <div class="totals" id="totals"></div>
     </div>
   </section>
+
+  <section id="keysView" hidden>
+    <div class="panel" style="margin-bottom:14px">
+      <div class="kbar">
+        <button id="keyImp" type="button" class="primary" style="padding:7px 18px;font-size:14px">Load keys CSV…</button>
+        <input id="keyFile" type="file" accept=".csv,text/csv" hidden>
+        <span class="muted" id="keySrc" style="font-size:12px"></span>
+        <div class="kstats" id="keyStats"></div>
+      </div>
+      <div class="kbar">
+        <input id="keyQ" type="search" placeholder="Search doll or key…" aria-label="Search keys">
+        <span class="ksep"></span>
+        <button class="chip" type="button" data-kf="owned" aria-pressed="false">Owned</button><button class="chip" type="button" data-kf="missing" aria-pressed="false">Not owned</button>
+        <span class="ksep"></span>
+        <button class="chip" type="button" data-kf="upg" aria-pressed="false">Upgraded</button><button class="chip" type="button" data-kf="plain" aria-pressed="false">Not upgraded</button>
+        <span class="ksep"></span>
+        <button class="chip" type="button" data-kf="eq" aria-pressed="false">Equipped</button><button class="chip" type="button" data-kf="neq" aria-pressed="false">Not equipped</button>
+        <span class="ksep"></span>
+        <select id="keySort" aria-label="Sort keys"><option value="doll">Sort: doll name</option><option value="state">Sort: owned first</option><option value="id">Sort: game id</option></select>
+      </div>
+      <div class="kbar"><span class="muted" style="font-size:12px">Base stat:</span><span id="keyStatChips" class="kbar"></span></div>
+      <div class="knote" id="keyNote"></div>
+    </div>
+    <div class="panel">
+      <div class="kgrid" id="keyGrid"></div>
+      <div class="muted" id="keyEmpty" style="padding:24px;text-align:center" hidden></div>
+    </div>
+  </section>
+  <div id="keyTip" role="tooltip"></div>
 </main>
 
 <dialog id="shotDlg" aria-labelledby="shotTitle"></dialog>
@@ -970,15 +1042,67 @@ function parseTemplates(text) {
   return { templates, errors };
 }
 
-if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeFormationTemplate, normalizeAnyTemplate, parseTemplates };
+
+// ---------- Skill keys (Keys tab) ----------
+const KEY_STAT_NAMES = { 'crit chance': 'Crit Rate', 'crit rate': 'Crit Rate', 'crit damage': 'Crit DMG', 'crit dmg': 'Crit DMG',
+  'attack boost': 'Attack Boost', 'health boost': 'Health Boost', 'defense boost': 'Defense Boost', 'defence boost': 'Defense Boost' };
+function keyStatName(n) { const t = String(n || '').trim(); return KEY_STAT_NAMES[t.toLowerCase()] || t; }
+
+// Reads the owned-keys CSV from the logger. Returns { keys, error }. Each key: { gid, upgraded, equipped, onGid, stats:[{name,rank,value}] }.
+function parseKeysCsv(text) {
+  const rows = parseCSV(String(text || ''));
+  if (rows.length < 2) return { keys: [], error: 'That file has no rows.' };
+  const head = rows[0].map(c => c.trim().toLowerCase());
+  const col = n => head.indexOf(n);
+  if (col('doll_id') < 0 || col('upgraded') < 0) return { keys: [], error: 'This does not look like the skill keys CSV (no doll_id / upgraded columns).' };
+  const keys = [];
+  for (const r of rows.slice(1)) {
+    const get = n => (col(n) >= 0 ? (r[col(n)] || '').trim() : '');
+    const gid = parseInt(get('doll_id'), 10);
+    if (!(gid > 0)) continue;
+    const stats = [];
+    for (let i = 1; i <= 3; i++) {
+      const name = keyStatName(get('stat_' + i + '_name'));
+      if (!name) continue;
+      const rank = parseInt(get('stat_' + i + '_rank'), 10), value = parseFloat(get('stat_' + i + '_value'));
+      stats.push({ name, rank: rank > 0 ? rank : null, value: isFinite(value) ? value : null });
+    }
+    const eq = parseInt(get('equipped_doll_id'), 10);
+    keys.push({ gid, upgraded: /^true$/i.test(get('upgraded')), equipped: /^true$/i.test(get('equipped')), onGid: eq > 0 ? eq : null, stats });
+  }
+  return { keys, error: keys.length ? '' : 'No keys were found in that file.' };
+}
+
+// Joins the scraped key list (data/common_keys.json), the id table (data/doll_ids.json) and the owned keys.
+// Returns { entries:[{key, copies, best}], unknown:[game ids in the CSV that the table does not know], nameOf(gid) }.
+function buildKeyView(keyDoc, idDoc, owned) {
+  const toDoll = {}, toGid = {};
+  for (const [gid, d] of Object.entries((idDoc && idDoc.dolls) || {})) { toDoll[gid] = d.doll; toGid[d.doll] = +gid; }
+  const list = (keyDoc && keyDoc.keys) || [];
+  const dollName = {}; for (const k of list) dollName[k.doll.id] = k.doll.name;
+  const byDoll = {}, unknown = new Set();
+  for (const o of owned || []) {
+    const d = toDoll[o.gid];
+    if (!d) { unknown.add(o.gid); continue; }
+    (byDoll[d] = byDoll[d] || []).push(o);
+  }
+  const entries = list.map(key => {
+    const copies = (byDoll[key.doll.id] || []).slice().sort((a, b) => (b.upgraded - a.upgraded));
+    return { key, copies, best: copies[0] || null, gid: toGid[key.doll.id] || null };
+  });
+  const nameOf = gid => (toDoll[gid] && dollName[toDoll[gid]]) || null;
+  return { entries, unknown: [...unknown].sort((a, b) => a - b), nameOf };
+}
+
+if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeFormationTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName };
 </script>
 <script type="application/json" id="skills-src">{"schemaVersion":1,"primary":{"Bulwark":["Annular Defense","Defense Boost","HP Boost","Pinpoint Defense"],"Vanguard":["Area Smite","Beheading Blade","Precision Blow","Smite Boost"],"Support":["Attack Unity","Fighting Spirit","HP Unity","Healing Boost"],"Sentinel":["Area Specialization","Attack Boost","Pinpoint Specialization","Thronebreaker"]},"secondary":{"Bulwark":["Boss Countermeasures","Breakout Countermeasures","Burn Resistance","Corrosion Resistance","Electric Resistance","Freeze Resistance","Hydro Resistance","Lex Talionis","Lone Rider Countermeasures","Melee Countermeasures","Physical Resistance"],"Vanguard":["Ambush Mastery","Bloodthirst","Burning Smite","CQC Elite","Corrosive Smite","Electric Smite","Freezing Smite","Hydro Smite","Onslaught Mastery","Physical Smite","Shock and Awe"],"Support":["Burn Unity","Corrosion Unity","Electric Unity","Equilibrium Recovery","Freeze Unity","Hydro Unity","Ichor Conversion","Ichor Resonance","Life Recovery","Physical Unity","Purification Feedback"],"Sentinel":["Burn Boost","Corrosion Boost","Critical Boost","Electric Boost","Follow-Up Strike","Freeze Boost","Headhunter","Hydro Boost","Onslaught Stance","Physical Boost","Raid Stance"]}}</script>
 <script>
 'use strict';
-const BUILD = '2026-12-10 20:08 UTC';
-const HASH = '2947ec59e074';
+const BUILD = '2026-12-11 20:57 UTC';
+const HASH = '661ff19cbc68';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
-const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates };')();
+const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName };')();
 const CLASSES = S.CLASSES;
 const $ = id => document.getElementById(id);
 $('build').textContent = 'Build ' + BUILD + (/^[0-9a-f]{12}$/.test(HASH) ? ' · ' + HASH.slice(0, 6) : '');
@@ -1961,8 +2085,6 @@ function switchTab(t) {
   loadCfg(activeCfg());
 }
 function selectDoll(i) { if (i === fIdx) return; cancelCalc(); saveActive(); fIdx = i; loadCfg(activeCfg()); }
-$('tabSingle').onclick = () => switchTab('single');
-$('tabForm').onclick = () => switchTab('formation');
 
 function tileAvatar(u, c) {
   const letter = () => h('div', { class: 'tav', text: (c.imagoMode === 'doll' ? c.chosenName : c.imagoMode === 'custom' ? '✎' : '+').charAt(0).toUpperCase() });
@@ -2098,6 +2220,147 @@ addEventListener('pagehide', () => { saveActive(); persistNow(); });
 loadCfg(cfgs.single);
 
 renderImago(); renderSlots(); renderGoals();
+
+// ---------- Keys tab ----------
+// Data: data/common_keys.json (+ images) and data/doll_ids.json, fetched like the doll list (next to the page on the web,
+// from GitHub for a downloaded file) and remembered in this browser. The owned-keys CSV stays on this computer.
+const KEYS_URL = window.GFL_KEYS_URL || (ON_WEB ? new URL('data/common_keys.json', location.href).href
+  : 'https://raw.githubusercontent.com/stack-overflow-enjoyer/gfl_flower_calc/main/data/common_keys.json');
+const DOLLIDS_URL = new URL('doll_ids.json', KEYS_URL).href;
+const KEYS_CACHE = 'gflKeyDocs', KEYS_CSV = 'gflKeysCsv';
+let keyDoc = null, idDoc = null, ownedKeys = [], keyLoading = false, keyErr = '', keyView = null;
+const keyFilt = {}, keyStatSel = new Set();
+let keyPin = false;
+try { const c = JSON.parse(localStorage.getItem(KEYS_CACHE) || 'null'); if (c && c.keys && c.ids) { keyDoc = c.keys; idDoc = c.ids; } } catch (_) {}
+try { const t = localStorage.getItem(KEYS_CSV); if (t) { const r = S.parseKeysCsv(t); if (!r.error) ownedKeys = r.keys; } } catch (_) {}
+
+async function loadKeyData() {
+  if (keyLoading) return; keyLoading = true; keyErr = ''; renderKeys();
+  try {
+    const get = async u => { const r = await fetch(u + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error('The server answered ' + r.status + ' for ' + u.split('/').pop() + '.'); return r.json(); };
+    const [k, i] = await Promise.all([get(KEYS_URL), get(DOLLIDS_URL)]);
+    keyDoc = k; idDoc = i;
+    try { localStorage.setItem(KEYS_CACHE, JSON.stringify({ keys: k, ids: i })); } catch (_) {}
+  } catch (e) {
+    keyErr = (e instanceof TypeError ? 'Could not reach the key list. Check your internet connection.' : e.message) + (keyDoc ? ' Using the saved list.' : '');
+  }
+  keyLoading = false; renderKeys();
+}
+const keyImg = k => new URL(k.image, KEYS_URL).href;
+const KEY_OPP = { owned: 'missing', missing: 'owned', upg: 'plain', plain: 'upg', eq: 'neq', neq: 'eq' };
+
+function renderKeys() {
+  const grid = $('keyGrid'), note = $('keyNote'), empty = $('keyEmpty');
+  note.className = 'knote'; note.textContent = '';
+  if (!keyDoc || !idDoc) {
+    grid.replaceChildren(); $('keyStats').replaceChildren();
+    empty.hidden = false; empty.textContent = keyLoading ? 'Loading the key list…' : (keyErr || 'The key list is not loaded.');
+    return;
+  }
+  keyView = S.buildKeyView(keyDoc, idDoc, ownedKeys);
+  const q = $('keyQ').value.trim().toLowerCase();
+  const gstat = e => e.key.attributes.map(a => S.keyStatName(a.name));
+  const list = keyView.entries.filter(e => {
+    const o = e.best;
+    if (q && !(e.key.doll.name + ' ' + e.key.name).toLowerCase().includes(q)) return false;
+    if (keyFilt.owned && !o) return false; if (keyFilt.missing && o) return false;
+    if (keyFilt.upg && !(o && o.upgraded)) return false; if (keyFilt.plain && !(o && !o.upgraded)) return false;
+    if (keyFilt.eq && !(o && o.equipped)) return false; if (keyFilt.neq && !(o && !o.equipped)) return false;
+    if (keyStatSel.size && !gstat(e).some(n => keyStatSel.has(n))) return false;
+    return true;
+  });
+  const how = $('keySort').value;
+  list.sort((a, b) => how === 'id' ? (a.gid || 1e9) - (b.gid || 1e9) : how === 'state' ? (!!b.best - !!a.best) || a.key.doll.name.localeCompare(b.key.doll.name) : a.key.doll.name.localeCompare(b.key.doll.name));
+  grid.replaceChildren(...list.map(e => keyTile(e)));
+  empty.hidden = list.length > 0; empty.textContent = 'No keys match.';
+  const own = keyView.entries.filter(e => e.best);
+  $('keyStats').replaceChildren(...[['Keys owned', ownedKeys.length], ['Dolls covered', own.length + ' / ' + keyView.entries.length], ['Upgraded', ownedKeys.filter(o => o.upgraded).length], ['Equipped', ownedKeys.filter(o => o.equipped).length]]
+    .map(([a, b]) => h('div', {}, h('b', { text: String(b) }), h('span', { text: a }))));
+  const notes = [];
+  if (keyErr) notes.push(keyErr);
+  if (keyView.unknown.length) { note.classList.add('warn'); notes.push(`${keyView.unknown.length} game id${keyView.unknown.length > 1 ? 's' : ''} in your CSV ${keyView.unknown.length > 1 ? 'are' : 'is'} not in the id table yet, so ${keyView.unknown.length > 1 ? 'those keys are' : 'that key is'} not shown: ${keyView.unknown.join(', ')}.`); }
+  if (!ownedKeys.length) notes.push('Load the keys CSV from the logger to see which keys you own. Until then every key is shown greyed out; hover one to see what it does.');
+  note.textContent = notes.join(' ');
+}
+function keyTile(e) {
+  const o = e.best, k = e.key;
+  const t = h('div', { class: 'ktile' + (o ? '' : ' off') });
+  if (o && o.upgraded) t.append(h('span', { class: 'kbadge', title: 'Upgraded', text: '⬆' }));
+  if (o) t.append(h('span', { class: 'kpill' + (o.equipped && o.onGid !== o.gid ? ' other' : ''), text: o.equipped ? (o.onGid !== o.gid ? 'on other' : 'equipped') : 'idle' }));
+  if (e.copies.length > 1) t.append(h('span', { class: 'kdup', text: '×' + e.copies.length }));
+  const img = h('img', { alt: '', loading: 'lazy', src: keyImg(k) });
+  img.onerror = () => { img.style.visibility = 'hidden'; };
+  t.append(img, h('div', { class: 'dn', text: k.doll.name }), h('div', { class: 'kn', text: k.name }));
+  t.addEventListener('mouseenter', () => showKeyTip(e));
+  t.addEventListener('mousemove', ev => placeKeyTip(ev));
+  t.addEventListener('mouseleave', hideKeyTip);
+  t.addEventListener('click', ev => { ev.stopPropagation(); keyPin = !keyPin; if (keyPin) { showKeyTip(e); placeKeyTip(ev, true); $('keyTip').classList.add('pinned'); } else hideKeyTip(); });
+  return t;
+}
+function keyStatLine(s, upgraded) {
+  const pct = upgraded ? Math.round((s.rank || 10) / 10 * 100) : 100;
+  return h('div', { class: 'ksl' + (upgraded ? ' upg' : '') },
+    h('div', { class: 'r' }, h('span', { text: s.name }, upgraded ? h('i', { class: 'ic', text: '⬆' }) : null), h('span', { text: (s.value != null ? s.value.toFixed(1) : '?') + '%' })),
+    h('div', { class: 'b' }, h('i', { style: 'width:' + pct + '%' })));
+}
+function showKeyTip(e) {
+  const k = e.key, o = e.best, tip = $('keyTip');
+  const unknown = () => h('div', { class: 'ksl unk' }, h('div', { class: 'r' }, h('span', { text: 'Unknown' }, h('i', { class: 'ic', text: '⬆' }))), h('div', { class: 'b' }));
+  let lines;
+  if (o && o.upgraded && o.stats.length) lines = o.stats.map((s, i) => keyStatLine(s, i > 0));
+  else {
+    const a = k.attributes[0], v = a ? parseFloat(a.value) : NaN;
+    lines = [a ? keyStatLine({ name: S.keyStatName(a.name), value: isFinite(v) ? v : null }, false) : h('div', { class: 'ksl unk' }, h('div', { class: 'r' }, h('span', { text: 'Unknown' })), h('div', { class: 'b' })), unknown(), unknown()];
+  }
+  const eqName = o && o.equipped ? (o.onGid === o.gid ? k.doll.name : (keyView.nameOf(o.onGid) || 'doll #' + o.onGid)) : null;
+  const own = !o ? 'You do not own this key.'
+    : [h('span', { text: (o.upgraded ? 'Upgraded' : 'Not upgraded') + ' · ' + (o.equipped ? 'equipped on ' : 'not equipped') }), o.equipped ? h('b', { text: eqName }) : null, e.copies.length > 1 ? h('span', { text: ' · you own ' + e.copies.length + ' copies' }) : null];
+  tip.replaceChildren(h('h4', { text: 'Common Key - ' + k.name }), h('div', { class: 'sub', text: 'Universal Key: Skill' }), ...lines,
+    h('div', { class: 'ef', text: k.effect || '' }),
+    h('div', { class: 'own' }, 'A Universal Key: Skill, which grants the corresponding skill when equipped. This one belongs to ', h('b', { text: k.doll.name })),
+    h('div', { class: 'own' }, own));
+  tip.querySelector('.ef').style.whiteSpace = 'pre-line';
+  tip.style.display = 'block';
+}
+function placeKeyTip(ev, force) {
+  if (keyPin && !force) return;
+  const t = $('keyTip'), z = parseFloat(document.documentElement.style.zoom) || 1;
+  const vw = innerWidth / z, vh = innerHeight / z, w = t.offsetWidth, hh = t.offsetHeight;
+  let x = ev.clientX / z + 18, y = ev.clientY / z + 14;
+  if (x + w > vw - 8) x = ev.clientX / z - w - 18; if (x < 8) x = 8;
+  if (y + hh > vh - 8) y = Math.max(8, vh - hh - 8);
+  t.style.left = x + 'px'; t.style.top = y + 'px';
+}
+function hideKeyTip() { if (!keyPin) $('keyTip').style.display = 'none'; }
+document.addEventListener('click', () => { if (keyPin) { keyPin = false; $('keyTip').classList.remove('pinned'); $('keyTip').style.display = 'none'; } });
+
+function showKeys(on) {
+  document.querySelector('main').classList.toggle('keys-on', on);
+  $('keysView').hidden = !on;
+  $('tabKeys').setAttribute('aria-selected', String(on));
+  $('tabSingle').setAttribute('aria-selected', String(!on && tab === 'single'));
+  $('tabForm').setAttribute('aria-selected', String(!on && tab === 'formation'));
+  if (on) { cancelCalc(); keyPin = false; hideKeyTip(); if (!keyDoc || !idDoc) loadKeyData(); else { renderKeys(); loadKeyData(); } }
+}
+$('tabKeys').onclick = () => showKeys(true);
+$('tabSingle').onclick = () => { showKeys(false); switchTab('single'); };
+$('tabForm').onclick = () => { showKeys(false); switchTab('formation'); };
+$('keyImp').onclick = () => $('keyFile').click();
+$('keyFile').onchange = async ev => {
+  const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
+  const text = await f.text(), r = S.parseKeysCsv(text);
+  if (r.error) { keyErr = r.error; $('keySrc').textContent = ''; renderKeys(); return; }
+  keyErr = ''; ownedKeys = r.keys; try { localStorage.setItem(KEYS_CSV, text); } catch (_) {}
+  $('keySrc').textContent = f.name; renderKeys();
+};
+document.querySelectorAll('[data-kf]').forEach(b => b.onclick = () => {
+  const f = b.dataset.kf; keyFilt[f] = !keyFilt[f]; if (keyFilt[f]) keyFilt[KEY_OPP[f]] = false;
+  document.querySelectorAll('[data-kf]').forEach(x => x.setAttribute('aria-pressed', String(!!keyFilt[x.dataset.kf]))); renderKeys();
+});
+['Attack Boost', 'Defense Boost', 'Health Boost', 'Crit Rate', 'Crit DMG'].forEach(n => $('keyStatChips').append(h('button', { class: 'chip', type: 'button', 'aria-pressed': 'false', text: n,
+  onclick: ev => { keyStatSel.has(n) ? keyStatSel.delete(n) : keyStatSel.add(n); ev.currentTarget.setAttribute('aria-pressed', String(keyStatSel.has(n))); renderKeys(); } })));
+$('keyQ').oninput = renderKeys; $('keySort').onchange = renderKeys;
+if (ownedKeys.length) $('keySrc').textContent = 'Saved from last time';
 </script>
 </body>
 </html>

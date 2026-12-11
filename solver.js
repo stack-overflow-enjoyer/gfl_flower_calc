@@ -576,4 +576,56 @@ function parseTemplates(text) {
   return { templates, errors };
 }
 
-if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeFormationTemplate, normalizeAnyTemplate, parseTemplates };
+
+// ---------- Skill keys (Keys tab) ----------
+const KEY_STAT_NAMES = { 'crit chance': 'Crit Rate', 'crit rate': 'Crit Rate', 'crit damage': 'Crit DMG', 'crit dmg': 'Crit DMG',
+  'attack boost': 'Attack Boost', 'health boost': 'Health Boost', 'defense boost': 'Defense Boost', 'defence boost': 'Defense Boost' };
+function keyStatName(n) { const t = String(n || '').trim(); return KEY_STAT_NAMES[t.toLowerCase()] || t; }
+
+// Reads the owned-keys CSV from the logger. Returns { keys, error }. Each key: { gid, upgraded, equipped, onGid, stats:[{name,rank,value}] }.
+function parseKeysCsv(text) {
+  const rows = parseCSV(String(text || ''));
+  if (rows.length < 2) return { keys: [], error: 'That file has no rows.' };
+  const head = rows[0].map(c => c.trim().toLowerCase());
+  const col = n => head.indexOf(n);
+  if (col('doll_id') < 0 || col('upgraded') < 0) return { keys: [], error: 'This does not look like the skill keys CSV (no doll_id / upgraded columns).' };
+  const keys = [];
+  for (const r of rows.slice(1)) {
+    const get = n => (col(n) >= 0 ? (r[col(n)] || '').trim() : '');
+    const gid = parseInt(get('doll_id'), 10);
+    if (!(gid > 0)) continue;
+    const stats = [];
+    for (let i = 1; i <= 3; i++) {
+      const name = keyStatName(get('stat_' + i + '_name'));
+      if (!name) continue;
+      const rank = parseInt(get('stat_' + i + '_rank'), 10), value = parseFloat(get('stat_' + i + '_value'));
+      stats.push({ name, rank: rank > 0 ? rank : null, value: isFinite(value) ? value : null });
+    }
+    const eq = parseInt(get('equipped_doll_id'), 10);
+    keys.push({ gid, upgraded: /^true$/i.test(get('upgraded')), equipped: /^true$/i.test(get('equipped')), onGid: eq > 0 ? eq : null, stats });
+  }
+  return { keys, error: keys.length ? '' : 'No keys were found in that file.' };
+}
+
+// Joins the scraped key list (data/common_keys.json), the id table (data/doll_ids.json) and the owned keys.
+// Returns { entries:[{key, copies, best}], unknown:[game ids in the CSV that the table does not know], nameOf(gid) }.
+function buildKeyView(keyDoc, idDoc, owned) {
+  const toDoll = {}, toGid = {};
+  for (const [gid, d] of Object.entries((idDoc && idDoc.dolls) || {})) { toDoll[gid] = d.doll; toGid[d.doll] = +gid; }
+  const list = (keyDoc && keyDoc.keys) || [];
+  const dollName = {}; for (const k of list) dollName[k.doll.id] = k.doll.name;
+  const byDoll = {}, unknown = new Set();
+  for (const o of owned || []) {
+    const d = toDoll[o.gid];
+    if (!d) { unknown.add(o.gid); continue; }
+    (byDoll[d] = byDoll[d] || []).push(o);
+  }
+  const entries = list.map(key => {
+    const copies = (byDoll[key.doll.id] || []).slice().sort((a, b) => (b.upgraded - a.upgraded));
+    return { key, copies, best: copies[0] || null, gid: toGid[key.doll.id] || null };
+  });
+  const nameOf = gid => (toDoll[gid] && dollName[toDoll[gid]]) || null;
+  return { entries, unknown: [...unknown].sort((a, b) => a - b), nameOf };
+}
+
+if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeFormationTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName };

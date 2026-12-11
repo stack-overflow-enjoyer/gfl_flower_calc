@@ -31,6 +31,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Read key data from dandegate.net
         run: node scripts/sync-keys.js
+      - name: Report dolls without a game id
+        run: node scripts/check-doll-ids.js
       - name: Commit if the keys or images changed
         run: |
           if [ -z "$(git status --porcelain data)" ]; then

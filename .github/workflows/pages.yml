@@ -5,7 +5,7 @@ name: Web version (GitHub Pages)
 on:
   push:
     branches: [main]
-    paths: ['FlowerCalc.html', 'version.json', 'web/**', 'data/units.json', 'data/DollAvatar/**', '.github/workflows/pages.yml']
+    paths: ['FlowerCalc.html', 'version.json', 'web/**', 'data/units.json', 'data/DollAvatar/**', 'data/common_keys.json', 'data/common_keys/**', 'data/doll_ids.json', '.github/workflows/pages.yml']
   # The doll-list updater commits with the built-in token, which does not start other workflows by itself, so listen for it.
   workflow_run:
     workflows: ['Sync doll list']
@@ -41,6 +41,8 @@ jobs:
           mkdir -p _site/data
           cp data/units.json _site/data/
           cp -r data/DollAvatar _site/data/
+          cp data/common_keys.json data/doll_ids.json _site/data/
+          cp -r data/common_keys _site/data/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
