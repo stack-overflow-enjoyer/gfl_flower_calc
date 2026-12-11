@@ -462,8 +462,8 @@
       <div class="muted" id="keyEmpty" style="padding:24px;text-align:center" hidden></div>
     </div>
   </section>
-  <div id="keyTip" role="tooltip"></div>
 </main>
+<div id="keyTip" role="tooltip"></div>
 
 <dialog id="shotDlg" aria-labelledby="shotTitle"></dialog>
 
@@ -1660,7 +1660,6 @@ function keyTile(e) {
   const t = h('div', { class: 'ktile' + (o ? '' : ' off') + (e.soon ? ' soon' : '') });
   if (e.soon) t.append(h('span', { class: 'ksoon', text: 'Coming soon' }));
   if (o && o.upgraded) t.append(h('span', { class: 'kbadge', title: 'Upgraded', text: '⬆' }));
-  if (o && !e.soon) t.append(h('span', { class: 'kpill' + (o.equipped && o.onGid !== o.gid ? ' other' : ''), text: o.equipped ? (o.onGid !== o.gid ? 'on other' : 'equipped') : 'idle' }));
   if (e.copies.length > 1) t.append(h('span', { class: 'kdup', text: '×' + e.copies.length }));
   const img = h('img', { alt: '', loading: 'lazy', src: keyImg(k) });
   img.onerror = () => { img.style.visibility = 'hidden'; };

@@ -462,8 +462,8 @@
       <div class="muted" id="keyEmpty" style="padding:24px;text-align:center" hidden></div>
     </div>
   </section>
-  <div id="keyTip" role="tooltip"></div>
 </main>
+<div id="keyTip" role="tooltip"></div>
 
 <dialog id="shotDlg" aria-labelledby="shotTitle"></dialog>
 
@@ -1103,8 +1103,8 @@ if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlo
 <script type="application/json" id="skills-src">{"schemaVersion":1,"primary":{"Bulwark":["Annular Defense","Defense Boost","HP Boost","Pinpoint Defense"],"Vanguard":["Area Smite","Beheading Blade","Precision Blow","Smite Boost"],"Support":["Attack Unity","Fighting Spirit","HP Unity","Healing Boost"],"Sentinel":["Area Specialization","Attack Boost","Pinpoint Specialization","Thronebreaker"]},"secondary":{"Bulwark":["Boss Countermeasures","Breakout Countermeasures","Burn Resistance","Corrosion Resistance","Electric Resistance","Freeze Resistance","Hydro Resistance","Lex Talionis","Lone Rider Countermeasures","Melee Countermeasures","Physical Resistance"],"Vanguard":["Ambush Mastery","Bloodthirst","Burning Smite","CQC Elite","Corrosive Smite","Electric Smite","Freezing Smite","Hydro Smite","Onslaught Mastery","Physical Smite","Shock and Awe"],"Support":["Burn Unity","Corrosion Unity","Electric Unity","Equilibrium Recovery","Freeze Unity","Hydro Unity","Ichor Conversion","Ichor Resonance","Life Recovery","Physical Unity","Purification Feedback"],"Sentinel":["Burn Boost","Corrosion Boost","Critical Boost","Electric Boost","Follow-Up Strike","Freeze Boost","Headhunter","Hydro Boost","Onslaught Stance","Physical Boost","Raid Stance"]}}</script>
 <script>
 'use strict';
-const BUILD = '2026-12-11 21:01 UTC';
-const HASH = 'cf24c045b02a';
+const BUILD = '2026-12-11 21:08 UTC';
+const HASH = 'd170315db2d1';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
 const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName };')();
 const CLASSES = S.CLASSES;
@@ -2292,7 +2292,6 @@ function keyTile(e) {
   const t = h('div', { class: 'ktile' + (o ? '' : ' off') + (e.soon ? ' soon' : '') });
   if (e.soon) t.append(h('span', { class: 'ksoon', text: 'Coming soon' }));
   if (o && o.upgraded) t.append(h('span', { class: 'kbadge', title: 'Upgraded', text: '⬆' }));
-  if (o && !e.soon) t.append(h('span', { class: 'kpill' + (o.equipped && o.onGid !== o.gid ? ' other' : ''), text: o.equipped ? (o.onGid !== o.gid ? 'on other' : 'equipped') : 'idle' }));
   if (e.copies.length > 1) t.append(h('span', { class: 'kdup', text: '×' + e.copies.length }));
   const img = h('img', { alt: '', loading: 'lazy', src: keyImg(k) });
   img.onerror = () => { img.style.visibility = 'hidden'; };
