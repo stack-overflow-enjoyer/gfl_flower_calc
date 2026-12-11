@@ -276,6 +276,7 @@
   .knote.warn { color: #f2d98a; }
   .tabs { display: flex; gap: 4px; padding: 10px 20px 0; border-bottom: 1px solid var(--line); }
   .tab { padding: 8px 18px; border: 1px solid var(--line); border-bottom: none; border-radius: 8px 8px 0 0; background: #0e171e; color: var(--muted); cursor: pointer; }
+  .tab .beta { font-size: 9px; font-weight: 700; letter-spacing: .5px; color: #f2d98a; margin-left: 2px; }
   .tab:hover { border-color: var(--accent); }
   .tab[aria-selected=true] { background: var(--bg); color: var(--text); border-color: var(--accent); margin-bottom: -1px; border-bottom: 1px solid var(--bg); }
   #formBar { margin-bottom: 14px; }
@@ -330,7 +331,7 @@
 <div class="tabs" role="tablist">
   <button class="tab" id="tabSingle" type="button" role="tab" aria-selected="true">Single doll</button>
   <button class="tab" id="tabForm" type="button" role="tab" aria-selected="false">Formation</button>
-  <button class="tab" id="tabKeys" type="button" role="tab" aria-selected="false">Keys</button>
+  <button class="tab" id="tabKeys" type="button" role="tab" aria-selected="false">Keys <sup class="beta" title="Work in progress">BETA</sup></button>
 </div>
 
 <main>
@@ -1102,8 +1103,8 @@ if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlo
 <script type="application/json" id="skills-src">{"schemaVersion":1,"primary":{"Bulwark":["Annular Defense","Defense Boost","HP Boost","Pinpoint Defense"],"Vanguard":["Area Smite","Beheading Blade","Precision Blow","Smite Boost"],"Support":["Attack Unity","Fighting Spirit","HP Unity","Healing Boost"],"Sentinel":["Area Specialization","Attack Boost","Pinpoint Specialization","Thronebreaker"]},"secondary":{"Bulwark":["Boss Countermeasures","Breakout Countermeasures","Burn Resistance","Corrosion Resistance","Electric Resistance","Freeze Resistance","Hydro Resistance","Lex Talionis","Lone Rider Countermeasures","Melee Countermeasures","Physical Resistance"],"Vanguard":["Ambush Mastery","Bloodthirst","Burning Smite","CQC Elite","Corrosive Smite","Electric Smite","Freezing Smite","Hydro Smite","Onslaught Mastery","Physical Smite","Shock and Awe"],"Support":["Burn Unity","Corrosion Unity","Electric Unity","Equilibrium Recovery","Freeze Unity","Hydro Unity","Ichor Conversion","Ichor Resonance","Life Recovery","Physical Unity","Purification Feedback"],"Sentinel":["Burn Boost","Corrosion Boost","Critical Boost","Electric Boost","Follow-Up Strike","Freeze Boost","Headhunter","Hydro Boost","Onslaught Stance","Physical Boost","Raid Stance"]}}</script>
 <script>
 'use strict';
-const BUILD = '2026-12-11 20:59 UTC';
-const HASH = 'f6f35670d27e';
+const BUILD = '2026-12-11 21:01 UTC';
+const HASH = 'cf24c045b02a';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
 const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName };')();
 const CLASSES = S.CLASSES;

@@ -276,6 +276,7 @@
   .knote.warn { color: #f2d98a; }
   .tabs { display: flex; gap: 4px; padding: 10px 20px 0; border-bottom: 1px solid var(--line); }
   .tab { padding: 8px 18px; border: 1px solid var(--line); border-bottom: none; border-radius: 8px 8px 0 0; background: #0e171e; color: var(--muted); cursor: pointer; }
+  .tab .beta { font-size: 9px; font-weight: 700; letter-spacing: .5px; color: #f2d98a; margin-left: 2px; }
   .tab:hover { border-color: var(--accent); }
   .tab[aria-selected=true] { background: var(--bg); color: var(--text); border-color: var(--accent); margin-bottom: -1px; border-bottom: 1px solid var(--bg); }
   #formBar { margin-bottom: 14px; }
@@ -330,7 +331,7 @@
 <div class="tabs" role="tablist">
   <button class="tab" id="tabSingle" type="button" role="tab" aria-selected="true">Single doll</button>
   <button class="tab" id="tabForm" type="button" role="tab" aria-selected="false">Formation</button>
-  <button class="tab" id="tabKeys" type="button" role="tab" aria-selected="false">Keys</button>
+  <button class="tab" id="tabKeys" type="button" role="tab" aria-selected="false">Keys <sup class="beta" title="Work in progress">BETA</sup></button>
 </div>
 
 <main>
