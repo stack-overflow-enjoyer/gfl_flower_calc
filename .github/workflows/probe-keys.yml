@@ -1,0 +1,34 @@
+name: Probe key data (dandegate /keys)
+
+# One-off: shows what dandegate.net/keys loads so the real scraper can be written. Saves nothing to the repo.
+# Runs when this branch is pushed with a change to the probe, or by hand from the Actions tab.
+on:
+  push:
+    branches: [feat-skillkeys]
+    paths: ['scripts/probe-keys.js', '.github/workflows/probe-keys.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install a headless browser
+        run: |
+          npm i --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Open /keys, pick Common Key and report what loads
+        run: node scripts/probe-keys.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: keys-probe
+          path: probe-output/
+          if-no-files-found: ignore
