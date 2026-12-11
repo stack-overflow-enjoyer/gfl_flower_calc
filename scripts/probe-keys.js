@@ -6,7 +6,16 @@
 const fs = require('fs'), path = require('path');
 const SITE = process.env.SYNC_SITE || 'https://dandegate.net';
 const OUT = path.join(__dirname, '..', 'probe-output');
-const short = (v, n = 300) => { const s = typeof v === 'string' ? v : JSON.stringify(v); return s.length > n ? s.slice(0, n) + '…' : s; };
+const short = (v, n = 300) => { const s = typeof v === 'string' ? v : JSON.stringify(v); if (s === undefined) return String(v); return s.length > n ? s.slice(0, n) + '…' : s; };
+// The longest array of objects anywhere near the top of a response (the list of keys, wherever it is nested), with its path.
+function findList(b, p = 'body', depth = 0) {
+  if (Array.isArray(b)) return { list: b, path: p };
+  if (!b || typeof b !== 'object' || depth > 3) return null;
+  let best = null;
+  for (const [k, v] of Object.entries(b)) { const f = findList(v, p + '.' + k, depth + 1); if (f && f.list.length >= (best ? best.list.length : -1)) best = f; }
+  return best;
+}
+const countBy = (list, f) => { const m = {}; list.forEach(x => { const k = f(x); m[k] = (m[k] || 0) + 1; }); return JSON.stringify(m); };
 const shape = v => Array.isArray(v) ? `array(${v.length})` : v && typeof v === 'object' ? 'object{' + Object.keys(v).join(', ') + '}' : typeof v;
 
 (async () => {
@@ -36,10 +45,10 @@ const shape = v => Array.isArray(v) ? `array(${v.length})` : v && typeof v === '
     console.log(`\n#${i + 1} ${s.status} ${s.url}`);
     const b = s.body; if (!b) return;
     console.log('  top level:', shape(b));
-    const list = Array.isArray(b) ? b : Array.isArray(b.data) ? b.data : Array.isArray(b.keys) ? b.keys : null;
-    if (b.pagination) console.log('  pagination:', short(b.pagination));
+    const found = findList(b), list = found && found.list;
+    console.log('  everything except the list:', short(JSON.parse(JSON.stringify(b, (k, v) => Array.isArray(v) && v.length > 3 ? '[array of ' + v.length + ']' : v)), 600));
     if (list) {
-      console.log(`  records: ${list.length}`);
+      console.log(`  list at ${found.path}: ${list.length} records; by keyType: ${countBy(list, k => k && k.keyType)}`);
       if (list[0]) {
         console.log('  first record fields:', Object.keys(list[0]).join(', '));
         console.log('  first record:', short(list[0], 2500));
@@ -58,8 +67,9 @@ const shape = v => Array.isArray(v) ? `array(${v.length})` : v && typeof v === '
   });
   console.log('\nBig-page request from inside the page:', big.status || big.error);
   if (big.body && typeof big.body === 'object') {
-    const list = Array.isArray(big.body.data) ? big.body.data : [];
-    console.log('  records:', list.length, ' pagination:', short(big.body.pagination || null));
+    const found = findList(big.body), list = (found && found.list) || [];
+    console.log('  top level:', shape(big.body), ' list at', found && found.path, ':', list.length, 'records; by keyType:', countBy(list, k => k && k.keyType));
+    console.log('  everything except the list:', short(JSON.parse(JSON.stringify(big.body, (k, v) => Array.isArray(v) && v.length > 3 ? '[array of ' + v.length + ']' : v)), 600));
     fs.writeFileSync(path.join(OUT, 'keys-common-page1-100.json'), JSON.stringify(big.body, null, 1));
     // Image hosts + one image header check (not saved).
     const urls = list.map(k => k.imageUrl).filter(Boolean);
@@ -70,7 +80,9 @@ const shape = v => Array.isArray(v) ? `array(${v.length})` : v && typeof v === '
       console.log('  first image:', ir.status(), ir.headers()['content-type'], (await ir.body()).length + ' bytes');
     }
     const withDoll = list.filter(k => k.doll && k.doll.id).length;
-    console.log('  records with doll {id,name}:', withDoll, ' sample doll:', short(list.find(k => k.doll) && list.find(k => k.doll).doll, 200));
+    const withD = list.find(k => k.doll);
+    console.log('  records with doll {id,name}:', withDoll, ' sample doll:', short(withD ? withD.doll : null, 200));
+    console.log('  one Common Key record:', short(list.find(k => k.keyType === 'Common Key') || null, 2500));
   } else if (big.body) console.log('  body:', short(big.body, 200));
   await browser.close();
 })().catch(e => { console.error('PROBE FAILED:', e.message); process.exit(1); });
