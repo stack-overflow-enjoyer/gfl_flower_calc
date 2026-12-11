@@ -1,0 +1,1309 @@
+{
+ "schemaVersion": 1,
+ "generatedAt": "2026-12-11T20:34:22.709Z",
+ "source": "dandegate.net",
+ "keyType": "Common Key",
+ "keys": [
+  {
+   "id": "78d6de92-6df0-4b78-9198-c7e76603eb4e",
+   "name": "Instant Cleanup Command",
+   "level": 40,
+   "doll": {
+    "id": "be745ce1-6391-43a2-9aec-69e02d88e396",
+    "name": "Agent"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "AoE damage dealt is increased by 5% .\nAfter dealing 10 instances of AoE damage, AoE damage dealt is further increased by 5% .",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/1b2b8f893f0ad962a94dd1caf114d29a4d15fd992b1ff6a733cf4b9aef774915.webp",
+   "image": "common_keys/agent-instant-cleanup-command-78d6de.webp"
+  },
+  {
+   "id": "9ba6b81a-14a3-4f73-a141-13d1c9f39ff9",
+   "name": "Mind's Eye",
+   "level": 40,
+   "doll": {
+    "id": "e72f0929-209d-4df7-a7a2-f1684094a737",
+    "name": "Alva"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "Phase damage dealt to enemy units with Shields is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/76ca8b38466b598dedf55ed0a528e91db47050c20185f92286562372596bd776.webp",
+   "image": "common_keys/alva-mind-s-eye-9ba6b8.webp"
+  },
+  {
+   "id": "a112f432-32cd-46ee-a9fe-748f0c5f2aa2",
+   "name": "Inductive Field",
+   "level": 40,
+   "doll": {
+    "id": "d25d393c-a908-45ce-844a-24c637fddf66",
+    "name": "Andoris"
+   },
+   "attributes": [
+    {
+     "name": "Defense Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "At the start of the turn, for every Electric debuff on the field, increases damage dealt by 5%, to a maximum of 10%. This effect lasts until the end of the round.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/f836913f-8d84-4a98-9711-619191644148-inductive-field.webp",
+   "image": "common_keys/andoris-inductive-field-a112f4.webp"
+  },
+  {
+   "id": "8c082582-e170-4400-ab16-b560dbb2a090",
+   "name": "One Who Looks Up to the Sky",
+   "level": 40,
+   "doll": {
+    "id": "db261202-359e-498c-a189-d7a01bd468ec",
+    "name": "Asteria"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "When using an Ultimate Skill, damage dealt this turn is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/5ee616444e62aa03ce6ef143104a7c686627f4084273564aadb093e266119197.webp",
+   "image": "common_keys/asteria-one-who-looks-up-to-the-sky-8c0825.webp"
+  },
+  {
+   "id": "2f29b17d-63f8-4333-a927-3652af74107e",
+   "name": "Adept Smith",
+   "level": 40,
+   "doll": {
+    "id": "168d645f-6fc8-4be8-bacb-92706509fa80",
+    "name": "Balthilde"
+   },
+   "attributes": [
+    {
+     "name": "Health Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "Increase defense for the holder's [effect:d149d223-ac66-4556-ba25-5d4fef2504e9] by 7%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/e77e6ebd-8bb3-4989-aa57-ca2b0b288a66-skilled-crafter.webp",
+   "image": "common_keys/balthilde-adept-smith-2f29b1.webp"
+  },
+  {
+   "id": "49855a9b-6331-4b47-bdf6-1ff916ca114c",
+   "name": "Fatal Possessiveness",
+   "level": 40,
+   "doll": {
+    "id": "3c37955a-1a15-4f2d-9ba3-6e60f3217f18",
+    "name": "Basti"
+   },
+   "attributes": [
+    {
+     "name": "Crit Rate",
+     "value": "5%"
+    }
+   ],
+   "effect": "When an enemy is on a Corrosion tile, Phase damage dealt to it is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/2faa86b7886e62824d32ce8ae47c47a522a4ba15c2cf1c5b20fd5e6d7eec1c25.webp",
+   "image": "common_keys/basti-fatal-possessiveness-49855a.webp"
+  },
+  {
+   "id": "1a01da2f-6f17-4d63-8685-410946f1a679",
+   "name": "The Will to Fight for Favor",
+   "level": 40,
+   "doll": {
+    "id": "fb7148a2-e084-4523-aaa4-6e3c0186b6ef",
+    "name": "Belka"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "Increases damage dealt by 10% if this unit expends mobility.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/00cec3f60ddc911a3f2ffda2e36a5a07.webp",
+   "image": "common_keys/belka-the-will-to-fight-for-favor-1a01da.webp"
+  },
+  {
+   "id": "184009d6-78be-4111-bd81-d5943b22eab7",
+   "name": "Understanding Is My Strength",
+   "level": 40,
+   "doll": {
+    "id": "6a35fcce-3b77-4d8a-9b1a-069d5f504ec4",
+    "name": "Cecilia"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "While this unit has [effect:4b58c8fc-c426-4b72-91e5-92dfb9e5a600] effects, Burn damage dealt is increased by 10%.\nDandegate Note: Copy and paste of [key:a7fa13c7-15f9-46f5-ac8b-270b32457825] but for Burn damage only. Peri wins again =D",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/ab08cb685290a8f651fb3f9cab638a5bf063cc22985126b6bdb65e6fc9edcbd1.webp",
+   "image": "common_keys/cecilia-understanding-is-my-strength-184009.webp"
+  },
+  {
+   "id": "242f7be4-f63f-4150-a007-4b968a63d59e",
+   "name": "Essential Hot Beverages",
+   "level": 40,
+   "doll": {
+    "id": "a7d52f2e-fb9b-441e-9407-9e1cda3c11db",
+    "name": "Centaureissi"
+   },
+   "attributes": [
+    {
+     "name": "Health Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "At the end of action, applies [effect:d5571913-f803-4fc4-b716-d0d2f156dbbe] to the closest allied unit without [effect:d5571913-f803-4fc4-b716-d0d2f156dbbe]. This effect has a 2-turn cooldown.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/e74366065654fbbde4dc643b0fc898b5.webp",
+   "image": "common_keys/centaureissi-essential-hot-beverages-242f7b.webp"
+  },
+  {
+   "id": "4fc0ae04-c85d-41c0-83e6-9004dc496440",
+   "name": "Overengineered Invention",
+   "level": 40,
+   "doll": {
+    "id": "ced1bffb-a71a-477c-858d-acf5e23490d4",
+    "name": "Cheeta"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "3%"
+    }
+   ],
+   "effect": "When using an active heal, there is a 50% chance to apply 1 random buff to the target for 1 turn.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/overengineered-invention/faa083310cc42c2de5d05cb233de35a793771d25a4b883e0e1149e2d07ea0362.webp",
+   "image": "common_keys/cheeta-overengineered-invention-4fc0ae.webp"
+  },
+  {
+   "id": "4523eed1-381f-4419-9e5e-89d0907c6017",
+   "name": "Love Is Reunion",
+   "level": 40,
+   "doll": {
+    "id": "a21690f6-cf54-4923-9b22-f13656090dfb",
+    "name": "Cheyanne"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "Damage dealt to targets with whose HP exceeds this unit is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/345e73de416eda887cf52c5f93e7ace1934967be96b20821010904fc2f64b044.webp",
+   "image": "common_keys/cheyanne-love-is-reunion-4523ee.webp"
+  },
+  {
+   "id": "c8b2d9a9-c397-4c98-bbce-1a91044e411b",
+   "name": "Fabricated Life",
+   "level": 40,
+   "doll": {
+    "id": "6e2ca99d-caa5-47a7-9a3e-457f2c9cb8ac",
+    "name": "Colphne"
+   },
+   "attributes": [
+    {
+     "name": "Health Boost",
+     "value": "3%"
+    }
+   ],
+   "effect": "Before using a single target active heal, cleanses 1 random debuff from the target.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/737b130c-b289-422e-9bf1-a9ffce41df00-fabricated-life.webp",
+   "image": "common_keys/colphne-fabricated-life-c8b2d9.webp"
+  },
+  {
+   "id": "62c5a792-7e7f-41a1-929c-2795c4a7cef4",
+   "name": "Mirror Image",
+   "level": 40,
+   "doll": {
+    "id": "58fd3141-3b7b-493a-a7a1-9731923815c3",
+    "name": "Colphne Doppelganger"
+   },
+   "attributes": [
+    {
+     "name": "Health Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "After applying a debuff, defense is increased by 7% for 1 round.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/319772cc24e256a0634b2e8355065b69d4cbaa8801922133f1a55b44235286da.webp",
+   "image": "common_keys/colphne-doppelganger-mirror-image-62c5a7.webp"
+  },
+  {
+   "id": "1a777b72-7bff-474e-b409-bf4b5bd6330c",
+   "name": "Shattering Stone and Silk",
+   "level": 40,
+   "doll": {
+    "id": "5f8ba26a-4237-4986-805d-900e23dcf6d8",
+    "name": "Daiyan"
+   },
+   "attributes": [
+    {
+     "name": "Crit Rate",
+     "value": "5%"
+    }
+   ],
+   "effect": "At the start of the action, gains [effect:2eaedbcb-e86c-431a-ac54-2fcb00ebfb70] for 1 turn. This has a cooldown of 1 turn.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/b0354ce3-7974-463e-8044-a3de7fed1403-shattering-stone-and-silk.webp",
+   "image": "common_keys/daiyan-shattering-stone-and-silk-1a777b.webp"
+  },
+  {
+   "id": "505adce3-4ae6-43dc-ad14-50cb2a205e18",
+   "name": "Final Madness",
+   "level": 40,
+   "doll": {
+    "id": "337d36b6-1264-4ba6-b8fa-bdf1334d141c",
+    "name": "Destroyer"
+   },
+   "attributes": [],
+   "effect": "Damage dealt is increased by 10% when HP is less than or equal to 80%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/3b95dc8522a39783d4a60102c70e5ea52d4bb01455331ee070574d4a7ffa35bd.webp",
+   "image": "common_keys/destroyer-final-madness-505adc.webp"
+  },
+  {
+   "id": "2c88de1d-5217-4aef-be11-cd1fae38b304",
+   "name": "Artistic Inspiration",
+   "level": 40,
+   "doll": {
+    "id": "2763ec4e-569b-4d20-ae01-7f3f2ac9e264",
+    "name": "Dushevnaya"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "For targets with mobility less than or equal to the user or that cannot move, increases Phase damage dealt by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/18814c1f-21ca-423e-b944-b5fcc8c37c62-artistic-inspiration.webp",
+   "image": "common_keys/dushevnaya-artistic-inspiration-2c88de.webp"
+  },
+  {
+   "id": "0913a945-ccdb-4cf8-9834-e297f0f67a37",
+   "name": "Actor's Self-Cultivation",
+   "level": 40,
+   "doll": {
+    "id": "4fa4ca41-9c7f-4fa3-a213-86f782994de6",
+    "name": "Eagletta"
+   },
+   "attributes": [
+    {
+     "name": "Crit DMG",
+     "value": "5%"
+    }
+   ],
+   "effect": "If the skill does not expend Confectance Index, the damage dealt is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/c1dd577e3d88779b7dfd975275ead5e9baaddc7e09b61ebc8ce7ffa1b1fbf62f.webp",
+   "image": "common_keys/eagletta-actor-s-self-cultivation-0913a9.webp"
+  },
+  {
+   "id": "9d04ba9c-6ac5-4ac1-a082-f80b99cc0cee",
+   "name": "Rustling Awe",
+   "level": 40,
+   "doll": {
+    "id": "df7d62c6-a5d6-4229-9398-d69e8cfac318",
+    "name": "Faelynn"
+   },
+   "attributes": [
+    {
+     "name": "Crit Rate",
+     "value": "5%"
+    }
+   ],
+   "effect": "At the start of the turn, if this unit is on a Level 3 phase tile, AoE damage dealt is increased by 10% for 1 round.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/fbe80f0e2a1e69c14911c0d68427cfa229ddc7101d7179225452ca0fe6968ef8.webp",
+   "image": "common_keys/faelynn-rustling-awe-9d04ba.webp"
+  },
+  {
+   "id": "519790e6-e36d-4d33-b0eb-68e59f100f63",
+   "name": "Holmgang",
+   "level": 40,
+   "doll": {
+    "id": "69acc184-793f-43be-b943-7d83766b35c8",
+    "name": "Faye"
+   },
+   "attributes": [
+    {
+     "name": "Crit Rate",
+     "value": "5%"
+    }
+   ],
+   "effect": "Physical damage taken by enemy units within 3 tiles is increased by 5%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/040376754df4b45a3f862bb538ca95f1.webp",
+   "image": "common_keys/faye-holmgang-519790.webp"
+  },
+  {
+   "id": "02b9dff1-7227-4c8f-be2e-5f69786e87dc",
+   "name": "Master's Command",
+   "level": 40,
+   "doll": {
+    "id": "ad525729-7e67-4954-9919-45168be39953",
+    "name": "Florence"
+   },
+   "attributes": [
+    {
+     "name": "Health Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "The attack of this unit's physical summons is increased by 7%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/1f82a2e8e960a44657a82be1d592f364f8c23daa4e135134117994ff3fb7a4fc.webp",
+   "image": "common_keys/florence-master-s-command-02b9df.webp"
+  },
+  {
+   "id": "396f5417-ecd0-42c9-8d8a-64af7e653a5c",
+   "name": "Sustained Endurance",
+   "level": 40,
+   "doll": {
+    "id": "961c751a-628f-4838-ac02-037d55229bc9",
+    "name": "Groza"
+   },
+   "attributes": [
+    {
+     "name": "Health Boost",
+     "value": "3%"
+    }
+   ],
+   "effect": "When [effect:10b11942-01c9-4937-b446-1fe44c50d88a] is active, immune to displacement for 1 time. Has a cooldown of 1 turn.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/0e308c28f714ce2878807d447be503a7.webp",
+   "image": "common_keys/groza-sustained-endurance-396f54.webp"
+  },
+  {
+   "id": "5f5813f2-e809-4ef0-bf66-b59c07dc2ccd",
+   "name": "Reliable Technology",
+   "level": 40,
+   "doll": {
+    "id": "9fb9558c-8962-4e6b-bbc3-e9b7e15b2826",
+    "name": "Harpsy"
+   },
+   "attributes": [
+    {
+     "name": "Crit Rate",
+     "value": "5%"
+    }
+   ],
+   "effect": "After applying a debuff, damage dealt is increased by 10% for 1 round.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/885b04a6d5c9fd556af7a43fe5005365e018f9017bd61fedc32eedfb854f7f56.webp",
+   "image": "common_keys/harpsy-reliable-technology-5f5813.webp"
+  },
+  {
+   "id": "c9777780-492b-4841-9df4-07149ba266d2",
+   "name": "Unwavering Defense",
+   "level": 40,
+   "doll": {
+    "id": "d5487ba5-1db2-43b5-91ec-71856b727346",
+    "name": "Helen"
+   },
+   "attributes": [
+    {
+     "name": "Defense Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "If this unit's defense is greater than the target's defense, damage dealt is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/b242e1a9-093a-4e15-a67b-bcf291f4e769-immovable-defense-line.webp",
+   "image": "common_keys/helen-unwavering-defense-c97777.webp"
+  },
+  {
+   "id": "2b81b664-ebc3-4174-904b-6d8d169c6b1f",
+   "name": "At Your Service",
+   "level": 40,
+   "doll": {
+    "id": "043006e9-f913-4abc-8111-173eca3575de",
+    "name": "Igla"
+   },
+   "attributes": [
+    {
+     "name": "Crit Rate",
+     "value": "5%"
+    }
+   ],
+   "effect": "When Confectance Index is consumed, the damage dealt this round is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/ae74c540b7e90f1dc4ddbb038b761011310a8814ccc331db08b474740d93b275.webp",
+   "image": "common_keys/igla-at-your-service-2b81b6.webp"
+  },
+  {
+   "id": "bf754ccb-e88f-474e-9ce9-63c79c81e38c",
+   "name": "Might Makes Right",
+   "level": 40,
+   "doll": {
+    "id": "dc4714d2-9d05-4c04-915e-eeeed970e338",
+    "name": "Jiangyu"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "Damage dealt to enemies in Stability Break is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/6f7959a2b07be10d5d65f7342aa27e47.webp",
+   "image": "common_keys/jiangyu-might-makes-right-bf754c.webp"
+  },
+  {
+   "id": "4f9d1bb1-9f47-409d-8f61-4e3c4ce91f86",
+   "name": "Murderous Return",
+   "level": 40,
+   "doll": {
+    "id": "20b28f61-f811-46f0-857d-a5a7c2f6a471",
+    "name": "Klukai"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "At the start of the turn, if the user's Confectance Index is full, the next instance of AoE damage inflicted by an active attack is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/795c9cb5-156e-4f67-bcc8-46e6f72a188a-murderous-return.webp",
+   "image": "common_keys/klukai-murderous-return-4f9d1b.webp"
+  },
+  {
+   "id": "c697896b-3aad-441d-8784-98affcb7316c",
+   "name": "Killer Vision",
+   "level": 40,
+   "doll": {
+    "id": "9a197d8d-25bb-45c4-a2e5-1c7d3ef06830",
+    "name": "Koleda"
+   },
+   "attributes": [
+    {
+     "name": "Crit Rate",
+     "value": "5%"
+    }
+   ],
+   "effect": "If the mobility of this unit or her physical summon is greater than or equal to that of the target, damage dealt is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/6f449e9c1124e9d4f63ef41c3e7634c85c216d84be4b5ed369325557304f1c3b.webp",
+   "image": "common_keys/koleda-killer-vision-c69789.webp"
+  },
+  {
+   "id": "3f64ed9e-87aa-4455-b064-9ebeab8214c0",
+   "name": "Art of Violence",
+   "level": 40,
+   "doll": {
+    "id": "cc750023-c814-470d-86a4-789e0a654979",
+    "name": "Krolik"
+   },
+   "attributes": [
+    {
+     "name": "Crit Rate",
+     "value": "3%"
+    }
+   ],
+   "effect": "If under the effects of a Burn buff, gains immunity to [effect:d85addc9-1d0c-46cb-a37a-377dde1be0ae] and [effect:f4fc6af5-7a01-48a3-91e2-e432a7216dbc], and increases damage dealt by 5%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/a31e1690914f3e4f0eaed33c95f0f130.webp",
+   "image": "common_keys/krolik-art-of-violence-3f64ed.webp"
+  },
+  {
+   "id": "126f534b-f3c8-4b4e-bfab-16c306a74c46",
+   "name": "Blazing Inferno",
+   "level": 40,
+   "doll": {
+    "id": "d8b3941e-fef9-400d-96b0-b4bbeeae8783",
+    "name": "Ksenia"
+   },
+   "attributes": [
+    {
+     "name": "Health Boost",
+     "value": "3%"
+    }
+   ],
+   "effect": "When applying a Burn buff, there is a 50% chance to apply 1 additional buff to the target for 1 turn.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/8c4a70c6bf6d972c9cbf918b154a394a.webp",
+   "image": "common_keys/ksenia-blazing-inferno-126f53.webp"
+  },
+  {
+   "id": "14deacbd-7738-46bc-93c1-c7e60ed9012a",
+   "name": "Complete Liberation",
+   "level": 40,
+   "doll": {
+    "id": "1505ba90-8b03-4247-ac9c-98d9d224e66d",
+    "name": "Lainie"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "Damage dealt to enemy units with 0 or lower defense is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/8dde70654741adf911e0493bebaa0a8f376d59a81fcbb8b8914e824e3f4dee5f.webp",
+   "image": "common_keys/lainie-complete-liberation-14deac.webp"
+  },
+  {
+   "id": "604934ac-7aa7-4d77-9879-69f778b5005c",
+   "name": "Razor-Sharp Claws",
+   "level": 40,
+   "doll": {
+    "id": "78f8df8a-c93c-4587-a3ca-37dde4dae5f4",
+    "name": "Lenna"
+   },
+   "attributes": [
+    {
+     "name": "Crit Rate",
+     "value": "5%"
+    }
+   ],
+   "effect": "When the user's deals targeted damage, applies [effect:d4fd8953-92c9-4830-ad8b-ac4d56d95b7d] on the target for 1 turn. This effect can be triggered up to twice per turn.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/c27e72d0ce78d626965fcc6534332fbd70311c2e395c7d4c6756df9dac22153f.webp",
+   "image": "common_keys/lenna-razor-sharp-claws-604934.webp"
+  },
+  {
+   "id": "02f67651-b7ba-4280-8566-cf08e710fa41",
+   "name": "Elite Agent",
+   "level": 40,
+   "doll": {
+    "id": "8c9d0543-55eb-456e-8ee9-95d116452123",
+    "name": "Leva"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "Damage dealt to enemy unit with Electric debuffs is increased by 7%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/5f881df7f40ffa1c2d06ea95b1323281.webp",
+   "image": "common_keys/leva-elite-agent-02f676.webp"
+  },
+  {
+   "id": "8d4124f7-13d7-4299-a39f-32032ee4a139",
+   "name": "Mighty Miracles",
+   "level": 40,
+   "doll": {
+    "id": "9f95347c-72a0-4b03-b6fa-2a2474a9f741",
+    "name": "Lewis"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "Ultimate Skill damage is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/mighty-miracles/f14f620dadb07d02baa063e2732074232ac936b0e2080fcda9cf4acf186b8d7f.webp",
+   "image": "common_keys/lewis-mighty-miracles-8d4124.webp"
+  },
+  {
+   "id": "9e18d68e-180c-488e-adb3-243950cb4510",
+   "name": "Endless Night",
+   "level": 40,
+   "doll": {
+    "id": "d9b45a84-2aeb-4b3c-9f3d-4aa46c52d526",
+    "name": "Lind"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "When attacking enemy units with debuffs, phase damage dealt is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/e6706abb9582160b43ca67d2ecf0755a2b64f525113beaab82a70af65e8c1c50.webp",
+   "image": "common_keys/lind-endless-night-9e18d6.webp"
+  },
+  {
+   "id": "7e1e94d4-8fd2-4cd3-9196-acce905bc4a6",
+   "name": "Vulnerability Exploit",
+   "level": 40,
+   "doll": {
+    "id": "03ab3f42-cd35-4508-ab00-3ef2f7229c7f",
+    "name": "Littara"
+   },
+   "attributes": [
+    {
+     "name": "Crit Rate",
+     "value": "3%"
+    }
+   ],
+   "effect": "Damage dealt to targets with defense debuffs is increased by 7%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/20212b13-aa3e-40e2-ba3f-9d9fa1b7af29-vulnerability-exploit.webp",
+   "image": "common_keys/littara-vulnerability-exploit-7e1e94.webp"
+  },
+  {
+   "id": "5d8d3e89-af15-4d12-90d0-77e37e02850c",
+   "name": "Big Money Girl",
+   "level": 40,
+   "doll": {
+    "id": "6b84c98c-4287-4261-9d21-09c8f286d0a2",
+    "name": "Liushih"
+   },
+   "attributes": [
+    {
+     "name": "Health Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "Damage dealt by the user's [effect:d149d223-ac66-4556-ba25-5d4fef2504e9] is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/510d0c588133d9efc33c46ecaf1f26a4d5a5913220ed2f04ae8fc21ce749c984.webp",
+   "image": "common_keys/liushih-big-money-girl-5d8d3e.webp"
+  },
+  {
+   "id": "ddee3bd6-2074-4a4c-8641-ed82fc084490",
+   "name": "Satisfied Sigh",
+   "level": 40,
+   "doll": {
+    "id": "a32d9966-d511-4433-938b-4022af67268b",
+    "name": "Loreley"
+   },
+   "attributes": [],
+   "effect": "When this unit has a Burn buff, critical rate is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/84e9ea63ed3b932fb5dd8c9a5903a08f600a901eb5118cdce0efd686f30a03f3.webp",
+   "image": "common_keys/loreley-satisfied-sigh-ddee3b.webp"
+  },
+  {
+   "id": "f056e5b6-43f3-4d8e-894c-0e037053d414",
+   "name": "Hunting Trap",
+   "level": 40,
+   "doll": {
+    "id": "918cc6a2-e08d-4197-9da2-8bda1826dc02",
+    "name": "Lotta"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "3%"
+    }
+   ],
+   "effect": "Increase damage dealt against enemy targets with movement debuffs by 7%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/9986ab1ce6ebf6a0d8cb8684438bf72e.webp",
+   "image": "common_keys/lotta-hunting-trap-f056e5.webp"
+  },
+  {
+   "id": "06290718-ce59-41d3-bbeb-dd8f625d66de",
+   "name": "Survival Instinct",
+   "level": 40,
+   "doll": {
+    "id": "f88eca4b-5847-4496-a054-bb1361025067",
+    "name": "Makiatto"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "At the start of the action, if own HP is greater than 80%, reduces stability damage taken from attacks by 2 points. This can trigger at most once per turn.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/baf1e4c05b1245fcce9526c6af961282.webp",
+   "image": "common_keys/makiatto-survival-instinct-062907.webp"
+  },
+  {
+   "id": "6b813164-04dc-4404-9641-ab578c0ff6e3",
+   "name": "Gaming Time",
+   "level": 40,
+   "doll": {
+    "id": "9b9398f7-3f64-4f40-ba54-f71f0c8b3aae",
+    "name": "Mechty"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "Basic attack damage is increased by 20%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/03aa1d77-1249-455f-95cf-fea329c21810-gaming-time.webp",
+   "image": "common_keys/mechty-gaming-time-6b8131.webp"
+  },
+  {
+   "id": "89dc3392-253d-4f1d-a123-0646eb2a0ea5",
+   "name": "Mitylrat Little",
+   "level": 40,
+   "doll": {
+    "id": "2a98b6ae-6265-4724-9d97-d6cd0c150ef2",
+    "name": "Mityl"
+   },
+   "attributes": [
+    {
+     "name": "Crit Rate",
+     "value": "5%"
+    }
+   ],
+   "effect": "If this unit is on a Hydro tile when dealing damage, damage dealt is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/c862ddf6815e4b3c07fa3bee73c6aa4d145b4322b7ca5c0108773f2554987da5.webp",
+   "image": "common_keys/mityl-mitylrat-little-89dc33.webp"
+  },
+  {
+   "id": "27d82cd1-3104-4eca-a0c1-97b05c006ea0",
+   "name": "All Seeing Eye",
+   "level": 40,
+   "doll": {
+    "id": "d654dd95-6d4d-4689-9a52-303ca09e5a8e",
+    "name": "Mosin-Nagant"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "When this unit is under the effects of [effect:4b5fd3bb-8d4a-44e7-ba99-b48331d2e194], increases damage dealt by 7%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/ac3d9ea6-3a9d-4abd-a647-0b67e905183b-all-seeing-eye.webp",
+   "image": "common_keys/mosin-nagant-all-seeing-eye-27d82c.webp"
+  },
+  {
+   "id": "491fc291-cebe-4fb6-a68e-433f32ada4ec",
+   "name": "Veteran's Wisdom",
+   "level": 40,
+   "doll": {
+    "id": "349de042-be53-4d2a-8fc9-58b6d010dcfa",
+    "name": "Nagant"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "3%"
+    }
+   ],
+   "effect": "If target's Stability Index is lower than this unit's. increases damage dealt to them by 7%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/bc393aa6-99e0-43fb-bf2b-cf126c5549b6-veteran-s-wisdom.webp",
+   "image": "common_keys/nagant-veteran-s-wisdom-491fc2.webp"
+  },
+  {
+   "id": "4e626791-1b07-4acd-aec9-5dbd754f0082",
+   "name": "Blessing of the Morning Star",
+   "level": 40,
+   "doll": {
+    "id": "1adc199f-0ac1-45ec-8574-b1bad2391608",
+    "name": "Nemesis"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "3%"
+    }
+   ],
+   "effect": "When this unit is under the effects of [effect:4b5fd3bb-8d4a-44e7-ba99-b48331d2e194], gain 3 additional tiles of movement after killing an enemy target.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/e92f1779-3c5b-48be-8a20-f4372779fca5-blessing-of-the-morning-star.webp",
+   "image": "common_keys/nemesis-blessing-of-the-morning-star-4e6267.webp"
+  },
+  {
+   "id": "790832b4-3226-4fa5-8901-954136a74a4b",
+   "name": "Will of Revengeance",
+   "level": 40,
+   "doll": {
+    "id": "d474bca4-5806-4020-997f-fd6a2ffc3420",
+    "name": "Nemesis Gnosis"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "At the start of battle, if there are 2 allied RF Dolls or 2 allied Corrosion-attributed Dolls on the battlefield, this unit's damage dealt is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/1a7eefcb231d0f44fc372f66d77ded5ee73a3af62d749bcba24d204df58b439c.webp",
+   "image": "common_keys/nemesis-gnosis-will-of-revengeance-790832.webp"
+  },
+  {
+   "id": "29ac377f-fc66-4ec0-b7f5-23f34ebe6f90",
+   "name": "Defender",
+   "level": 40,
+   "doll": {
+    "id": "abe6051b-a519-44c6-ada6-9fa46f45e7bf",
+    "name": "Nikketa"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "When this unit has a Hydro buff, critical rate is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/9f60353f-0073-4f6c-a89c-0aa1b36b7308-defender.webp",
+   "image": "common_keys/nikketa-defender-29ac37.webp"
+  },
+  {
+   "id": "ba14206d-0ee4-4066-877e-02ab1685917b",
+   "name": "Source of Pride",
+   "level": 40,
+   "doll": {
+    "id": "2c2a9e47-086e-4bfc-b324-10e600c7f0af",
+    "name": "OTs-14"
+   },
+   "attributes": [
+    {
+     "name": "Crit DMG",
+     "value": "5%"
+    }
+   ],
+   "effect": "Fixed damage dealt is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/6a02aa26330bdf46ced249327fb9b4d3da57dd4ac089efa81817f9806103927d.webp",
+   "image": "common_keys/ots-14-source-of-pride-ba1420.webp"
+  },
+  {
+   "id": "a3c26abd-c6bf-4720-8752-fe8754c1f750",
+   "name": "Brilliant Medal",
+   "level": 40,
+   "doll": {
+    "id": "8e89bf02-4375-4a4b-ba5d-bb2334e1369e",
+    "name": "Papasha"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "Increases damage dealt by allied units' support skills (excluding self) by 10%. Can trigger at most once per turn.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/4d97d334-225b-4fa6-a922-ce605d4b1fe2-brilliant-medal.webp",
+   "image": "common_keys/papasha-brilliant-medal-a3c26a.webp"
+  },
+  {
+   "id": "e208412f-0a28-47ed-bc72-b69c66bbd332",
+   "name": "Still Growing",
+   "level": 40,
+   "doll": {
+    "id": "df3a0cf9-37dc-4391-8fda-eabbd2f75130",
+    "name": "Peri"
+   },
+   "attributes": [
+    {
+     "name": "Health Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "When attacking the same enemy multiple times, phase damage dealt to it is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/cf72a2bc-54f8-4e0a-97d2-b1baec14a374-still-growing.webp",
+   "image": "common_keys/peri-still-growing-e20841.webp"
+  },
+  {
+   "id": "3a52c6ed-c03c-4a39-a810-f379e865d281",
+   "name": "All Points to Damage",
+   "level": 40,
+   "doll": {
+    "id": "4cd55659-d2ba-46ec-9063-0b0effcec2c7",
+    "name": "Peritya"
+   },
+   "attributes": [
+    {
+     "name": "Crit Rate",
+     "value": "5%"
+    }
+   ],
+   "effect": "If an active skill hits 2 or more enemy targets, damage dealt is increased by 7%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/d16d4ea9b2a192d13704b9a727414c85.webp",
+   "image": "common_keys/peritya-all-points-to-damage-3a52c6.webp"
+  },
+  {
+   "id": "01f9fdb0-c88d-4769-93e7-c058ccde6d27",
+   "name": "Ex Nihilo",
+   "level": 40,
+   "doll": {
+    "id": "9aef13a5-622d-47ad-82e8-633b009028a9",
+    "name": "Phaetusa"
+   },
+   "attributes": [
+    {
+     "name": "Crit Rate",
+     "value": "5%"
+    }
+   ],
+   "effect": "When Confectance Index reaches 0 points, damage dealt for the current round is increased by 10%.\nDandegate Note: Confectance Index must be non-zero first, then deplete to 0 points to receive the 10% damage increase. Does not count if unit starts at 0 points of Confectance Index when the turn starts.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/38620d767d358996d174ac432efbb0fa637d84687de9a8cd5ebf68c3467e3f18.webp",
+   "image": "common_keys/phaetusa-ex-nihilo-01f9fd.webp"
+  },
+  {
+   "id": "934de6b0-db29-4625-8792-36b2c9d01aec",
+   "name": "Strategic Negotiation",
+   "level": 40,
+   "doll": {
+    "id": "768c75d8-3f1d-444e-af3d-c86c7b2a1d61",
+    "name": "Qiongjiu"
+   },
+   "attributes": [
+    {
+     "name": "Crit Rate",
+     "value": "5%"
+    }
+   ],
+   "effect": "Increase damage dealt outside of the unit's own turn by 7%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/6ebb63e1-f389-4c42-b8a9-5d46b305d084-strategic-negotiation.webp",
+   "image": "common_keys/qiongjiu-strategic-negotiation-934de6.webp"
+  },
+  {
+   "id": "b7089a11-54b8-446b-b61c-c983affc6683",
+   "name": "Delicious Cooking",
+   "level": 40,
+   "doll": {
+    "id": "cbbf11ce-a4fc-4f7e-951c-b0a34c36f584",
+    "name": "Qiuhua"
+   },
+   "attributes": [
+    {
+     "name": "Crit Rate",
+     "value": "5%"
+    }
+   ],
+   "effect": "When [effect:93f91944-fc00-410d-995a-74155802def7] deals Burn damage, the damage dealt is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/3ebf7c02-a600-45ae-9ba7-76bab1b4e278-delicious-cooking.webp",
+   "image": "common_keys/qiuhua-delicious-cooking-b7089a.webp"
+  },
+  {
+   "id": "a7fa13c7-15f9-46f5-ac8b-270b32457825",
+   "name": "Justice Is My Strength",
+   "level": 40,
+   "doll": {
+    "id": "56b0768f-a9f0-4e8d-b6b0-1739467297a6",
+    "name": "Robella"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "While this unit has [effect:4b58c8fc-c426-4b72-91e5-92dfb9e5a600] effects, phase damage dealt is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/585f6061fb2f926709d18a49b11a779cb374a744098c28aa41c732bf2e320536.webp",
+   "image": "common_keys/robella-justice-is-my-strength-a7fa13.webp"
+  },
+  {
+   "id": "b67115b2-b53f-4312-aea7-51fcb7186914",
+   "name": "Hot Oil Protection",
+   "level": 40,
+   "doll": {
+    "id": "c193fd02-7287-4ccd-8d37-6afaa09fb5a0",
+    "name": "Sabrina"
+   },
+   "attributes": [
+    {
+     "name": "Defense Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "When dealing targeted damage, applies [effect:4776f3a1-92cb-4e79-b018-35433bfdc6e2] to the target for 1 turn.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/ed0fe5d9-2026-4638-bca5-5bdc04eb62a0-hot-oil-protection.webp",
+   "image": "common_keys/sabrina-hot-oil-protection-b67115.webp"
+  },
+  {
+   "id": "913b1bdf-fe4d-431e-9a25-7635acc2bc8e",
+   "name": "Ace Courier",
+   "level": 40,
+   "doll": {
+    "id": "10c70647-d31f-4edf-8b1d-79629b4e2eca",
+    "name": "Sakura"
+   },
+   "attributes": [
+    {
+     "name": "Crit Rate",
+     "value": "5%"
+    }
+   ],
+   "effect": "AoE damage dealt to enemy targets with debuffs is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/991d0f2035b12a6f492c6c6c566f441c91403e04fca7f3bb1cfbbb1eaf98dea9.webp",
+   "image": "common_keys/sakura-ace-courier-913b1b.webp"
+  },
+  {
+   "id": "1197832f-eb34-4515-8281-70bb6bd34106",
+   "name": "Stigmata",
+   "level": 40,
+   "doll": {
+    "id": "e93b8caf-00b3-4ec9-b1fa-18e047fd8b70",
+    "name": "Sextans"
+   },
+   "attributes": [
+    {
+     "name": "Crit DMG",
+     "value": "5%"
+    }
+   ],
+   "effect": "Melee damage dealt is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/stigmata-in-the-palm/0bc21130a9f5dc9a36534ee827b355bc5f4d9b1db9bec9d6e5fb745ed6c168b2.webp",
+   "image": "common_keys/sextans-stigmata-119783.webp"
+  },
+  {
+   "id": "559c6d7f-b057-4365-a093-035dfb1435b0",
+   "name": "Opening Fireworks",
+   "level": 40,
+   "doll": {
+    "id": "3015d8df-67c9-481f-a21e-5887e6f22d74",
+    "name": "Sharkry"
+   },
+   "attributes": [
+    {
+     "name": "Crit Rate",
+     "value": "3%"
+    }
+   ],
+   "effect": "If the unit has more than 1 buff, increase damage dealt by 7%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/opening-fireworks/adb04aee306829b3ab98b72e7c5e8ffbd3671418685fe5810fee96adf9031c52.webp",
+   "image": "common_keys/sharkry-opening-fireworks-559c6d.webp"
+  },
+  {
+   "id": "f2524bf4-6ed7-4d4c-b234-b599cb231ea2",
+   "name": "Call of the Wild",
+   "level": 40,
+   "doll": {
+    "id": "6a001d4e-fdaa-4726-a6c8-9729dbcc44e9",
+    "name": "Soppo"
+   },
+   "attributes": [
+    {
+     "name": "Crit Rate",
+     "value": "5%"
+    }
+   ],
+   "effect": "When attacking enemy targets on Freeze or Burn tiles, phase damage dealt is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/d748ae1f6cbdc45d554ae9da14c223b2e2985ef9787c766aec5681f7462b7be8.webp",
+   "image": "common_keys/soppo-call-of-the-wild-f2524b.webp"
+  },
+  {
+   "id": "ab0bb24e-f802-43be-9f6a-b3f095b89155",
+   "name": "Meticulous Attention",
+   "level": 40,
+   "doll": {
+    "id": "418c84ec-e391-40a8-be86-ba0073d0c6e3",
+    "name": "Springfield"
+   },
+   "attributes": [
+    {
+     "name": "Health Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "At the start of the turn, if stability is not full, gains [effect:090c0b74-752c-43bb-8018-88d47ba33511] for 1 turn.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/8b1dda39-0632-4583-a263-5e6ebb59e8cb-meticulous-attention.webp",
+   "image": "common_keys/springfield-meticulous-attention-ab0bb2.webp"
+  },
+  {
+   "id": "91750b37-e778-4bcc-8433-e46629f68b9d",
+   "name": "Mission's Blessing",
+   "level": 40,
+   "doll": {
+    "id": "87ef030c-7830-418d-8f58-8cd5e2bdca1d",
+    "name": "Suomi"
+   },
+   "attributes": [
+    {
+     "name": "Defense Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "When HP drops below 80%, restore 15% of this unit's maximum HP and gain [effect:16e665b8-d576-4fc1-9c34-838e33b2e7ad] for 2 turns. Can trigger only once per battle.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/285ba23d-c53a-4a03-9c99-8c5e3e6741e3-mission-s-blessing.webp",
+   "image": "common_keys/suomi-mission-s-blessing-91750b.webp"
+  },
+  {
+   "id": "fe9cc8fc-2c3b-40f6-927b-0a452f273c58",
+   "name": "Afterglow",
+   "level": 40,
+   "doll": {
+    "id": "2826b8ee-bb06-45a1-9285-b30928ea04e6",
+    "name": "Tololo"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "When Confectance Index is below max, increases damage dealt by 7%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/92d1e95e-ed3c-40ad-ab4b-71651d98edbd-afterglow.webp",
+   "image": "common_keys/tololo-afterglow-fe9cc8.webp"
+  },
+  {
+   "id": "adbe9c09-0e26-431b-930d-5745fede6326",
+   "name": "Mangle",
+   "level": 40,
+   "doll": {
+    "id": "1172e268-24cf-4fad-9d60-0226bed17635",
+    "name": "Ullrid"
+   },
+   "attributes": [
+    {
+     "name": "Crit Rate",
+     "value": "5%"
+    }
+   ],
+   "effect": "If the enemy target's HP is not full before the attack, increase damage dealt to them by 7%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/148e77f9-53cb-4e6e-a6d4-35db743d47f8-mangle.webp",
+   "image": "common_keys/ullrid-mangle-adbe9c.webp"
+  },
+  {
+   "id": "1c50a60a-ed71-4dea-b9dd-68eb2c9c7327",
+   "name": "Death Knell",
+   "level": 40,
+   "doll": {
+    "id": "3f0d59df-2617-48fb-a9f6-28169a5d66c5",
+    "name": "Vector"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "At the start of the turn, if any enemy unit has any Burn debuffs, attack is increased by 8%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/a58cc840-9460-4464-b701-32a0f3253ab8-death-knell.webp",
+   "image": "common_keys/vector-death-knell-1c50a6.webp"
+  },
+  {
+   "id": "05f22bd6-31c8-4f86-9023-85c0b8b999b1",
+   "name": "Heart Melting Strike",
+   "level": 40,
+   "doll": {
+    "id": "428bf11a-5632-4600-9112-92e644ab0701",
+    "name": "Vepley"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "If the user's Mobility is greater than or equal to the target's, increase damage dealt by 7%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/52018763-d9ce-4c69-934e-05d96a12a211-heart-melting-strike.webp",
+   "image": "common_keys/vepley-heart-melting-strike-05f22b.webp"
+  },
+  {
+   "id": "50d35622-f736-49b4-bc8e-e7aeed833be9",
+   "name": "Shredding Legato",
+   "level": 40,
+   "doll": {
+    "id": "70f98730-8d03-4244-8173-3578b935538e",
+    "name": "Voymastina"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "When dealing melee damage, Physical damage dealt is increased by 10% for 1 round.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/laceration-legato/7e582b50b054ac49c0c3cc9197622498c3bc514a5f107603067edcb7756a53c4.webp",
+   "image": "common_keys/voymastina-shredding-legato-50d356.webp"
+  },
+  {
+   "id": "63946ecc-d76f-44fd-88e8-a96408be928c",
+   "name": "Van Dine's Twenty Rule",
+   "level": 40,
+   "doll": {
+    "id": "5c60db58-69e1-4562-bb35-3e392dca23cb",
+    "name": "Welrod"
+   },
+   "attributes": [
+    {
+     "name": "Health Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "When attacking, if this unit's HP percentage is not less than target's, phase damage dealt is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/0141ff29d1067c2a14762380dbc8d814dcc0426fa05c01c0755b60e1f762ef05.webp",
+   "image": "common_keys/welrod-van-dine-s-twenty-rule-63946e.webp"
+  },
+  {
+   "id": "2b9e0899-fef0-4b99-9c81-2f3f1cb4924d",
+   "name": "Main Dancer's Might",
+   "level": 40,
+   "doll": {
+    "id": "c0868034-374c-45e6-9a48-4b617165fa08",
+    "name": "Yoohee"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "When dealing damage which contains an ammo attribute, damage dealt is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/23496cf3-9885-4c2f-bb91-7a09e0fdeb0e-main-dancer-s-might.webp",
+   "image": "common_keys/yoohee-main-dancer-s-might-2b9e08.webp"
+  },
+  {
+   "id": "9d2c7214-b4d6-4a60-877e-2f4e92428fbc",
+   "name": "Suona's Realm",
+   "level": 40,
+   "doll": {
+    "id": "5d9eb857-0e5f-474f-9be8-a5f6b6279c25",
+    "name": "Zhaohui"
+   },
+   "attributes": [
+    {
+     "name": "Crit Rate",
+     "value": "5%"
+    }
+   ],
+   "effect": "At the start of the turn, increases the critical damage of the next active attack by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/e9ae1ade-f303-4fb5-bf4c-4ab5e77f3af6-suona-s-realm.webp",
+   "image": "common_keys/zhaohui-suona-s-realm-9d2c72.webp"
+  }
+ ]
+}
