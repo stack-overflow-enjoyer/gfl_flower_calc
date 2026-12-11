@@ -622,7 +622,8 @@ function buildKeyView(keyDoc, idDoc, owned) {
   }
   const entries = list.map(key => {
     const copies = (byDoll[key.doll.id] || []).slice().sort((a, b) => (b.upgraded - a.upgraded));
-    return { key, copies, best: copies[0] || null, gid: toGid[key.doll.id] || null };
+    const gid = toGid[key.doll.id] || null;
+    return { key, copies, best: copies[0] || null, gid, soon: !gid };   // no game id yet = not released in Global
   });
   const nameOf = gid => (toDoll[gid] && dollName[toDoll[gid]]) || null;
   return { entries, unknown: [...unknown].sort((a, b) => a - b), nameOf };

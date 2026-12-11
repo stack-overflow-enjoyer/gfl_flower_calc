@@ -251,6 +251,8 @@
   .ktile .kn { font-size: 10.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ktile.off img, .ktile.off .dn, .ktile.off .kn { opacity: .32; filter: grayscale(.9); }
   .ktile.off:hover img, .ktile.off:hover .dn, .ktile.off:hover .kn { opacity: .65; }
+  .ktile.soon { border-style: dashed; }
+  .ksoon { position: absolute; top: 5px; left: 5px; font-size: 10px; border-radius: 9px; padding: 0 6px; border: 1px solid #3d5566; background: #0c151c; color: var(--muted); }
   .kbadge { position: absolute; top: 5px; right: 5px; width: 18px; height: 18px; border-radius: 4px; background: #1b6f78; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #e9fbf9; }
   .kpill { position: absolute; top: 5px; left: 5px; font-size: 10px; border-radius: 9px; padding: 0 6px; border: 1px solid var(--line); background: #0c151c; color: var(--muted); }
   .kpill.other { border-color: #a77a1c; color: #f2d98a; }
@@ -1088,7 +1090,8 @@ function buildKeyView(keyDoc, idDoc, owned) {
   }
   const entries = list.map(key => {
     const copies = (byDoll[key.doll.id] || []).slice().sort((a, b) => (b.upgraded - a.upgraded));
-    return { key, copies, best: copies[0] || null, gid: toGid[key.doll.id] || null };
+    const gid = toGid[key.doll.id] || null;
+    return { key, copies, best: copies[0] || null, gid, soon: !gid };   // no game id yet = not released in Global
   });
   const nameOf = gid => (toDoll[gid] && dollName[toDoll[gid]]) || null;
   return { entries, unknown: [...unknown].sort((a, b) => a - b), nameOf };
@@ -1099,8 +1102,8 @@ if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlo
 <script type="application/json" id="skills-src">{"schemaVersion":1,"primary":{"Bulwark":["Annular Defense","Defense Boost","HP Boost","Pinpoint Defense"],"Vanguard":["Area Smite","Beheading Blade","Precision Blow","Smite Boost"],"Support":["Attack Unity","Fighting Spirit","HP Unity","Healing Boost"],"Sentinel":["Area Specialization","Attack Boost","Pinpoint Specialization","Thronebreaker"]},"secondary":{"Bulwark":["Boss Countermeasures","Breakout Countermeasures","Burn Resistance","Corrosion Resistance","Electric Resistance","Freeze Resistance","Hydro Resistance","Lex Talionis","Lone Rider Countermeasures","Melee Countermeasures","Physical Resistance"],"Vanguard":["Ambush Mastery","Bloodthirst","Burning Smite","CQC Elite","Corrosive Smite","Electric Smite","Freezing Smite","Hydro Smite","Onslaught Mastery","Physical Smite","Shock and Awe"],"Support":["Burn Unity","Corrosion Unity","Electric Unity","Equilibrium Recovery","Freeze Unity","Hydro Unity","Ichor Conversion","Ichor Resonance","Life Recovery","Physical Unity","Purification Feedback"],"Sentinel":["Burn Boost","Corrosion Boost","Critical Boost","Electric Boost","Follow-Up Strike","Freeze Boost","Headhunter","Hydro Boost","Onslaught Stance","Physical Boost","Raid Stance"]}}</script>
 <script>
 'use strict';
-const BUILD = '2026-12-11 20:57 UTC';
-const HASH = '661ff19cbc68';
+const BUILD = '2026-12-11 20:59 UTC';
+const HASH = 'f6f35670d27e';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
 const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName };')();
 const CLASSES = S.CLASSES;
@@ -2262,6 +2265,7 @@ function renderKeys() {
   const gstat = e => e.key.attributes.map(a => S.keyStatName(a.name));
   const list = keyView.entries.filter(e => {
     const o = e.best;
+    if (e.soon && (keyFilt.owned || keyFilt.upg || keyFilt.plain || keyFilt.eq || keyFilt.neq || keyFilt.missing)) return false;
     if (q && !(e.key.doll.name + ' ' + e.key.name).toLowerCase().includes(q)) return false;
     if (keyFilt.owned && !o) return false; if (keyFilt.missing && o) return false;
     if (keyFilt.upg && !(o && o.upgraded)) return false; if (keyFilt.plain && !(o && !o.upgraded)) return false;
@@ -2270,11 +2274,11 @@ function renderKeys() {
     return true;
   });
   const how = $('keySort').value;
-  list.sort((a, b) => how === 'id' ? (a.gid || 1e9) - (b.gid || 1e9) : how === 'state' ? (!!b.best - !!a.best) || a.key.doll.name.localeCompare(b.key.doll.name) : a.key.doll.name.localeCompare(b.key.doll.name));
+  list.sort((a, b) => (!!a.soon - !!b.soon) || (how === 'id' ? (a.gid || 1e9) - (b.gid || 1e9) : how === 'state' ? (!!b.best - !!a.best) || a.key.doll.name.localeCompare(b.key.doll.name) : a.key.doll.name.localeCompare(b.key.doll.name)));
   grid.replaceChildren(...list.map(e => keyTile(e)));
   empty.hidden = list.length > 0; empty.textContent = 'No keys match.';
-  const own = keyView.entries.filter(e => e.best);
-  $('keyStats').replaceChildren(...[['Keys owned', ownedKeys.length], ['Dolls covered', own.length + ' / ' + keyView.entries.length], ['Upgraded', ownedKeys.filter(o => o.upgraded).length], ['Equipped', ownedKeys.filter(o => o.equipped).length]]
+  const own = keyView.entries.filter(e => e.best), released = keyView.entries.filter(e => !e.soon).length;
+  $('keyStats').replaceChildren(...[['Keys owned', ownedKeys.length], ['Dolls covered', own.length + ' / ' + released], ['Upgraded', ownedKeys.filter(o => o.upgraded).length], ['Equipped', ownedKeys.filter(o => o.equipped).length]]
     .map(([a, b]) => h('div', {}, h('b', { text: String(b) }), h('span', { text: a }))));
   const notes = [];
   if (keyErr) notes.push(keyErr);
@@ -2284,9 +2288,10 @@ function renderKeys() {
 }
 function keyTile(e) {
   const o = e.best, k = e.key;
-  const t = h('div', { class: 'ktile' + (o ? '' : ' off') });
+  const t = h('div', { class: 'ktile' + (o ? '' : ' off') + (e.soon ? ' soon' : '') });
+  if (e.soon) t.append(h('span', { class: 'ksoon', text: 'Coming soon' }));
   if (o && o.upgraded) t.append(h('span', { class: 'kbadge', title: 'Upgraded', text: '⬆' }));
-  if (o) t.append(h('span', { class: 'kpill' + (o.equipped && o.onGid !== o.gid ? ' other' : ''), text: o.equipped ? (o.onGid !== o.gid ? 'on other' : 'equipped') : 'idle' }));
+  if (o && !e.soon) t.append(h('span', { class: 'kpill' + (o.equipped && o.onGid !== o.gid ? ' other' : ''), text: o.equipped ? (o.onGid !== o.gid ? 'on other' : 'equipped') : 'idle' }));
   if (e.copies.length > 1) t.append(h('span', { class: 'kdup', text: '×' + e.copies.length }));
   const img = h('img', { alt: '', loading: 'lazy', src: keyImg(k) });
   img.onerror = () => { img.style.visibility = 'hidden'; };
@@ -2313,7 +2318,7 @@ function showKeyTip(e) {
     lines = [a ? keyStatLine({ name: S.keyStatName(a.name), value: isFinite(v) ? v : null }, false) : h('div', { class: 'ksl unk' }, h('div', { class: 'r' }, h('span', { text: 'Unknown' })), h('div', { class: 'b' })), unknown(), unknown()];
   }
   const eqName = o && o.equipped ? (o.onGid === o.gid ? k.doll.name : (keyView.nameOf(o.onGid) || 'doll #' + o.onGid)) : null;
-  const own = !o ? 'You do not own this key.'
+  const own = e.soon ? 'Not released in Global yet. Details are from dandegate.net.' : !o ? 'You do not own this key.'
     : [h('span', { text: (o.upgraded ? 'Upgraded' : 'Not upgraded') + ' · ' + (o.equipped ? 'equipped on ' : 'not equipped') }), o.equipped ? h('b', { text: eqName }) : null, e.copies.length > 1 ? h('span', { text: ' · you own ' + e.copies.length + ' copies' }) : null];
   tip.replaceChildren(h('h4', { text: 'Common Key - ' + k.name }), h('div', { class: 'sub', text: 'Universal Key: Skill' }), ...lines,
     h('div', { class: 'ef', text: k.effect || '' }),

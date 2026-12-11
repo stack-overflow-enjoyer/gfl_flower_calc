@@ -12,4 +12,4 @@ for (const [id, d] of Object.entries(map)) {
   mapped.set(d.doll, id);
 }
 const missing = [...byDoll].filter(([id]) => !mapped.has(id)).map(([, n]) => n);
-console.log(missing.length ? `::warning::${missing.length} dolls have no game id in data/doll_ids.json: ${missing.join(', ')}` : 'Every doll with a Common Key has a game id.');
+console.log(missing.length ? `::warning::${missing.length} dolls have no game id in data/doll_ids.json (shown as Coming soon in the app until one is added): ${missing.join(', ')}` : 'Every doll with a Common Key has a game id.');
