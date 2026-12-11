@@ -1,0 +1,44 @@
+name: Sync common keys
+
+# Reads the "Common Key" entries from dandegate.net/keys and saves data/common_keys.json plus a small picture of each key.
+on:
+  schedule:
+    - cron: '41 6 2 * *'     # monthly, the 2nd at 06:41 UTC
+  workflow_dispatch:          # run it by hand from the Actions tab
+  push:
+    branches: [feat-skillkeys]
+    paths: ['scripts/sync-keys.js', '.github/workflows/sync-keys.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-keys
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install a headless browser
+        run: |
+          npm i --no-save playwright sharp
+          npx playwright install --with-deps chromium
+      - name: Read key data from dandegate.net
+        run: node scripts/sync-keys.js
+      - name: Commit if the keys or images changed
+        run: |
+          if [ -z "$(git status --porcelain data)" ]; then
+            echo "No changes to commit."
+          else
+            git config user.name  "keys-sync[bot]"
+            git config user.email "keys-sync@users.noreply.github.com"
+            git add data
+            git commit -m "Update common keys"
+            git push
+          fi
