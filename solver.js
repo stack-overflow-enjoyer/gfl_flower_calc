@@ -630,6 +630,40 @@ function buildKeyView(keyDoc, idDoc, owned) {
 }
 
 
+// ---------- combined logger export ----------
+// One CSV can hold several kinds of rows, told apart by the record_type column: flower, skill_key, doll.
+// Older single-purpose files (no record_type column) still work: flower files have instance_id, key files have upgraded + doll_id.
+function csvQuote(v) { v = String(v == null ? '' : v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function splitDump(text) {
+  const rows = parseCSV(String(text || '').replace(/^﻿/, '')).filter(r => r.length > 1 || (r[0] || '').trim());
+  const out = { flowersText: '', keysText: '', dolls: [], counts: { flowers: 0, keys: 0, dolls: 0 }, combined: false, other: {} };
+  if (!rows.length) return out;
+  const head = rows[0].map(c => c.trim()), col = n => head.indexOf(n), body = rows.slice(1);
+  const rt = col('record_type');
+  if (rt < 0) {   // an older file
+    if (col('instance_id') >= 0) { out.flowersText = text; out.counts.flowers = body.length; }
+    else if (col('doll_id') >= 0 && col('upgraded') >= 0) { out.keysText = text; out.counts.keys = body.length; }
+    return out;
+  }
+  out.combined = true;
+  const by = {};
+  for (const r of body) { const t = (r[rt] || '').trim(); (by[t] = by[t] || []).push(r); }
+  const ser = list => [head, ...list].map(r => r.map(csvQuote).join(',')).join('\n') + '\n';
+  if (by.flower) { out.flowersText = ser(by.flower); out.counts.flowers = by.flower.length; }
+  if (by.skill_key) { out.keysText = ser(by.skill_key); out.counts.keys = by.skill_key.length; }
+  for (const r of by.doll || []) {
+    const get = n => (col(n) >= 0 ? (r[col(n)] || '').trim() : '');
+    const gid = parseInt(get('doll_id'), 10);
+    if (!(gid > 0)) continue;
+    const label = /^v(\d)$/i.exec(get('fortification_label')), vn = parseInt(get('fortification'), 10);
+    const v = isFinite(vn) && vn >= 0 && vn <= 6 ? vn : label ? +label[1] : null, lv = parseInt(get('level'), 10);
+    out.dolls.push({ gid, v, level: lv > 0 ? lv : null });
+  }
+  out.counts.dolls = out.dolls.length;
+  for (const t of Object.keys(by)) if (!['flower', 'skill_key', 'doll'].includes(t)) out.other[t] = by[t].length;
+  return out;
+}
+
 // ---------- key optimiser ----------
 // Scores every key a doll could use from the keys you own. score = rank weight x stat match.
 // calc = data/key_calc.json, defs = keyDefs(keyDoc), own = keyOwned(...) (owner doll name -> your copies).
@@ -652,8 +686,8 @@ function keyOwned(keyDoc, idDoc, owned) {
 }
 function keyRuleText(r) {
   if (!r) return '';
-  if (r.any) return r.any.join(' or ') + ' in the team';
-  if (r.all) return r.all.join(' and ') + ' in the team';
+  if (r.any) return r.any.slice().sort().join(' or ') + ' in the team';
+  if (r.all) return r.all.slice().sort().join(' and ') + ' in the team';
   if (r.elem) return r.n + ' more ' + r.elem + ' doll in the team' + (r.alt ? ' (' + r.alt + ' also counts, not checked here)' : '');
   return '';
 }
@@ -684,17 +718,33 @@ function keyQuality(def, cand, copy) {
   return { q: sum / 3, chips: [0, 1, 2].map(i => { const f = have[i]; return f ? { name: f.name, val: f.value, state: f.value >= 5 ? 'full' : 'part', i } : { name: '-', val: null, state: 'none', i }; }) };
 }
 // Every candidate for one doll, one row per copy you own (plus a row for keys you do not own).
-function keyScoreAll(calc, defs, own, doll, ctx) {
+// vinfo = { v:{dollName: V level} } from the doll rows of the export (or null). A requirement on the doll that would hold the key is always checked;
+// one on another doll needs a team (ctx), so it only applies in a formation or with restrictions on.
+function keyVCheck(vreq, holder, ctx, vinfo) {
+  const fails = [];
+  for (const q of vreq || []) {
+    const who = q.doll || holder, has = vinfo && vinfo.v ? vinfo.v[who] : undefined;
+    if (q.doll && q.doll !== holder) {
+      if (!ctx) continue;
+      if (!ctx.dolls.includes(who)) { fails.push('needs ' + who + ' at V' + q.min + ' in the team'); continue; }
+    }
+    if (has == null) continue;   // no data about that doll: do not block
+    if (has < q.min) fails.push('needs ' + who + ' at V' + q.min + ' (yours: V' + has + ')');
+  }
+  return fails;
+}
+function keyScoreAll(calc, defs, own, doll, ctx, vinfo) {
   const out = [], d = doll && calc.dolls[doll];
   if (!d) return out;
   for (const c0 of d.entries) {
     const c = { ...c0, owner: c0.key, w: keyWeight(c0) };
     const copies = own[c.owner] || [], def = defs[c.owner], rc = keyRuleCheck(c.rule, ctx);
+    const fails = []; if (!rc.ok) fails.push('needs ' + keyRuleText(c.rule)); fails.push(...keyVCheck(c.vreq, doll, ctx, vinfo));
     if (!def) continue;
     if (!copies.length) out.push({ ...c, copy: null, idx: -1, score: 0, q: 0, owned: false, chips: [], potential: c.w });
     copies.forEach((cp, i) => {
       const r = keyQuality(def, c, cp);
-      out.push({ ...c, copy: cp, idx: i, score: rc.ok ? c.w * r.q : 0, rawScore: c.w * r.q, q: r.q, chips: r.chips, owned: true, potential: c.w, blocked: !rc.ok, rc });
+      out.push({ ...c, copy: cp, idx: i, score: fails.length ? 0 : c.w * r.q, rawScore: c.w * r.q, q: r.q, chips: r.chips, owned: true, potential: c.w, blocked: fails.length > 0, why: fails.join('; '), rc });
     });
   }
   return out;
@@ -709,8 +759,8 @@ function keyTop3(list, used) {
 }
 // Gives every doll in the formation its keys. Keys can only be used once. mode 'pri': earlier dolls pick first;
 // 'bal': best total for the team (greedy by score, then swaps). Returns { res:[{picks}], alls, solos }.
-function keyAssign(calc, defs, own, dolls, mode, elemOf) {
-  const alls = dolls.map((d, i) => keyScoreAll(calc, defs, own, d, { dolls, i, elemOf }));
+function keyAssign(calc, defs, own, dolls, mode, elemOf, vinfo) {
+  const alls = dolls.map((d, i) => keyScoreAll(calc, defs, own, d, { dolls, i, elemOf }, vinfo));
   const used = new Set(), res = dolls.map(() => ({ picks: [] })), id = x => x.owner + '#' + x.idx;
   if (mode === 'bal') {
     const cand = []; alls.forEach((all, i) => all.filter(x => x.owned && !x.blocked).forEach(x => cand.push({ i, x })));
@@ -743,13 +793,14 @@ function keyAssign(calc, defs, own, dolls, mode, elemOf) {
   return { res, alls, solos };
 }
 // Keys that would be in a doll's top three if the team condition did not exist, grouped by the doll that owns the key.
-function keyBlocked(calc, defs, own, dolls, alls) {
+function keyBlocked(calc, defs, own, dolls, alls) {   // groups by key owner; `why` comes from the first doll it was blocked for
   const blk = {};
   dolls.forEach((d, i) => {
     keyTop3(keyScoreAll(calc, defs, own, d, null)).forEach(x => {
       const row = alls[i].find(y => y.owner === x.owner && y.idx === x.idx);
       if (!row || !row.blocked) return;
-      const o = blk[x.owner] = blk[x.owner] || { owner: x.owner, rule: x.rule, rank: x.rank, dolls: [], gain: 0 };
+      const o = blk[x.owner] = blk[x.owner] || { owner: x.owner, rule: x.rule, rank: x.rank, dolls: [], gain: 0, whys: [] };
+      if (row.why && !o.whys.includes(row.why)) o.whys.push(row.why);
       if (!o.dolls.includes(d)) { o.dolls.push(d); o.gain += x.score; }
     });
   });
@@ -765,4 +816,4 @@ function keyUpgrades(all, pick) {
   return [...inTop, ...others];
 }
 
-if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeFormationTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName, keyDefs, keyOwned, keyRuleText, keyRuleCheck, keyQuality, keyScoreAll, keyTop3, keyAssign, keyBlocked, keyUpgrades, KEY_ABBR };
+if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeFormationTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName, splitDump, keyVCheck, keyDefs, keyOwned, keyRuleText, keyRuleCheck, keyQuality, keyScoreAll, keyTop3, keyAssign, keyBlocked, keyUpgrades, KEY_ABBR };

@@ -33,6 +33,20 @@ function parseRule(resolve, cfg, owner, req, note) {
   return (cfg.ownerRules || {})[owner] || null;
 }
 
+// Doll level conditions written like "v3", "lind v6" or "basti v2, spawn". No name means the doll that holds the key.
+// Returns [{ doll: name|null, min }].
+function parseVreq(resolve, ...texts) {
+  const out = [];
+  for (const t of texts) for (const tok of String(t || '').toLowerCase().split(/[,;|\n]/)) {
+    const m = tok.trim().match(/^(?:([a-z\- ]+?)\s+)?v([0-6])$/);
+    if (!m) continue;
+    const doll = m[1] ? resolve(m[1].trim()) : null;
+    if (m[1] && !doll) continue;
+    if (!out.some(q => q.doll === doll && q.min === +m[2])) out.push({ doll, min: +m[2] });
+  }
+  return out;
+}
+
 function build() {
   const keyDoc = rd('common_keys.json'), cfg = rd('key_calc_config.json');
   const guide = rd('common_keys_guide.json'), opt = rd('key_optimisation.json');
@@ -68,11 +82,12 @@ function build() {
         const m = x.stats.match(/^\s*(\w+)\s*\+\s*(\w+)\s+(\w+)\s*$/);
         const want = (m ? [m[1], m[2], m[3]] : [x.stats.trim()]).map(t => TOK[t] || t);
         entries.push({ key: x.key, rank: x.rank, want, req: x.requirement, note: x.note,
-          rule: parseRule(resolve, cfg, x.key, x.requirement, note1[d + '|' + x.key] || x.note), src: 2 });
+          rule: parseRule(resolve, cfg, x.key, x.requirement, note1[d + '|' + x.key] || x.note),
+          vreq: parseVreq(resolve, x.requirement, x.note, note1[d + '|' + x.key]), src: 2 });
       }
     } else {
       for (const x of e.sheet1) entries.push({ key: x.key, rank: LV[x.level] || x.level, want: null, req: '', note: x.note,
-        rule: parseRule(resolve, cfg, x.key, '', x.note), src: 1 });
+        rule: parseRule(resolve, cfg, x.key, '', x.note), vreq: parseVreq(resolve, x.note), src: 1 });
     }
     out[d] = { elem: e.elem, src: e.sheet2.length ? 2 : 1, entries };
   }
@@ -87,6 +102,8 @@ if (process.argv.includes('--selftest')) {
   eq(parseRule(r, cfg, 'Nemesis Gnosis', '', 'need 1 more corro doll in team'), { elem: 'Corrosion', n: 1 }, 'elem');
   eq(parseRule(r, cfg, 'Nemesis Gnosis', '', 'need springfield'), { all: ['Springfield'] }, 'all');
   eq(parseRule(r, cfg, 'Yoohee', '', ''), null, 'none');
+  eq(parseVreq(r, 'basti v2, spawn', 'v6, zero-form'), [{ doll: 'Basti', min: 2 }, { doll: null, min: 6 }], 'vreq');
+  eq(parseVreq(r, 'slightly better uptime at v6 or with loreley'), [], 'vreq prose');
   console.log('selftest ok'); process.exit(0);
 }
 const { out, warn, legend } = build();

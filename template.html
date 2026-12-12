@@ -301,6 +301,7 @@
   #formResult tbody tr { cursor: pointer; }
   #formResult tbody tr:hover { background: #162631; }
   #formResult.stale { opacity: .55; }
+  .vchip { font-style: normal; font-size: 10px; font-weight: 700; margin-left: 6px; padding: 0 5px; border-radius: 5px; background: #1b6f78; color: #e9fbf9; vertical-align: 1px; }
   .stale-note { color: var(--bad); font-weight: 600; margin-left: 10px; }
   /* ---- keys on the Single doll / Formation pages ---- */
   .kc-tog { display: flex; margin: 0 0 12px; }
@@ -372,7 +373,7 @@
 <body>
 <header>
   <h1>GFL2 Flower Calculator</h1>
-  <button id="loadBtn" type="button">Load flowers CSV…</button>
+  <button id="loadBtn" type="button">Load data CSV…</button>
   <input id="file" type="file" accept=".csv,text/csv" hidden>
   <label class="muted" style="font-size:12px">Size
     <select id="scaleSel" aria-label="Interface size">
@@ -380,9 +381,9 @@
       <option value="1.5">150%</option><option value="1.75">175%</option><option value="2">200%</option>
     </select>
   </label>
-  <span id="build" class="muted" style="font-size:12px" title="Which version of the app this is"></span>
-  <span id="status" role="status">No flowers CSV loaded (only Calculate needs it).</span>
-  <span class="csv-help"><b>Need your flowers .csv?</b><br>Generate one with <a href="https://github.com/stack-overflow-enjoyer/personal_logger" target="_blank" rel="noopener">the logger tool on GitHub ↗</a></span>
+  <span id="build" class="muted" style="font-size:12px"></span>
+  <span id="status" role="status">No data CSV loaded (only Calculate needs it).</span>
+  <span class="csv-help"><b>Need your data .csv?</b><br>Generate one with <a href="https://github.com/stack-overflow-enjoyer/personal_logger" target="_blank" rel="noopener">the logger tool on GitHub ↗</a></span>
 </header>
 <div id="updateBar" role="status" hidden>
   <span>A new version of the calculator is available.</span>
@@ -407,7 +408,7 @@
       <button id="fClear" type="button">Clear this doll</button>
       <button id="fLeft" type="button" title="Higher priority">◀ Earlier</button>
       <button id="fRight" type="button" title="Lower priority">Later ▶</button>
-      <span class="muted">Tile order is the priority order. Each flower is used by one doll only.</span>
+      <span class="muted">Tile order = priority.</span>
     </div>
   </div>
   <div class="kc-tog" id="viewTog" role="group" aria-label="Flowers or keys">
@@ -467,12 +468,12 @@
       <div class="sk-foot">
         <button id="shotBtn" type="button">Import from screenshot…</button>
         <input id="shotFile" type="file" accept="image/*" hidden>
-        <p class="muted shot-hint">Minimum total level wanted, summed across all six flowers. Click pips to set a level. You can also paste or drop a screenshot of the skill list.</p>
+        <p class="muted shot-hint">Minimum total level across all six flowers. Or paste a screenshot.</p>
       </div>
       <div class="drawer" id="secDrawer" role="dialog" aria-label="Add secondary skills" aria-hidden="true">
         <div class="dr-top"><b class="dr-title">Add secondary skills</b><input id="secQ" type="text" placeholder="Search…" aria-label="Search secondary skills" autocomplete="off">
           <button id="secDone" type="button" class="primary">Done</button></div>
-        <p class="muted shot-hint">Click skills to add or remove them. New ones join the bottom of your ranking; drag them up afterwards.</p>
+        <p class="muted shot-hint">Click skills to add or remove. Drag to rank.</p>
         <div id="secPicks"></div>
       </div>
     </section>
@@ -487,7 +488,7 @@
     <button id="calcOne" type="button" hidden disabled>This doll only</button>
     <label id="prioWrap" class="muted" hidden style="margin-left:10px"><input id="prio" type="checkbox" checked> Earlier dolls win ties</label>
     <button id="sendBtn" type="button" style="margin-left:10px">Send to formation…</button>
-    <span id="needCsv" class="muted" style="margin-left:10px">Load your flowers CSV to calculate.</span>
+    <span id="needCsv" class="muted" style="margin-left:10px">Load your data CSV to calculate.</span>
     <span id="staleNote" class="stale-note" hidden>Inputs changed, so recalculate.</span>
   </div>
 
@@ -511,9 +512,6 @@
   <section id="keysView" hidden>
     <div class="panel" style="margin-bottom:14px">
       <div class="kbar">
-        <button id="keyImp" type="button" class="primary" style="padding:7px 18px;font-size:14px">Load keys CSV…</button>
-        <input id="keyFile" type="file" accept=".csv,text/csv" hidden>
-        <span class="muted" id="keySrc" style="font-size:12px"></span>
         <div class="kstats" id="keyStats"></div>
       </div>
       <div class="kbar">
@@ -547,7 +545,7 @@
 const BUILD = '/*BUILD*/';
 const HASH = '/*HASH*/';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
-const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName, keyDefs, keyOwned, keyRuleText, keyRuleCheck, keyQuality, keyScoreAll, keyTop3, keyAssign, keyBlocked, keyUpgrades, KEY_ABBR };')();
+const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName, splitDump, keyVCheck, keyDefs, keyOwned, keyRuleText, keyRuleCheck, keyQuality, keyScoreAll, keyTop3, keyAssign, keyBlocked, keyUpgrades, KEY_ABBR };')();
 const CLASSES = S.CLASSES;
 const $ = id => document.getElementById(id);
 $('build').textContent = 'Build ' + BUILD + (/^[0-9a-f]{12}$/.test(HASH) ? ' · ' + HASH.slice(0, 6) : '');
@@ -659,22 +657,46 @@ const stale = { single: false, formation: false };
 // ---------- file loading ----------
 function setStatus(msg, err) { const s = $('status'); s.textContent = msg; s.classList.toggle('err', !!err); }
 
+// Doll info from the export (the "doll" rows): game doll id -> { v: 0-6, level }. Kept in this browser like the keys CSV.
+const DOLLS_KEY = 'gflDollInfo';
+let dollInfo = {}, loadMsg = '';
+try { dollInfo = JSON.parse(localStorage.getItem(DOLLS_KEY) || '{}') || {}; } catch (_) {}
+// V level and level of a doll by its dandegate id, via data/doll_ids.json (game id -> doll id).
+function dollByUuid() {
+  const m = {};
+  try { for (const [gid, d] of Object.entries(idDoc.dolls || {})) if (dollInfo[gid]) m[d.doll] = dollInfo[gid]; } catch (_) {}   // idDoc is not defined yet while the page is starting
+  return m;
+}
+const dollOf = name => { const u = findUnit(name); return u ? dollByUuid()[u.id] || null : null; };
 async function loadFile(file) {
   try {
-    data = S.loadFlowers(await file.text());
-    const counts = CLASSES.map(c => `${data.flowers.filter(f => f.cls === c).length} ${c}`).join(', ');
-    setStatus(`Loaded ${data.flowers.length} flowers from ${file.name} (${counts})` +
-      (data.skipped ? `; ${data.skipped} rows skipped` : ''));
-    // Skills this file has that the built-in list lacks (new in the game) are added to it.
-    Object.assign(CAT.statClass, data.statClass); Object.assign(CAT.primaryClass, data.primaryClass);
-    $('addSec').disabled = false;
-    $('calcOne').disabled = false;
-    $('shotBtn').disabled = false;
-    $('calc').disabled = false; $('needCsv').hidden = true;
-    clearResult();
-    renderGoals();
+    const text = await file.text(), dump = S.splitDump(text), notes = [];
+    if (!dump.flowersText && !dump.keysText && !dump.dolls.length) throw new Error('This does not look like a logger export. It has no flowers, keys or dolls.');
+    if (dump.flowersText) {
+      data = S.loadFlowers(dump.flowersText);
+      Object.assign(CAT.statClass, data.statClass); Object.assign(CAT.primaryClass, data.primaryClass);
+      $('addSec').disabled = false; $('calcOne').disabled = false; $('shotBtn').disabled = false;
+      $('calc').disabled = false; $('needCsv').hidden = true;
+      notes.push(`${data.flowers.length} flowers (${CLASSES.map(c => `${data.flowers.filter(f => f.cls === c).length} ${c}`).join(', ')})` + (data.skipped ? `, ${data.skipped} rows skipped` : ''));
+    }
+    if (dump.keysText) {
+      const k = S.parseKeysCsv(dump.keysText);
+      if (k.error) notes.push('keys: ' + k.error);
+      else { ownedKeys = k.keys; keyErr = ''; try { localStorage.setItem(KEYS_CSV, dump.keysText); } catch (_) {} notes.push(`${k.keys.length} keys`); }
+    }
+    if (dump.dolls.length) {
+      dollInfo = {}; for (const d of dump.dolls) dollInfo[d.gid] = { v: d.v, level: d.level };
+      try { localStorage.setItem(DOLLS_KEY, JSON.stringify(dollInfo)); } catch (_) {}
+      notes.push(`${dump.dolls.length} dolls`);
+    }
+    loadMsg = `Loaded ${notes.join(', ')} from ${file.name}.`; setStatus(loadMsg);
+    if (dump.flowersText) clearResult();
+    renderUnitList(); renderStrip(); renderGoals(); renderKeys();
+    if (window.kcRefresh) window.kcRefresh();
+    return dump;
   } catch (e) {
     setStatus(e.message, true);
+    return null;
   }
 }
 $('loadBtn').onclick = () => $('file').click();
@@ -731,7 +753,7 @@ function renderImago() {
       h('span', { class: 'badge-slot' }, r && r.target > 0 ? h('span', { class: 'badge ' + (r.short ? 'bad' : 'ok'), text: `${r.got} ${r.short ? '✗' : '✓'}` }) : null)));
   }
   renderStages();
-  $('imagoHint').textContent = imagoMode === 'custom' ? 'Custom: type the minimum Imago Factor you want per class. 0 means no requirement.'
+  $('imagoHint').textContent = imagoMode === 'custom' ? 'Custom: minimum Imago Factor per class (0 = none).'
     : imagoMode === 'doll' ? 'The slots are set to the flower types of the doll. Click a stage to aim for it (green checks show the target; the last stage is the default). Stages light up after Calculate when reached. Choose Custom above to type your own numbers.'
     : 'Choose a doll above, or Custom to type your own numbers.';
   if (tab === 'formation') renderStrip();
@@ -1308,10 +1330,21 @@ const findUnit = name => units && units.units.find(x => x.name === name);
 
 function renderUnitList() {
   const sel = $('unitSelect'), keep = imagoMode === 'custom' ? CUSTOM : chosenName;
-  sel.replaceChildren(
-    h('option', { value: '', text: units ? 'Choose a doll…' : unitsLoading ? 'Choose a doll… (loading)' : 'Choose a doll… (list unavailable)', disabled: true }),
-    ...(units ? units.units.map(u => h('option', { value: u.name, text: u.name })) : []),
-    h('option', { value: CUSTOM, text: 'Custom' }));
+  const first = h('option', { value: '', text: units ? 'Choose a doll…' : unitsLoading ? 'Choose a doll… (loading)' : 'Choose a doll… (list unavailable)', disabled: true });
+  const custom = h('option', { value: CUSTOM, text: 'Custom' });
+  let body = [];
+  if (units) {
+    const info = dollByUuid();
+    let known; try { known = new Set(Object.values(idDoc.dolls || {}).map(d => d.doll)); } catch (_) { known = new Set(); }
+    const opt = (u, extra) => h('option', { value: u.name, text: u.name + (extra || '') });
+    if (Object.keys(info).length) {   // we know which dolls you have: your dolls first, then the rest
+      const mine = units.units.filter(u => info[u.id]), others = units.units.filter(u => !info[u.id] && known.has(u.id)), soon = units.units.filter(u => !known.has(u.id));
+      body = [h('optgroup', { label: 'Your dolls' }, mine.map(u => opt(u, ' · V' + (info[u.id].v == null ? '?' : info[u.id].v)))),
+        others.length ? h('optgroup', { label: 'Not owned' }, others.map(u => opt(u))) : null,
+        soon.length ? h('optgroup', { label: 'Not released yet (default template)' }, soon.map(u => opt(u))) : null];
+    } else body = units.units.map(u => opt(u));
+  }
+  sel.replaceChildren(first, ...body, custom);
   sel.value = [...sel.options].some(o => o.value === keep) ? keep : '';
 }
 // The picture is a small file next to the doll list on GitHub. It is only a nicety: if it can't load
@@ -1489,7 +1522,7 @@ function renderResultPanel() {
 }
 function showResult(res) {
   result = res;
-  setStatus(`Loaded ${data.flowers.length} flowers.`);
+  setStatus(loadMsg || `Loaded ${data.flowers.length} flowers.`);
   stale[tab] = false; applyStale();
   renderResultPanel();
   renderImago(); renderSlots(); renderGoals();
@@ -1547,7 +1580,7 @@ function renderStrip() {
       onclick: () => selectDoll(i) },
       tileAvatar(c.imagoMode === 'doll' ? findUnit(c.chosenName) : null, c),
       h('span', { class: 't' },
-        h('b', { text: `${i + 1}. ${name}` }),
+        h('b', { text: `${i + 1}. ${name}` }, (() => { const d = c.imagoMode === 'doll' ? dollOf(c.chosenName) : null; return d && d.v != null ? h('i', { class: 'vchip', title: 'Doll level V' + d.v + (d.level ? ', level ' + d.level : ''), text: 'V' + d.v }) : null; })()),
         r ? statusBadge(r) : null,
         h('span', { class: 'mini' }, c.slotTypes.map(t => h('i', { class: t, title: t || 'no type' })))));
   }));
@@ -1587,7 +1620,7 @@ function calcFormation(oneOnly) {
       if (!oneOnly) cfgs.formation.forEach((c, i) => { if (!members.some(m => m.i === i)) c.result = null; });
       formNote = members.length === 1 ? (res.exact ? 'This doll was solved exactly.' : '') : `Solved together in ${res.ms} ms.`;
       result = cfgs.formation[fIdx].result;
-      stale.formation = false; applyStale(); setStatus(`Loaded ${data.flowers.length} flowers.`);
+      stale.formation = false; applyStale(); setStatus(loadMsg || `Loaded ${data.flowers.length} flowers.`);
       renderResultPanel(); renderImago(); renderSlots(); renderGoals(); renderFormationSummary();
       $('formResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     },
@@ -1691,7 +1724,7 @@ async function loadKeyData() {
   } catch (e) {
     keyErr = (e instanceof TypeError ? 'Could not reach the key list. Check your internet connection.' : e.message) + (keyDoc ? ' Using the saved list.' : '');
   }
-  keyLoading = false; renderKeys(); if (window.kcRefresh) window.kcRefresh();
+  keyLoading = false; renderKeys(); if (units) { renderUnitList(); renderStrip(); } if (window.kcRefresh) window.kcRefresh();
 }
 const keyImg = k => new URL(k.image, KEYS_URL).href;
 const KEY_OPP = { owned: 'missing', missing: 'owned', upg: 'plain', plain: 'upg', eq: 'neq', neq: 'eq' };
@@ -1727,7 +1760,7 @@ function renderKeys() {
   const notes = [];
   if (keyErr) notes.push(keyErr);
   if (keyView.unknown.length) { note.classList.add('warn'); notes.push(`${keyView.unknown.length} game id${keyView.unknown.length > 1 ? 's' : ''} in your CSV ${keyView.unknown.length > 1 ? 'are' : 'is'} not in the id table yet, so ${keyView.unknown.length > 1 ? 'those keys are' : 'that key is'} not shown: ${keyView.unknown.join(', ')}.`); }
-  if (!ownedKeys.length) notes.push('Load the keys CSV from the logger to see which keys you own. Until then every key is shown greyed out; hover one to see what it does.');
+  if (!ownedKeys.length) notes.push('Load your data CSV to see which keys you own.');
   note.textContent = notes.join(' ');
 }
 function keyTile(e) {
@@ -1793,14 +1826,6 @@ function showKeys(on) {
 $('tabKeys').onclick = () => showKeys(true);
 $('tabSingle').onclick = () => { showKeys(false); switchTab('single'); };
 $('tabForm').onclick = () => { showKeys(false); switchTab('formation'); };
-$('keyImp').onclick = () => $('keyFile').click();
-$('keyFile').onchange = async ev => {
-  const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
-  const text = await f.text(), r = S.parseKeysCsv(text);
-  if (r.error) { keyErr = r.error; $('keySrc').textContent = ''; renderKeys(); return; }
-  keyErr = ''; ownedKeys = r.keys; try { localStorage.setItem(KEYS_CSV, text); } catch (_) {}
-  $('keySrc').textContent = f.name; renderKeys(); if (window.kcRefresh) window.kcRefresh();
-};
 document.querySelectorAll('[data-kf]').forEach(b => b.onclick = () => {
   const f = b.dataset.kf; keyFilt[f] = !keyFilt[f]; if (keyFilt[f]) keyFilt[KEY_OPP[f]] = false;
   document.querySelectorAll('[data-kf]').forEach(x => x.setAttribute('aria-pressed', String(!!keyFilt[x.dataset.kf]))); renderKeys();
@@ -1808,7 +1833,6 @@ document.querySelectorAll('[data-kf]').forEach(b => b.onclick = () => {
 ['Attack Boost', 'Defense Boost', 'Health Boost', 'Crit Rate', 'Crit DMG'].forEach(n => $('keyStatChips').append(h('button', { class: 'chip', type: 'button', 'aria-pressed': 'false', text: n,
   onclick: ev => { keyStatSel.has(n) ? keyStatSel.delete(n) : keyStatSel.add(n); ev.currentTarget.setAttribute('aria-pressed', String(keyStatSel.has(n))); renderKeys(); } })));
 $('keyQ').oninput = renderKeys; $('keySort').onchange = renderKeys;
-if (ownedKeys.length) $('keySrc').textContent = 'Saved from last time';
 
 // ---------- Keys on the Single doll and Formation pages ----------
 // Scores the keys you own against the two community sheets (data/key_calc.json, built by scripts/build-key-calc.js).
@@ -1833,10 +1857,18 @@ function kcDolls() {
 function kcDataMsg() {
   if (!keyDoc || !idDoc) return { text: keyLoading ? 'Loading the key list…' : (keyErr || 'The key list is not loaded.'), retry: !keyLoading };
   if (!calcDoc) return { text: keyLoading ? 'Loading the key rankings…' : 'The key rankings (data/key_calc.json) are not available. Check your internet connection.', retry: !keyLoading };
-  if (!ownedKeys.length) return { text: 'Load the keys CSV from the logger to calculate keys.', csv: true };
+  if (!ownedKeys.length) return { text: 'Load your data CSV (button at the top) to calculate keys.' };
   return null;
 }
-const kcSigNow = () => [tab, kcDolls().join(','), tab === 'single' ? kcRestr : kcMode, ownedKeys.length, ownedKeys.filter(k => k.upgraded).length, keyDoc ? 1 : 0, calcDoc ? calcDoc.generatedAt : 0].join('|');
+const kcSigNow = () => [tab, kcDolls().join(','), tab === 'single' ? kcRestr : kcMode, ownedKeys.length, ownedKeys.filter(k => k.upgraded).length, keyDoc ? 1 : 0, JSON.stringify(dollInfo).length, calcDoc ? calcDoc.generatedAt : 0].join('|');
+// Doll levels by key-calc doll name (the names the sheets use), from the doll rows of the export.
+function kcVinfo() {
+  const v = {}, lv = {};
+  if (!keyDoc || !idDoc) return { v, lv };
+  const nameByUuid = {}; for (const k of keyDoc.keys) nameByUuid[k.doll.id] = k.doll.name;
+  for (const [gid, d] of Object.entries(idDoc.dolls || {})) { const i = dollInfo[gid], n = nameByUuid[d.doll]; if (i && n) { if (i.v != null) v[n] = i.v; lv[n] = i.level; } }
+  return { v, lv };
+}
 const kcElem = n => ((calcDoc.dolls[n] || {}).elem) || '';
 const kcAvatar = name => { const u = findUnit(name); return u && u.avatar ? new URL(u.avatar, UNITS_URL).href : ''; };
 const kcImg = (defs, owner) => defs[owner] ? keyImg({ image: defs[owner].image }) : '';
@@ -1849,12 +1881,12 @@ function kcCalc() {
     const d = dolls[0];
     if (!d) kcOut.single = null;
     else {
-      const all = S.keyScoreAll(calcDoc, defs, own, d, kcRestr ? { dolls: [d], i: 0, elemOf: kcElem } : null);
-      kcOut.single = { d, all, pick: S.keyTop3(all), restr: kcRestr, defs, own };
+      const all = S.keyScoreAll(calcDoc, defs, own, d, kcRestr ? { dolls: [d], i: 0, elemOf: kcElem } : null, kcVinfo());
+      kcOut.single = { d, all, pick: S.keyTop3(all), restr: kcRestr, defs, own, vinfo: kcVinfo() };
     }
   } else {
-    const a = S.keyAssign(calcDoc, defs, own, dolls, kcMode, kcElem);
-    kcOut.formation = { dolls, mode: kcMode, ...a, blocked: S.keyBlocked(calcDoc, defs, own, dolls, a.alls), defs };
+    const vinfo = kcVinfo(), a = S.keyAssign(calcDoc, defs, own, dolls, kcMode, kcElem, vinfo);
+    kcOut.formation = { dolls, vinfo, mode: kcMode, ...a, blocked: S.keyBlocked(calcDoc, defs, own, dolls, a.alls), defs };
   }
   kcRender();
 }
@@ -1876,34 +1908,37 @@ $('calc').onclick = () => {
 
 const kcChip = c => `<span class="kc-sc ${c.state} ${c.i === 0 ? 'base' : 'cr1'}" title="${esc(c.name)}: ${c.val == null ? 'missing' : c.val + '% (max 5.0%)'}"><b>${esc(kcAbbr(c.name))}</b><span>${c.val == null ? 'not crafted' : c.val.toFixed(1) + '%'}</span></span>`;
 const kcUp = x => `<span class="kc-pill ${x.copy.upgraded ? 'up' : 'no'}">${x.copy.upgraded ? 'Upgraded' : 'Not upgraded'}</span>`;
+const kcVText = (q, holder) => (q.doll && q.doll !== holder ? q.doll + ' ' : '') + 'V' + q.min + '+';
+const kcVPill = (x, holder) => (x.vreq || []).length ? `<span class="kc-pill" title="Doll level needed for this key to work as intended">${x.vreq.map(q => esc(kcVText(q, holder))).join(', ')}</span>` : '';
 const kcTeamPill = x => x.rule ? `<span class="kc-pill" title="Formation page only: this key is skipped there unless this is true">team: ${esc(S.keyRuleText(x.rule))}</span>` : '';
-function kcTip(x, defs) {
+function kcTip(x, defs, holder, vinfo) {
   const k = defs[x.owner];
   const lines = x.chips.map((c, i) => {
     const want = x.want ? x.want[i] : null, nm = c.name === '-' && want ? want : c.name, pct = c.val == null ? 0 : Math.min(100, c.val / 5 * 100);
     return `<div class="kc-ln ${c.state} ${i === 0 ? 'base' : ''}"><div class="r"><span><em>${i === 0 ? 'BASE' : 'CRAFT'}</em>${esc(nm)}${want && want !== c.name && c.val != null ? ` <span style="font-weight:400;color:var(--muted)">(wanted ${esc(want)})</span>` : ''}</span><span>${c.val == null ? 'not crafted' : c.val.toFixed(1) + '%'}</span></div><div class="b"><i style="width:${pct}%"></i></div></div>`;
   }).join('');
   const rule = x.rule ? `<div class="kc-calc" style="margin-top:6px">Team condition: <b>${esc(S.keyRuleText(x.rule))}</b> ${x.rc && x.rc.ok ? `<span style="color:#a8f0c6">✓ met${x.rc.met && x.rc.met.length ? ' (' + esc(x.rc.met.join(', ')) + ')' : ''}</span>` : ''}</div>` : '';
+  const vline = (x.vreq || []).map(q => { const who = q.doll || holder, has = vinfo && vinfo.v[who], ok = has != null && has >= q.min;
+    return `<div class="kc-calc" style="margin-top:6px">Doll level: <b>${esc(who)} V${q.min}+</b> ${has == null ? '<span style="color:var(--muted)">(no level data)</span>' : ok ? `<span style="color:#a8f0c6">✓ yours: V${has}</span>` : `<span style="color:#ffb3a1">✗ yours: V${has}</span>`}</div>`; }).join('');
   const extra = x.req || x.note ? `<div class="kc-why">${x.req ? 'needs: ' + esc(x.req) : ''}${x.req && x.note ? ' · ' : ''}${esc(x.note || '')}</div>` : '';
   return `<h4>Common Key - ${esc(k.name)}</h4><div class="sub">${esc(x.owner)}'s key · Universal Key: Skill · ${x.copy.upgraded ? 'Upgraded' : 'Not upgraded'}</div>${lines}
-    <div class="kc-calc">${x.want ? `Wanted: <b>${x.want.map(n => esc(kcAbbr(n))).join(' + ')}</b><br>` : '<b>Guide pick</b> (no stat data for this doll)<br>'}Stats match <b>${Math.round(x.q * 100)}%</b> × rank ${esc(x.rank)} (${x.w.toFixed(2)}) = score <b>${x.score.toFixed(2)}</b></div>${rule}${extra}`;
+    <div class="kc-calc">${x.want ? `Wanted: <b>${x.want.map(n => esc(kcAbbr(n))).join(' + ')}</b><br>` : '<b>Guide pick</b> (no stat data for this doll)<br>'}Stats match <b>${Math.round(x.q * 100)}%</b> × rank ${esc(x.rank)} (${x.w.toFixed(2)}) = score <b>${x.score.toFixed(2)}</b></div>${rule}${vline}${extra}`;
 }
-function kcSlot(x, defs, own) {
+function kcSlot(x, defs, own, holder) {
   const k = defs[x.owner], copies = (own[x.owner] || []).length;
   return `<div class="kc-slot"><div class="top"><img src="${esc(kcImg(defs, x.owner))}" alt=""><div><div class="nm">Common Key - ${esc(k.name)}</div><div class="ow">${esc(x.owner)}'s key</div></div></div>
-    <div class="kc-tags">${kcRk(x.rank)}${kcUp(x)}${copies > 1 ? `<span class="kc-pill dup">you own ${copies}</span>` : ''}${x.src === 1 ? '<span class="kc-pill" title="This doll is not in the stats sheet, so any stat counts">guide picks</span>' : ''}${kcTeamPill(x)}</div>
+    <div class="kc-tags">${kcRk(x.rank)}${kcUp(x)}${copies > 1 ? `<span class="kc-pill dup">you own ${copies}</span>` : ''}${kcVPill(x, holder)}${x.src === 1 ? '<span class="kc-pill" title="This doll is not in the stats sheet, so any stat counts">guide picks</span>' : ''}${kcTeamPill(x)}</div>
     <div class="kc-chips">${x.chips.map(kcChip).join('')}</div>
     <div class="kc-bar"><i style="width:${Math.round(x.q * 100)}%"></i></div><div class="kc-meta"><span>stats ${Math.round(x.q * 100)}% of ideal</span><span>score <b>${x.score.toFixed(2)}</b></span></div>
     ${x.req || x.note ? `<div class="kc-note">${x.req ? 'needs: ' + esc(x.req) : ''}${x.req && x.note ? ' · ' : ''}${esc(x.note || '')}</div>` : ''}</div>`;
 }
-const kcHow = `Each key you own gets a <b>score = rank weight × stat match</b>.<br>• <b>Rank weight</b> (stats sheet): S 1.00, A 0.90, B 0.75, C 0.65, D 0.45. AVOID keys are never suggested. For dolls the stats sheet does not cover, BIS 0.90, Good 0.65, Okay 0.45 from the guide sheet.<br>• <b>Stat match</b>: the sheet lists the stats you want as <i>base + crafted + crafted</i>. Each wanted stat is worth a third; a stat you have at 5.0% counts fully, 2.5% counts half, a missing or wrong stat counts nothing. A key that is not upgraded only has its base stat, so its match is at most 33%.<br>• So a BIS key that is not crafted (1.0 × 0.33 = 0.33) loses to an OK key that is fully crafted (0.45 × 1.0 = 0.45).<br>• Duplicates you own are separate keys: two different dolls can each use one. A doll never uses two copies of the same key. In a formation each key you own can only be used once.<br>• Some keys only work with certain teammates (for example Vector's key needs Vector or Loreley). Those conditions are enforced on the Formation page, and on the Single doll page when "Apply key restrictions" is ticked.`;
+const kcHow = `<b>Score = rank weight × stat match.</b><br>• Rank weight: S 1.00, A 0.90, B 0.75, C 0.65, D 0.45. AVOID is never suggested. Dolls missing from the stats sheet use the guide sheet: BIS 0.90, Good 0.65, Okay 0.45.<br>• Stat match: each wanted stat is worth a third (5.0% = full, 2.5% = half). An uncrafted key only has its base stat, so at most 33%.<br>• A doll never uses two copies of the same key; in a formation each key is used once.<br>• Team-dependent keys (e.g. Vector's) are enforced on Formation, and on Single doll when "Apply key restrictions" is ticked.`;
 
 function kcMsgHtml(m) {
-  return `<div class="kc-empty">${esc(m.text)}${m.csv ? '<br><button type="button" id="kcCsv" class="primary">Load keys CSV…</button>' : ''}${m.retry ? '<br><button type="button" id="kcRetry">Try again</button>' : ''}</div>`;
+  return `<div class="kc-empty">${esc(m.text)}${m.retry ? '<br><button type="button" id="kcRetry">Try again</button>' : ''}</div>`;
 }
 function kcWireMsg() {
-  const a = $('kcCsv'), b = $('kcRetry');
-  if (a) a.onclick = () => $('keyFile').click();
+  const b = $('kcRetry');
   if (b) b.onclick = () => loadKeyData();
 }
 function kcRender() {
@@ -1918,12 +1953,12 @@ function kcRender() {
 }
 function kcRenderSingle(main, res, msg) {
   const o = kcOut.single, d = kcDolls()[0], av = d ? kcAvatar(d) : '';
-  const head = `<div class="kc-row"><h2>Keys</h2><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><label title="When ticked, keys that only work with certain other dolls in the team (for example Vector's key, which needs Vector or Loreley) are not suggested."><input type="checkbox" id="kcRestr" ${kcRestr ? 'checked' : ''}> Apply key restrictions</label><div class="kc-doll">${av ? `<img src="${esc(av)}" alt="">` : ''}<span>${esc(d || 'No doll chosen')}</span></div></div></div>`;
+  const head = `<div class="kc-row"><h2>Keys</h2><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><label title="Skip keys that need certain teammates (e.g. Vector's)"><input type="checkbox" id="kcRestr" ${kcRestr ? 'checked' : ''}> Apply key restrictions</label><div class="kc-doll">${av ? `<img src="${esc(av)}" alt="">` : ''}<span>${esc(d || 'No doll chosen')}${(() => { const vi = kcVinfo(); return d && vi.v[d] != null ? ` <span class="kc-pill up" title="From your export">V${vi.v[d]}${vi.lv[d] ? ' · Lv ' + vi.lv[d] : ''}</span>` : ''; })()}</span></div></div></div>`;
   if (msg) { main.innerHTML = head + kcMsgHtml(msg); }
   else if (!d) { main.innerHTML = head + '<div class="kc-empty">Choose a doll under Ideal Imagoform first.</div>'; }
-  else if (!calcDoc.dolls[d]) { main.innerHTML = head + `<div class="kc-empty">The two sheets have no key recommendations for ${esc(d)} yet.</div>`; }
+  else if (!calcDoc.dolls[d]) { main.innerHTML = head + `<div class="kc-empty">No key recommendations for ${esc(d)} yet.</div>`; }
   else if (o) {
-    const slots = [0, 1, 2].map(i => o.pick[i] ? kcSlot(o.pick[i], o.defs, o.own) : '<div class="kc-slot empty">No more keys you own are recommended for this doll</div>').join('');
+    const slots = [0, 1, 2].map(i => o.pick[i] ? kcSlot(o.pick[i], o.defs, o.own, o.d) : '<div class="kc-slot empty">No more keys you own are recommended for this doll</div>').join('');
     main.innerHTML = head + `<div class="kc-slots">${slots}</div>`;
   }
   const cb = $('kcRestr'); if (cb) cb.onchange = () => { kcRestr = cb.checked; try { localStorage.setItem(KC_RESTR, kcRestr ? '1' : '0'); } catch (_) {} kcCalc(); };
@@ -1937,17 +1972,19 @@ function kcRenderSingle(main, res, msg) {
     return `<tr class="${ch ? 'chosen' : lost || x.blocked ? 'lost' : ''}"><td><img src="${esc(kcImg(defs, x.owner))}" alt="">${esc(x.owner)}${x.idx > 0 ? ' (copy ' + (x.idx + 1) + ')' : ''}</td><td>${kcRk(x.rank)}</td><td>${x.want ? x.want.map(n => esc(kcAbbr(n))).join(' + ') : 'any'}</td>
       <td>${!x.owned ? '<span class="muted">not owned</span>' : x.copy.upgraded ? 'Upgraded' : 'Not upgraded'}${x.owned ? ` <span class="muted">${x.chips.map(c => c.val == null ? '–' : c.val).join(' / ')}</span>` : ''}</td>
       <td>${x.owned ? `<span class="kc-mini"><i style="width:${x.q * 100}%"></i></span>${Math.round(x.q * 100)}%` : '—'}</td><td>${x.owned ? x.score.toFixed(2) : '—'}</td>
-      <td>${x.blocked ? 'blocked: needs ' + esc(S.keyRuleText(x.rule)) : ch ? '✓ chosen' : lost ? 'high rank, low stats' : ''}</td></tr>`;
+      <td>${x.blocked ? 'blocked: ' + esc(x.why) : ch ? '✓ chosen' : lost ? 'high rank, low stats' : ''}</td></tr>`;
   }).join('');
   const ups = S.keyUpgrades(all, pick).map(u => u.inTop
     ? `<li>Upgrade <b>${esc(defs[u.x.owner].name)}</b> (${esc(u.x.owner)}'s key, ${esc(u.x.rank)}): already in your top 3, but only ${Math.round(u.x.q * 100)}% of the ideal stats. <span class="kc-gain">up to +${u.gain.toFixed(2)}</span> if you craft ${u.x.want ? u.x.want.slice(1).map(n => esc(kcAbbr(n))).join(' and ') : 'good stats'}.</li>`
     : `<li>Upgrade <b>${esc(defs[u.x.owner].name)}</b> (${esc(u.x.owner)}'s key, ${esc(u.x.rank)}): not in your top 3 yet. With ideal stats it would score ${u.x.potential.toFixed(2)} and replace your weakest pick, <span class="kc-gain">+${u.gain.toFixed(2)}</span>.</li>`);
+  const blkSingle = (() => { const b = S.keyBlocked(calcDoc, o.defs, o.own, [d], [all]); return b.length ? `<details open><summary>Unavailable keys</summary><ul class="kc-tr">${b.map(v => `<li><b>${esc(v.owner)}'s key</b> ${kcRk(v.rank)} is unavailable: <b>${esc(v.whys.join('; '))}</b>.</li>`).join('')}</ul></details>` : ''; })();
   res.innerHTML = `<h2>Key results</h2>
     <div class="kc-sum"><div><b>${tot.toFixed(2)} <span style="font-size:13px">/ 3.00</span></b><span>total key score</span></div><div><b>${pick.filter(x => x.copy.upgraded).length} / ${pick.length}</b><span>upgraded</span></div><div><b>${all.filter(x => x.owned).length}</b><span>candidate keys you own</span></div></div>
     <details><summary>Why these keys? (all candidates)</summary><div style="margin-top:8px;overflow-x:auto"><table><thead><tr><th>Key</th><th>Rank</th><th>Wanted stats</th><th>Your key</th><th>Stats match</th><th>Score</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></details>
-    <details open><summary>Best upgrades to make</summary>${ups.length ? `<ul class="kc-up">${ups.join('')}</ul>` : '<div class="muted" style="margin-top:8px">Nothing to upgrade: your best keys for this doll are already fully crafted.</div>'}</details>
+    <details open><summary>Best upgrades to make</summary>${ups.length ? `<ul class="kc-up">${ups.join('')}</ul>` : '<div class="muted" style="margin-top:8px">Nothing to upgrade.</div>'}</details>
+    ${blkSingle}
     <details><summary>How this is scored</summary><div class="muted" style="font-size:12.5px;margin-top:8px;line-height:1.6">${kcHow}</div></details>
-    <div class="muted" style="font-size:12px;margin-top:10px">${o.restr ? `Key restrictions are on: keys that need other dolls in the team are skipped (${nb} skipped for this doll).` : 'Key restrictions are off: keys that need certain teammates (for example Vector\'s key) can still be suggested. Tick “Apply key restrictions” to leave them out.'}</div>
+    <div class="muted" style="font-size:12px;margin-top:10px">${o.restr ? `Restrictions on (${nb} skipped).` : 'Restrictions off.'}</div>
     <div class="kc-src">${KC_SRC}</div>`;
 }
 function kcGivenUp(i, o) { return o.solos[i].filter(s => !o.res[i].picks.some(p => p.owner === s.owner && p.idx === s.idx)); }
@@ -1958,11 +1995,11 @@ function kcRenderForm(main, res, msg) {
     const cards = o.dolls.map((d, i) => {
       if (!d) return '';
       const p = o.res[i].picks, sc = p.reduce((a, x) => a + x.score, 0), lost = kcGivenUp(i, o), av = kcAvatar(d);
-      const rows = p.map(x => `<div class="kc-mk" data-kt="${kcTips.push(kcTip(x, o.defs)) - 1}"><div class="kc-mkh"><img src="${esc(kcImg(o.defs, x.owner))}" alt=""><div><div class="t">${esc(x.owner)}'s key</div><div class="t"><em>${esc(o.defs[x.owner].name)}</em></div><div class="cs">${kcRk(x.rank)}${kcUp(x)}</div></div><div class="kc-chips">${x.chips.map(kcChip).join('')}</div></div></div>`).join('')
-        || `<div class="muted" style="font-size:12px;padding:16px 0;text-align:center">${calcDoc.dolls[d] ? 'No keys you own are recommended for this doll.' : 'The sheets have no key recommendations for this doll yet.'}</div>`;
-      return `<div class="kc-fcard"><div class="hd">${av ? `<img src="${esc(av)}" alt="">` : ''}<div><b>${esc(d)}</b><span>Doll ${i + 1} · score ${sc.toFixed(2)} / 3.00</span></div>${lost.length ? `<span class="n kc-moved" title="Some of this doll's best keys went to dolls earlier in the order. See Trade-offs in the key results.">${lost.length} given up</span>` : ''}</div>${rows}${p.length && p.length < 3 ? `<div class="muted" style="font-size:11.5px;margin-top:4px">${3 - p.length} slot(s) empty: nothing recommended is left.</div>` : ''}</div>`;
+      const rows = p.map(x => `<div class="kc-mk" data-kt="${kcTips.push(kcTip(x, o.defs, d, o.vinfo)) - 1}"><div class="kc-mkh"><img src="${esc(kcImg(o.defs, x.owner))}" alt=""><div><div class="t">${esc(x.owner)}'s key</div><div class="t"><em>${esc(o.defs[x.owner].name)}</em></div><div class="cs">${kcRk(x.rank)}${kcUp(x)}</div></div><div class="kc-chips">${x.chips.map(kcChip).join('')}</div></div></div>`).join('')
+        || `<div class="muted" style="font-size:12px;padding:16px 0;text-align:center">${calcDoc.dolls[d] ? 'None of your keys are recommended.' : 'No key recommendations yet.'}</div>`;
+      return `<div class="kc-fcard"><div class="hd">${av ? `<img src="${esc(av)}" alt="">` : ''}<div><b>${esc(d)}${o.vinfo.v[d] != null ? `<i class="vchip">V${o.vinfo.v[d]}</i>` : ''}</b><span>Doll ${i + 1} · score ${sc.toFixed(2)} / 3.00</span></div>${lost.length ? `<span class="n kc-moved" title="Some of this doll's best keys went to dolls earlier in the order. See Trade-offs in the key results.">${lost.length} given up</span>` : ''}</div>${rows}${p.length && p.length < 3 ? `<div class="muted" style="font-size:11.5px;margin-top:4px">${3 - p.length} slot(s) empty: nothing recommended is left.</div>` : ''}</div>`;
     }).join('');
-    main.innerHTML = head + `<div class="muted" style="font-size:12px;margin:0 0 12px">Keys are given out in tile order, so put your carries first.</div><div class="kc-fgrid">${cards || '<div class="kc-empty">Pick dolls for the formation tiles first.</div>'}</div>`;
+    main.innerHTML = head + `<div class="muted" style="font-size:12px;margin:0 0 12px">Keys go out in tile order.</div><div class="kc-fgrid">${cards || '<div class="kc-empty">Pick dolls for the formation tiles first.</div>'}</div>`;
   } else main.innerHTML = head;
   const sel = $('kcMode'); if (sel) { sel.value = kcMode; sel.onchange = () => { kcMode = sel.value; try { localStorage.setItem(KC_MODE, kcMode); } catch (_) {} kcCalc(); }; }
   if (!o || msg) return;
@@ -1977,10 +2014,10 @@ function kcRenderForm(main, res, msg) {
     const delta = o.res[i].picks.reduce((a, x) => a + x.score, 0) - o.solos[i].reduce((a, x) => a + x.score, 0);
     tr.push(`<li><b>${esc(d)}</b> (Doll ${i + 1}) gave up ${lost.map(where).join(', ')}${repl.length ? `; uses ${repl.map(x => `${esc(x.owner)}'s key (${esc(x.rank)}, ${x.score.toFixed(2)})`).join(', ')} instead` : ''} <span class="muted">(${delta.toFixed(2)})</span></li>`);
   });
-  const blk = o.blocked.map(v => `<li><b>${esc(v.owner)}'s key</b> ${kcRk(v.rank)} is not usable in this team: needs <b>${esc(S.keyRuleText(v.rule))}</b>. It would be among the top 3 for ${v.dolls.map(esc).join(', ')} (up to ${v.gain.toFixed(2)} score in total). Treated as <span class="kc-rk">AVOID</span> until the team has it.</li>`).join('');
+  const blk = o.blocked.map(v => `<li><b>${esc(v.owner)}'s key</b> ${kcRk(v.rank)} unavailable: <b>${v.whys.length ? v.whys.map(esc).join('; ') : esc('needs ' + S.keyRuleText(v.rule))}</b> <span class="muted">(top 3 for ${v.dolls.map(esc).join(', ')}, up to +${v.gain.toFixed(2)})</span></li>`).join('');
   res.innerHTML = `<h2>Key results</h2>
     <div class="kc-sum"><div><b>${T.toFixed(2)} <span style="font-size:13px">/ ${(n * 3).toFixed(2)}</span></b><span>team key score</span></div><div><b>${Ts.toFixed(2)}</b><span>if every doll could reuse keys</span></div><div><b>${o.res.reduce((a, r) => a + r.picks.filter(x => x.copy.upgraded).length, 0)} / ${o.res.reduce((a, r) => a + r.picks.length, 0)}</b><span>keys upgraded</span></div></div>
-    ${tr.length ? `<details open><summary>Trade-offs (keys can only be used once)</summary><ul class="kc-tr">${tr.join('')}</ul></details>` : '<div class="muted" style="margin-top:10px;font-size:12.5px">No conflicts: every doll gets its own best three.</div>'}
+    ${tr.length ? `<details open><summary>Trade-offs (keys can only be used once)</summary><ul class="kc-tr">${tr.join('')}</ul></details>` : '<div class="muted" style="margin-top:10px;font-size:12.5px">No conflicts.</div>'}
     ${blk ? `<details open><summary>Unavailable because of team conditions</summary><ul class="kc-tr">${blk}</ul></details>` : ''}
     <div class="kc-src">${KC_SRC}</div>`;
 }
