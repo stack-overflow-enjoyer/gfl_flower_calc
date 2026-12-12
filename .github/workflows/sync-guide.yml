@@ -1,0 +1,50 @@
+name: Sync key guide
+
+# Reads two community Google Sheets (key guide + key optimisation stats). Guide sheet: (Common Keys: best in slot / good alternatives / okay to use, with notes) into data/common_keys_guide.json.
+# Needs the repository secret SHEETS_API_KEY (a Google API key with only the Sheets API enabled).
+on:
+  schedule:
+    - cron: '17 5 * * 1'     # weekly, Mondays 05:17 UTC (the sheet changes about every 3 weeks)
+  workflow_dispatch:          # run it by hand from the Actions tab
+  push:
+    branches: [feat-skillkeys]
+    paths: ['scripts/sync-guide.js', 'scripts/sync-optimisation.js', 'scripts/build-key-calc.js', 'data/key_calc_config.json', '.github/workflows/sync-guide.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-guide
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read the sheet
+        env:
+          SHEETS_API_KEY: ${{ secrets.SHEETS_API_KEY }}
+          GUIDE_DEBUG: ${{ github.event_name == 'push' && '1' || '' }}
+        run: node scripts/sync-guide.js
+      - name: Read the key optimisation sheet
+        env:
+          SHEETS_API_KEY: ${{ secrets.SHEETS_API_KEY }}
+        run: node scripts/sync-optimisation.js
+      - name: Combine both sheets for the calculator
+        run: node scripts/build-key-calc.js
+      - name: Commit if it changed
+        run: |
+          if [ -z "$(git status --porcelain data)" ]; then
+            echo "No changes to commit."
+          else
+            git config user.name  "guide-sync[bot]"
+            git config user.email "guide-sync@users.noreply.github.com"
+            git add data
+            git commit -m "Update key guide"
+            git push
+          fi

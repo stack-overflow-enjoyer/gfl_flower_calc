@@ -1,0 +1,2883 @@
+{
+ "schemaVersion": 1,
+ "generatedAt": "2026-12-12T19:30:02.880Z",
+ "source": "Gunsmoke Frontline Doll Info (Google Sheet)",
+ "dolls": [
+  {
+   "doll": "Asteria",
+   "tab": "Physical",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "vector",
+      "highlighted": true,
+      "note": "vector or loreley in a team"
+     },
+     {
+      "name": "ots-14",
+      "highlighted": true,
+      "note": "bonded with dps, or high invest asteria supports"
+     },
+     {
+      "name": "yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "lainie",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "harpsy",
+      "highlighted": false
+     },
+     {
+      "name": "voymastina",
+      "highlighted": false
+     },
+     {
+      "name": "sextans",
+      "highlighted": false
+     },
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     },
+     {
+      "name": "ullrid",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Cheyanne",
+   "tab": "Physical",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "vector",
+      "highlighted": true,
+      "note": "vector or loreley in a team"
+     },
+     {
+      "name": "yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "lainie",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     },
+     {
+      "name": "harpsy",
+      "highlighted": true,
+      "note": "fixed key 1"
+     }
+    ],
+    "good": [
+     {
+      "name": "zhaohui",
+      "highlighted": false
+     },
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     },
+     {
+      "name": "ullrid",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Voymastina",
+   "tab": "Physical",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "vector",
+      "highlighted": true,
+      "note": "vector or loreley in a team"
+     },
+     {
+      "name": "lainie",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     },
+     {
+      "name": "harpsy",
+      "highlighted": true,
+      "note": "voymastina v3"
+     },
+     {
+      "name": "helen",
+      "highlighted": true,
+      "note": "enemy def lower than 17k, or 23k in gunsmoke"
+     }
+    ],
+    "good": [
+     {
+      "name": "voymastina",
+      "highlighted": false,
+      "note": "doesnt affect start of battle passive"
+     },
+     {
+      "name": "zhaohui",
+      "highlighted": false
+     },
+     {
+      "name": "sakura",
+      "highlighted": false,
+      "note": "doesnt affect ult passive"
+     },
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     },
+     {
+      "name": "tololo",
+      "highlighted": false
+     },
+     {
+      "name": "ullrid",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Balthilde",
+   "tab": "Physical",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Bathilde",
+      "highlighted": false
+     }
+    ],
+    "good": [],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Lainie",
+   "tab": "Physical",
+   "note": "Best in slot Keys should be prioritized on main damage dealing dolls first.",
+   "levels": {
+    "best": [
+     {
+      "name": "vector",
+      "highlighted": true,
+      "note": "vector or loreley in a team"
+     },
+     {
+      "name": "zhaohui",
+      "highlighted": false
+     },
+     {
+      "name": "florence",
+      "highlighted": false
+     },
+     {
+      "name": "lainie",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     },
+     {
+      "name": "ullrid",
+      "highlighted": false
+     }
+    ],
+    "okay": [
+     {
+      "name": "tololo",
+      "highlighted": false
+     }
+    ]
+   }
+  },
+  {
+   "doll": "Yoohee",
+   "tab": "Physical",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "faye",
+      "highlighted": false,
+      "note": "teamwide physical dmg increase"
+     },
+     {
+      "name": "cheeta",
+      "highlighted": true,
+      "note": "yoohee v2, \nteamwide random buffs"
+     },
+     {
+      "name": "papasha",
+      "highlighted": true,
+      "note": "voymastina"
+     },
+     {
+      "name": "lainie",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     },
+     {
+      "name": "ullrid",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Faye",
+   "tab": "Physical",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Faye",
+      "highlighted": false
+     }
+    ],
+    "good": [],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Ullrid",
+   "tab": "Physical",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "vector",
+      "highlighted": true,
+      "note": "loreley or vector in a team"
+     },
+     {
+      "name": "lainie",
+      "highlighted": false
+     },
+     {
+      "name": "voymastina",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     },
+     {
+      "name": "harpsy",
+      "highlighted": true,
+      "note": "ullrid v4"
+     }
+    ],
+    "good": [
+     {
+      "name": "yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "sextans",
+      "highlighted": false
+     },
+     {
+      "name": "belka",
+      "highlighted": true,
+      "note": "must move before every skill"
+     },
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     },
+     {
+      "name": "ullrid",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Daiyan",
+   "tab": "Physical",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "Lainie",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "Ullrid",
+      "highlighted": false
+     },
+     {
+      "name": "Shakry",
+      "highlighted": false
+     },
+     {
+      "name": "Littara",
+      "highlighted": false
+     },
+     {
+      "name": "Vepley",
+      "highlighted": false
+     }
+    ],
+    "okay": [
+     {
+      "name": "Vector",
+      "highlighted": false
+     }
+    ]
+   }
+  },
+  {
+   "doll": "Papasha",
+   "tab": "Physical",
+   "note": "Best in slot Keys should be prioritized on main damage dealing dolls first.",
+   "levels": {
+    "best": [
+     {
+      "name": "Yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "Vepley",
+      "highlighted": false
+     },
+     {
+      "name": "Tololo",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "Ullrid",
+      "highlighted": false
+     },
+     {
+      "name": "crit/cdmg/atk",
+      "highlighted": false
+     },
+     {
+      "name": "Papasha",
+      "highlighted": false
+     },
+     {
+      "name": "5% atk",
+      "highlighted": false
+     },
+     {
+      "name": "cdmg/atk",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Vepley",
+   "tab": "Physical",
+   "note": "Best in slot Keys should be prioritized on main damage dealing dolls first.",
+   "levels": {
+    "best": [
+     {
+      "name": "Any",
+      "highlighted": false
+     }
+    ],
+    "good": [],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Littara",
+   "tab": "Physical",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Any",
+      "highlighted": false
+     }
+    ],
+    "good": [],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Groza",
+   "tab": "Physical",
+   "note": "",
+   "levels": {
+    "best": [],
+    "good": [],
+    "okay": [
+     {
+      "name": "Centauressi",
+      "highlighted": false
+     }
+    ]
+   }
+  },
+  {
+   "doll": "Loreley",
+   "tab": "Burn",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "ksenia",
+      "highlighted": false,
+      "note": "teamwide random buffs"
+     },
+     {
+      "name": "vector",
+      "highlighted": false
+     },
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "soppo",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Sakura",
+   "tab": "Burn",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "vector",
+      "highlighted": false
+     },
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "soppo",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "sakura",
+      "highlighted": false,
+      "note": "doesnt affect s2"
+     },
+     {
+      "name": "faelynn",
+      "highlighted": false,
+      "note": "doesnt affect s2 or t1"
+     },
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Lewis",
+   "tab": "Burn",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "vector",
+      "highlighted": false
+     },
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "soppo",
+      "highlighted": false
+     },
+     {
+      "name": "welrod",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     },
+     {
+      "name": "harpsy",
+      "highlighted": true,
+      "note": "fixed key 4, attack after tin soldiers"
+     }
+    ],
+    "good": [
+     {
+      "name": "peri",
+      "highlighted": false
+     },
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     },
+     {
+      "name": "tololo",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Qiuhua",
+   "tab": "Burn",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "vector",
+      "highlighted": false
+     },
+     {
+      "name": "loreley",
+      "highlighted": false
+     },
+     {
+      "name": "nikketa",
+      "highlighted": true,
+      "note": "must stand on lv3 hydro tile"
+     },
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "soppo",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "qiuhua",
+      "highlighted": false
+     },
+     {
+      "name": "harpsy",
+      "highlighted": false,
+      "note": "fixed key 4 is needed"
+     },
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Peri",
+   "tab": "Burn",
+   "note": "Best in slot Keys should be prioritized on main damage dealing dolls first.",
+   "levels": {
+    "best": [
+     {
+      "name": "Mechty",
+      "highlighted": false
+     },
+     {
+      "name": "Peri",
+      "highlighted": false
+     },
+     {
+      "name": "Yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "Dush",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "Vepley",
+      "highlighted": false
+     },
+     {
+      "name": "Ullrid",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Vector",
+   "tab": "Burn",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Vector",
+      "highlighted": false
+     },
+     {
+      "name": "Dush",
+      "highlighted": false
+     },
+     {
+      "name": "Yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "Ksenia",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "Vepley",
+      "highlighted": false
+     },
+     {
+      "name": "Tololo",
+      "highlighted": false
+     },
+     {
+      "name": "Ullrid",
+      "highlighted": false
+     },
+     {
+      "name": "QJ",
+      "highlighted": false
+     },
+     {
+      "name": "Sharky",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Centaureissi",
+   "tab": "Burn",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Ksenia",
+      "highlighted": false
+     },
+     {
+      "name": "Cheeta",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "Any damage keys",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "QiongJiu",
+   "tab": "Burn",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "vector",
+      "highlighted": false
+     },
+     {
+      "name": "harpsy",
+      "highlighted": false,
+      "note": "qiongjiu v4"
+     },
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "soppo",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     },
+     {
+      "name": "qiuhua",
+      "highlighted": true,
+      "note": "team needs to trigger all 6 sup atks, qj use ult"
+     },
+     {
+      "name": "asteria",
+      "highlighted": true,
+      "note": "ult first in round"
+     }
+    ],
+    "good": [
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     },
+     {
+      "name": "qiongjiu",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Ksenia",
+   "tab": "Burn",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Ksenia",
+      "highlighted": false
+     },
+     {
+      "name": "Cheeta",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "Any",
+      "highlighted": false
+     }
+    ],
+    "okay": [
+     {
+      "name": "Centauressi",
+      "highlighted": false
+     },
+     {
+      "name": "Papasha",
+      "highlighted": false
+     },
+     {
+      "name": "Faye",
+      "highlighted": false
+     }
+    ]
+   }
+  },
+  {
+   "doll": "Cheeta",
+   "tab": "Burn",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Cheeta",
+      "highlighted": false
+     },
+     {
+      "name": "Ksenia",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "Any",
+      "highlighted": false
+     }
+    ],
+    "okay": [
+     {
+      "name": "Centauressi",
+      "highlighted": false
+     },
+     {
+      "name": "Papasha",
+      "highlighted": false
+     },
+     {
+      "name": "Faye",
+      "highlighted": false
+     }
+    ]
+   }
+  },
+  {
+   "doll": "Sharkry",
+   "tab": "Burn",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "Vepley",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "QJ",
+      "highlighted": false
+     },
+     {
+      "name": "Ullrid",
+      "highlighted": false
+     }
+    ],
+    "okay": [
+     {
+      "name": "Vector",
+      "highlighted": false
+     }
+    ]
+   }
+  },
+  {
+   "doll": "Krolik",
+   "tab": "Burn",
+   "note": "Best in slot Keys should be prioritized on main damage dealing dolls first.",
+   "levels": {
+    "best": [
+     {
+      "name": "Vector",
+      "highlighted": false
+     },
+     {
+      "name": "Vepley",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "Ullrid",
+      "highlighted": false
+     },
+     {
+      "name": "Sharky",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Sextans",
+   "tab": "Electric",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "cheeta",
+      "highlighted": true,
+      "note": "dummy ranking, \nskills hit enemies and allies. not for auto/mobbing"
+     },
+     {
+      "name": "vector",
+      "highlighted": true,
+      "note": "loreley or vector in a team"
+     },
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "sextans",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     },
+     {
+      "name": "harpsy",
+      "highlighted": true,
+      "note": "fixed key 2"
+     }
+    ],
+    "good": [
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Leva",
+   "tab": "Electric",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "vector",
+      "highlighted": true,
+      "note": "loreley/vector in a team"
+     },
+     {
+      "name": "jiangyu",
+      "highlighted": false
+     },
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "welrod",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "peri",
+      "highlighted": false
+     },
+     {
+      "name": "andoris",
+      "highlighted": false
+     },
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "nagant",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     },
+     {
+      "name": "leva",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Andoris",
+   "tab": "Electric",
+   "note": "Best in slot Keys should be prioritized on main damage dealing dolls first.",
+   "levels": {
+    "best": [
+     {
+      "name": "Andoris",
+      "highlighted": false
+     },
+     {
+      "name": "Dush",
+      "highlighted": false
+     },
+     {
+      "name": "Yoohee",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "Vepley",
+      "highlighted": false
+     },
+     {
+      "name": "Ullrid",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Belka",
+   "tab": "Electric",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Belka",
+      "highlighted": false
+     },
+     {
+      "name": "Yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "Vepley",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "Ullrid",
+      "highlighted": false
+     },
+     {
+      "name": "Tololo",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Jiangyu",
+   "tab": "Electric",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "vector",
+      "highlighted": true,
+      "note": "vector or loreley in a team"
+     },
+     {
+      "name": "harpsy",
+      "highlighted": false,
+      "note": "fixed key 5"
+     },
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "yoohee",
+      "highlighted": false,
+      "note": "doesnt effect s2 or expansion key"
+     },
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Lenna",
+   "tab": "Electric",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Lenna",
+      "highlighted": false
+     },
+     {
+      "name": "Dush",
+      "highlighted": false
+     },
+     {
+      "name": "Lind",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "Belka",
+      "highlighted": false
+     },
+     {
+      "name": "Vepley",
+      "highlighted": false
+     },
+     {
+      "name": "Ullrid",
+      "highlighted": false
+     },
+     {
+      "name": "Yoohee",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Mosin-Nagant",
+   "tab": "Electric",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "Mosin",
+      "highlighted": false
+     },
+     {
+      "name": "Vepley",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "Dush",
+      "highlighted": false
+     },
+     {
+      "name": "Ullrid",
+      "highlighted": false
+     },
+     {
+      "name": "Sharky",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Soppo",
+   "tab": "Freeze",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "vector",
+      "highlighted": false,
+      "note": "slightly better uptime at v6 or with loreley"
+     },
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "robella",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "soppo",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "lotta",
+      "highlighted": false,
+      "note": "frozen/frigid count as movement debuffs"
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Helen",
+   "tab": "Freeze",
+   "note": "Best in slot Keys should be prioritized on main damage dealing dolls first.",
+   "levels": {
+    "best": [
+     {
+      "name": "Helen",
+      "highlighted": false
+     },
+     {
+      "name": "Mechty",
+      "highlighted": false
+     },
+     {
+      "name": "Zhaohui",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "Andoris",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Alva",
+   "tab": "Freeze",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "vector",
+      "highlighted": true,
+      "note": "soppo or loreley in a team"
+     },
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "robella",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "soppo",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "harpsy",
+      "highlighted": false,
+      "note": "no debuff applied before s2"
+     },
+     {
+      "name": "yoohee",
+      "highlighted": false,
+      "note": "doesnt affect s2"
+     },
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "lotta",
+      "highlighted": false,
+      "note": "frozen/frigid count as movement debuffs"
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Robella",
+   "tab": "Freeze",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "vector",
+      "highlighted": true,
+      "note": "soppo or loreley in a team"
+     },
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "robella",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "soppo",
+      "highlighted": false
+     },
+     {
+      "name": "welrod",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     },
+     {
+      "name": "harpsy",
+      "highlighted": true,
+      "note": "atk after linked"
+     }
+    ],
+    "good": [
+     {
+      "name": "peri",
+      "highlighted": false
+     },
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "lotta",
+      "highlighted": false,
+      "note": "frozen/frigid count as movement debuffs"
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Dushevnaya",
+   "tab": "Freeze",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Vepley",
+      "highlighted": false
+     },
+     {
+      "name": "Mosin",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "Tololo",
+      "highlighted": false
+     },
+     {
+      "name": "Ullrid",
+      "highlighted": false
+     },
+     {
+      "name": "QJ",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Suomi",
+   "tab": "Freeze",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Any",
+      "highlighted": false
+     }
+    ],
+    "good": [],
+    "okay": [
+     {
+      "name": "Centauressi",
+      "highlighted": false
+     },
+     {
+      "name": "Cheeta",
+      "highlighted": false
+     }
+    ]
+   }
+  },
+  {
+   "doll": "Lotta",
+   "tab": "Freeze",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Any",
+      "highlighted": false
+     }
+    ],
+    "good": [],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Makiatto",
+   "tab": "Freeze",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Dush",
+      "highlighted": false
+     },
+     {
+      "name": "Yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "Vepley",
+      "highlighted": false
+     },
+     {
+      "name": "Mosin",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "QJ",
+      "highlighted": false
+     },
+     {
+      "name": "Ullrid",
+      "highlighted": false
+     }
+    ],
+    "okay": [
+     {
+      "name": "Vector",
+      "highlighted": false
+     },
+     {
+      "name": "Lotta",
+      "highlighted": false
+     }
+    ]
+   }
+  },
+  {
+   "doll": "Faelynn",
+   "tab": "Corrosion",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "vector",
+      "highlighted": true,
+      "note": "loreley or vector in a team"
+     },
+     {
+      "name": "nemesis gnosis",
+      "highlighted": false,
+      "note": "need 1 more corro doll in team"
+     },
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "sakura",
+      "highlighted": false
+     },
+     {
+      "name": "basti",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     },
+     {
+      "name": "faelynn",
+      "highlighted": true,
+      "note": "needs faelynn fk4, basti v2, 2 spawns within 3x3"
+     }
+    ],
+    "good": [
+     {
+      "name": "phaetusa",
+      "highlighted": false
+     },
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     },
+     {
+      "name": "tololo",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Welrod",
+   "tab": "Corrosion",
+   "note": "most of her keys should be utility wise for tower/epva/drills modes",
+   "levels": {
+    "best": [],
+    "good": [],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Nemesis Gnosis",
+   "tab": "Corrosion",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "vector",
+      "highlighted": true,
+      "note": "vector or loreley in a team"
+     },
+     {
+      "name": "nemesis gnosis",
+      "highlighted": false,
+      "note": "need 1 more corro or sniper doll in team"
+     },
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "basti",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     },
+     {
+      "name": "yoohee",
+      "highlighted": true,
+      "note": "bossing"
+     }
+    ],
+    "good": [
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Basti",
+   "tab": "Corrosion",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "cheeta",
+      "highlighted": true,
+      "note": "not triggered below v4"
+     },
+     {
+      "name": "nemesis gnosis",
+      "highlighted": false,
+      "note": "need 1 more corro doll in team"
+     },
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "sakura",
+      "highlighted": false
+     },
+     {
+      "name": "basti",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "faelynn",
+      "highlighted": false,
+      "note": "doesnt affect t1"
+     },
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Harpsy",
+   "tab": "Corrosion",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Harpsy",
+      "highlighted": false
+     }
+    ],
+    "good": [],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Phaetusa",
+   "tab": "Corrosion",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "vector",
+      "highlighted": true,
+      "note": "vector or loreley in a team"
+     },
+     {
+      "name": "nemesis gnosis",
+      "highlighted": false,
+      "note": "need 1 more corro doll in team"
+     },
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "basti",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "sextans",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "phaetusa",
+      "highlighted": false
+     },
+     {
+      "name": "sakura",
+      "highlighted": false,
+      "note": "doesnt affect lacerating wound"
+     },
+     {
+      "name": "faelynn",
+      "highlighted": false,
+      "note": "doesnt affect lacerating wound or t1"
+     },
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Lind",
+   "tab": "Corrosion",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "vector",
+      "highlighted": true,
+      "note": "vector or loreley in a team"
+     },
+     {
+      "name": "nemesis gnosis",
+      "highlighted": false,
+      "note": "need 1 more corro doll in team"
+     },
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "sakura",
+      "highlighted": false
+     },
+     {
+      "name": "basti",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     },
+     {
+      "name": "welrod",
+      "highlighted": true,
+      "note": "fixed key 6"
+     },
+     {
+      "name": "harpsy",
+      "highlighted": true,
+      "note": "lind v3"
+     },
+     {
+      "name": "asteria",
+      "highlighted": true,
+      "note": "lind v6"
+     }
+    ],
+    "good": [
+     {
+      "name": "peri",
+      "highlighted": true,
+      "note": "fixed key 6"
+     },
+     {
+      "name": "faelynn",
+      "highlighted": false,
+      "note": "doesnt affect t1"
+     },
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Mechty",
+   "tab": "Corrosion",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Mechty",
+      "highlighted": false
+     },
+     {
+      "name": "Any",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "Any",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Klukai",
+   "tab": "Corrosion",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "vector",
+      "highlighted": true,
+      "note": "vector or loreley in a team"
+     },
+     {
+      "name": "harpsy",
+      "highlighted": false
+     },
+     {
+      "name": "nemesis gnosis",
+      "highlighted": false,
+      "note": "need 1 more corro doll in team"
+     },
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "sakura",
+      "highlighted": false
+     },
+     {
+      "name": "basti",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     },
+     {
+      "name": "asteria",
+      "highlighted": true,
+      "note": "klukai v2"
+     }
+    ],
+    "good": [
+     {
+      "name": "faelynn",
+      "highlighted": false,
+      "note": "doesnt affect t1"
+     },
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Peritya",
+   "tab": "Corrosion",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "Vepley",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "QJ",
+      "highlighted": false
+     },
+     {
+      "name": "Ullrid",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Nagant",
+   "tab": "Corrosion",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Any",
+      "highlighted": false
+     }
+    ],
+    "good": [],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Nemesis",
+   "tab": "Corrosion",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "Mosin",
+      "highlighted": false
+     },
+     {
+      "name": "Vepley",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "Dush",
+      "highlighted": false
+     },
+     {
+      "name": "Ullrid",
+      "highlighted": false
+     },
+     {
+      "name": "Sharky",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Koleda",
+   "tab": "Hydro",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "florence",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "liushih",
+      "highlighted": false
+     },
+     {
+      "name": "vector",
+      "highlighted": true,
+      "note": "loreley or vector in a team"
+     },
+     {
+      "name": "harpsy",
+      "highlighted": false
+     },
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "mityl",
+      "highlighted": false
+     },
+     {
+      "name": "welrod",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Mityl",
+   "tab": "Hydro",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "florence",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "liushih",
+      "highlighted": false,
+      "note": "lower value in steam-burn teams"
+     },
+     {
+      "name": "vector",
+      "highlighted": true,
+      "note": "loreley or vector in a team"
+     },
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "mityl",
+      "highlighted": false
+     },
+     {
+      "name": "welrod",
+      "highlighted": false
+     }
+    ],
+    "okay": [
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     }
+    ]
+   }
+  },
+  {
+   "doll": "Liushih",
+   "tab": "Hydro",
+   "note": "Liushih scales with hp which means her keys should be HP/CD. She also need to hit 600 atk for passive.",
+   "levels": {
+    "best": [
+     {
+      "name": "koleda",
+      "highlighted": false
+     },
+     {
+      "name": "liushih",
+      "highlighted": false,
+      "note": "can swap cr to atk for flexibility"
+     },
+     {
+      "name": "mechty",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "harpsy",
+      "highlighted": false
+     },
+     {
+      "name": "nemesis gnosis",
+      "highlighted": false,
+      "note": "need springfield"
+     },
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "mityl",
+      "highlighted": false
+     },
+     {
+      "name": "welrod",
+      "highlighted": false
+     },
+     {
+      "name": "belka",
+      "highlighted": true,
+      "note": "must move before every skill"
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Florence",
+   "tab": "Hydro",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Florence",
+      "highlighted": false
+     },
+     {
+      "name": "5% atk",
+      "highlighted": false
+     },
+     {
+      "name": "5% atk",
+      "highlighted": false
+     }
+    ],
+    "good": [],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Nikketa",
+   "tab": "Hydro",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "vector",
+      "highlighted": true,
+      "note": "loreley/vector in a team"
+     },
+     {
+      "name": "nemesis gnosis",
+      "highlighted": false,
+      "note": "need springfield"
+     },
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "mityl",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "lewis",
+      "highlighted": false
+     },
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     },
+     {
+      "name": "tololo",
+      "highlighted": false
+     },
+     {
+      "name": "ullrid",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Springfield",
+   "tab": "Hydro",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "cheeta",
+      "highlighted": false,
+      "note": "teamwide random buffs"
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "mityl",
+      "highlighted": false
+     },
+     {
+      "name": "welrod",
+      "highlighted": false
+     },
+     {
+      "name": "peri",
+      "highlighted": false
+     },
+     {
+      "name": "liushih",
+      "highlighted": false,
+      "note": "higher performance at low dupes or used w mityl"
+     }
+    ],
+    "okay": [
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "ullrid",
+      "highlighted": false
+     },
+     {
+      "name": "qiongjiu",
+      "highlighted": false
+     },
+     {
+      "name": "colphne",
+      "highlighted": true,
+      "note": "most content no longer needs cleanse"
+     }
+    ]
+   }
+  },
+  {
+   "doll": "Zhaohui",
+   "tab": "Hydro",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Any",
+      "highlighted": false
+     }
+    ],
+    "good": [],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Sabrina",
+   "tab": "Hydro",
+   "note": "Best in slot Keys should be prioritized on main damage dealing dolls first.",
+   "levels": {
+    "best": [
+     {
+      "name": "Yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "Vepley",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "Ullrid",
+      "highlighted": false
+     },
+     {
+      "name": "QJ",
+      "highlighted": false
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Tololo",
+   "tab": "Hydro",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "florence",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "liushih",
+      "highlighted": false
+     },
+     {
+      "name": "vector",
+      "highlighted": true,
+      "note": "loreley/vector in a team"
+     },
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "mityl",
+      "highlighted": false
+     },
+     {
+      "name": "welrod",
+      "highlighted": false
+     },
+     {
+      "name": "belka",
+      "highlighted": true,
+      "note": "must move before every skill"
+     }
+    ],
+    "okay": [
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     },
+     {
+      "name": "tololo",
+      "highlighted": false
+     }
+    ]
+   }
+  },
+  {
+   "doll": "Colphne",
+   "tab": "Hydro",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Cheeta",
+      "highlighted": false
+     }
+    ],
+    "good": [
+     {
+      "name": "Any",
+      "highlighted": false
+     }
+    ],
+    "okay": [
+     {
+      "name": "Colphine",
+      "highlighted": false
+     },
+     {
+      "name": "Centauressi",
+      "highlighted": false
+     },
+     {
+      "name": "Papasha",
+      "highlighted": false
+     },
+     {
+      "name": "Faye",
+      "highlighted": false
+     }
+    ]
+   }
+  },
+  {
+   "doll": "OTs-14",
+   "tab": "Resonance",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "ots-14",
+      "highlighted": false
+     },
+     {
+      "name": "zhaohui",
+      "highlighted": false
+     },
+     {
+      "name": "vector",
+      "highlighted": true,
+      "note": "vector or loreley in a team"
+     }
+    ],
+    "good": [
+     {
+      "name": "dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "lind",
+      "highlighted": false
+     },
+     {
+      "name": "cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "koleda",
+      "highlighted": false
+     },
+     {
+      "name": "sakura",
+      "highlighted": true,
+      "note": "v2"
+     },
+     {
+      "name": "lainie",
+      "highlighted": true,
+      "note": "v6, zero-form"
+     }
+    ],
+    "okay": [
+     {
+      "name": "sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "littara",
+      "highlighted": false
+     },
+     {
+      "name": "tololo",
+      "highlighted": false
+     },
+     {
+      "name": "vepley",
+      "highlighted": false
+     }
+    ]
+   }
+  }
+ ]
+}

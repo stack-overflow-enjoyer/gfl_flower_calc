@@ -1,0 +1,258 @@
+{
+ "schemaVersion": 1,
+ "note": "Game doll number (the doll_id column in the keys CSV) -> doll. \"doll\" is the dandegate doll id (same as id in units.json). \"name\" is only for humans. Add new dolls here by hand; scripts/check-doll-ids.js lists what is missing.",
+ "dolls": {
+  "1001": {
+   "name": "Krolik",
+   "doll": "cc750023-c814-470d-86a4-789e0a654979"
+  },
+  "1008": {
+   "name": "Nemesis",
+   "doll": "1adc199f-0ac1-45ec-8574-b1bad2391608"
+  },
+  "1009": {
+   "name": "Colphne",
+   "doll": "6e2ca99d-caa5-47a7-9a3e-457f2c9cb8ac"
+  },
+  "1013": {
+   "name": "Lenna",
+   "doll": "78f8df8a-c93c-4587-a3ca-37dde4dae5f4"
+  },
+  "1015": {
+   "name": "Vepley",
+   "doll": "428bf11a-5632-4600-9112-92e644ab0701"
+  },
+  "1017": {
+   "name": "Groza",
+   "doll": "961c751a-628f-4838-ac02-037d55229bc9"
+  },
+  "1021": {
+   "name": "Peritya",
+   "doll": "4cd55659-d2ba-46ec-9063-0b0effcec2c7"
+  },
+  "1022": {
+   "name": "Sharkry",
+   "doll": "3015d8df-67c9-481f-a21e-5887e6f22d74"
+  },
+  "1023": {
+   "name": "Dushevnaya",
+   "doll": "2763ec4e-569b-4d20-ae01-7f3f2ac9e264"
+  },
+  "1024": {
+   "name": "Cheeta",
+   "doll": "ced1bffb-a71a-477c-858d-acf5e23490d4"
+  },
+  "1025": {
+   "name": "Tololo",
+   "doll": "2826b8ee-bb06-45a1-9285-b30928ea04e6"
+  },
+  "1026": {
+   "name": "Nagant",
+   "doll": "349de042-be53-4d2a-8fc9-58b6d010dcfa"
+  },
+  "1027": {
+   "name": "Qiongjiu",
+   "doll": "768c75d8-3f1d-444e-af3d-c86c7b2a1d61"
+  },
+  "1028": {
+   "name": "Centaureissi",
+   "doll": "a7d52f2e-fb9b-441e-9407-9e1cda3c11db"
+  },
+  "1029": {
+   "name": "Sabrina",
+   "doll": "c193fd02-7287-4ccd-8d37-6afaa09fb5a0"
+  },
+  "1032": {
+   "name": "Daiyan",
+   "doll": "5f8ba26a-4237-4986-805d-900e23dcf6d8"
+  },
+  "1033": {
+   "name": "Mosin-Nagant",
+   "doll": "d654dd95-6d4d-4689-9a52-303ca09e5a8e"
+  },
+  "1034": {
+   "name": "Makiatto",
+   "doll": "f88eca4b-5847-4496-a054-bb1361025067"
+  },
+  "1035": {
+   "name": "Jiangyu",
+   "doll": "dc4714d2-9d05-4c04-915e-eeeed970e338"
+  },
+  "1036": {
+   "name": "Ksenia",
+   "doll": "d8b3941e-fef9-400d-96b0-b4bbeeae8783"
+  },
+  "1037": {
+   "name": "Ullrid",
+   "doll": "1172e268-24cf-4fad-9d60-0226bed17635"
+  },
+  "1038": {
+   "name": "Littara",
+   "doll": "03ab3f42-cd35-4508-ab00-3ef2f7229c7f"
+  },
+  "1039": {
+   "name": "Suomi",
+   "doll": "87ef030c-7830-418d-8f58-8cd5e2bdca1d"
+  },
+  "1040": {
+   "name": "Papasha",
+   "doll": "8e89bf02-4375-4a4b-ba5d-bb2334e1369e"
+  },
+  "1041": {
+   "name": "Lotta",
+   "doll": "918cc6a2-e08d-4197-9da2-8bda1826dc02"
+  },
+  "1042": {
+   "name": "Andoris",
+   "doll": "d25d393c-a908-45ce-844a-24c637fddf66"
+  },
+  "1043": {
+   "name": "Faye",
+   "doll": "69acc184-793f-43be-b943-7d83766b35c8"
+  },
+  "1044": {
+   "name": "Vector",
+   "doll": "3f0d59df-2617-48fb-a9f6-28169a5d66c5"
+  },
+  "1045": {
+   "name": "Belka",
+   "doll": "fb7148a2-e084-4523-aaa4-6e3c0186b6ef"
+  },
+  "1047": {
+   "name": "Springfield",
+   "doll": "418c84ec-e391-40a8-be86-ba0073d0c6e3"
+  },
+  "1048": {
+   "name": "Qiuhua",
+   "doll": "cbbf11ce-a4fc-4f7e-951c-b0a34c36f584"
+  },
+  "1049": {
+   "name": "Harpsy",
+   "doll": "9fb9558c-8962-4e6b-bbc3-e9b7e15b2826"
+  },
+  "1050": {
+   "name": "Zhaohui",
+   "doll": "5d9eb857-0e5f-474f-9be8-a5f6b6279c25"
+  },
+  "1051": {
+   "name": "Mechty",
+   "doll": "9b9398f7-3f64-4f40-ba54-f71f0c8b3aae"
+  },
+  "1052": {
+   "name": "Klukai",
+   "doll": "20b28f61-f811-46f0-857d-a5a7c2f6a471"
+  },
+  "1053": {
+   "name": "Peri",
+   "doll": "df3a0cf9-37dc-4391-8fda-eabbd2f75130"
+  },
+  "1054": {
+   "name": "Yoohee",
+   "doll": "c0868034-374c-45e6-9a48-4b617165fa08"
+  },
+  "1055": {
+   "name": "Nikketa",
+   "doll": "abe6051b-a519-44c6-ada6-9fa46f45e7bf"
+  },
+  "1056": {
+   "name": "Leva",
+   "doll": "8c9d0543-55eb-456e-8ee9-95d116452123"
+  },
+  "1057": {
+   "name": "Robella",
+   "doll": "56b0768f-a9f0-4e8d-b6b0-1739467297a6"
+  },
+  "1058": {
+   "name": "Lainie",
+   "doll": "1505ba90-8b03-4247-ac9c-98d9d224e66d"
+  },
+  "1059": {
+   "name": "Lind",
+   "doll": "d9b45a84-2aeb-4b3c-9f3d-4aa46c52d526"
+  },
+  "1060": {
+   "name": "Phaetusa",
+   "doll": "9aef13a5-622d-47ad-82e8-633b009028a9"
+  },
+  "1061": {
+   "name": "Balthilde",
+   "doll": "168d645f-6fc8-4be8-bacb-92706509fa80"
+  },
+  "1062": {
+   "name": "Lewis",
+   "doll": "9f95347c-72a0-4b03-b6fa-2a2474a9f741"
+  },
+  "1063": {
+   "name": "Welrod",
+   "doll": "5c60db58-69e1-4562-bb35-3e392dca23cb"
+  },
+  "1064": {
+   "name": "Florence",
+   "doll": "ad525729-7e67-4954-9919-45168be39953"
+  },
+  "1065": {
+   "name": "Alva",
+   "doll": "e72f0929-209d-4df7-a7a2-f1684094a737"
+  },
+  "1066": {
+   "name": "Voymastina",
+   "doll": "70f98730-8d03-4244-8173-3578b935538e"
+  },
+  "1067": {
+   "name": "Helen",
+   "doll": "d5487ba5-1db2-43b5-91ec-71856b727346"
+  },
+  "1068": {
+   "name": "Sakura",
+   "doll": "10c70647-d31f-4edf-8b1d-79629b4e2eca"
+  },
+  "1069": {
+   "name": "Loreley",
+   "doll": "a32d9966-d511-4433-938b-4022af67268b"
+  },
+  "1070": {
+   "name": "Cheyanne",
+   "doll": "a21690f6-cf54-4923-9b22-f13656090dfb"
+  },
+  "1071": {
+   "name": "Basti",
+   "doll": "3c37955a-1a15-4f2d-9ba3-6e60f3217f18"
+  },
+  "1072": {
+   "name": "Liushih",
+   "doll": "6b84c98c-4287-4261-9d21-09c8f286d0a2"
+  },
+  "1073": {
+   "name": "Sextans",
+   "doll": "e93b8caf-00b3-4ec9-b1fa-18e047fd8b70"
+  },
+  "1074": {
+   "name": "OTs-14",
+   "doll": "2c2a9e47-086e-4bfc-b324-10e600c7f0af"
+  },
+  "1075": {
+   "name": "Nemesis Gnosis",
+   "doll": "d474bca4-5806-4020-997f-fd6a2ffc3420"
+  },
+  "1076": {
+   "name": "Soppo",
+   "doll": "6a001d4e-fdaa-4726-a6c8-9729dbcc44e9"
+  },
+  "1077": {
+   "name": "Mityl",
+   "doll": "2a98b6ae-6265-4724-9d97-d6cd0c150ef2"
+  },
+  "1078": {
+   "name": "Faelynn",
+   "doll": "df7d62c6-a5d6-4229-9398-d69e8cfac318"
+  },
+  "1079": {
+   "name": "Koleda",
+   "doll": "9a197d8d-25bb-45c4-a2e5-1c7d3ef06830"
+  },
+  "1080": {
+   "name": "Asteria",
+   "doll": "db261202-359e-498c-a189-d7a01bd468ec"
+  }
+ }
+}

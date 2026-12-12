@@ -2,7 +2,7 @@
 
 Open `FlowerCalc.html` in a browser (double-click it). It's one self-contained file that works offline.
 
-1. **Load flowers CSV…** (or drop the file on the page). This is only needed for **Calculate**: you can pick dolls, set flower types, choose skills and browse or load templates without it.
+1. **Load data CSV…** (or drop the file on the page). One export carries your flowers, keys and doll levels (V0–V6). It is only needed for **Calculate**: you can pick dolls, set flower types, choose skills and browse or load templates without it.
 2. Pick a flower type for each of the 6 slots.
 3. Choose a doll for the Imagoform (left), or Custom to type your own minimums. On the right, click the pips of the **primary skills** you want, and search for **secondary skills** to add (the class buttons narrow the list), then click pips to set each level.
    Or use **Import from screenshot…** (also works by pasting or dropping an image) to read skills from a picture of the skill list. You review what it found before anything is added.
@@ -13,6 +13,7 @@ Open `FlowerCalc.html` in a browser (double-click it). It's one self-contained f
 - Skill goals = minimum total level of that skill across the six flowers.
 - **Primary skills** (the four per flower type, guaranteed rolls) and the Imago Factor targets are required: the calculator always tries to meet them first and, if that is impossible, gets as close as it can. A red box warns when a type's primary goals need more pips than its flowers can hold (one gold flower gives 3 of a primary).
 - **Secondary skills** can roll on any flower. They form a ranked list (drag to reorder, or use the arrow keys on the handle). Click pips for the minimum level; the number of pips differs per skill.
+- **Calculate keys:** on the Single doll and Formation pages, switch between **Flowers** and **Keys**. Load your data CSV and press **Calculate** (flowers and keys together) or **Keys only**. It scores every key you own against the two community sheets below, taking into account whether a key is upgraded and how well its rolled stats match, and (in a formation) never uses a key twice. Keys that only work with certain teammates, such as Vector's key (needs Vector or Loreley), are skipped in a formation unless the team has them; on the Single doll page tick *Apply key restrictions* to skip them too. The rankings are merged into `data/key_calc.json` by `scripts/build-key-calc.js`; nicknames and per-key team conditions can be edited in `data/key_calc_config.json`.
   - **Strict order** (default): rank 1 is maximised first, then rank 2 with what is left, and so on.
   - **Weighted**: each secondary earns its weight × the share of its pips reached (2 of 3 pips counts as 67%), so partial progress counts. By default the weights step down one per rank (×N … ×1). Tick **Manual weighting** to type your own weight for each skill (0.5 to 10, decimals allowed); the list keeps its order and the weights decide the score.
 - Ties are broken by the most total pips. Each flower is used at most once.
@@ -66,6 +67,9 @@ Each doll also gets a small picture next to the dropdown. The updater saves a 12
 ## Credits
 - **[Dandegate.net](https://dandegate.net)**: the doll list, the Imagoform stage values and the doll pictures all come from Dandegate.net's publicly available data. Thank you for making it available to everyone.
 - **[gfl2logger](https://github.com/blead/gfl2logger)** by blead: the flower data this calculator reads is exported from the game client using a forked version of gfl2logger, configured to read and export flower data. Thank you for the contribution; this project would not be possible without it.
+
+- **[GFL2 EN Gunsmoke Frontline Doll Info](https://docs.google.com/spreadsheets/d/1JJaNW9P0SMlK2HgTBm-h8EAgGAnik1YTxOSjQMtPXp8/edit)** by BPD and its contributors (ryn, kEEzy, Zer0, Zombie, Xuda and Hibiki, who provided the Common Keys): the "recommended for" lists on the Keys tab (best in slot / good alternatives / okay to use) and their notes come from this community sheet. It is read weekly by `scripts/sync-guide.js` into `data/common_keys_guide.json`. This tool only repackages their information into a more digestible format: all credit and kudos go to them, and please send any corrections to the sheet's maintainers, not to this project.
+- **[Common Key Optimizations](https://docs.google.com/spreadsheets/d/1zmv9JmMXzHT7eBvUUbeQkpx4lcJlTI9hFI9dzCl3eGo/edit)** by Hibiki61: the S to AVOID key rankings and the recommended base and crafted stats on the Keys tab come from this community sheet. It is read weekly by `scripts/sync-optimisation.js` into `data/key_optimisation.json`. This tool only repackages their information into a more digestible format: all credit and kudos go to them, and please send any corrections to the sheet's maintainer, not to this project.
 
 Girls' Frontline 2 and its art belong to their respective owners. This is an unofficial fan tool.
 

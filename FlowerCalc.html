@@ -230,8 +230,88 @@
   #updateBar .primary { padding: 3px 14px; font-size: 13px; }
   #updateBar #updateClose { margin-left: auto; }
   #updateBar [hidden] { display: none; }
+
+  /* ---- Keys tab ---- */
+  main.keys-on > :not(#keysView) { display: none !important; }
+  #keysView[hidden] { display: none; }
+  .kbar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+  .kbar + .kbar { margin-top: 12px; }
+  .kstats { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; }
+  .kstats > div { display: flex; flex-direction: column-reverse; align-items: center; text-align: center; min-width: 38px; gap: 2px; }
+  .kstats b { font-size: 18px; display: block; line-height: 1.1; }
+  .kstats span { font-size: 11px; color: var(--muted); }
+  .ksep { width: 1px; height: 22px; background: var(--line); }
+  .chip { border: 1px solid var(--line); border-radius: 14px; padding: 3px 11px; font-size: 12px; background: transparent; }
+  .chip[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #04211e; font-weight: 700; }
+  #keyQ { width: 210px; background: #0c151c; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+  .kgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+  .ktile { position: relative; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 6px 6px; text-align: center; cursor: default; }
+  .ktile:hover { border-color: var(--accent); }
+  .ktile img { width: 76px; height: 76px; object-fit: contain; display: block; margin: 0 auto 4px; }
+  .ktile .dn { font-size: 12px; font-weight: 600; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ktile .kn { font-size: 10.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ktile.off img, .ktile.off .dn, .ktile.off .kn { opacity: .32; filter: grayscale(.9); }
+  .ktile.off:hover img, .ktile.off:hover .dn, .ktile.off:hover .kn { opacity: .65; }
+  .kbar[hidden], .chip[hidden], .kgrid[hidden] { display: none; }
+  .ktile.soon { border-style: dashed; }
+  .ktile .dvb { position: absolute; top: 6px; left: 6px; font-size: 10px; font-weight: 700; padding: 0 6px; border-radius: 6px; background: #1b6f78; color: #e9fbf9; }
+  .ktile.off .dvb { opacity: .5; }
+  .ktile.dolltile img { object-fit: cover; object-position: top; border-radius: 8px; }
+  .ktile .ph { width: 76px; height: 76px; border-radius: 8px; margin: 0 auto 4px; background: #0c151c; display: flex; align-items: center; justify-content: center; font-size: 26px; color: var(--muted); }
+  .ktile.off .ph { opacity: .32; }
+  #keyTip .rec { margin-top: 10px; border-top: 1px solid #2c3f4d; padding-top: 8px; }
+  #keyTip .rec h5 { margin: 0 0 6px; font-size: 11px; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .rl { display: flex; gap: 8px; margin: 5px 0; align-items: flex-start; }
+  .rl .tag, .tag.best, .tag.good, .tag.okay { flex: none; width: 46px; text-align: center; font-size: 10.5px; font-weight: 700; border-radius: 4px; padding: 2px 0; color: #1a1a1a; margin-top: 1px; display: inline-block; }
+  .tag.best { background: #ea9999; } .tag.good { background: #c9daf8; } .tag.okay { background: #ffe599; }
+  .cl { display: flex; gap: 14px; align-items: center; font-size: 13px; font-weight: 600; }
+  .cl .tag { width: auto; padding: 1px 7px; margin: 0 3px 0 0; } .cl .hintc { margin-left: auto; font-size: 11px; color: var(--muted); font-weight: 400; }
+  .kchips { display: flex; flex-wrap: wrap; gap: 3px 4px; align-content: flex-start; }
+  .dc { font-size: 12px; padding: 1px 7px; border-radius: 10px; background: #1c2b36; border: 1px solid #2c3f4d; white-space: nowrap; }
+  .dc.hn, .kb.hn { background: #f4cccc; border-color: #ea9999; color: #4a1a20; cursor: help; }
+  .kb { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 1px 7px 1px 2px; border-radius: 12px; background: #1c2b36; border: 1px solid #2c3f4d; white-space: nowrap; }
+  .kb img { width: 18px; height: 18px; border-radius: 50%; } .kb.miss { opacity: .5; } .kb .ck { color: var(--ok, #6fd39a); font-size: 11px; }
+  .klegend { margin-top: 8px; font-size: 11px; color: var(--muted); }
+  .ksrc { margin-top: 8px; padding-top: 6px; border-top: 1px solid #243543; font-size: 11px; color: var(--muted); }
+  .ksrc a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  #knote { position: fixed; z-index: 90; max-width: 260px; background: #2a1519; border: 1px solid #e08a96; color: #ffe3e7; border-radius: 6px; padding: 6px 9px; font-size: 12px; pointer-events: none; display: none; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
+  .kcredit { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; padding: 9px 12px; border: 1px solid #2c4a52; border-left: 3px solid var(--accent); border-radius: 8px; background: #0e1d24; font-size: 12.5px; line-height: 1.5; }
+  .kcredit a { color: var(--accent); font-weight: 600; text-decoration: none; } .kcredit a:hover { text-decoration: underline; } .kcredit b { color: var(--text); }
+  #kpop { position: fixed; z-index: 60; width: 360px; max-width: calc(100vw - 16px); max-height: 82vh; overflow: auto; background: linear-gradient(180deg, #1b2832, #111b23); border: 1px solid var(--accent); border-radius: 10px; padding: 12px 14px; box-shadow: 0 14px 44px rgba(0,0,0,.65); display: none; }
+  #kpop.wide { width: 520px; }
+  #kpop .hd { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; } #kpop .hd img { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; object-position: top; }
+  #kpop .hd b { display: block; font-size: 15px; } #kpop .hd span { font-size: 12px; color: var(--muted); }
+  #kpop .x { margin-left: auto; align-self: flex-start; border: 0; background: transparent; font-size: 18px; color: var(--muted); cursor: pointer; padding: 0 4px; }
+  #kpop .sec .t .tag { width: auto; padding: 2px 8px; margin: 0; }
+  #kpop .sec { margin: 9px 0; } #kpop .sec .t { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; margin-bottom: 4px; } #kpop .sec .t i { font-style: normal; color: var(--muted); font-weight: 400; }
+  .orow { display: grid; grid-template-columns: 52px 20px minmax(80px, auto) 1fr; gap: 4px 8px; align-items: center; padding: 5px 0; border-top: 1px solid #1f2f3b; } .orow:first-of-type { border-top: 0; }
+  .orow img { width: 20px; height: 20px; border-radius: 50%; } .orow .kn2 { font-weight: 600; font-size: 13px; } .orow .miss2 { opacity: .5; }
+  .orow .osub { grid-column: 2 / -1; font-size: 11.5px; color: var(--muted); }
+  .st { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; } .st i { font-style: normal; color: var(--muted); }
+  .st b { font-weight: 700; padding: 1px 7px; border-radius: 5px; background: #243543; border: 1px solid #3d5566; }
+  .st b.base { background: #1b6f78; border-color: #2fd0c0; color: #e9fbf9; } .st b.CR { background: #3b2a52; border-color: #8a6bc1; } .st b.CD { background: #4a2c2c; border-color: #c77; } .st b.ATK { background: #3a3320; border-color: #b89a3a; }
+  .ksoon { position: absolute; top: 5px; left: 5px; font-size: 10px; border-radius: 9px; padding: 0 6px; border: 1px solid #3d5566; background: #0c151c; color: var(--muted); }
+  .kbadge { position: absolute; top: 5px; right: 5px; width: 18px; height: 18px; border-radius: 4px; background: #1b6f78; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #e9fbf9; }
+  .kdup { position: absolute; bottom: 26px; right: 6px; font-size: 10px; background: #a77a1c; color: #1a1400; border-radius: 8px; padding: 0 5px; font-weight: 700; }
+  #keyTip { position: fixed; z-index: 50; width: 340px; max-width: calc(100vw - 16px); background: linear-gradient(180deg, #1a242c, #10181e); border: 1px solid #3d5566; border-radius: 6px; padding: 14px 16px; box-shadow: 0 12px 40px rgba(0,0,0,.6); pointer-events: none; display: none; }
+  #keyTip h4 { margin: 0 0 2px; font-size: 18px; line-height: 1.15; }
+  #keyTip .sub { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+  #keyTip .ksl { margin: 8px 0; }
+  #keyTip .ksl .r { display: flex; justify-content: space-between; font-weight: 600; font-size: 14px; }
+  #keyTip .ksl.unk .r { color: #6d7f8c; }
+  #keyTip .ksl .ic { display: inline-block; width: 15px; height: 15px; border-radius: 3px; background: #1b8f98; color: #dffcff; font-size: 10px; text-align: center; line-height: 15px; margin-left: 6px; }
+  #keyTip .ksl .b { height: 4px; background: #2a3a45; margin-top: 3px; position: relative; }
+  #keyTip .ksl .b i { position: absolute; left: 0; top: 0; bottom: 0; background: #fff; }
+  #keyTip .ksl.upg .b i { background: var(--orange, #f08a2c); }
+  #keyTip .ksl.upg .r span:last-child { color: var(--orange, #f08a2c); }
+  #keyTip .ef { margin-top: 10px; font-size: 14px; }
+  #keyTip .own { margin-top: 8px; color: var(--muted); font-size: 12.5px; }
+  #keyTip .own b { color: var(--orange, #f08a2c); }
+  .knote { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+  .knote.warn { color: #f2d98a; }
   .tabs { display: flex; gap: 4px; padding: 10px 20px 0; border-bottom: 1px solid var(--line); }
   .tab { padding: 8px 18px; border: 1px solid var(--line); border-bottom: none; border-radius: 8px 8px 0 0; background: #0e171e; color: var(--muted); cursor: pointer; }
+  .tab .beta { font-size: 9px; font-weight: 700; letter-spacing: .5px; color: #f2d98a; margin-left: 2px; }
   .tab:hover { border-color: var(--accent); }
   .tab[aria-selected=true] { background: var(--bg); color: var(--text); border-color: var(--accent); margin-bottom: -1px; border-bottom: 1px solid var(--bg); }
   #formBar { margin-bottom: 14px; }
@@ -256,13 +336,79 @@
   #formResult tbody tr { cursor: pointer; }
   #formResult tbody tr:hover { background: #162631; }
   #formResult.stale { opacity: .55; }
+  .vchip { font-style: normal; font-size: 10px; font-weight: 700; margin-left: 6px; padding: 0 5px; border-radius: 5px; background: #1b6f78; color: #e9fbf9; vertical-align: 1px; }
   .stale-note { color: var(--bad); font-weight: 600; margin-left: 10px; }
+  /* ---- keys on the Single doll / Formation pages ---- */
+  .kc-tog { display: flex; margin: 0 0 12px; }
+  .kc-tog button { border-radius: 0; padding: 7px 26px; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); font-weight: 600; cursor: pointer; }
+  .kc-tog button:first-child { border-radius: 8px 0 0 8px; } .kc-tog button:last-child { border-radius: 0 8px 8px 0; border-left: 0; }
+  .kc-tog button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #04211e; }
+  .kc-tog sup { font-size: 9px; color: inherit; opacity: .8; }
+  #kcMain, #kcRes { display: none; }
+  body.kview #kcMain, body.kview #kcRes { display: block; }
+  body.kview .main-col { display: none; }
+  body.kview.tf .grid > section:first-child { display: none; }
+  body.kview.tf #kcMain { grid-column: 1 / -1; }
+  body.kview #results, body.kview #formResult { display: none !important; }
+  #calcFl, #calcKeys { margin-left: 10px; }
+  .kc-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .kc-row h2 { margin: 0; } .kc-row label { font-size: 12.5px; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  .kc-doll { display: flex; gap: 10px; align-items: center; font-weight: 700; }
+  .kc-doll img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; object-position: top; border: 1px solid var(--line); }
+  .kc-empty { color: var(--muted); padding: 22px 8px; text-align: center; }
+  .kc-empty button { margin-top: 8px; }
+  .kc-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .kc-slot { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; min-height: 150px; }
+  .kc-slot.empty { border-style: dashed; color: var(--muted); display: flex; align-items: center; justify-content: center; text-align: center; }
+  .kc-slot .top { display: flex; gap: 10px; align-items: center; } .kc-slot .top img { width: 56px; height: 56px; }
+  .kc-slot .nm { font-weight: 700; font-size: 14px; line-height: 1.2; } .kc-slot .ow { font-size: 12px; color: var(--muted); }
+  .kc-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+  .kc-pill { font-size: 10.5px; border-radius: 9px; padding: 1px 8px; border: 1px solid var(--line); color: var(--muted); }
+  .kc-pill.up { background: #1b6f78; border-color: #1b6f78; color: #e9fbf9; } .kc-pill.no { border-color: #a77a1c; color: #f2d98a; } .kc-pill.dup { border-color: #a77a1c; color: #f2d98a; }
+  .kc-rk { display: inline-block; min-width: 22px; text-align: center; font-weight: 800; border-radius: 4px; color: #10171c; padding: 1px 5px; font-size: 12px; background: #555; }
+  .kc-rk.S { background: #ffd27a; } .kc-rk.A, .kc-rk.BIS { background: #ea9999; } .kc-rk.B { background: #c9daf8; } .kc-rk.C, .kc-rk.Good { background: #b6d7a8; } .kc-rk.D, .kc-rk.Okay { background: #d9d2e9; }
+  .kc-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 10px; }
+  .kc-sc { font-size: 11.5px; border-radius: 6px; padding: 3px 8px; border: 1px solid; display: inline-flex; flex-direction: column; align-items: center; line-height: 1.2; min-width: 62px; }
+  .kc-sc b { font-size: 11px; letter-spacing: .3px; } .kc-sc span { font-size: 12px; }
+  .kc-sc.full { border-color: #3fbf7f; background: #12301f; color: #a8f0c6; } .kc-sc.part { border-color: #e8b64a; background: #33290f; color: #f6dc9a; }
+  .kc-sc.none { border-style: dashed; border-color: #ff7a5c; color: #ffb3a1; background: #2b1511; }
+  .kc-sc.base::before { content: 'BASE'; font-size: 8.5px; opacity: .7; letter-spacing: .6px; } .kc-sc.cr1::before { content: 'CRAFT'; font-size: 8.5px; opacity: .7; letter-spacing: .6px; }
+  .kc-bar { height: 6px; border-radius: 3px; background: #243543; margin-top: 10px; overflow: hidden; } .kc-bar i { display: block; height: 100%; background: linear-gradient(90deg, #2a8f86, #2fd0c0); }
+  .kc-meta { display: flex; justify-content: space-between; font-size: 12px; margin-top: 5px; color: var(--muted); } .kc-meta b { color: var(--text); }
+  .kc-note { margin-top: 6px; font-size: 12px; color: #f2d98a; }
+  .kc-sum { display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-end; margin: 0 0 6px; } .kc-sum b { font-size: 20px; display: block; line-height: 1.1; } .kc-sum span { font-size: 11px; color: var(--muted); }
+  .kc-res table { border-collapse: collapse; width: 100%; font-size: 12.5px; } .kc-res th, .kc-res td { padding: 5px 8px; border-bottom: 1px solid #1c2c39; text-align: left; vertical-align: middle; border-left: 0; border-right: 0; border-top: 0; }
+  .kc-res th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; background: none; }
+  .kc-res tr.chosen td { background: #10262b; } .kc-res tr.lost td { color: #ffb3a1; } .kc-res td img { width: 22px; height: 22px; vertical-align: middle; margin-right: 6px; }
+  .kc-mini { display: inline-block; width: 60px; height: 6px; border-radius: 3px; background: #243543; vertical-align: middle; margin-right: 6px; overflow: hidden; } .kc-mini i { display: block; height: 100%; background: var(--accent); }
+  .kc-res details { margin-top: 12px; } .kc-res summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 13px; }
+  .kc-up { margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; } .kc-up li { padding: 6px 0; border-top: 1px solid #1c2c39; } .kc-gain { color: var(--ok); font-weight: 700; }
+  .kc-tr { margin-top: 12px; font-size: 12.5px; line-height: 1.6; padding-left: 18px; } .kc-tr li { margin: 2px 0; }
+  .kc-src { margin-top: 12px; padding-top: 8px; border-top: 1px solid #243543; font-size: 11px; color: var(--muted); } .kc-src a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .kc-fgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .kc-fcard { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+  .kc-fcard .hd { display: flex; gap: 10px; align-items: center; margin-bottom: 4px; } .kc-fcard .hd img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; object-position: top; }
+  .kc-fcard .hd b { display: block; font-size: 14px; } .kc-fcard .hd span { font-size: 11.5px; color: var(--muted); } .kc-fcard .hd .n { margin-left: auto; font-size: 11px; color: var(--muted); }
+  .kc-moved { cursor: help; font-size: 10.5px; color: #f2d98a; border: 1px solid #a77a1c; border-radius: 8px; padding: 0 6px; }
+  .kc-mk { cursor: help; padding: 10px 0; border-top: 1px solid #1f2f3b; }
+  .kc-mk:hover img { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .kc-mkh { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 10px; align-items: center; } .kc-mkh img { width: 56px; height: 56px; border-radius: 8px; }
+  .kc-mkh .t { font-size: 12.5px; font-weight: 600; } .kc-mkh .t em { font-style: normal; font-weight: 400; color: var(--muted); } .kc-mkh .cs { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; }
+  .kc-mkh .kc-chips { margin: 0; }
+  #keyTip .kc-ln { margin: 7px 0; } #keyTip .kc-ln .r { display: flex; justify-content: space-between; font-weight: 600; font-size: 13.5px; }
+  #keyTip .kc-ln .b { height: 4px; background: #2a3a45; margin-top: 3px; } #keyTip .kc-ln .b i { display: block; height: 100%; background: #f08a2c; }
+  #keyTip .kc-ln.base .b i { background: #fff; } #keyTip .kc-ln .r em { font-style: normal; font-size: 9.5px; letter-spacing: .6px; color: var(--muted); margin-right: 6px; font-weight: 600; }
+  #keyTip .kc-ln.part .r span:last-child { color: #f6dc9a; } #keyTip .kc-ln.none .r { color: #ff9d88; } #keyTip .kc-ln.none .b { background: #3a2420; } #keyTip .kc-ln.full .r span:last-child { color: #a8f0c6; }
+  #keyTip .kc-calc { margin-top: 9px; padding-top: 8px; border-top: 1px solid #2c3f4d; font-size: 12.5px; color: var(--muted); line-height: 1.5; } #keyTip .kc-calc b { color: var(--text); }
+  #keyTip .kc-why { margin-top: 6px; font-size: 12px; color: #f2d98a; }
+  @media (max-width: 1000px) { .kc-slots, .kc-fgrid { grid-template-columns: 1fr; } }
+  body.kview #kcRes[hidden] { display: none; }
 </style>
 </head>
 <body>
 <header>
   <h1>GFL2 Flower Calculator</h1>
-  <button id="loadBtn" type="button">Load flowers CSV…</button>
+  <button id="loadBtn" type="button">Load data CSV…</button>
   <input id="file" type="file" accept=".csv,text/csv" hidden>
   <label class="muted" style="font-size:12px">Size
     <select id="scaleSel" aria-label="Interface size">
@@ -270,9 +416,9 @@
       <option value="1.5">150%</option><option value="1.75">175%</option><option value="2">200%</option>
     </select>
   </label>
-  <span id="build" class="muted" style="font-size:12px" title="Which version of the app this is"></span>
-  <span id="status" role="status">No flowers CSV loaded (only Calculate needs it).</span>
-  <span class="csv-help"><b>Need your flowers .csv?</b><br>Generate one with <a href="https://github.com/stack-overflow-enjoyer/personal_logger" target="_blank" rel="noopener">the logger tool on GitHub ↗</a></span>
+  <span id="build" class="muted" style="font-size:12px"></span>
+  <span id="status" role="status">No data CSV loaded (only Calculate needs it).</span>
+  <span class="csv-help"><b>Need your data .csv?</b><br>Generate one with <a href="https://github.com/stack-overflow-enjoyer/personal_logger" target="_blank" rel="noopener">the logger tool on GitHub ↗</a></span>
 </header>
 <div id="updateBar" role="status" hidden>
   <span>A new version of the calculator is available.</span>
@@ -286,6 +432,7 @@
 <div class="tabs" role="tablist">
   <button class="tab" id="tabSingle" type="button" role="tab" aria-selected="true">Single doll</button>
   <button class="tab" id="tabForm" type="button" role="tab" aria-selected="false">Formation</button>
+  <button class="tab" id="tabKeys" type="button" role="tab" aria-selected="false">Keys <sup class="beta" title="Work in progress">BETA</sup></button>
 </div>
 
 <main>
@@ -296,8 +443,11 @@
       <button id="fClear" type="button">Clear this doll</button>
       <button id="fLeft" type="button" title="Higher priority">◀ Earlier</button>
       <button id="fRight" type="button" title="Lower priority">Later ▶</button>
-      <span class="muted">Tile order is the priority order. Each flower is used by one doll only.</span>
+      <span class="muted">Tile order = priority.</span>
     </div>
+  </div>
+  <div class="kc-tog" id="viewTog" role="group" aria-label="Flowers or keys">
+    <button type="button" id="vtF" aria-pressed="true">Flowers</button><button type="button" id="vtK" aria-pressed="false">Keys <sup class="beta">BETA</sup></button>
   </div>
   <div class="grid">
     <section class="panel" aria-labelledby="h-imago">
@@ -353,24 +503,27 @@
       <div class="sk-foot">
         <button id="shotBtn" type="button">Import from screenshot…</button>
         <input id="shotFile" type="file" accept="image/*" hidden>
-        <p class="muted shot-hint">Minimum total level wanted, summed across all six flowers. Click pips to set a level. You can also paste or drop a screenshot of the skill list.</p>
+        <p class="muted shot-hint">Minimum total level across all six flowers. Or paste a screenshot.</p>
       </div>
       <div class="drawer" id="secDrawer" role="dialog" aria-label="Add secondary skills" aria-hidden="true">
         <div class="dr-top"><b class="dr-title">Add secondary skills</b><input id="secQ" type="text" placeholder="Search…" aria-label="Search secondary skills" autocomplete="off">
           <button id="secDone" type="button" class="primary">Done</button></div>
-        <p class="muted shot-hint">Click skills to add or remove them. New ones join the bottom of your ranking; drag them up afterwards.</p>
+        <p class="muted shot-hint">Click skills to add or remove. Drag to rank.</p>
         <div id="secPicks"></div>
       </div>
     </section>
     </div>
+    <section id="kcMain" aria-label="Keys"></section>
   </div>
 
   <div class="center">
     <button id="calc" class="primary" type="button" disabled>Calculate</button>
-    <button id="calcOne" type="button" hidden disabled>Calculate this doll only</button>
+    <button id="calcFl" type="button" title="Calculate the flowers only">Flowers only</button>
+    <button id="calcKeys" type="button" title="Calculate the keys only">Keys only</button>
+    <button id="calcOne" type="button" hidden disabled>This doll only</button>
     <label id="prioWrap" class="muted" hidden style="margin-left:10px"><input id="prio" type="checkbox" checked> Earlier dolls win ties</label>
     <button id="sendBtn" type="button" style="margin-left:10px">Send to formation…</button>
-    <span id="needCsv" class="muted" style="margin-left:10px">Load your flowers CSV to calculate.</span>
+    <span id="needCsv" class="muted" style="margin-left:10px">Load your data CSV to calculate.</span>
     <span id="staleNote" class="stale-note" hidden>Inputs changed, so recalculate.</span>
   </div>
 
@@ -388,7 +541,41 @@
       <div class="totals" id="totals"></div>
     </div>
   </section>
+
+  <section id="kcRes" aria-live="polite" hidden></section>
+
+  <section id="keysView" hidden>
+    <div class="kcredit"><span style="font-size:16px">ⓘ</span><div><b>All key rankings and stat priorities come from two community sheets.</b> Key recommendations (BIS / Good / Okay) come from <a href="https://docs.google.com/spreadsheets/d/1JJaNW9P0SMlK2HgTBm-h8EAgGAnik1YTxOSjQMtPXp8/edit" target="_blank" rel="noopener">GFL2 EN Gunsmoke Frontline Doll Info ↗</a> by BPD and contributors. Stat optimizations (S to AVOID) come from <a href="https://docs.google.com/spreadsheets/d/1zmv9JmMXzHT7eBvUUbeQkpx4lcJlTI9hFI9dzCl3eGo/edit" target="_blank" rel="noopener">Common Key Optimizations ↗</a> by Hibiki61. <b>Please send all credit, kudos and corrections to them.</b></div></div>
+    <div class="panel" style="margin-bottom:14px">
+      <div class="kbar">
+        <span class="kc-tog" id="kvTog" style="margin:0"><button type="button" id="kvK" aria-pressed="true">By keys</button><button type="button" id="kvD" aria-pressed="false">By dolls</button></span>
+        <div class="kstats" id="keyStats"></div>
+      </div>
+      <div class="kbar">
+        <input id="keyQ" type="search" placeholder="Search doll or key…" aria-label="Search keys">
+        <span class="ksep"></span>
+        <button class="chip" type="button" data-kf="owned" aria-pressed="false">Owned</button><button class="chip" type="button" data-kf="missing" aria-pressed="false">Not owned</button>
+        <span class="ksep"></span>
+        <span id="kvChips" class="kbar" style="gap:6px" hidden><button class="chip" type="button" data-kv="0" aria-pressed="false">V0</button><button class="chip" type="button" data-kv="1" aria-pressed="false">V1</button><button class="chip" type="button" data-kv="2" aria-pressed="false">V2</button><button class="chip" type="button" data-kv="3" aria-pressed="false">V3</button><button class="chip" type="button" data-kv="4" aria-pressed="false">V4</button><button class="chip" type="button" data-kv="5" aria-pressed="false">V5</button><button class="chip" type="button" data-kv="6" aria-pressed="false">V6</button></span>
+        <span class="ksep"></span>
+        <button class="chip" type="button" data-kf="upg" aria-pressed="false">Upgraded</button><button class="chip" type="button" data-kf="plain" aria-pressed="false">Not upgraded</button>
+        <span class="ksep"></span>
+        <button class="chip" type="button" data-kf="eq" aria-pressed="false">Equipped</button><button class="chip" type="button" data-kf="neq" aria-pressed="false">Not equipped</button>
+        <span class="ksep"></span>
+        <select id="keySort" aria-label="Sort keys"><option value="doll">Sort: doll name</option><option value="state">Sort: owned first</option><option value="id">Sort: game id</option></select>
+      </div>
+      <div class="kbar"><span class="muted" style="font-size:12px">Base stat:</span><span id="keyStatChips" class="kbar"></span></div>
+      <div class="knote" id="keyNote"></div>
+    </div>
+    <div class="panel">
+      <div class="kgrid" id="keyGrid"></div>
+      <div class="kgrid" id="dollGrid" hidden></div>
+      <div class="muted" id="keyEmpty" style="padding:24px;text-align:center" hidden></div>
+    </div>
+  </section>
 </main>
+<div id="keyTip" role="tooltip"></div>
+<div id="kpop" role="dialog" aria-label="Details"></div><div id="knote" role="tooltip"></div>
 
 <dialog id="shotDlg" aria-labelledby="shotTitle"></dialog>
 
@@ -970,15 +1157,260 @@ function parseTemplates(text) {
   return { templates, errors };
 }
 
-if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeFormationTemplate, normalizeAnyTemplate, parseTemplates };
+
+// ---------- Skill keys (Keys tab) ----------
+const KEY_STAT_NAMES = { 'crit chance': 'Crit Rate', 'crit rate': 'Crit Rate', 'crit damage': 'Crit DMG', 'crit dmg': 'Crit DMG',
+  'attack boost': 'Attack Boost', 'health boost': 'Health Boost', 'defense boost': 'Defense Boost', 'defence boost': 'Defense Boost' };
+function keyStatName(n) { const t = String(n || '').trim(); return KEY_STAT_NAMES[t.toLowerCase()] || t; }
+
+// Reads the owned-keys CSV from the logger. Returns { keys, error }. Each key: { gid, upgraded, equipped, onGid, stats:[{name,rank,value}] }.
+function parseKeysCsv(text) {
+  const rows = parseCSV(String(text || ''));
+  if (rows.length < 2) return { keys: [], error: 'That file has no rows.' };
+  const head = rows[0].map(c => c.trim().toLowerCase());
+  const col = n => head.indexOf(n);
+  if (col('doll_id') < 0 || col('upgraded') < 0) return { keys: [], error: 'This does not look like the skill keys CSV (no doll_id / upgraded columns).' };
+  const keys = [];
+  for (const r of rows.slice(1)) {
+    const get = n => (col(n) >= 0 ? (r[col(n)] || '').trim() : '');
+    const gid = parseInt(get('doll_id'), 10);
+    if (!(gid > 0)) continue;
+    const stats = [];
+    for (let i = 1; i <= 3; i++) {
+      const name = keyStatName(get('stat_' + i + '_name'));
+      if (!name) continue;
+      const rank = parseInt(get('stat_' + i + '_rank'), 10), value = parseFloat(get('stat_' + i + '_value'));
+      stats.push({ name, rank: rank > 0 ? rank : null, value: isFinite(value) ? value : null });
+    }
+    const eq = parseInt(get('equipped_doll_id'), 10);
+    keys.push({ gid, upgraded: /^true$/i.test(get('upgraded')), equipped: /^true$/i.test(get('equipped')), onGid: eq > 0 ? eq : null, stats });
+  }
+  return { keys, error: keys.length ? '' : 'No keys were found in that file.' };
+}
+
+// Joins the scraped key list (data/common_keys.json), the id table (data/doll_ids.json) and the owned keys.
+// Returns { entries:[{key, copies, best}], unknown:[game ids in the CSV that the table does not know], nameOf(gid) }.
+function buildKeyView(keyDoc, idDoc, owned) {
+  const toDoll = {}, toGid = {};
+  for (const [gid, d] of Object.entries((idDoc && idDoc.dolls) || {})) { toDoll[gid] = d.doll; toGid[d.doll] = +gid; }
+  const list = (keyDoc && keyDoc.keys) || [];
+  const dollName = {}; for (const k of list) dollName[k.doll.id] = k.doll.name;
+  const byDoll = {}, unknown = new Set();
+  for (const o of owned || []) {
+    const d = toDoll[o.gid];
+    if (!d) { unknown.add(o.gid); continue; }
+    (byDoll[d] = byDoll[d] || []).push(o);
+  }
+  const entries = list.map(key => {
+    // The logger lists a key's stats in its own order (the key's built-in stat usually comes last), so put that one first.
+    const baseName = key.attributes && key.attributes[0] ? keyStatName(key.attributes[0].name) : '';
+    const copies = (byDoll[key.doll.id] || []).map(o => {
+      const i = o.stats.findIndex(x => x.name === baseName);
+      return i > 0 ? { ...o, stats: [o.stats[i], ...o.stats.filter((_, j) => j !== i)] } : o;
+    }).sort((a, b) => (b.upgraded - a.upgraded));
+    const gid = toGid[key.doll.id] || null;
+    return { key, copies, best: copies[0] || null, gid, soon: !gid };   // no game id yet = not released in Global
+  });
+  const nameOf = gid => (toDoll[gid] && dollName[toDoll[gid]]) || null;
+  return { entries, unknown: [...unknown].sort((a, b) => a - b), nameOf };
+}
+
+
+// ---------- combined logger export ----------
+// One CSV can hold several kinds of rows, told apart by the record_type column: flower, skill_key, doll.
+// Older single-purpose files (no record_type column) still work: flower files have instance_id, key files have upgraded + doll_id.
+function csvQuote(v) { v = String(v == null ? '' : v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function splitDump(text) {
+  const rows = parseCSV(String(text || '').replace(/^﻿/, '')).filter(r => r.length > 1 || (r[0] || '').trim());
+  const out = { flowersText: '', keysText: '', dolls: [], counts: { flowers: 0, keys: 0, dolls: 0 }, combined: false, other: {} };
+  if (!rows.length) return out;
+  const head = rows[0].map(c => c.trim()), col = n => head.indexOf(n), body = rows.slice(1);
+  const rt = col('record_type');
+  if (rt < 0) {   // an older file
+    if (col('instance_id') >= 0) { out.flowersText = text; out.counts.flowers = body.length; }
+    else if (col('doll_id') >= 0 && col('upgraded') >= 0) { out.keysText = text; out.counts.keys = body.length; }
+    return out;
+  }
+  out.combined = true;
+  const by = {};
+  for (const r of body) { const t = (r[rt] || '').trim(); (by[t] = by[t] || []).push(r); }
+  const ser = list => [head, ...list].map(r => r.map(csvQuote).join(',')).join('\n') + '\n';
+  if (by.flower) { out.flowersText = ser(by.flower); out.counts.flowers = by.flower.length; }
+  if (by.skill_key) { out.keysText = ser(by.skill_key); out.counts.keys = by.skill_key.length; }
+  for (const r of by.doll || []) {
+    const get = n => (col(n) >= 0 ? (r[col(n)] || '').trim() : '');
+    const gid = parseInt(get('doll_id'), 10);
+    if (!(gid > 0)) continue;
+    const label = /^v(\d)$/i.exec(get('fortification_label')), vn = parseInt(get('fortification'), 10);
+    const v = isFinite(vn) && vn >= 0 && vn <= 6 ? vn : label ? +label[1] : null, lv = parseInt(get('level'), 10);
+    out.dolls.push({ gid, v, level: lv > 0 ? lv : null });
+  }
+  out.counts.dolls = out.dolls.length;
+  for (const t of Object.keys(by)) if (!['flower', 'skill_key', 'doll'].includes(t)) out.other[t] = by[t].length;
+  return out;
+}
+
+// ---------- key optimiser ----------
+// Scores every key a doll could use from the keys you own. score = rank weight x stat match.
+// calc = data/key_calc.json, defs = keyDefs(keyDoc), own = keyOwned(...) (owner doll name -> your copies).
+const KEY_W2 = { S: 1, A: 0.9, B: 0.75, C: 0.65, D: 0.45 }, KEY_W1 = { BIS: 0.9, Good: 0.65, Okay: 0.45 };
+const KEY_ABBR = { 'Attack Boost': 'ATK', 'Crit DMG': 'CD', 'Crit Rate': 'CR', 'Health Boost': 'HP', 'Defense Boost': 'DEF' };
+const keyWeight = c => ((c.src === 2 ? KEY_W2 : KEY_W1)[c.rank]) || 0;
+function keyDefs(keyDoc) {
+  const out = {};
+  for (const k of (keyDoc && keyDoc.keys) || []) {
+    const a = k.attributes && k.attributes[0], v = a ? parseFloat(a.value) : NaN;
+    out[k.doll.name] = { name: k.name, image: k.image, base: a && isFinite(v) ? { name: keyStatName(a.name), value: v } : null, effect: k.effect || '' };
+  }
+  return out;
+}
+// Your keys, grouped by the doll they belong to: { ownerName: [{ gid, upgraded, equipped, stats }] } (upgraded ones first).
+function keyOwned(keyDoc, idDoc, owned) {
+  const out = {};
+  for (const e of buildKeyView(keyDoc, idDoc, owned).entries) if (e.copies.length) out[e.key.doll.name] = e.copies;
+  return out;
+}
+function keyRuleText(r) {
+  if (!r) return '';
+  if (r.any) return r.any.slice().sort().join(' or ') + ' in the team';
+  if (r.all) return r.all.slice().sort().join(' and ') + ' in the team';
+  if (r.elem) return r.n + ' more ' + r.elem + ' doll in the team' + (r.alt ? ' (' + r.alt + ' also counts, not checked here)' : '');
+  return '';
+}
+// ctx = { dolls:[names of the team], i:index of the doll that would hold the key, elemOf(name) } or null (no team conditions).
+function keyRuleCheck(r, ctx) {
+  if (!r || !ctx) return { ok: true };
+  const team = ctx.dolls;
+  if (r.any) { const met = r.any.filter(n => team.includes(n)); return { ok: met.length > 0, met }; }
+  if (r.all) return { ok: r.all.every(n => team.includes(n)), met: r.all.filter(n => team.includes(n)) };
+  if (r.elem) {
+    const met = team.filter((d, j) => j !== ctx.i && d && ctx.elemOf(d) === r.elem);
+    return { ok: met.length >= r.n || !!r.soft, soft: !!r.soft && met.length < r.n, met };
+  }
+  return { ok: true };
+}
+// How well one of your copies fills the wanted stats: each wanted stat is worth a third, a stat counts min(value, 5) / 5.
+function keyQuality(def, cand, copy) {
+  const have = copy.upgraded && copy.stats.length ? copy.stats : (def && def.base ? [def.base] : []);
+  if (cand.want) {
+    let sum = 0;
+    const chips = cand.want.map((nm, i) => {
+      const f = have.find(x => x.name === nm), v = f ? Math.min(f.value, 5) : 0; sum += v / 5;
+      return { name: nm, val: f ? f.value : null, state: !f ? 'none' : v >= 5 ? 'full' : 'part', i };
+    });
+    return { q: sum / 3, chips };
+  }
+  const sum = have.reduce((a, x) => a + Math.min(x.value, 5) / 5, 0);   // no stat data: any stat counts
+  return { q: sum / 3, chips: [0, 1, 2].map(i => { const f = have[i]; return f ? { name: f.name, val: f.value, state: f.value >= 5 ? 'full' : 'part', i } : { name: '-', val: null, state: 'none', i }; }) };
+}
+// Every candidate for one doll, one row per copy you own (plus a row for keys you do not own).
+// vinfo = { v:{dollName: V level} } from the doll rows of the export (or null). A requirement on the doll that would hold the key is always checked;
+// one on another doll needs a team (ctx), so it only applies in a formation or with restrictions on.
+function keyVCheck(vreq, holder, ctx, vinfo) {
+  const fails = [];
+  for (const q of vreq || []) {
+    const who = q.doll || holder, has = vinfo && vinfo.v ? vinfo.v[who] : undefined;
+    if (q.doll && q.doll !== holder) {
+      if (!ctx) continue;
+      if (!ctx.dolls.includes(who)) { fails.push('needs ' + who + ' at V' + q.min + ' in the team'); continue; }
+    }
+    if (has == null) continue;   // no data about that doll: do not block
+    if (has < q.min) fails.push('needs ' + who + ' at V' + q.min + ' (yours: V' + has + ')');
+  }
+  return fails;
+}
+function keyScoreAll(calc, defs, own, doll, ctx, vinfo) {
+  const out = [], d = doll && calc.dolls[doll];
+  if (!d) return out;
+  for (const c0 of d.entries) {
+    const c = { ...c0, owner: c0.key, w: keyWeight(c0) };
+    const copies = own[c.owner] || [], def = defs[c.owner], rc = keyRuleCheck(c.rule, ctx);
+    const fails = []; if (!rc.ok) fails.push('needs ' + keyRuleText(c.rule)); fails.push(...keyVCheck(c.vreq, doll, ctx, vinfo));
+    if (!def) continue;
+    if (!copies.length) out.push({ ...c, copy: null, idx: -1, score: 0, q: 0, owned: false, chips: [], potential: c.w });
+    copies.forEach((cp, i) => {
+      const r = keyQuality(def, c, cp);
+      out.push({ ...c, copy: cp, idx: i, score: fails.length ? 0 : c.w * r.q, rawScore: c.w * r.q, q: r.q, chips: r.chips, owned: true, potential: c.w, blocked: fails.length > 0, why: fails.join('; '), rc });
+    });
+  }
+  return out;
+}
+// Best three different keys for a doll (a doll cannot use two copies of the same key); `used` holds "owner#copy" ids taken by others.
+function keyTop3(list, used) {
+  const u = used || new Set(), res = [];
+  [...list].filter(x => x.owned && !x.blocked).sort((a, b) => b.score - a.score || a.rank.localeCompare(b.rank)).forEach(x => {
+    if (res.length < 3 && !u.has(x.owner + '#' + x.idx) && !res.some(p => p.owner === x.owner)) res.push(x);
+  });
+  return res;
+}
+// Gives every doll in the formation its keys. Keys can only be used once. mode 'pri': earlier dolls pick first;
+// 'bal': best total for the team (greedy by score, then swaps). Returns { res:[{picks}], alls, solos }.
+function keyAssign(calc, defs, own, dolls, mode, elemOf, vinfo) {
+  const alls = dolls.map((d, i) => keyScoreAll(calc, defs, own, d, { dolls, i, elemOf }, vinfo));
+  const used = new Set(), res = dolls.map(() => ({ picks: [] })), id = x => x.owner + '#' + x.idx;
+  if (mode === 'bal') {
+    const cand = []; alls.forEach((all, i) => all.filter(x => x.owned && !x.blocked).forEach(x => cand.push({ i, x })));
+    cand.sort((a, b) => b.x.score - a.x.score);
+    cand.forEach(({ i, x }) => { if (res[i].picks.length < 3 && !used.has(id(x)) && x.score > 0 && !res[i].picks.some(p => p.owner === x.owner)) { used.add(id(x)); res[i].picks.push(x); } });
+    let better = true, guard = 0;
+    while (better && guard++ < 50) {
+      better = false;
+      for (let i = 0; i < dolls.length && !better; i++) for (let a = 0; a < res[i].picks.length && !better; a++) {
+        const cur = res[i].picks[a];
+        for (const x of alls[i]) {
+          if (!x.owned || x.blocked || used.has(id(x)) || res[i].picks.some(p => p.owner === x.owner)) continue;
+          if (x.score > cur.score + 1e-9) { used.delete(id(cur)); used.add(id(x)); res[i].picks[a] = x; better = true; break; }
+        }
+        for (let j = 0; j < dolls.length && !better; j++) {
+          if (j === i) continue;
+          for (let b = 0; b < res[j].picks.length; b++) {
+            const oth = res[j].picks[b];
+            const xi = alls[i].find(y => y.owner === oth.owner && y.idx === oth.idx && y.owned && !y.blocked);
+            const xj = alls[j].find(y => y.owner === cur.owner && y.idx === cur.idx && y.owned && !y.blocked);
+            if (!xi || !xj || res[i].picks.some((p, pi) => pi !== a && p.owner === xi.owner) || res[j].picks.some((p, pi) => pi !== b && p.owner === xj.owner)) continue;
+            if (xi.score + xj.score > cur.score + oth.score + 1e-9) { res[i].picks[a] = xi; res[j].picks[b] = xj; better = true; break; }
+          }
+        }
+      }
+    }
+  } else alls.forEach((all, i) => { const p = keyTop3(all, used); p.forEach(x => used.add(id(x))); res[i].picks = p; });
+  res.forEach(r => r.picks.sort((a, b) => b.score - a.score));
+  const solos = alls.map(a => keyTop3(a));
+  return { res, alls, solos };
+}
+// Keys that would be in a doll's top three if the team condition did not exist, grouped by the doll that owns the key.
+function keyBlocked(calc, defs, own, dolls, alls) {   // groups by key owner; `why` comes from the first doll it was blocked for
+  const blk = {};
+  dolls.forEach((d, i) => {
+    keyTop3(keyScoreAll(calc, defs, own, d, null)).forEach(x => {
+      const row = alls[i].find(y => y.owner === x.owner && y.idx === x.idx);
+      if (!row || !row.blocked) return;
+      const o = blk[x.owner] = blk[x.owner] || { owner: x.owner, rule: x.rule, rank: x.rank, dolls: [], gain: 0, whys: [] };
+      if (row.why && !o.whys.includes(row.why)) o.whys.push(row.why);
+      if (!o.dolls.includes(d)) { o.dolls.push(d); o.gain += x.score; }
+    });
+  });
+  return Object.values(blk);
+}
+// Upgrades worth making for one doll: keys you own that are not crafted yet and could beat your weakest pick.
+function keyUpgrades(all, pick) {
+  const chosen = new Set(pick.map(x => x.owner + '#' + x.idx)), worst = pick.length < 3 ? 0 : pick[pick.length - 1].score;
+  const inTop = pick.filter(x => !x.copy.upgraded).map(x => ({ x, gain: x.potential - x.score, inTop: true }));
+  const others = all.filter(x => x.owned && !x.blocked && !x.copy.upgraded && !chosen.has(x.owner + '#' + x.idx) && x.potential > worst + 0.02)
+    .sort((a, b) => b.potential - a.potential).filter((x, i, arr) => arr.findIndex(y => y.owner === x.owner) === i).slice(0, 3)
+    .map(x => ({ x, gain: x.potential - worst, inTop: false }));
+  return [...inTop, ...others];
+}
+
+if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeFormationTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName, splitDump, keyVCheck, keyDefs, keyOwned, keyRuleText, keyRuleCheck, keyQuality, keyScoreAll, keyTop3, keyAssign, keyBlocked, keyUpgrades, KEY_ABBR };
 </script>
 <script type="application/json" id="skills-src">{"schemaVersion":1,"primary":{"Bulwark":["Annular Defense","Defense Boost","HP Boost","Pinpoint Defense"],"Vanguard":["Area Smite","Beheading Blade","Precision Blow","Smite Boost"],"Support":["Attack Unity","Fighting Spirit","HP Unity","Healing Boost"],"Sentinel":["Area Specialization","Attack Boost","Pinpoint Specialization","Thronebreaker"]},"secondary":{"Bulwark":["Boss Countermeasures","Breakout Countermeasures","Burn Resistance","Corrosion Resistance","Electric Resistance","Freeze Resistance","Hydro Resistance","Lex Talionis","Lone Rider Countermeasures","Melee Countermeasures","Physical Resistance"],"Vanguard":["Ambush Mastery","Bloodthirst","Burning Smite","CQC Elite","Corrosive Smite","Electric Smite","Freezing Smite","Hydro Smite","Onslaught Mastery","Physical Smite","Shock and Awe"],"Support":["Burn Unity","Corrosion Unity","Electric Unity","Equilibrium Recovery","Freeze Unity","Hydro Unity","Ichor Conversion","Ichor Resonance","Life Recovery","Physical Unity","Purification Feedback"],"Sentinel":["Burn Boost","Corrosion Boost","Critical Boost","Electric Boost","Follow-Up Strike","Freeze Boost","Headhunter","Hydro Boost","Onslaught Stance","Physical Boost","Raid Stance"]}}</script>
 <script>
 'use strict';
-const BUILD = '2026-12-10 20:08 UTC';
-const HASH = '2947ec59e074';
+const BUILD = '2026-12-12 23:29 UTC';
+const HASH = 'da4072deeed0';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
-const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates };')();
+const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName, splitDump, keyVCheck, keyDefs, keyOwned, keyRuleText, keyRuleCheck, keyQuality, keyScoreAll, keyTop3, keyAssign, keyBlocked, keyUpgrades, KEY_ABBR };')();
 const CLASSES = S.CLASSES;
 const $ = id => document.getElementById(id);
 $('build').textContent = 'Build ' + BUILD + (/^[0-9a-f]{12}$/.test(HASH) ? ' · ' + HASH.slice(0, 6) : '');
@@ -1090,22 +1522,46 @@ const stale = { single: false, formation: false };
 // ---------- file loading ----------
 function setStatus(msg, err) { const s = $('status'); s.textContent = msg; s.classList.toggle('err', !!err); }
 
+// Doll info from the export (the "doll" rows): game doll id -> { v: 0-6, level }. Kept in this browser like the keys CSV.
+const DOLLS_KEY = 'gflDollInfo';
+let dollInfo = {}, dollVer = 0, loadMsg = '';
+try { dollInfo = JSON.parse(localStorage.getItem(DOLLS_KEY) || '{}') || {}; } catch (_) {}
+// V level and level of a doll by its dandegate id, via data/doll_ids.json (game id -> doll id).
+function dollByUuid() {
+  const m = {};
+  try { for (const [gid, d] of Object.entries(idDoc.dolls || {})) if (dollInfo[gid]) m[d.doll] = dollInfo[gid]; } catch (_) {}   // idDoc is not defined yet while the page is starting
+  return m;
+}
+const dollOf = name => { const u = findUnit(name); return u ? dollByUuid()[u.id] || null : null; };
 async function loadFile(file) {
   try {
-    data = S.loadFlowers(await file.text());
-    const counts = CLASSES.map(c => `${data.flowers.filter(f => f.cls === c).length} ${c}`).join(', ');
-    setStatus(`Loaded ${data.flowers.length} flowers from ${file.name} (${counts})` +
-      (data.skipped ? `; ${data.skipped} rows skipped` : ''));
-    // Skills this file has that the built-in list lacks (new in the game) are added to it.
-    Object.assign(CAT.statClass, data.statClass); Object.assign(CAT.primaryClass, data.primaryClass);
-    $('addSec').disabled = false;
-    $('calcOne').disabled = false;
-    $('shotBtn').disabled = false;
-    $('calc').disabled = false; $('needCsv').hidden = true;
-    clearResult();
-    renderGoals();
+    const text = await file.text(), dump = S.splitDump(text), notes = [];
+    if (!dump.flowersText && !dump.keysText && !dump.dolls.length) throw new Error('This does not look like a logger export. It has no flowers, keys or dolls.');
+    if (dump.flowersText) {
+      data = S.loadFlowers(dump.flowersText);
+      Object.assign(CAT.statClass, data.statClass); Object.assign(CAT.primaryClass, data.primaryClass);
+      $('addSec').disabled = false; $('calcOne').disabled = false; $('shotBtn').disabled = false;
+      $('calc').disabled = false; $('needCsv').hidden = true;
+      notes.push(`${data.flowers.length} flowers (${CLASSES.map(c => `${data.flowers.filter(f => f.cls === c).length} ${c}`).join(', ')})` + (data.skipped ? `, ${data.skipped} rows skipped` : ''));
+    }
+    if (dump.keysText) {
+      const k = S.parseKeysCsv(dump.keysText);
+      if (k.error) notes.push('keys: ' + k.error);
+      else { ownedKeys = k.keys; keyErr = ''; try { localStorage.setItem(KEYS_CSV, dump.keysText); } catch (_) {} notes.push(`${k.keys.length} keys`); }
+    }
+    if (dump.dolls.length) {
+      dollInfo = {}; dollVer++; for (const d of dump.dolls) dollInfo[d.gid] = { v: d.v, level: d.level };
+      try { localStorage.setItem(DOLLS_KEY, JSON.stringify(dollInfo)); } catch (_) {}
+      notes.push(`${dump.dolls.length} dolls`);
+    }
+    loadMsg = `Loaded ${notes.join(', ')} from ${file.name}.`; setStatus(loadMsg);
+    if (dump.flowersText) clearResult();
+    renderUnitList(); renderStrip(); renderGoals(); renderKeys();
+    if (window.kcRefresh) window.kcRefresh();
+    return dump;
   } catch (e) {
     setStatus(e.message, true);
+    return null;
   }
 }
 $('loadBtn').onclick = () => $('file').click();
@@ -1162,7 +1618,7 @@ function renderImago() {
       h('span', { class: 'badge-slot' }, r && r.target > 0 ? h('span', { class: 'badge ' + (r.short ? 'bad' : 'ok'), text: `${r.got} ${r.short ? '✗' : '✓'}` }) : null)));
   }
   renderStages();
-  $('imagoHint').textContent = imagoMode === 'custom' ? 'Custom: type the minimum Imago Factor you want per class. 0 means no requirement.'
+  $('imagoHint').textContent = imagoMode === 'custom' ? 'Custom: minimum Imago Factor per class (0 = none).'
     : imagoMode === 'doll' ? 'The slots are set to the flower types of the doll. Click a stage to aim for it (green checks show the target; the last stage is the default). Stages light up after Calculate when reached. Choose Custom above to type your own numbers.'
     : 'Choose a doll above, or Custom to type your own numbers.';
   if (tab === 'formation') renderStrip();
@@ -1739,10 +2195,21 @@ const findUnit = name => units && units.units.find(x => x.name === name);
 
 function renderUnitList() {
   const sel = $('unitSelect'), keep = imagoMode === 'custom' ? CUSTOM : chosenName;
-  sel.replaceChildren(
-    h('option', { value: '', text: units ? 'Choose a doll…' : unitsLoading ? 'Choose a doll… (loading)' : 'Choose a doll… (list unavailable)', disabled: true }),
-    ...(units ? units.units.map(u => h('option', { value: u.name, text: u.name })) : []),
-    h('option', { value: CUSTOM, text: 'Custom' }));
+  const first = h('option', { value: '', text: units ? 'Choose a doll…' : unitsLoading ? 'Choose a doll… (loading)' : 'Choose a doll… (list unavailable)', disabled: true });
+  const custom = h('option', { value: CUSTOM, text: 'Custom' });
+  let body = [];
+  if (units) {
+    const info = dollByUuid();
+    let known; try { known = new Set(Object.values(idDoc.dolls || {}).map(d => d.doll)); } catch (_) { known = new Set(); }
+    const opt = (u, extra) => h('option', { value: u.name, text: u.name + (extra || '') });
+    if (Object.keys(info).length) {   // we know which dolls you have: your dolls first, then the rest
+      const mine = units.units.filter(u => info[u.id]), others = units.units.filter(u => !info[u.id] && known.has(u.id)), soon = units.units.filter(u => !known.has(u.id));
+      body = [h('optgroup', { label: 'Your dolls' }, mine.map(u => opt(u, ' · V' + (info[u.id].v == null ? '?' : info[u.id].v)))),
+        others.length ? h('optgroup', { label: 'Not owned' }, others.map(u => opt(u))) : null,
+        soon.length ? h('optgroup', { label: 'Not released yet (default template)' }, soon.map(u => opt(u))) : null];
+    } else body = units.units.map(u => opt(u));
+  }
+  sel.replaceChildren(first, ...body, custom);
   sel.value = [...sel.options].some(o => o.value === keep) ? keep : '';
 }
 // The picture is a small file next to the doll list on GitHub. It is only a nicety: if it can't load
@@ -1878,7 +2345,7 @@ const calcLabel = () => tab === 'formation' ? 'Calculate formation' : 'Calculate
 function setBusy(on, which) {
   const b = which === 'one' ? $('calcOne') : $('calc');
   if (on) { b.textContent = 'Calculating… (click to cancel)'; b.classList.add('busy'); }
-  else { $('calc').textContent = calcLabel(); $('calc').classList.remove('busy'); $('calcOne').textContent = 'Calculate this doll only'; $('calcOne').classList.remove('busy'); }
+  else { $('calc').textContent = calcLabel(); $('calc').classList.remove('busy'); $('calcOne').textContent = 'This doll only'; $('calcOne').classList.remove('busy'); }
 }
 function cancelCalc() { if (worker) { worker.terminate(); worker = null; setBusy(false); return true; } return false; }
 
@@ -1891,7 +2358,6 @@ function calcSingle() {
     res => { setBusy(false); showResult(res); },
     msg => { setBusy(false); setStatus(msg, true); });
 }
-$('calc').onclick = () => tab === 'single' ? calcSingle() : calcFormation(false);
 $('calcOne').onclick = () => calcFormation(true);
 
 function renderResultPanel() {
@@ -1921,7 +2387,7 @@ function renderResultPanel() {
 }
 function showResult(res) {
   result = res;
-  setStatus(`Loaded ${data.flowers.length} flowers.`);
+  setStatus(loadMsg || `Loaded ${data.flowers.length} flowers.`);
   stale[tab] = false; applyStale();
   renderResultPanel();
   renderImago(); renderSlots(); renderGoals();
@@ -1961,8 +2427,6 @@ function switchTab(t) {
   loadCfg(activeCfg());
 }
 function selectDoll(i) { if (i === fIdx) return; cancelCalc(); saveActive(); fIdx = i; loadCfg(activeCfg()); }
-$('tabSingle').onclick = () => switchTab('single');
-$('tabForm').onclick = () => switchTab('formation');
 
 function tileAvatar(u, c) {
   const letter = () => h('div', { class: 'tav', text: (c.imagoMode === 'doll' ? c.chosenName : c.imagoMode === 'custom' ? '✎' : '+').charAt(0).toUpperCase() });
@@ -1981,7 +2445,7 @@ function renderStrip() {
       onclick: () => selectDoll(i) },
       tileAvatar(c.imagoMode === 'doll' ? findUnit(c.chosenName) : null, c),
       h('span', { class: 't' },
-        h('b', { text: `${i + 1}. ${name}` }),
+        h('b', { text: `${i + 1}. ${name}` }, (() => { const d = c.imagoMode === 'doll' ? dollOf(c.chosenName) : null; return d && d.v != null ? h('i', { class: 'vchip', title: 'Doll level V' + d.v + (d.level ? ', level ' + d.level : ''), text: 'V' + d.v }) : null; })()),
         r ? statusBadge(r) : null,
         h('span', { class: 'mini' }, c.slotTypes.map(t => h('i', { class: t, title: t || 'no type' })))));
   }));
@@ -2021,7 +2485,7 @@ function calcFormation(oneOnly) {
       if (!oneOnly) cfgs.formation.forEach((c, i) => { if (!members.some(m => m.i === i)) c.result = null; });
       formNote = members.length === 1 ? (res.exact ? 'This doll was solved exactly.' : '') : `Solved together in ${res.ms} ms.`;
       result = cfgs.formation[fIdx].result;
-      stale.formation = false; applyStale(); setStatus(`Loaded ${data.flowers.length} flowers.`);
+      stale.formation = false; applyStale(); setStatus(loadMsg || `Loaded ${data.flowers.length} flowers.`);
       renderResultPanel(); renderImago(); renderSlots(); renderGoals(); renderFormationSummary();
       $('formResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     },
@@ -2098,6 +2562,474 @@ addEventListener('pagehide', () => { saveActive(); persistNow(); });
 loadCfg(cfgs.single);
 
 renderImago(); renderSlots(); renderGoals();
+
+// ---------- Keys tab ----------
+// Data: data/common_keys.json (+ images) and data/doll_ids.json, fetched like the doll list (next to the page on the web,
+// from GitHub for a downloaded file) and remembered in this browser. The owned-keys CSV stays on this computer.
+const KEYS_URL = window.GFL_KEYS_URL || (ON_WEB ? new URL('data/common_keys.json', location.href).href
+  : 'https://raw.githubusercontent.com/stack-overflow-enjoyer/gfl_flower_calc/main/data/common_keys.json');
+const DOLLIDS_URL = new URL('doll_ids.json', KEYS_URL).href;
+const CALC_URL = new URL('key_calc.json', KEYS_URL).href;
+const KEYS_CACHE = 'gflKeyDocs', KEYS_CSV = 'gflKeysCsv', CALC_CACHE = 'gflKeyCalc';
+let keyDoc = null, idDoc = null, calcDoc = null, ownedKeys = [], keyLoading = false, keyErr = '', keyView = null;
+const keyFilt = {}, keyStatSel = new Set();
+try { const c = JSON.parse(localStorage.getItem(KEYS_CACHE) || 'null'); if (c && c.keys && c.ids) { keyDoc = c.keys; idDoc = c.ids; } } catch (_) {}
+try { const c = JSON.parse(localStorage.getItem(CALC_CACHE) || 'null'); if (c && c.dolls) calcDoc = c; } catch (_) {}
+try { const t = localStorage.getItem(KEYS_CSV); if (t) { const r = S.parseKeysCsv(t); if (!r.error) ownedKeys = r.keys; } } catch (_) {}
+
+async function loadKeyData() {
+  if (keyLoading) return; keyLoading = true; keyErr = ''; renderKeys();
+  try {
+    const get = async u => { const r = await fetch(u + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error('The server answered ' + r.status + ' for ' + u.split('/').pop() + '.'); return r.json(); };
+    const [k, i, c] = await Promise.all([get(KEYS_URL), get(DOLLIDS_URL), get(CALC_URL).catch(() => null)]);
+    keyDoc = k; idDoc = i;
+    try { localStorage.setItem(KEYS_CACHE, JSON.stringify({ keys: k, ids: i })); } catch (_) {}
+    if (c && c.dolls) { calcDoc = c; try { localStorage.setItem(CALC_CACHE, JSON.stringify(c)); } catch (_) {} }
+  } catch (e) {
+    keyErr = (e instanceof TypeError ? 'Could not reach the key list. Check your internet connection.' : e.message) + (keyDoc ? ' Using the saved list.' : '');
+  }
+  keyLoading = false; renderKeys(); if (units) { renderUnitList(); renderStrip(); } if (window.kcRefresh) window.kcRefresh();
+}
+// Effect texts hold [effect:<id>] / [key:<id>] references; the sync stores their names in keyDoc.refs.
+function effectText(s) {
+  const refs = (keyDoc && keyDoc.refs) || {}, byId = {}; for (const k of (keyDoc && keyDoc.keys) || []) byId[k.id] = k.name;
+  return String(s || '').replace(/\[(\w+):([0-9a-f-]{36})\]/g, (m, type, id) => refs[id] || byId[id] || (type === 'key' ? 'another key' : 'a status effect'));
+}
+const keyImg = k => new URL(k.image, KEYS_URL).href;
+const KEY_OPP = { owned: 'missing', missing: 'owned', upg: 'plain', plain: 'upg', eq: 'neq', neq: 'eq' };
+
+function renderKeys() {
+  const grid = $('keyGrid'), note = $('keyNote'), empty = $('keyEmpty');
+  note.className = 'knote'; note.textContent = '';
+  if (!keyDoc || !idDoc) {
+    grid.replaceChildren(); $('keyStats').replaceChildren();
+    empty.hidden = false; empty.textContent = keyLoading ? 'Loading the key list…' : (keyErr || 'The key list is not loaded.');
+    return;
+  }
+  keyView = S.buildKeyView(keyDoc, idDoc, ownedKeys);
+  ownedOwners = new Set(keyView.entries.filter(e => e.best).map(e => e.key.doll.name));
+  const dv = kvMode === 'dolls';
+  $('keyGrid').hidden = dv; $('dollGrid').hidden = !dv; $('kvK').setAttribute('aria-pressed', String(!dv)); $('kvD').setAttribute('aria-pressed', String(dv));
+  document.querySelectorAll('[data-kf=upg],[data-kf=plain],[data-kf=eq],[data-kf=neq]').forEach(b => { b.hidden = dv; });
+  $('keyStatChips').parentElement.hidden = dv; $('kvChips').hidden = !dv;
+  if (dv) renderDollTiles(); else {
+  const q = $('keyQ').value.trim().toLowerCase();
+  const gstat = e => e.key.attributes.map(a => S.keyStatName(a.name));
+  const list = keyView.entries.filter(e => {
+    const o = e.best;
+    if (e.soon && (keyFilt.owned || keyFilt.upg || keyFilt.plain || keyFilt.eq || keyFilt.neq || keyFilt.missing)) return false;
+    if (q && !(e.key.doll.name + ' ' + e.key.name).toLowerCase().includes(q)) return false;
+    if (keyFilt.owned && !o) return false; if (keyFilt.missing && o) return false;
+    if (keyFilt.upg && !(o && o.upgraded)) return false; if (keyFilt.plain && !(o && !o.upgraded)) return false;
+    if (keyFilt.eq && !(o && o.equipped)) return false; if (keyFilt.neq && !(o && !o.equipped)) return false;
+    if (keyStatSel.size && !gstat(e).some(n => keyStatSel.has(n))) return false;
+    return true;
+  });
+  const how = $('keySort').value;
+  list.sort((a, b) => (!!a.soon - !!b.soon) || (how === 'id' ? (a.gid || 1e9) - (b.gid || 1e9) : how === 'state' ? (!!b.best - !!a.best) || a.key.doll.name.localeCompare(b.key.doll.name) : a.key.doll.name.localeCompare(b.key.doll.name)));
+  grid.replaceChildren(...list.map(e => keyTile(e)));
+  empty.hidden = list.length > 0; empty.textContent = 'No keys match.';
+  const own = keyView.entries.filter(e => e.best), released = keyView.entries.filter(e => !e.soon).length;
+  $('keyStats').replaceChildren(...[['Keys owned', ownedKeys.length], ['Dolls covered', own.length + ' / ' + released], ['Upgraded', ownedKeys.filter(o => o.upgraded).length], ['Equipped', ownedKeys.filter(o => o.equipped).length]]
+    .map(([a, b]) => h('div', {}, h('b', { text: String(b) }), h('span', { text: a }))));
+  }
+  const notes = [];
+  if (keyErr) notes.push(keyErr);
+  if (keyView.unknown.length) { note.classList.add('warn'); notes.push(`${keyView.unknown.length} game id${keyView.unknown.length > 1 ? 's' : ''} in your CSV ${keyView.unknown.length > 1 ? 'are' : 'is'} not in the id table yet, so ${keyView.unknown.length > 1 ? 'those keys are' : 'that key is'} not shown: ${keyView.unknown.join(', ')}.`); }
+  if (!ownedKeys.length) notes.push('Load your data CSV to see which keys you own.');
+  note.textContent = notes.join(' ');
+}
+let kvMode = 'keys';
+const keyV = new Set();
+document.querySelectorAll('[data-kv]').forEach(b => b.onclick = () => { const v = +b.dataset.kv; keyV.has(v) ? keyV.delete(v) : keyV.add(v); b.setAttribute('aria-pressed', String(keyV.has(v))); renderKeys(); });
+// Guide-sheet recommendations (calcDoc.dolls[doll].rec), turned around: key owner -> who it is recommended for.
+let recCache = null;
+function recFor(owner) {
+  if (!recCache || recCache.doc !== calcDoc) {
+    const map = {};
+    for (const [d, v] of Object.entries((calcDoc && calcDoc.dolls) || {})) for (const lv of ['best', 'good', 'okay']) for (const x of (v.rec && v.rec[lv]) || []) {
+      const m = map[x.key] = map[x.key] || { best: [], good: [], okay: [] }; m[lv].push({ doll: d, note: x.note });
+    }
+    for (const m of Object.values(map)) for (const lv of Object.keys(m)) m[lv].sort((a, b) => a.doll.localeCompare(b.doll));
+    recCache = { doc: calcDoc, map };
+  }
+  return recCache.map[owner] || { best: [], good: [], okay: [] };
+}
+const LVL = { best: 'BIS', good: 'Good', okay: 'Okay' };
+let ownedOwners = new Set();   // names of the dolls whose key you own; rebuilt on every render
+const ownsKey = name => ownedOwners.has(name);
+const srcLine = (...links) => h('div', { class: 'ksrc' }, 'Source: ', ...links);
+const srcBpd = () => h('a', { href: KC_S1, target: '_blank', rel: 'noopener', text: 'Gunsmoke Frontline Doll Info' });
+const srcHib = () => h('a', { href: KC_S2, target: '_blank', rel: 'noopener', text: 'Common Key Optimizations' });
+function openPop(node, el, wide) {
+  const p = $('kpop'); hideKeyTip();
+  p.className = wide ? 'wide' : ''; p.replaceChildren(node); p.style.display = 'block';
+  const z = parseFloat(document.documentElement.style.zoom) || 1, b = el.getBoundingClientRect(), vw = innerWidth / z, vh = innerHeight / z, w = p.offsetWidth, hh = p.offsetHeight;
+  const x = Math.min(Math.max(8, (b.left + b.width / 2) / z - w / 2), vw - w - 8), y = Math.min(Math.max(8, b.top / z - 8), Math.max(8, vh - hh - 8));
+  p.style.left = x + 'px'; p.style.top = y + 'px';
+  p.querySelector('.x').onclick = ev => { ev.stopPropagation(); closePop(); };
+}
+document.addEventListener('mouseover', ev => {
+  const d = ev.target.closest && ev.target.closest('[data-note]'), n = $('knote');
+  if (!d || !d.dataset.note) { n.style.display = 'none'; return; }
+  n.textContent = d.dataset.note; n.style.display = 'block';
+  const z = parseFloat(document.documentElement.style.zoom) || 1, b = d.getBoundingClientRect(); n.style.left = Math.max(8, Math.min(b.left / z, innerWidth / z - n.offsetWidth - 8)) + 'px'; n.style.top = (b.bottom / z + 6) + 'px';
+});
+function closePop() { $('kpop').style.display = 'none'; }
+document.addEventListener('click', ev => { if (!ev.target.closest('#kpop')) closePop(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closePop(); });
+const popHead = (img, title, sub) => h('div', { class: 'hd' }, img ? h('img', { alt: '', src: img }) : null, h('div', {}, h('b', { text: title }), h('span', { text: sub })), h('button', { class: 'x', type: 'button', 'aria-label': 'Close', text: '×' }));
+function keyPopup(e, el) {
+  const r = recFor(e.key.doll.name);
+  const sec = lv => h('div', { class: 'sec' }, h('div', { class: 't' }, h('span', { class: 'tag ' + lv, text: LVL[lv] + ' for:' }), h('i', { text: String(r[lv].length) })),
+    r[lv].length ? h('div', { class: 'kchips' }, ...r[lv].map(x => h('span', { class: 'dc' + (x.note ? ' hn' : ''), 'data-note': x.note || '', text: x.doll }))) : h('div', { class: 'muted', style: 'font-size:12px', text: 'No one yet.' }));
+  const any = ['best', 'good', 'okay'].some(l => r[l].some(x => x.note));
+  openPop(h('div', {}, popHead(keyImg(e.key), 'Common Key - ' + e.key.name, e.key.doll.name + "'s key · recommended for"), sec('best'), sec('good'), sec('okay'),
+    any ? h('div', { class: 'muted', style: 'font-size:11px;margin-top:8px', text: 'Pink = has a condition. Hover to read it.' }) : null, srcLine(srcBpd())), el);
+}
+const statCombo = want => {
+  if (!want || !want.length) return h('span', { class: 'st' });
+  const ab = n => S.KEY_ABBR[n] || n;
+  if (want.length < 3) return h('span', { class: 'st' }, ...want.map(n => h('b', { text: ab(n) })));
+  return h('span', { class: 'st' }, h('b', { class: 'base', text: ab(want[0]) }), h('i', { text: '+' }), h('b', { class: ab(want[1]), text: ab(want[1]) }), h('b', { class: ab(want[2]), text: ab(want[2]) }));
+};
+function dollPopup(e, el) {
+  const name = e.key.doll.name, c = (calcDoc && calcDoc.dolls[name]) || { entries: [], rec: {}, avoid: [] }, defs = S.keyDefs(keyDoc), av = kcAvatar(name);
+  const stats = c.src === 2, kimg = n => defs[n] ? keyImg({ image: defs[n].image }) : '';
+  let body;
+  if (stats) {
+    const rows = c.entries.map(x => ({ rank: x.rank, key: x.key, want: x.want, req: x.req, note: x.note })).concat((c.avoid || []).map(x => ({ rank: 'F', key: x.key, note: x.note })));
+    body = h('div', {}, ...rows.map(x => h('div', { class: 'orow' }, h('span', { class: 'kc-rk ' + x.rank, title: (calcDoc.legend || {})[x.rank] || '', text: x.rank === 'F' ? 'AVOID' : x.rank }),
+      kimg(x.key) ? h('img', { alt: '', src: kimg(x.key) }) : h('span'), h('span', { class: 'kn2' + (ownsKey(x.key) ? '' : ' miss2'), text: x.key + (ownsKey(x.key) ? ' ✓' : '') }), x.rank === 'F' ? h('span') : statCombo(x.want),
+      (x.req && x.rank !== 'F') || x.note ? h('div', { class: 'osub', text: [x.req && x.rank !== 'F' ? 'needs ' + x.req : '', x.note].filter(Boolean).join(' · ') }) : null)),
+      h('div', { class: 'klegend' }, ...'SABCDF'.split('').filter(k => (calcDoc.legend || {})[k]).map(k => [h('span', { class: 'kc-rk ' + k, text: k === 'F' ? 'AVOID' : k }), ' ' + calcDoc.legend[k], h('br')]).flat(), h('b', { text: 'Base' }), ' + two crafted stats: pick the key\'s base stat, then craft the other two.'));
+  } else body = h('div', {}, h('div', { class: 'muted', style: 'font-size:12px;margin-bottom:6px', text: 'No stat data for ' + name + ' yet. Showing the guide\'s picks.' }), dollRec(c, kimg));
+  openPop(h('div', {}, popHead(av, name, stats ? 'Best key stats · base + crafted' : 'Recommended keys'), body, srcLine(stats ? srcHib() : srcBpd())), el, true);
+}
+function dollRec(c, kimg, inline) {
+  const rec = c.rec || {}, other = c.other || [];
+  const sec = lv => {
+    const L = rec[lv] || [], g = other.filter(x => x.lv === lv);
+    if (!L.length && !g.length) return lv === 'best' ? h('div', { class: 'rl' }, h('span', { class: 'tag ' + lv, text: LVL[lv] }), 'nothing in the guide yet') : null;
+    return h('div', { class: 'rl' }, h('span', { class: 'tag ' + lv, text: LVL[lv] }), h('div', { class: 'kchips' },
+      ...L.map(x => h('span', { class: 'kb' + (x.note ? ' hn' : '') + (ownsKey(x.key) ? '' : ' miss'), 'data-note': x.note || '' }, kimg(x.key) ? h('img', { alt: '', src: kimg(x.key) }) : null, x.key, ownsKey(x.key) ? h('span', { class: 'ck', text: '✓' }) : null)),
+      ...g.map(x => h('span', { class: 'dc' + (x.note ? ' hn' : ''), 'data-note': x.note || '', text: x.text }))));
+  };
+  const noted = inline ? ['best', 'good', 'okay'].flatMap(lv => (rec[lv] || []).filter(x => x.note).map(x => [x.key, x.note]).concat(other.filter(x => x.lv === lv && x.note).map(x => [x.text, x.note]))) : [];
+  return h('div', {}, sec('best'), sec('good'), sec('okay'), noted.length ? h('div', { class: 'klegend' }, ...noted.flatMap(([k, n]) => [h('b', { text: k }), ': ' + n, h('br')])) : null);
+}
+function dollOwned(e) { return Object.keys(dollInfo).length ? !!(e.gid && dollInfo[e.gid]) : !!e.best; }
+function renderDollTiles() {
+  const q = $('keyQ').value.trim().toLowerCase(), how = $('keySort').value;
+  const ents = keyView.entries.map(e => ({ e, own: !e.soon && dollOwned(e) }));
+  const list = ents.filter(x => {
+    if (q && !x.e.key.doll.name.toLowerCase().includes(q)) return false;
+    if (x.e.soon && (keyFilt.owned || keyFilt.missing || keyV.size)) return false;
+    if (keyFilt.owned && !x.own) return false; if (keyFilt.missing && x.own) return false;
+    if (keyV.size) { const v = dollInfo[x.e.gid] && dollInfo[x.e.gid].v; if (!x.own || v == null || !keyV.has(v)) return false; }
+    return true;
+  });
+  list.sort((a, b) => (!!a.e.soon - !!b.e.soon) || (how === 'id' ? (a.e.gid || 1e9) - (b.e.gid || 1e9) : how === 'state' ? (b.own - a.own) || a.e.key.doll.name.localeCompare(b.e.key.doll.name) : a.e.key.doll.name.localeCompare(b.e.key.doll.name)));
+  $('dollGrid').replaceChildren(...list.map(x => dollTile(x.e, x.own)));
+  $('keyEmpty').hidden = list.length > 0; $('keyEmpty').textContent = 'No dolls match.';
+  const rel = ents.filter(x => !x.e.soon), vOf = x => dollInfo[x.e.gid] ? dollInfo[x.e.gid].v : null;
+  const cnt = v => rel.filter(x => x.own && vOf(x) === v).length;
+  $('keyStats').replaceChildren(...[['Dolls owned', rel.filter(x => x.own).length + ' / ' + rel.length], ...[0, 1, 2, 3, 4, 5, 6].map(v => ['V' + v, cnt(v)])]
+    .map(([a, b]) => h('div', {}, h('b', { text: String(b) }), h('span', { text: a }))));
+}
+// V0 teal -> V6 gold, blended in between.
+function vColor(v) {
+  const f = Math.max(0, Math.min(6, v)) / 6, mix = (a, b) => Math.round(a + (b - a) * f), bg = [mix(0x1b, 0xe0), mix(0x6f, 0xa8), mix(0x78, 0x1c)];
+  return `background:rgb(${bg.join(',')});color:${f > .5 ? '#2a1c00' : '#e9fbf9'}`;
+}
+function dollTile(e, own) {
+  const name = e.key.doll.name, di = dollInfo[e.gid], av = kcAvatar(name);
+  const ranked = ((calcDoc && calcDoc.dolls[name]) || { entries: [] }).entries.filter(x => x.rank !== 'F' && x.rank !== 'AVOID');
+  const have = ranked.filter(x => ownsKey(x.key)).length;
+  const t = h('div', { class: 'ktile dolltile' + (own ? '' : ' off') + (e.soon ? ' soon' : '') });
+  if (e.soon) t.append(h('span', { class: 'ksoon', text: 'Coming soon' }));
+  else if (own && di && di.v != null) t.append(h('span', { class: 'dvb', style: vColor(di.v), title: 'Doll level V' + di.v + (di.level ? ', level ' + di.level : ''), text: 'V' + di.v }));
+  t.append(av ? h('img', { alt: '', loading: 'lazy', src: av }) : h('div', { class: 'ph', text: name.charAt(0) }), h('div', { class: 'dn', text: name }),
+    h('div', { class: 'kn', text: ranked.length ? have + ' / ' + ranked.length + ' keys owned' : '\u00a0' }));
+  t.addEventListener('mouseenter', () => showDollTip(e, own));
+  t.addEventListener('mousemove', ev => placeKeyTip(ev));
+  t.addEventListener('mouseleave', hideKeyTip);
+  t.addEventListener('click', ev => { ev.stopPropagation(); dollPopup(e, t); });
+  return t;
+}
+function showDollTip(e, own) {
+  const name = e.key.doll.name, di = dollInfo[e.gid], tip = $('keyTip'), defs = S.keyDefs(keyDoc);
+  const c = (calcDoc && calcDoc.dolls[name]) || { rec: {}, other: [], entries: [] }, kimg = n => defs[n] ? keyImg({ image: defs[n].image }) : '';
+  const hasRec = ['best', 'good', 'okay'].some(l => (c.rec[l] || []).length) || (c.other || []).length;
+  tip.replaceChildren(h('h4', { text: name }), h('div', { class: 'sub', text: e.soon ? 'Not released in Global yet' : own ? (di && di.v != null ? 'V' + di.v + (di.level ? ' · Lv ' + di.level : '') : 'Owned') : 'Not owned' }),
+    hasRec ? dollRec(c, kimg, true) : h('div', { class: 'muted', text: 'No key recommendations yet.' }),
+    h('div', { class: 'klegend', text: '✓ you own it · pink = has a condition (below) · click for best stats' }), srcLine(srcBpd()));
+  tip.style.display = 'block';
+}
+document.querySelectorAll('#kvTog button').forEach(b => b.onclick = () => { kvMode = b.id === 'kvD' ? 'dolls' : 'keys'; hideKeyTip(); renderKeys(); });
+function keyTile(e) {
+  const o = e.best, k = e.key;
+  const t = h('div', { class: 'ktile' + (o ? '' : ' off') + (e.soon ? ' soon' : '') });
+  if (e.soon) t.append(h('span', { class: 'ksoon', text: 'Coming soon' }));
+  if (o && o.upgraded) t.append(h('span', { class: 'kbadge', title: 'Upgraded', text: '⬆' }));
+  if (e.copies.length > 1) t.append(h('span', { class: 'kdup', text: '×' + e.copies.length }));
+  const img = h('img', { alt: '', loading: 'lazy', src: keyImg(k) });
+  img.onerror = () => { img.style.visibility = 'hidden'; };
+  t.append(img, h('div', { class: 'dn', text: k.doll.name }), h('div', { class: 'kn', text: k.name }));
+  t.addEventListener('mouseenter', () => showKeyTip(e));
+  t.addEventListener('mousemove', ev => placeKeyTip(ev));
+  t.addEventListener('mouseleave', hideKeyTip);
+  t.addEventListener('click', ev => { ev.stopPropagation(); keyPopup(e, t); });
+  return t;
+}
+function keyStatLine(s, upgraded) {
+  const pct = upgraded ? Math.round((s.rank || 10) / 10 * 100) : 100;
+  return h('div', { class: 'ksl' + (upgraded ? ' upg' : '') },
+    h('div', { class: 'r' }, h('span', { text: s.name }, upgraded ? h('i', { class: 'ic', text: '⬆' }) : null), h('span', { text: (s.value != null ? s.value.toFixed(1) : '?') + '%' })),
+    h('div', { class: 'b' }, h('i', { style: 'width:' + pct + '%' })));
+}
+function showKeyTip(e) {
+  const k = e.key, o = e.best, tip = $('keyTip');
+  const unknown = () => h('div', { class: 'ksl unk' }, h('div', { class: 'r' }, h('span', { text: 'Unknown' }, h('i', { class: 'ic', text: '⬆' }))), h('div', { class: 'b' }));
+  let lines;
+  if (o && o.upgraded && o.stats.length) lines = o.stats.map((s, i) => keyStatLine(s, i > 0));
+  else {
+    const a = k.attributes[0], v = a ? parseFloat(a.value) : NaN;
+    lines = [a ? keyStatLine({ name: S.keyStatName(a.name), value: isFinite(v) ? v : null }, false) : h('div', { class: 'ksl unk' }, h('div', { class: 'r' }, h('span', { text: 'Unknown' })), h('div', { class: 'b' })), unknown(), unknown()];
+  }
+  const eqName = o && o.equipped ? (o.onGid === o.gid ? k.doll.name : (keyView.nameOf(o.onGid) || 'doll #' + o.onGid)) : null;
+  const own = e.soon ? 'Not released in Global yet. Details are from dandegate.net.' : !o ? 'You do not own this key.'
+    : [h('span', { text: (o.upgraded ? 'Upgraded' : 'Not upgraded') + ' · ' + (o.equipped ? 'equipped on ' : 'not equipped') }), o.equipped ? h('b', { text: eqName }) : null, e.copies.length > 1 ? h('span', { text: ' · you own ' + e.copies.length + ' copies' }) : null];
+  tip.replaceChildren(h('h4', { text: 'Common Key - ' + k.name }), h('div', { class: 'sub', text: 'Universal Key: Skill' }), ...lines,
+    h('div', { class: 'ef', text: effectText(k.effect) }),
+    h('div', { class: 'own' }, 'A Universal Key: Skill, which grants the corresponding skill when equipped. This one belongs to ', h('b', { text: k.doll.name })),
+    h('div', { class: 'own' }, own),
+    (() => { const r = recFor(k.doll.name), c = lv => h('span', {}, h('span', { class: 'tag ' + lv, text: LVL[lv] }), ' ' + r[lv].length);
+      return h('div', { class: 'rec' }, h('h5', { text: 'Recommended for' }), h('div', { class: 'cl' }, c('best'), c('good'), c('okay'), h('span', { class: 'hintc', text: 'click for who' }))); })());
+  tip.querySelector('.ef').style.whiteSpace = 'pre-line';
+  tip.style.display = 'block';
+}
+function placeKeyTip(ev) {
+  const t = $('keyTip'), z = parseFloat(document.documentElement.style.zoom) || 1;
+  const vw = innerWidth / z, vh = innerHeight / z, w = t.offsetWidth, hh = t.offsetHeight;
+  let x = ev.clientX / z + 18, y = ev.clientY / z + 14;
+  if (x + w > vw - 8) x = ev.clientX / z - w - 18; if (x < 8) x = 8;
+  if (y + hh > vh - 8) y = Math.max(8, vh - hh - 8);
+  t.style.left = x + 'px'; t.style.top = y + 'px';
+}
+function hideKeyTip() { $('keyTip').style.display = 'none'; }
+
+function showKeys(on) {
+  document.querySelector('main').classList.toggle('keys-on', on);
+  $('keysView').hidden = !on;
+  $('tabKeys').setAttribute('aria-selected', String(on));
+  $('tabSingle').setAttribute('aria-selected', String(!on && tab === 'single'));
+  $('tabForm').setAttribute('aria-selected', String(!on && tab === 'formation'));
+  if (on) { cancelCalc(); hideKeyTip(); if (!keyDoc || !idDoc) loadKeyData(); else { renderKeys(); loadKeyData(); } }
+}
+$('tabKeys').onclick = () => showKeys(true);
+$('tabSingle').onclick = () => { showKeys(false); switchTab('single'); kcSetView(false); };
+$('tabForm').onclick = () => { showKeys(false); switchTab('formation'); kcSetView(false); };
+document.querySelectorAll('[data-kf]').forEach(b => b.onclick = () => {
+  const f = b.dataset.kf; keyFilt[f] = !keyFilt[f]; if (keyFilt[f]) keyFilt[KEY_OPP[f]] = false;
+  document.querySelectorAll('[data-kf]').forEach(x => x.setAttribute('aria-pressed', String(!!keyFilt[x.dataset.kf]))); renderKeys();
+});
+['Attack Boost', 'Defense Boost', 'Health Boost', 'Crit Rate', 'Crit DMG'].forEach(n => $('keyStatChips').append(h('button', { class: 'chip', type: 'button', 'aria-pressed': 'false', text: n,
+  onclick: ev => { keyStatSel.has(n) ? keyStatSel.delete(n) : keyStatSel.add(n); ev.currentTarget.setAttribute('aria-pressed', String(keyStatSel.has(n))); renderKeys(); } })));
+$('keyQ').oninput = renderKeys; $('keySort').onchange = renderKeys;
+
+// ---------- Keys on the Single doll and Formation pages ----------
+// Scores the keys you own against the two community sheets (data/key_calc.json, built by scripts/build-key-calc.js).
+// Needs the keys CSV from the logger. Runs on the page itself (it takes a few milliseconds).
+const KC_MODE = 'gflKeyMode', KC_RESTR = 'gflKeyRestr';
+let kcView = false, kcSig = '', kcTips = [];
+let kcMode = 'pri', kcRestr = false;
+try { kcMode = localStorage.getItem(KC_MODE) === 'bal' ? 'bal' : 'pri'; kcRestr = localStorage.getItem(KC_RESTR) === '1'; } catch (_) {}
+const kcOut = { single: null, formation: null };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const KC_S1 = 'https://docs.google.com/spreadsheets/d/1JJaNW9P0SMlK2HgTBm-h8EAgGAnik1YTxOSjQMtPXp8/edit';
+const KC_S2 = 'https://docs.google.com/spreadsheets/d/1zmv9JmMXzHT7eBvUUbeQkpx4lcJlTI9hFI9dzCl3eGo/edit';
+const KC_SRC = `Rankings and stat priorities: <a href="${KC_S1}" target="_blank" rel="noopener">GFL2 EN Gunsmoke Frontline Doll Info</a> (BPD and contributors) and <a href="${KC_S2}" target="_blank" rel="noopener">Common Key Optimizations</a> (Hibiki61). Please send credit, kudos and corrections to them.`;
+const kcAbbr = n => S.KEY_ABBR[n] || n;
+const kcRk = r => `<span class="kc-rk ${esc(r)}" title="${esc((calcDoc && calcDoc.legend && calcDoc.legend[r]) || '')}">${esc(r)}</span>`;
+
+function kcDolls() {
+  const live = (m, n) => (m === 'doll' && n ? n : '');
+  if (tab === 'single') return [live(imagoMode, chosenName)];
+  return cfgs.formation.map((c, i) => i === fIdx ? live(imagoMode, chosenName) : live(c.imagoMode, c.chosenName));
+}
+function kcDataMsg() {
+  if (!keyDoc || !idDoc) return { text: keyLoading ? 'Loading the key list…' : (keyErr || 'The key list is not loaded.'), retry: !keyLoading };
+  if (!calcDoc) return { text: keyLoading ? 'Loading the key rankings…' : 'The key rankings (data/key_calc.json) are not available. Check your internet connection.', retry: !keyLoading };
+  if (!ownedKeys.length) return { text: 'Load your data CSV (button at the top) to calculate keys.' };
+  return null;
+}
+const kcSigNow = () => [tab, kcDolls().join(','), tab === 'single' ? kcRestr : kcMode, ownedKeys.length, ownedKeys.filter(k => k.upgraded).length, keyDoc ? 1 : 0, dollVer, calcDoc ? calcDoc.generatedAt : 0].join('|');
+// Doll levels by key-calc doll name (the names the sheets use), from the doll rows of the export.
+function kcVinfo() {
+  const v = {}, lv = {};
+  if (!keyDoc || !idDoc) return { v, lv };
+  const nameByUuid = {}; for (const k of keyDoc.keys) nameByUuid[k.doll.id] = k.doll.name;
+  for (const [gid, d] of Object.entries(idDoc.dolls || {})) { const i = dollInfo[gid], n = nameByUuid[d.doll]; if (i && n) { if (i.v != null) v[n] = i.v; lv[n] = i.level; } }
+  return { v, lv };
+}
+const kcElem = n => ((calcDoc.dolls[n] || {}).elem) || '';
+const kcAvatar = name => { const u = findUnit(name); return u && u.avatar ? new URL(u.avatar, UNITS_URL).href : ''; };
+const kcImg = (defs, owner) => defs[owner] ? keyImg({ image: defs[owner].image }) : '';
+
+function kcCalc() {
+  kcSig = kcSigNow();
+  if (kcDataMsg()) { kcOut[tab] = null; kcRender(); return; }
+  const dolls = kcDolls(), defs = S.keyDefs(keyDoc), own = S.keyOwned(keyDoc, idDoc, ownedKeys);
+  if (tab === 'single') {
+    const d = dolls[0];
+    if (!d) kcOut.single = null;
+    else {
+      const all = S.keyScoreAll(calcDoc, defs, own, d, kcRestr ? { dolls: [d], i: 0, elemOf: kcElem } : null, kcVinfo());
+      kcOut.single = { d, all, pick: S.keyTop3(all), restr: kcRestr, defs, own, vinfo: kcVinfo() };
+    }
+  } else {
+    const vinfo = kcVinfo(), a = S.keyAssign(calcDoc, defs, own, dolls, kcMode, kcElem, vinfo);
+    kcOut.formation = { dolls, vinfo, mode: kcMode, ...a, blocked: S.keyBlocked(calcDoc, defs, own, dolls, a.alls), defs };
+  }
+  kcRender();
+}
+window.kcRefresh = () => { kcSig = ''; kcCalc(); };
+setInterval(() => { if (document.hidden) return; const s = kcSigNow(); if (s !== kcSig) kcCalc(); }, 300);
+
+function kcSetView(on) {
+  kcView = on; $('vtF').setAttribute('aria-pressed', String(!on)); $('vtK').setAttribute('aria-pressed', String(on));
+  kcRender(); window.scrollTo({ top: 0 });
+}
+$('vtF').onclick = () => kcSetView(false); $('vtK').onclick = () => kcSetView(true);
+$('calcFl').onclick = () => { kcSetView(false); tab === 'single' ? calcSingle() : calcFormation(false); };
+$('calcKeys').onclick = () => { kcCalc(); kcSetView(true); };
+$('calc').onclick = () => {
+  if (cancelCalc()) { setStatus('Calculation cancelled.'); return; }
+  kcCalc();
+  tab === 'single' ? calcSingle() : calcFormation(false);
+};
+
+const kcChip = c => `<span class="kc-sc ${c.state} ${c.i === 0 ? 'base' : 'cr1'}" title="${esc(c.name)}: ${c.val == null ? 'missing' : c.val + '% (max 5.0%)'}"><b>${esc(kcAbbr(c.name))}</b><span>${c.val == null ? 'not crafted' : c.val.toFixed(1) + '%'}</span></span>`;
+const kcUp = x => `<span class="kc-pill ${x.copy.upgraded ? 'up' : 'no'}">${x.copy.upgraded ? 'Upgraded' : 'Not upgraded'}</span>`;
+const kcVText = (q, holder) => (q.doll && q.doll !== holder ? q.doll + ' ' : '') + 'V' + q.min + '+';
+const kcVPill = (x, holder) => (x.vreq || []).length ? `<span class="kc-pill" title="Doll level needed for this key to work as intended">${x.vreq.map(q => esc(kcVText(q, holder))).join(', ')}</span>` : '';
+const kcTeamPill = x => x.rule ? `<span class="kc-pill" title="Formation page only: this key is skipped there unless this is true">team: ${esc(S.keyRuleText(x.rule))}</span>` : '';
+function kcTip(x, defs, holder, vinfo) {
+  const k = defs[x.owner];
+  const lines = x.chips.map((c, i) => {
+    const want = x.want ? x.want[i] : null, nm = c.name === '-' && want ? want : c.name, pct = c.val == null ? 0 : Math.min(100, c.val / 5 * 100);
+    return `<div class="kc-ln ${c.state} ${i === 0 ? 'base' : ''}"><div class="r"><span><em>${i === 0 ? 'BASE' : 'CRAFT'}</em>${esc(nm)}${want && want !== c.name && c.val != null ? ` <span style="font-weight:400;color:var(--muted)">(wanted ${esc(want)})</span>` : ''}</span><span>${c.val == null ? 'not crafted' : c.val.toFixed(1) + '%'}</span></div><div class="b"><i style="width:${pct}%"></i></div></div>`;
+  }).join('');
+  const rule = x.rule ? `<div class="kc-calc" style="margin-top:6px">Team condition: <b>${esc(S.keyRuleText(x.rule))}</b> ${x.rc && x.rc.ok ? `<span style="color:#a8f0c6">✓ met${x.rc.met && x.rc.met.length ? ' (' + esc(x.rc.met.join(', ')) + ')' : ''}</span>` : ''}</div>` : '';
+  const vline = (x.vreq || []).map(q => { const who = q.doll || holder, has = vinfo && vinfo.v[who], ok = has != null && has >= q.min;
+    return `<div class="kc-calc" style="margin-top:6px">Doll level: <b>${esc(who)} V${q.min}+</b> ${has == null ? '<span style="color:var(--muted)">(no level data)</span>' : ok ? `<span style="color:#a8f0c6">✓ yours: V${has}</span>` : `<span style="color:#ffb3a1">✗ yours: V${has}</span>`}</div>`; }).join('');
+  const extra = x.req || x.note ? `<div class="kc-why">${x.req ? 'needs: ' + esc(x.req) : ''}${x.req && x.note ? ' · ' : ''}${esc(x.note || '')}</div>` : '';
+  return `<h4>Common Key - ${esc(k.name)}</h4><div class="sub">${esc(x.owner)}'s key · Universal Key: Skill · ${x.copy.upgraded ? 'Upgraded' : 'Not upgraded'}</div>${lines}
+    <div class="kc-calc">${x.want ? `Wanted: <b>${x.want.map(n => esc(kcAbbr(n))).join(' + ')}</b><br>` : '<b>Guide pick</b> (no stat data for this doll)<br>'}Stats match <b>${Math.round(x.q * 100)}%</b> × rank ${esc(x.rank)} (${x.w.toFixed(2)}) = score <b>${x.score.toFixed(2)}</b></div>${rule}${vline}${extra}`;
+}
+function kcSlot(x, defs, own, holder) {
+  const k = defs[x.owner], copies = (own[x.owner] || []).length;
+  return `<div class="kc-slot"><div class="top"><img src="${esc(kcImg(defs, x.owner))}" alt=""><div><div class="nm">Common Key - ${esc(k.name)}</div><div class="ow">${esc(x.owner)}'s key</div></div></div>
+    <div class="kc-tags">${kcRk(x.rank)}${kcUp(x)}${copies > 1 ? `<span class="kc-pill dup">you own ${copies}</span>` : ''}${kcVPill(x, holder)}${x.src === 1 ? '<span class="kc-pill" title="This doll is not in the stats sheet, so any stat counts">guide picks</span>' : ''}${kcTeamPill(x)}</div>
+    <div class="kc-chips">${x.chips.map(kcChip).join('')}</div>
+    <div class="kc-bar"><i style="width:${Math.round(x.q * 100)}%"></i></div><div class="kc-meta"><span>stats ${Math.round(x.q * 100)}% of ideal</span><span>score <b>${x.score.toFixed(2)}</b></span></div>
+    ${x.req || x.note ? `<div class="kc-note">${x.req ? 'needs: ' + esc(x.req) : ''}${x.req && x.note ? ' · ' : ''}${esc(x.note || '')}</div>` : ''}</div>`;
+}
+const kcHow = `<b>Score = rank weight × stat match.</b><br>• Rank weight: S 1.00, A 0.90, B 0.75, C 0.65, D 0.45. AVOID is never suggested. Dolls missing from the stats sheet use the guide sheet: BIS 0.90, Good 0.65, Okay 0.45.<br>• Stat match: each wanted stat is worth a third (5.0% = full, 2.5% = half). An uncrafted key only has its base stat, so at most 33%.<br>• A doll never uses two copies of the same key; in a formation each key is used once.<br>• Team-dependent keys (e.g. Vector's) are enforced on Formation, and on Single doll when "Apply key restrictions" is ticked.`;
+
+function kcMsgHtml(m) {
+  return `<div class="kc-empty">${esc(m.text)}${m.retry ? '<br><button type="button" id="kcRetry">Try again</button>' : ''}</div>`;
+}
+function kcWireMsg() {
+  const b = $('kcRetry');
+  if (b) b.onclick = () => loadKeyData();
+}
+function kcRender() {
+  document.body.classList.toggle('kview', kcView); document.body.classList.toggle('tf', tab === 'formation');
+  if (!kcView) return;
+  kcTips = [];
+  const main = $('kcMain'), res = $('kcRes'), msg = kcDataMsg();
+  main.className = 'panel'; res.className = 'panel kc-res';
+  res.hidden = true;
+  if (tab === 'single') kcRenderSingle(main, res, msg); else kcRenderForm(main, res, msg);
+  kcWireMsg();
+}
+function kcRenderSingle(main, res, msg) {
+  const o = kcOut.single, d = kcDolls()[0], av = d ? kcAvatar(d) : '';
+  const head = `<div class="kc-row"><h2>Keys</h2><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><label title="Skip keys that need certain teammates (e.g. Vector's)"><input type="checkbox" id="kcRestr" ${kcRestr ? 'checked' : ''}> Apply key restrictions</label><div class="kc-doll">${av ? `<img src="${esc(av)}" alt="">` : ''}<span>${esc(d || 'No doll chosen')}${(() => { const vi = kcVinfo(); return d && vi.v[d] != null ? ` <span class="kc-pill up" title="From your export">V${vi.v[d]}${vi.lv[d] ? ' · Lv ' + vi.lv[d] : ''}</span>` : ''; })()}</span></div></div></div>`;
+  if (msg) { main.innerHTML = head + kcMsgHtml(msg); }
+  else if (!d) { main.innerHTML = head + '<div class="kc-empty">Choose a doll under Ideal Imagoform first.</div>'; }
+  else if (!calcDoc.dolls[d]) { main.innerHTML = head + `<div class="kc-empty">No key recommendations for ${esc(d)} yet.</div>`; }
+  else if (o) {
+    const slots = [0, 1, 2].map(i => o.pick[i] ? kcSlot(o.pick[i], o.defs, o.own, o.d) : '<div class="kc-slot empty">No more keys you own are recommended for this doll</div>').join('');
+    main.innerHTML = head + `<div class="kc-slots">${slots}</div>`;
+  }
+  const cb = $('kcRestr'); if (cb) cb.onchange = () => { kcRestr = cb.checked; try { localStorage.setItem(KC_RESTR, kcRestr ? '1' : '0'); } catch (_) {} kcCalc(); };
+  if (!o || msg) return;
+  res.hidden = false;
+  const { all, pick, defs } = o, tot = pick.reduce((a, x) => a + x.score, 0), chosen = new Set(pick.map(x => x.owner + '#' + x.idx));
+  const nb = new Set(all.filter(x => x.blocked).map(x => x.owner)).size;
+  const sorted = [...all].sort((a, b) => b.score - a.score || b.w - a.w);
+  const rows = sorted.map(x => {
+    const ch = chosen.has(x.owner + '#' + x.idx), lost = x.owned && x.q < 0.5 && x.w >= 0.9 && !x.blocked;
+    return `<tr class="${ch ? 'chosen' : lost || x.blocked ? 'lost' : ''}"><td><img src="${esc(kcImg(defs, x.owner))}" alt="">${esc(x.owner)}${x.idx > 0 ? ' (copy ' + (x.idx + 1) + ')' : ''}</td><td>${kcRk(x.rank)}</td><td>${x.want ? x.want.map(n => esc(kcAbbr(n))).join(' + ') : 'any'}</td>
+      <td>${!x.owned ? '<span class="muted">not owned</span>' : x.copy.upgraded ? 'Upgraded' : 'Not upgraded'}${x.owned ? ` <span class="muted">${x.chips.map(c => c.val == null ? '–' : c.val).join(' / ')}</span>` : ''}</td>
+      <td>${x.owned ? `<span class="kc-mini"><i style="width:${x.q * 100}%"></i></span>${Math.round(x.q * 100)}%` : '—'}</td><td>${x.owned ? x.score.toFixed(2) : '—'}</td>
+      <td>${x.blocked ? 'blocked: ' + esc(x.why) : ch ? '✓ chosen' : lost ? 'high rank, low stats' : ''}</td></tr>`;
+  }).join('');
+  const ups = S.keyUpgrades(all, pick).map(u => u.inTop
+    ? `<li>Upgrade <b>${esc(defs[u.x.owner].name)}</b> (${esc(u.x.owner)}'s key, ${esc(u.x.rank)}): already in your top 3, but only ${Math.round(u.x.q * 100)}% of the ideal stats. <span class="kc-gain">up to +${u.gain.toFixed(2)}</span> if you craft ${u.x.want ? u.x.want.slice(1).map(n => esc(kcAbbr(n))).join(' and ') : 'good stats'}.</li>`
+    : `<li>Upgrade <b>${esc(defs[u.x.owner].name)}</b> (${esc(u.x.owner)}'s key, ${esc(u.x.rank)}): not in your top 3 yet. With ideal stats it would score ${u.x.potential.toFixed(2)} and replace your weakest pick, <span class="kc-gain">+${u.gain.toFixed(2)}</span>.</li>`);
+  const blkSingle = (() => { const b = S.keyBlocked(calcDoc, o.defs, o.own, [d], [all]); return b.length ? `<details open><summary>Unavailable keys</summary><ul class="kc-tr">${b.map(v => `<li><b>${esc(v.owner)}'s key</b> ${kcRk(v.rank)} is unavailable: <b>${esc(v.whys.join('; '))}</b>.</li>`).join('')}</ul></details>` : ''; })();
+  res.innerHTML = `<h2>Key results</h2>
+    <div class="kc-sum"><div><b>${tot.toFixed(2)} <span style="font-size:13px">/ 3.00</span></b><span>total key score</span></div><div><b>${pick.filter(x => x.copy.upgraded).length} / ${pick.length}</b><span>upgraded</span></div><div><b>${all.filter(x => x.owned).length}</b><span>candidate keys you own</span></div></div>
+    <details><summary>Why these keys? (all candidates)</summary><div style="margin-top:8px;overflow-x:auto"><table><thead><tr><th>Key</th><th>Rank</th><th>Wanted stats</th><th>Your key</th><th>Stats match</th><th>Score</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></details>
+    <details open><summary>Best upgrades to make</summary>${ups.length ? `<ul class="kc-up">${ups.join('')}</ul>` : '<div class="muted" style="margin-top:8px">Nothing to upgrade.</div>'}</details>
+    ${blkSingle}
+    <details><summary>How this is scored</summary><div class="muted" style="font-size:12.5px;margin-top:8px;line-height:1.6">${kcHow}</div></details>
+    <div class="muted" style="font-size:12px;margin-top:10px">${o.restr ? `Restrictions on (${nb} skipped).` : 'Restrictions off.'}</div>
+    <div class="kc-src">${KC_SRC}</div>`;
+}
+function kcGivenUp(i, o) { return o.solos[i].filter(s => !o.res[i].picks.some(p => p.owner === s.owner && p.idx === s.idx)); }
+function kcRenderForm(main, res, msg) {
+  const o = kcOut.formation, head = `<div class="kc-row"><h2>Keys for the formation</h2><label>Priority: <select id="kcMode"><option value="pri">Earlier dolls first</option><option value="bal">Best total for the team</option></select></label></div>`;
+  if (msg) { main.innerHTML = head + kcMsgHtml(msg); }
+  else if (o) {
+    const cards = o.dolls.map((d, i) => {
+      if (!d) return '';
+      const p = o.res[i].picks, sc = p.reduce((a, x) => a + x.score, 0), lost = kcGivenUp(i, o), av = kcAvatar(d);
+      const rows = p.map(x => `<div class="kc-mk" data-kt="${kcTips.push(kcTip(x, o.defs, d, o.vinfo)) - 1}"><div class="kc-mkh"><img src="${esc(kcImg(o.defs, x.owner))}" alt=""><div><div class="t">${esc(x.owner)}'s key</div><div class="t"><em>${esc(o.defs[x.owner].name)}</em></div><div class="cs">${kcRk(x.rank)}${kcUp(x)}</div></div><div class="kc-chips">${x.chips.map(kcChip).join('')}</div></div></div>`).join('')
+        || `<div class="muted" style="font-size:12px;padding:16px 0;text-align:center">${calcDoc.dolls[d] ? 'None of your keys are recommended.' : 'No key recommendations yet.'}</div>`;
+      return `<div class="kc-fcard"><div class="hd">${av ? `<img src="${esc(av)}" alt="">` : ''}<div><b>${esc(d)}${o.vinfo.v[d] != null ? `<i class="vchip">V${o.vinfo.v[d]}</i>` : ''}</b><span>Doll ${i + 1} · score ${sc.toFixed(2)} / 3.00</span></div>${lost.length ? `<span class="n kc-moved" title="Some of this doll's best keys went to dolls earlier in the order. See Trade-offs in the key results.">${lost.length} given up</span>` : ''}</div>${rows}${p.length && p.length < 3 ? `<div class="muted" style="font-size:11.5px;margin-top:4px">${3 - p.length} slot(s) empty: nothing recommended is left.</div>` : ''}</div>`;
+    }).join('');
+    main.innerHTML = head + `<div class="muted" style="font-size:12px;margin:0 0 12px">Keys go out in tile order.</div><div class="kc-fgrid">${cards || '<div class="kc-empty">Pick dolls for the formation tiles first.</div>'}</div>`;
+  } else main.innerHTML = head;
+  const sel = $('kcMode'); if (sel) { sel.value = kcMode; sel.onchange = () => { kcMode = sel.value; try { localStorage.setItem(KC_MODE, kcMode); } catch (_) {} kcCalc(); }; }
+  if (!o || msg) return;
+  res.hidden = false;
+  const dolls = o.dolls, n = dolls.filter(Boolean).length, T = o.res.reduce((a, r) => a + r.picks.reduce((x, p) => x + p.score, 0), 0), Ts = o.solos.reduce((a, s) => a + s.reduce((x, y) => x + y.score, 0), 0);
+  const tr = [];
+  dolls.forEach((d, i) => {
+    if (!d) return;
+    const lost = kcGivenUp(i, o); if (!lost.length) return;
+    const soloOw = new Set(o.solos[i].map(x => x.owner)), repl = o.res[i].picks.filter(x => !soloOw.has(x.owner));
+    const where = l => { const j = o.res.findIndex((r, jj) => jj !== i && r.picks.some(x => x.owner === l.owner)); return j >= 0 ? `${esc(l.owner)}'s key (${esc(l.rank)}) to <b>${esc(dolls[j])}</b>` : `${esc(l.owner)}'s key (${esc(l.rank)})`; };
+    const delta = o.res[i].picks.reduce((a, x) => a + x.score, 0) - o.solos[i].reduce((a, x) => a + x.score, 0);
+    tr.push(`<li><b>${esc(d)}</b> (Doll ${i + 1}) gave up ${lost.map(where).join(', ')}${repl.length ? `; uses ${repl.map(x => `${esc(x.owner)}'s key (${esc(x.rank)}, ${x.score.toFixed(2)})`).join(', ')} instead` : ''} <span class="muted">(${delta.toFixed(2)})</span></li>`);
+  });
+  const blk = o.blocked.map(v => `<li><b>${esc(v.owner)}'s key</b> ${kcRk(v.rank)} unavailable: <b>${v.whys.length ? v.whys.map(esc).join('; ') : esc('needs ' + S.keyRuleText(v.rule))}</b> <span class="muted">(top 3 for ${v.dolls.map(esc).join(', ')}, up to +${v.gain.toFixed(2)})</span></li>`).join('');
+  res.innerHTML = `<h2>Key results</h2>
+    <div class="kc-sum"><div><b>${T.toFixed(2)} <span style="font-size:13px">/ ${(n * 3).toFixed(2)}</span></b><span>team key score</span></div><div><b>${Ts.toFixed(2)}</b><span>if every doll could reuse keys</span></div><div><b>${o.res.reduce((a, r) => a + r.picks.filter(x => x.copy.upgraded).length, 0)} / ${o.res.reduce((a, r) => a + r.picks.length, 0)}</b><span>keys upgraded</span></div></div>
+    ${tr.length ? `<details open><summary>Trade-offs (keys can only be used once)</summary><ul class="kc-tr">${tr.join('')}</ul></details>` : '<div class="muted" style="margin-top:10px;font-size:12.5px">No conflicts.</div>'}
+    ${blk ? `<details open><summary>Unavailable because of team conditions</summary><ul class="kc-tr">${blk}</ul></details>` : ''}
+    <div class="kc-src">${KC_SRC}</div>`;
+}
+// hover tooltip for the key rows on the formation page (reuses the Keys tab tooltip box)
+$('kcMain').addEventListener('mouseover', ev => { const t = ev.target.closest('[data-kt]'); if (!t) return; const tip = $('keyTip'); tip.innerHTML = kcTips[+t.dataset.kt]; tip.style.display = 'block'; placeKeyTip(ev); });
+$('kcMain').addEventListener('mousemove', ev => { if (ev.target.closest('[data-kt]')) placeKeyTip(ev); });
+$('kcMain').addEventListener('mouseout', ev => { if (ev.target.closest('[data-kt]') && !(ev.relatedTarget && ev.relatedTarget.closest && ev.relatedTarget.closest('[data-kt]') === ev.target.closest('[data-kt]'))) hideKeyTip(); });
+loadKeyData();
 </script>
 </body>
 </html>

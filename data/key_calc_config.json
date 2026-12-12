@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "note": "Editable settings for scripts/build-key-calc.js. aliases: nickname used in the two sheets (letters and digits only, lower case) -> real doll name. ownerRules: team conditions that always apply to a doll's key (a rule written in the sheets overrides it). elements: short names used in the sheet notes.",
+  "aliases": {
+    "shakry": "Sharkry", "sharky": "Sharkry", "qj": "Qiongjiu", "dush": "Dushevnaya", "mosin": "Mosin-Nagant",
+    "centauressi": "Centaureissi", "colphine": "Colphne", "bathilde": "Balthilde", "cheetah": "Cheeta", "faelyn": "Faelynn"
+  },
+  "ownerRules": { "Vector": { "any": ["Vector", "Loreley"] } },
+  "elements": { "corro": "Corrosion", "burn": "Burn", "hydro": "Hydro", "freeze": "Freeze", "electric": "Electric", "physical": "Physical", "resonance": "Resonance" }
+}
