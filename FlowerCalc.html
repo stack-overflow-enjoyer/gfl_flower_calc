@@ -1210,7 +1210,12 @@ function buildKeyView(keyDoc, idDoc, owned) {
     (byDoll[d] = byDoll[d] || []).push(o);
   }
   const entries = list.map(key => {
-    const copies = (byDoll[key.doll.id] || []).slice().sort((a, b) => (b.upgraded - a.upgraded));
+    // The logger lists a key's stats in its own order (the key's built-in stat usually comes last), so put that one first.
+    const baseName = key.attributes && key.attributes[0] ? keyStatName(key.attributes[0].name) : '';
+    const copies = (byDoll[key.doll.id] || []).map(o => {
+      const i = o.stats.findIndex(x => x.name === baseName);
+      return i > 0 ? { ...o, stats: [o.stats[i], ...o.stats.filter((_, j) => j !== i)] } : o;
+    }).sort((a, b) => (b.upgraded - a.upgraded));
     const gid = toGid[key.doll.id] || null;
     return { key, copies, best: copies[0] || null, gid, soon: !gid };   // no game id yet = not released in Global
   });
@@ -1410,8 +1415,8 @@ if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlo
 <script type="application/json" id="skills-src">{"schemaVersion":1,"primary":{"Bulwark":["Annular Defense","Defense Boost","HP Boost","Pinpoint Defense"],"Vanguard":["Area Smite","Beheading Blade","Precision Blow","Smite Boost"],"Support":["Attack Unity","Fighting Spirit","HP Unity","Healing Boost"],"Sentinel":["Area Specialization","Attack Boost","Pinpoint Specialization","Thronebreaker"]},"secondary":{"Bulwark":["Boss Countermeasures","Breakout Countermeasures","Burn Resistance","Corrosion Resistance","Electric Resistance","Freeze Resistance","Hydro Resistance","Lex Talionis","Lone Rider Countermeasures","Melee Countermeasures","Physical Resistance"],"Vanguard":["Ambush Mastery","Bloodthirst","Burning Smite","CQC Elite","Corrosive Smite","Electric Smite","Freezing Smite","Hydro Smite","Onslaught Mastery","Physical Smite","Shock and Awe"],"Support":["Burn Unity","Corrosion Unity","Electric Unity","Equilibrium Recovery","Freeze Unity","Hydro Unity","Ichor Conversion","Ichor Resonance","Life Recovery","Physical Unity","Purification Feedback"],"Sentinel":["Burn Boost","Corrosion Boost","Critical Boost","Electric Boost","Follow-Up Strike","Freeze Boost","Headhunter","Hydro Boost","Onslaught Stance","Physical Boost","Raid Stance"]}}</script>
 <script>
 'use strict';
-const BUILD = '2026-12-12 23:16 UTC';
-const HASH = '318a46c35586';
+const BUILD = '2026-12-12 23:23 UTC';
+const HASH = '20faea986786';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
 const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName, splitDump, keyVCheck, keyDefs, keyOwned, keyRuleText, keyRuleCheck, keyQuality, keyScoreAll, keyTop3, keyAssign, keyBlocked, keyUpgrades, KEY_ABBR };')();
 const CLASSES = S.CLASSES;
