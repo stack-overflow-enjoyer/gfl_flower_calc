@@ -251,7 +251,18 @@
   .ktile .kn { font-size: 10.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ktile.off img, .ktile.off .dn, .ktile.off .kn { opacity: .32; filter: grayscale(.9); }
   .ktile.off:hover img, .ktile.off:hover .dn, .ktile.off:hover .kn { opacity: .65; }
+  .kbar[hidden], .chip[hidden], .kgrid[hidden] { display: none; }
   .ktile.soon { border-style: dashed; }
+  .ktile .dvb { position: absolute; top: 6px; left: 6px; font-size: 10px; font-weight: 700; padding: 0 6px; border-radius: 6px; background: #1b6f78; color: #e9fbf9; }
+  .ktile.off .dvb { opacity: .5; }
+  .ktile.dolltile img { object-fit: cover; object-position: top; border-radius: 8px; }
+  .ktile .ph { width: 76px; height: 76px; border-radius: 8px; margin: 0 auto 4px; background: #0c151c; display: flex; align-items: center; justify-content: center; font-size: 26px; color: var(--muted); }
+  .ktile.off .ph { opacity: .32; }
+  .dtip-row { display: flex; gap: 8px; align-items: center; margin: 5px 0; font-size: 12.5px; }
+  .dtip-row img { width: 20px; height: 20px; border-radius: 50%; flex: none; }
+  .dtip-row .miss { opacity: .45; }
+  .dtip-row .ck { color: var(--ok, #6fd39a); font-size: 11px; }
+  .dtip-note { font-size: 11px; color: var(--muted); margin: -2px 0 4px 30px; }
   .ksoon { position: absolute; top: 5px; left: 5px; font-size: 10px; border-radius: 9px; padding: 0 6px; border: 1px solid #3d5566; background: #0c151c; color: var(--muted); }
   .kbadge { position: absolute; top: 5px; right: 5px; width: 18px; height: 18px; border-radius: 4px; background: #1b6f78; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #e9fbf9; }
   .kpill { position: absolute; top: 5px; left: 5px; font-size: 10px; border-radius: 9px; padding: 0 6px; border: 1px solid var(--line); background: #0c151c; color: var(--muted); }
@@ -512,6 +523,7 @@
   <section id="keysView" hidden>
     <div class="panel" style="margin-bottom:14px">
       <div class="kbar">
+        <span class="kc-tog" id="kvTog" style="margin:0"><button type="button" id="kvK" aria-pressed="true">By keys</button><button type="button" id="kvD" aria-pressed="false">By dolls</button></span>
         <div class="kstats" id="keyStats"></div>
       </div>
       <div class="kbar">
@@ -530,6 +542,7 @@
     </div>
     <div class="panel">
       <div class="kgrid" id="keyGrid"></div>
+      <div class="kgrid" id="dollGrid" hidden></div>
       <div class="muted" id="keyEmpty" style="padding:24px;text-align:center" hidden></div>
     </div>
   </section>
@@ -1738,6 +1751,11 @@ function renderKeys() {
     return;
   }
   keyView = S.buildKeyView(keyDoc, idDoc, ownedKeys);
+  const dv = kvMode === 'dolls';
+  $('keyGrid').hidden = dv; $('dollGrid').hidden = !dv; $('kvK').setAttribute('aria-pressed', String(!dv)); $('kvD').setAttribute('aria-pressed', String(dv));
+  document.querySelectorAll('[data-kf=upg],[data-kf=plain],[data-kf=eq],[data-kf=neq]').forEach(b => { b.hidden = dv; });
+  $('keyStatChips').parentElement.hidden = dv;
+  if (dv) renderDollTiles(); else {
   const q = $('keyQ').value.trim().toLowerCase();
   const gstat = e => e.key.attributes.map(a => S.keyStatName(a.name));
   const list = keyView.entries.filter(e => {
@@ -1757,12 +1775,62 @@ function renderKeys() {
   const own = keyView.entries.filter(e => e.best), released = keyView.entries.filter(e => !e.soon).length;
   $('keyStats').replaceChildren(...[['Keys owned', ownedKeys.length], ['Dolls covered', own.length + ' / ' + released], ['Upgraded', ownedKeys.filter(o => o.upgraded).length], ['Equipped', ownedKeys.filter(o => o.equipped).length]]
     .map(([a, b]) => h('div', {}, h('b', { text: String(b) }), h('span', { text: a }))));
+  }
   const notes = [];
   if (keyErr) notes.push(keyErr);
   if (keyView.unknown.length) { note.classList.add('warn'); notes.push(`${keyView.unknown.length} game id${keyView.unknown.length > 1 ? 's' : ''} in your CSV ${keyView.unknown.length > 1 ? 'are' : 'is'} not in the id table yet, so ${keyView.unknown.length > 1 ? 'those keys are' : 'that key is'} not shown: ${keyView.unknown.join(', ')}.`); }
   if (!ownedKeys.length) notes.push('Load your data CSV to see which keys you own.');
   note.textContent = notes.join(' ');
 }
+let kvMode = 'keys';
+function dollOwned(e) { return Object.keys(dollInfo).length ? !!(e.gid && dollInfo[e.gid]) : !!e.best; }
+function renderDollTiles() {
+  const q = $('keyQ').value.trim().toLowerCase(), how = $('keySort').value;
+  const ents = keyView.entries.map(e => ({ e, own: !e.soon && dollOwned(e) }));
+  const list = ents.filter(x => {
+    if (q && !x.e.key.doll.name.toLowerCase().includes(q)) return false;
+    if (x.e.soon && (keyFilt.owned || keyFilt.missing)) return false;
+    if (keyFilt.owned && !x.own) return false; if (keyFilt.missing && x.own) return false;
+    return true;
+  });
+  list.sort((a, b) => (!!a.e.soon - !!b.e.soon) || (how === 'id' ? (a.e.gid || 1e9) - (b.e.gid || 1e9) : how === 'state' ? (b.own - a.own) || a.e.key.doll.name.localeCompare(b.e.key.doll.name) : a.e.key.doll.name.localeCompare(b.e.key.doll.name)));
+  $('dollGrid').replaceChildren(...list.map(x => dollTile(x.e, x.own)));
+  $('keyEmpty').hidden = list.length > 0; $('keyEmpty').textContent = 'No dolls match.';
+  const rel = ents.filter(x => !x.e.soon), vOf = x => dollInfo[x.e.gid] ? dollInfo[x.e.gid].v : null;
+  $('keyStats').replaceChildren(...[['Dolls owned', rel.filter(x => x.own).length + ' / ' + rel.length], ['At V6', rel.filter(x => x.own && vOf(x) === 6).length], ['At V0', rel.filter(x => x.own && vOf(x) === 0).length]]
+    .map(([a, b]) => h('div', {}, h('b', { text: String(b) }), h('span', { text: a }))));
+}
+function dollTile(e, own) {
+  const name = e.key.doll.name, di = dollInfo[e.gid], av = kcAvatar(name);
+  const ranked = ((calcDoc && calcDoc.dolls[name]) || { entries: [] }).entries.filter(x => x.rank !== 'F' && x.rank !== 'AVOID');
+  const have = ranked.filter(x => keyView.entries.some(k => k.key.doll.name === x.key && k.best)).length;
+  const t = h('div', { class: 'ktile dolltile' + (own ? '' : ' off') + (e.soon ? ' soon' : '') });
+  if (e.soon) t.append(h('span', { class: 'ksoon', text: 'Coming soon' }));
+  else if (own && di && di.v != null) t.append(h('span', { class: 'dvb', title: 'Doll level V' + di.v + (di.level ? ', level ' + di.level : ''), text: 'V' + di.v }));
+  t.append(av ? h('img', { alt: '', loading: 'lazy', src: av }) : h('div', { class: 'ph', text: name.charAt(0) }), h('div', { class: 'dn', text: name }),
+    h('div', { class: 'kn', text: ranked.length ? have + ' / ' + ranked.length + ' keys owned' : '\u00a0' }));
+  t.addEventListener('mouseenter', () => showDollTip(e, own));
+  t.addEventListener('mousemove', ev => placeKeyTip(ev));
+  t.addEventListener('mouseleave', hideKeyTip);
+  t.addEventListener('click', ev => { ev.stopPropagation(); keyPin = !keyPin; if (keyPin) { showDollTip(e, own); placeKeyTip(ev, true); $('keyTip').classList.add('pinned'); } else hideKeyTip(); });
+  return t;
+}
+function showDollTip(e, own) {
+  const name = e.key.doll.name, di = dollInfo[e.gid], tip = $('keyTip');
+  const L = ((calcDoc && calcDoc.dolls[name]) || { entries: [] }).entries, defs = S.keyDefs(keyDoc);
+  const rows = L.map(x => {
+    const owned = keyView.entries.some(k => k.key.doll.name === x.key && k.best), d = defs[x.key];
+    const want = x.want ? x.want.map(n => S.KEY_ABBR[n] || n).join(' + ') : '';
+    const info = [x.req && x.rank !== 'F' ? 'needs ' + x.req : '', x.note].filter(Boolean).join(' · ');
+    return h('div', {}, h('div', { class: 'dtip-row' }, h('span', { class: 'kc-rk ' + x.rank, text: x.rank === 'F' ? 'AVOID' : x.rank }), d ? h('img', { alt: '', src: keyImg({ image: d.image }) }) : null,
+      h('b', { class: owned ? '' : 'miss', text: x.key }), owned ? h('span', { class: 'ck', text: '✓' }) : null, want ? h('span', { class: 'muted', text: want }) : null),
+      info ? h('div', { class: 'dtip-note', text: info }) : null);
+  });
+  tip.replaceChildren(h('h4', { text: name }), h('div', { class: 'sub', text: e.soon ? 'Not released in Global yet' : own ? (di && di.v != null ? 'V' + di.v + (di.level ? ' · Lv ' + di.level : '') : 'Owned') : 'Not owned' }),
+    ...(rows.length ? rows : [h('div', { class: 'muted', text: 'No key recommendations yet.' })]));
+  tip.style.display = 'block';
+}
+document.querySelectorAll('#kvTog button').forEach(b => b.onclick = () => { kvMode = b.id === 'kvD' ? 'dolls' : 'keys'; keyPin = false; $('keyTip').classList.remove('pinned'); hideKeyTip(); renderKeys(); });
 function keyTile(e) {
   const o = e.best, k = e.key;
   const t = h('div', { class: 'ktile' + (o ? '' : ' off') + (e.soon ? ' soon' : '') });
@@ -1824,8 +1892,8 @@ function showKeys(on) {
   if (on) { cancelCalc(); keyPin = false; hideKeyTip(); if (!keyDoc || !idDoc) loadKeyData(); else { renderKeys(); loadKeyData(); } }
 }
 $('tabKeys').onclick = () => showKeys(true);
-$('tabSingle').onclick = () => { showKeys(false); switchTab('single'); };
-$('tabForm').onclick = () => { showKeys(false); switchTab('formation'); };
+$('tabSingle').onclick = () => { showKeys(false); switchTab('single'); kcSetView(false); };
+$('tabForm').onclick = () => { showKeys(false); switchTab('formation'); kcSetView(false); };
 document.querySelectorAll('[data-kf]').forEach(b => b.onclick = () => {
   const f = b.dataset.kf; keyFilt[f] = !keyFilt[f]; if (keyFilt[f]) keyFilt[KEY_OPP[f]] = false;
   document.querySelectorAll('[data-kf]').forEach(x => x.setAttribute('aria-pressed', String(!!keyFilt[x.dataset.kf]))); renderKeys();
