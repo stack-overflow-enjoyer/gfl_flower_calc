@@ -34,7 +34,7 @@ function parseSheet(sheet) {
     for (let j = i + 1; j < rows.length; j++) {
       const lab = ((rows[j][col] && rows[j][col].text) || '').toLowerCase();
       if (LEVELS[lab]) cur = LEVELS[lab];
-      else if (!(lab === '' && cur && rows[j].slice(col + 1).some(c => c.text))) break;
+      else if (!(lab === '' && cur && rows[j].slice(0, col).every(c => !c.text) && rows[j].slice(col + 1).some(c => c.text))) break;   // blank-label row = continuation of the level above
       for (const c of rows[j].slice(col + 1)) {
         if (!c.text) continue;
         const e = { name: c.text, highlighted: isReddish(c.bg) };
