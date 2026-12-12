@@ -1407,8 +1407,8 @@ if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlo
 <script type="application/json" id="skills-src">{"schemaVersion":1,"primary":{"Bulwark":["Annular Defense","Defense Boost","HP Boost","Pinpoint Defense"],"Vanguard":["Area Smite","Beheading Blade","Precision Blow","Smite Boost"],"Support":["Attack Unity","Fighting Spirit","HP Unity","Healing Boost"],"Sentinel":["Area Specialization","Attack Boost","Pinpoint Specialization","Thronebreaker"]},"secondary":{"Bulwark":["Boss Countermeasures","Breakout Countermeasures","Burn Resistance","Corrosion Resistance","Electric Resistance","Freeze Resistance","Hydro Resistance","Lex Talionis","Lone Rider Countermeasures","Melee Countermeasures","Physical Resistance"],"Vanguard":["Ambush Mastery","Bloodthirst","Burning Smite","CQC Elite","Corrosive Smite","Electric Smite","Freezing Smite","Hydro Smite","Onslaught Mastery","Physical Smite","Shock and Awe"],"Support":["Burn Unity","Corrosion Unity","Electric Unity","Equilibrium Recovery","Freeze Unity","Hydro Unity","Ichor Conversion","Ichor Resonance","Life Recovery","Physical Unity","Purification Feedback"],"Sentinel":["Burn Boost","Corrosion Boost","Critical Boost","Electric Boost","Follow-Up Strike","Freeze Boost","Headhunter","Hydro Boost","Onslaught Stance","Physical Boost","Raid Stance"]}}</script>
 <script>
 'use strict';
-const BUILD = '2026-12-12 22:56 UTC';
-const HASH = '7c9376bab7ac';
+const BUILD = '2026-12-12 23:03 UTC';
+const HASH = 'ec1c9db269e8';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
 const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName, splitDump, keyVCheck, keyDefs, keyOwned, keyRuleText, keyRuleCheck, keyQuality, keyScoreAll, keyTop3, keyAssign, keyBlocked, keyUpgrades, KEY_ABBR };')();
 const CLASSES = S.CLASSES;
@@ -2591,6 +2591,11 @@ async function loadKeyData() {
   }
   keyLoading = false; renderKeys(); if (units) { renderUnitList(); renderStrip(); } if (window.kcRefresh) window.kcRefresh();
 }
+// Effect texts hold [effect:<id>] / [key:<id>] references; the sync stores their names in keyDoc.refs.
+function effectText(s) {
+  const refs = (keyDoc && keyDoc.refs) || {}, byId = {}; for (const k of (keyDoc && keyDoc.keys) || []) byId[k.id] = k.name;
+  return String(s || '').replace(/\[(\w+):([0-9a-f-]{36})\]/g, (m, type, id) => refs[id] || byId[id] || (type === 'key' ? 'another key' : 'a status effect'));
+}
 const keyImg = k => new URL(k.image, KEYS_URL).href;
 const KEY_OPP = { owned: 'missing', missing: 'owned', upg: 'plain', plain: 'upg', eq: 'neq', neq: 'eq' };
 
@@ -2660,7 +2665,7 @@ document.addEventListener('mouseover', ev => {
   const d = ev.target.closest && ev.target.closest('[data-note]'), n = $('knote');
   if (!d || !d.dataset.note) { n.style.display = 'none'; return; }
   n.textContent = d.dataset.note; n.style.display = 'block';
-  const b = d.getBoundingClientRect(); n.style.left = Math.max(8, Math.min(b.left, innerWidth - n.offsetWidth - 8)) + 'px'; n.style.top = (b.bottom + 6) + 'px';
+  const z = parseFloat(document.documentElement.style.zoom) || 1, b = d.getBoundingClientRect(); n.style.left = Math.max(8, Math.min(b.left / z, innerWidth / z - n.offsetWidth - 8)) + 'px'; n.style.top = (b.bottom / z + 6) + 'px';
 });
 function closePop() { $('kpop').style.display = 'none'; }
 document.addEventListener('click', ev => { if (!ev.target.closest('#kpop')) closePop(); });
@@ -2781,7 +2786,7 @@ function showKeyTip(e) {
   const own = e.soon ? 'Not released in Global yet. Details are from dandegate.net.' : !o ? 'You do not own this key.'
     : [h('span', { text: (o.upgraded ? 'Upgraded' : 'Not upgraded') + ' · ' + (o.equipped ? 'equipped on ' : 'not equipped') }), o.equipped ? h('b', { text: eqName }) : null, e.copies.length > 1 ? h('span', { text: ' · you own ' + e.copies.length + ' copies' }) : null];
   tip.replaceChildren(h('h4', { text: 'Common Key - ' + k.name }), h('div', { class: 'sub', text: 'Universal Key: Skill' }), ...lines,
-    h('div', { class: 'ef', text: k.effect || '' }),
+    h('div', { class: 'ef', text: effectText(k.effect) }),
     h('div', { class: 'own' }, 'A Universal Key: Skill, which grants the corresponding skill when equipped. This one belongs to ', h('b', { text: k.doll.name })),
     h('div', { class: 'own' }, own),
     (() => { const r = recFor(k.doll.name), c = lv => h('span', {}, h('span', { class: 'tag ' + lv, text: LVL[lv] }), ' ' + r[lv].length);

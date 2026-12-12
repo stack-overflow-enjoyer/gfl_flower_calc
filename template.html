@@ -1772,6 +1772,11 @@ async function loadKeyData() {
   }
   keyLoading = false; renderKeys(); if (units) { renderUnitList(); renderStrip(); } if (window.kcRefresh) window.kcRefresh();
 }
+// Effect texts hold [effect:<id>] / [key:<id>] references; the sync stores their names in keyDoc.refs.
+function effectText(s) {
+  const refs = (keyDoc && keyDoc.refs) || {}, byId = {}; for (const k of (keyDoc && keyDoc.keys) || []) byId[k.id] = k.name;
+  return String(s || '').replace(/\[(\w+):([0-9a-f-]{36})\]/g, (m, type, id) => refs[id] || byId[id] || (type === 'key' ? 'another key' : 'a status effect'));
+}
 const keyImg = k => new URL(k.image, KEYS_URL).href;
 const KEY_OPP = { owned: 'missing', missing: 'owned', upg: 'plain', plain: 'upg', eq: 'neq', neq: 'eq' };
 
@@ -1841,7 +1846,7 @@ document.addEventListener('mouseover', ev => {
   const d = ev.target.closest && ev.target.closest('[data-note]'), n = $('knote');
   if (!d || !d.dataset.note) { n.style.display = 'none'; return; }
   n.textContent = d.dataset.note; n.style.display = 'block';
-  const b = d.getBoundingClientRect(); n.style.left = Math.max(8, Math.min(b.left, innerWidth - n.offsetWidth - 8)) + 'px'; n.style.top = (b.bottom + 6) + 'px';
+  const z = parseFloat(document.documentElement.style.zoom) || 1, b = d.getBoundingClientRect(); n.style.left = Math.max(8, Math.min(b.left / z, innerWidth / z - n.offsetWidth - 8)) + 'px'; n.style.top = (b.bottom / z + 6) + 'px';
 });
 function closePop() { $('kpop').style.display = 'none'; }
 document.addEventListener('click', ev => { if (!ev.target.closest('#kpop')) closePop(); });
@@ -1962,7 +1967,7 @@ function showKeyTip(e) {
   const own = e.soon ? 'Not released in Global yet. Details are from dandegate.net.' : !o ? 'You do not own this key.'
     : [h('span', { text: (o.upgraded ? 'Upgraded' : 'Not upgraded') + ' · ' + (o.equipped ? 'equipped on ' : 'not equipped') }), o.equipped ? h('b', { text: eqName }) : null, e.copies.length > 1 ? h('span', { text: ' · you own ' + e.copies.length + ' copies' }) : null];
   tip.replaceChildren(h('h4', { text: 'Common Key - ' + k.name }), h('div', { class: 'sub', text: 'Universal Key: Skill' }), ...lines,
-    h('div', { class: 'ef', text: k.effect || '' }),
+    h('div', { class: 'ef', text: effectText(k.effect) }),
     h('div', { class: 'own' }, 'A Universal Key: Skill, which grants the corresponding skill when equipped. This one belongs to ', h('b', { text: k.doll.name })),
     h('div', { class: 'own' }, own),
     (() => { const r = recFor(k.doll.name), c = lv => h('span', {}, h('span', { class: 'tag ' + lv, text: LVL[lv] }), ' ' + r[lv].length);
