@@ -302,6 +302,71 @@
   #formResult tbody tr:hover { background: #162631; }
   #formResult.stale { opacity: .55; }
   .stale-note { color: var(--bad); font-weight: 600; margin-left: 10px; }
+  /* ---- keys on the Single doll / Formation pages ---- */
+  .kc-tog { display: flex; margin: 0 0 12px; }
+  .kc-tog button { border-radius: 0; padding: 7px 26px; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); font-weight: 600; cursor: pointer; }
+  .kc-tog button:first-child { border-radius: 8px 0 0 8px; } .kc-tog button:last-child { border-radius: 0 8px 8px 0; border-left: 0; }
+  .kc-tog button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #04211e; }
+  .kc-tog sup { font-size: 9px; color: inherit; opacity: .8; }
+  #kcMain, #kcRes { display: none; }
+  body.kview #kcMain, body.kview #kcRes { display: block; }
+  body.kview .main-col { display: none; }
+  body.kview.tf .grid > section:first-child { display: none; }
+  body.kview.tf #kcMain { grid-column: 1 / -1; }
+  body.kview #results, body.kview #formResult { display: none !important; }
+  #calcFl, #calcKeys { margin-left: 10px; }
+  .kc-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .kc-row h2 { margin: 0; } .kc-row label { font-size: 12.5px; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  .kc-doll { display: flex; gap: 10px; align-items: center; font-weight: 700; }
+  .kc-doll img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; object-position: top; border: 1px solid var(--line); }
+  .kc-empty { color: var(--muted); padding: 22px 8px; text-align: center; }
+  .kc-empty button { margin-top: 8px; }
+  .kc-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .kc-slot { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; min-height: 150px; }
+  .kc-slot.empty { border-style: dashed; color: var(--muted); display: flex; align-items: center; justify-content: center; text-align: center; }
+  .kc-slot .top { display: flex; gap: 10px; align-items: center; } .kc-slot .top img { width: 56px; height: 56px; }
+  .kc-slot .nm { font-weight: 700; font-size: 14px; line-height: 1.2; } .kc-slot .ow { font-size: 12px; color: var(--muted); }
+  .kc-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+  .kc-pill { font-size: 10.5px; border-radius: 9px; padding: 1px 8px; border: 1px solid var(--line); color: var(--muted); }
+  .kc-pill.up { background: #1b6f78; border-color: #1b6f78; color: #e9fbf9; } .kc-pill.no { border-color: #a77a1c; color: #f2d98a; } .kc-pill.dup { border-color: #a77a1c; color: #f2d98a; }
+  .kc-rk { display: inline-block; min-width: 22px; text-align: center; font-weight: 800; border-radius: 4px; color: #10171c; padding: 1px 5px; font-size: 12px; background: #555; }
+  .kc-rk.S { background: #ffd27a; } .kc-rk.A, .kc-rk.BIS { background: #ea9999; } .kc-rk.B { background: #c9daf8; } .kc-rk.C, .kc-rk.Good { background: #b6d7a8; } .kc-rk.D, .kc-rk.Okay { background: #d9d2e9; }
+  .kc-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 10px; }
+  .kc-sc { font-size: 11.5px; border-radius: 6px; padding: 3px 8px; border: 1px solid; display: inline-flex; flex-direction: column; align-items: center; line-height: 1.2; min-width: 62px; }
+  .kc-sc b { font-size: 11px; letter-spacing: .3px; } .kc-sc span { font-size: 12px; }
+  .kc-sc.full { border-color: #3fbf7f; background: #12301f; color: #a8f0c6; } .kc-sc.part { border-color: #e8b64a; background: #33290f; color: #f6dc9a; }
+  .kc-sc.none { border-style: dashed; border-color: #ff7a5c; color: #ffb3a1; background: #2b1511; }
+  .kc-sc.base::before { content: 'BASE'; font-size: 8.5px; opacity: .7; letter-spacing: .6px; } .kc-sc.cr1::before { content: 'CRAFT'; font-size: 8.5px; opacity: .7; letter-spacing: .6px; }
+  .kc-bar { height: 6px; border-radius: 3px; background: #243543; margin-top: 10px; overflow: hidden; } .kc-bar i { display: block; height: 100%; background: linear-gradient(90deg, #2a8f86, #2fd0c0); }
+  .kc-meta { display: flex; justify-content: space-between; font-size: 12px; margin-top: 5px; color: var(--muted); } .kc-meta b { color: var(--text); }
+  .kc-note { margin-top: 6px; font-size: 12px; color: #f2d98a; }
+  .kc-sum { display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-end; margin: 0 0 6px; } .kc-sum b { font-size: 20px; display: block; line-height: 1.1; } .kc-sum span { font-size: 11px; color: var(--muted); }
+  .kc-res table { border-collapse: collapse; width: 100%; font-size: 12.5px; } .kc-res th, .kc-res td { padding: 5px 8px; border-bottom: 1px solid #1c2c39; text-align: left; vertical-align: middle; border-left: 0; border-right: 0; border-top: 0; }
+  .kc-res th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; background: none; }
+  .kc-res tr.chosen td { background: #10262b; } .kc-res tr.lost td { color: #ffb3a1; } .kc-res td img { width: 22px; height: 22px; vertical-align: middle; margin-right: 6px; }
+  .kc-mini { display: inline-block; width: 60px; height: 6px; border-radius: 3px; background: #243543; vertical-align: middle; margin-right: 6px; overflow: hidden; } .kc-mini i { display: block; height: 100%; background: var(--accent); }
+  .kc-res details { margin-top: 12px; } .kc-res summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 13px; }
+  .kc-up { margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; } .kc-up li { padding: 6px 0; border-top: 1px solid #1c2c39; } .kc-gain { color: var(--ok); font-weight: 700; }
+  .kc-tr { margin-top: 12px; font-size: 12.5px; line-height: 1.6; padding-left: 18px; } .kc-tr li { margin: 2px 0; }
+  .kc-src { margin-top: 12px; padding-top: 8px; border-top: 1px solid #243543; font-size: 11px; color: var(--muted); } .kc-src a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .kc-fgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .kc-fcard { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+  .kc-fcard .hd { display: flex; gap: 10px; align-items: center; margin-bottom: 4px; } .kc-fcard .hd img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; object-position: top; }
+  .kc-fcard .hd b { display: block; font-size: 14px; } .kc-fcard .hd span { font-size: 11.5px; color: var(--muted); } .kc-fcard .hd .n { margin-left: auto; font-size: 11px; color: var(--muted); }
+  .kc-moved { cursor: help; font-size: 10.5px; color: #f2d98a; border: 1px solid #a77a1c; border-radius: 8px; padding: 0 6px; }
+  .kc-mk { cursor: help; padding: 10px 0; border-top: 1px solid #1f2f3b; }
+  .kc-mk:hover img { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .kc-mkh { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 10px; align-items: center; } .kc-mkh img { width: 56px; height: 56px; border-radius: 8px; }
+  .kc-mkh .t { font-size: 12.5px; font-weight: 600; } .kc-mkh .t em { font-style: normal; font-weight: 400; color: var(--muted); } .kc-mkh .cs { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; }
+  .kc-mkh .kc-chips { margin: 0; }
+  #keyTip .kc-ln { margin: 7px 0; } #keyTip .kc-ln .r { display: flex; justify-content: space-between; font-weight: 600; font-size: 13.5px; }
+  #keyTip .kc-ln .b { height: 4px; background: #2a3a45; margin-top: 3px; } #keyTip .kc-ln .b i { display: block; height: 100%; background: #f08a2c; }
+  #keyTip .kc-ln.base .b i { background: #fff; } #keyTip .kc-ln .r em { font-style: normal; font-size: 9.5px; letter-spacing: .6px; color: var(--muted); margin-right: 6px; font-weight: 600; }
+  #keyTip .kc-ln.part .r span:last-child { color: #f6dc9a; } #keyTip .kc-ln.none .r { color: #ff9d88; } #keyTip .kc-ln.none .b { background: #3a2420; } #keyTip .kc-ln.full .r span:last-child { color: #a8f0c6; }
+  #keyTip .kc-calc { margin-top: 9px; padding-top: 8px; border-top: 1px solid #2c3f4d; font-size: 12.5px; color: var(--muted); line-height: 1.5; } #keyTip .kc-calc b { color: var(--text); }
+  #keyTip .kc-why { margin-top: 6px; font-size: 12px; color: #f2d98a; }
+  @media (max-width: 1000px) { .kc-slots, .kc-fgrid { grid-template-columns: 1fr; } }
+  body.kview #kcRes[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -344,6 +409,9 @@
       <button id="fRight" type="button" title="Lower priority">Later ▶</button>
       <span class="muted">Tile order is the priority order. Each flower is used by one doll only.</span>
     </div>
+  </div>
+  <div class="kc-tog" id="viewTog" role="group" aria-label="Flowers or keys">
+    <button type="button" id="vtF" aria-pressed="true">Flowers</button><button type="button" id="vtK" aria-pressed="false">Keys <sup class="beta">BETA</sup></button>
   </div>
   <div class="grid">
     <section class="panel" aria-labelledby="h-imago">
@@ -409,11 +477,14 @@
       </div>
     </section>
     </div>
+    <section id="kcMain" aria-label="Keys"></section>
   </div>
 
   <div class="center">
     <button id="calc" class="primary" type="button" disabled>Calculate</button>
-    <button id="calcOne" type="button" hidden disabled>Calculate this doll only</button>
+    <button id="calcFl" type="button" title="Calculate the flowers only">Flowers only</button>
+    <button id="calcKeys" type="button" title="Calculate the keys only">Keys only</button>
+    <button id="calcOne" type="button" hidden disabled>This doll only</button>
     <label id="prioWrap" class="muted" hidden style="margin-left:10px"><input id="prio" type="checkbox" checked> Earlier dolls win ties</label>
     <button id="sendBtn" type="button" style="margin-left:10px">Send to formation…</button>
     <span id="needCsv" class="muted" style="margin-left:10px">Load your flowers CSV to calculate.</span>
@@ -434,6 +505,8 @@
       <div class="totals" id="totals"></div>
     </div>
   </section>
+
+  <section id="kcRes" aria-live="polite" hidden></section>
 
   <section id="keysView" hidden>
     <div class="panel" style="margin-bottom:14px">
@@ -1098,15 +1171,151 @@ function buildKeyView(keyDoc, idDoc, owned) {
   return { entries, unknown: [...unknown].sort((a, b) => a - b), nameOf };
 }
 
-if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeFormationTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName };
+
+// ---------- key optimiser ----------
+// Scores every key a doll could use from the keys you own. score = rank weight x stat match.
+// calc = data/key_calc.json, defs = keyDefs(keyDoc), own = keyOwned(...) (owner doll name -> your copies).
+const KEY_W2 = { S: 1, A: 0.9, B: 0.75, C: 0.65, D: 0.45 }, KEY_W1 = { BIS: 0.9, Good: 0.65, Okay: 0.45 };
+const KEY_ABBR = { 'Attack Boost': 'ATK', 'Crit DMG': 'CD', 'Crit Rate': 'CR', 'Health Boost': 'HP', 'Defense Boost': 'DEF' };
+const keyWeight = c => ((c.src === 2 ? KEY_W2 : KEY_W1)[c.rank]) || 0;
+function keyDefs(keyDoc) {
+  const out = {};
+  for (const k of (keyDoc && keyDoc.keys) || []) {
+    const a = k.attributes && k.attributes[0], v = a ? parseFloat(a.value) : NaN;
+    out[k.doll.name] = { name: k.name, image: k.image, base: a && isFinite(v) ? { name: keyStatName(a.name), value: v } : null, effect: k.effect || '' };
+  }
+  return out;
+}
+// Your keys, grouped by the doll they belong to: { ownerName: [{ gid, upgraded, equipped, stats }] } (upgraded ones first).
+function keyOwned(keyDoc, idDoc, owned) {
+  const out = {};
+  for (const e of buildKeyView(keyDoc, idDoc, owned).entries) if (e.copies.length) out[e.key.doll.name] = e.copies;
+  return out;
+}
+function keyRuleText(r) {
+  if (!r) return '';
+  if (r.any) return r.any.join(' or ') + ' in the team';
+  if (r.all) return r.all.join(' and ') + ' in the team';
+  if (r.elem) return r.n + ' more ' + r.elem + ' doll in the team' + (r.alt ? ' (' + r.alt + ' also counts, not checked here)' : '');
+  return '';
+}
+// ctx = { dolls:[names of the team], i:index of the doll that would hold the key, elemOf(name) } or null (no team conditions).
+function keyRuleCheck(r, ctx) {
+  if (!r || !ctx) return { ok: true };
+  const team = ctx.dolls;
+  if (r.any) { const met = r.any.filter(n => team.includes(n)); return { ok: met.length > 0, met }; }
+  if (r.all) return { ok: r.all.every(n => team.includes(n)), met: r.all.filter(n => team.includes(n)) };
+  if (r.elem) {
+    const met = team.filter((d, j) => j !== ctx.i && d && ctx.elemOf(d) === r.elem);
+    return { ok: met.length >= r.n || !!r.soft, soft: !!r.soft && met.length < r.n, met };
+  }
+  return { ok: true };
+}
+// How well one of your copies fills the wanted stats: each wanted stat is worth a third, a stat counts min(value, 5) / 5.
+function keyQuality(def, cand, copy) {
+  const have = copy.upgraded && copy.stats.length ? copy.stats : (def && def.base ? [def.base] : []);
+  if (cand.want) {
+    let sum = 0;
+    const chips = cand.want.map((nm, i) => {
+      const f = have.find(x => x.name === nm), v = f ? Math.min(f.value, 5) : 0; sum += v / 5;
+      return { name: nm, val: f ? f.value : null, state: !f ? 'none' : v >= 5 ? 'full' : 'part', i };
+    });
+    return { q: sum / 3, chips };
+  }
+  const sum = have.reduce((a, x) => a + Math.min(x.value, 5) / 5, 0);   // no stat data: any stat counts
+  return { q: sum / 3, chips: [0, 1, 2].map(i => { const f = have[i]; return f ? { name: f.name, val: f.value, state: f.value >= 5 ? 'full' : 'part', i } : { name: '-', val: null, state: 'none', i }; }) };
+}
+// Every candidate for one doll, one row per copy you own (plus a row for keys you do not own).
+function keyScoreAll(calc, defs, own, doll, ctx) {
+  const out = [], d = doll && calc.dolls[doll];
+  if (!d) return out;
+  for (const c0 of d.entries) {
+    const c = { ...c0, owner: c0.key, w: keyWeight(c0) };
+    const copies = own[c.owner] || [], def = defs[c.owner], rc = keyRuleCheck(c.rule, ctx);
+    if (!def) continue;
+    if (!copies.length) out.push({ ...c, copy: null, idx: -1, score: 0, q: 0, owned: false, chips: [], potential: c.w });
+    copies.forEach((cp, i) => {
+      const r = keyQuality(def, c, cp);
+      out.push({ ...c, copy: cp, idx: i, score: rc.ok ? c.w * r.q : 0, rawScore: c.w * r.q, q: r.q, chips: r.chips, owned: true, potential: c.w, blocked: !rc.ok, rc });
+    });
+  }
+  return out;
+}
+// Best three different keys for a doll (a doll cannot use two copies of the same key); `used` holds "owner#copy" ids taken by others.
+function keyTop3(list, used) {
+  const u = used || new Set(), res = [];
+  [...list].filter(x => x.owned && !x.blocked).sort((a, b) => b.score - a.score || a.rank.localeCompare(b.rank)).forEach(x => {
+    if (res.length < 3 && !u.has(x.owner + '#' + x.idx) && !res.some(p => p.owner === x.owner)) res.push(x);
+  });
+  return res;
+}
+// Gives every doll in the formation its keys. Keys can only be used once. mode 'pri': earlier dolls pick first;
+// 'bal': best total for the team (greedy by score, then swaps). Returns { res:[{picks}], alls, solos }.
+function keyAssign(calc, defs, own, dolls, mode, elemOf) {
+  const alls = dolls.map((d, i) => keyScoreAll(calc, defs, own, d, { dolls, i, elemOf }));
+  const used = new Set(), res = dolls.map(() => ({ picks: [] })), id = x => x.owner + '#' + x.idx;
+  if (mode === 'bal') {
+    const cand = []; alls.forEach((all, i) => all.filter(x => x.owned && !x.blocked).forEach(x => cand.push({ i, x })));
+    cand.sort((a, b) => b.x.score - a.x.score);
+    cand.forEach(({ i, x }) => { if (res[i].picks.length < 3 && !used.has(id(x)) && x.score > 0 && !res[i].picks.some(p => p.owner === x.owner)) { used.add(id(x)); res[i].picks.push(x); } });
+    let better = true, guard = 0;
+    while (better && guard++ < 50) {
+      better = false;
+      for (let i = 0; i < dolls.length && !better; i++) for (let a = 0; a < res[i].picks.length && !better; a++) {
+        const cur = res[i].picks[a];
+        for (const x of alls[i]) {
+          if (!x.owned || x.blocked || used.has(id(x)) || res[i].picks.some(p => p.owner === x.owner)) continue;
+          if (x.score > cur.score + 1e-9) { used.delete(id(cur)); used.add(id(x)); res[i].picks[a] = x; better = true; break; }
+        }
+        for (let j = 0; j < dolls.length && !better; j++) {
+          if (j === i) continue;
+          for (let b = 0; b < res[j].picks.length; b++) {
+            const oth = res[j].picks[b];
+            const xi = alls[i].find(y => y.owner === oth.owner && y.idx === oth.idx && y.owned && !y.blocked);
+            const xj = alls[j].find(y => y.owner === cur.owner && y.idx === cur.idx && y.owned && !y.blocked);
+            if (!xi || !xj || res[i].picks.some((p, pi) => pi !== a && p.owner === xi.owner) || res[j].picks.some((p, pi) => pi !== b && p.owner === xj.owner)) continue;
+            if (xi.score + xj.score > cur.score + oth.score + 1e-9) { res[i].picks[a] = xi; res[j].picks[b] = xj; better = true; break; }
+          }
+        }
+      }
+    }
+  } else alls.forEach((all, i) => { const p = keyTop3(all, used); p.forEach(x => used.add(id(x))); res[i].picks = p; });
+  res.forEach(r => r.picks.sort((a, b) => b.score - a.score));
+  const solos = alls.map(a => keyTop3(a));
+  return { res, alls, solos };
+}
+// Keys that would be in a doll's top three if the team condition did not exist, grouped by the doll that owns the key.
+function keyBlocked(calc, defs, own, dolls, alls) {
+  const blk = {};
+  dolls.forEach((d, i) => {
+    keyTop3(keyScoreAll(calc, defs, own, d, null)).forEach(x => {
+      const row = alls[i].find(y => y.owner === x.owner && y.idx === x.idx);
+      if (!row || !row.blocked) return;
+      const o = blk[x.owner] = blk[x.owner] || { owner: x.owner, rule: x.rule, rank: x.rank, dolls: [], gain: 0 };
+      if (!o.dolls.includes(d)) { o.dolls.push(d); o.gain += x.score; }
+    });
+  });
+  return Object.values(blk);
+}
+// Upgrades worth making for one doll: keys you own that are not crafted yet and could beat your weakest pick.
+function keyUpgrades(all, pick) {
+  const chosen = new Set(pick.map(x => x.owner + '#' + x.idx)), worst = pick.length < 3 ? 0 : pick[pick.length - 1].score;
+  const inTop = pick.filter(x => !x.copy.upgraded).map(x => ({ x, gain: x.potential - x.score, inTop: true }));
+  const others = all.filter(x => x.owned && !x.blocked && !x.copy.upgraded && !chosen.has(x.owner + '#' + x.idx) && x.potential > worst + 0.02)
+    .sort((a, b) => b.potential - a.potential).filter((x, i, arr) => arr.findIndex(y => y.owner === x.owner) === i).slice(0, 3)
+    .map(x => ({ x, gain: x.potential - worst, inTop: false }));
+  return [...inTop, ...others];
+}
+
+if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeFormationTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName, keyDefs, keyOwned, keyRuleText, keyRuleCheck, keyQuality, keyScoreAll, keyTop3, keyAssign, keyBlocked, keyUpgrades, KEY_ABBR };
 </script>
 <script type="application/json" id="skills-src">{"schemaVersion":1,"primary":{"Bulwark":["Annular Defense","Defense Boost","HP Boost","Pinpoint Defense"],"Vanguard":["Area Smite","Beheading Blade","Precision Blow","Smite Boost"],"Support":["Attack Unity","Fighting Spirit","HP Unity","Healing Boost"],"Sentinel":["Area Specialization","Attack Boost","Pinpoint Specialization","Thronebreaker"]},"secondary":{"Bulwark":["Boss Countermeasures","Breakout Countermeasures","Burn Resistance","Corrosion Resistance","Electric Resistance","Freeze Resistance","Hydro Resistance","Lex Talionis","Lone Rider Countermeasures","Melee Countermeasures","Physical Resistance"],"Vanguard":["Ambush Mastery","Bloodthirst","Burning Smite","CQC Elite","Corrosive Smite","Electric Smite","Freezing Smite","Hydro Smite","Onslaught Mastery","Physical Smite","Shock and Awe"],"Support":["Burn Unity","Corrosion Unity","Electric Unity","Equilibrium Recovery","Freeze Unity","Hydro Unity","Ichor Conversion","Ichor Resonance","Life Recovery","Physical Unity","Purification Feedback"],"Sentinel":["Burn Boost","Corrosion Boost","Critical Boost","Electric Boost","Follow-Up Strike","Freeze Boost","Headhunter","Hydro Boost","Onslaught Stance","Physical Boost","Raid Stance"]}}</script>
 <script>
 'use strict';
-const BUILD = '2026-12-11 21:08 UTC';
-const HASH = 'd170315db2d1';
+const BUILD = '2026-12-12 21:25 UTC';
+const HASH = 'cbc9d2e43d6f';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
-const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName };')();
+const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName, keyDefs, keyOwned, keyRuleText, keyRuleCheck, keyQuality, keyScoreAll, keyTop3, keyAssign, keyBlocked, keyUpgrades, KEY_ABBR };')();
 const CLASSES = S.CLASSES;
 const $ = id => document.getElementById(id);
 $('build').textContent = 'Build ' + BUILD + (/^[0-9a-f]{12}$/.test(HASH) ? ' · ' + HASH.slice(0, 6) : '');
@@ -2006,7 +2215,7 @@ const calcLabel = () => tab === 'formation' ? 'Calculate formation' : 'Calculate
 function setBusy(on, which) {
   const b = which === 'one' ? $('calcOne') : $('calc');
   if (on) { b.textContent = 'Calculating… (click to cancel)'; b.classList.add('busy'); }
-  else { $('calc').textContent = calcLabel(); $('calc').classList.remove('busy'); $('calcOne').textContent = 'Calculate this doll only'; $('calcOne').classList.remove('busy'); }
+  else { $('calc').textContent = calcLabel(); $('calc').classList.remove('busy'); $('calcOne').textContent = 'This doll only'; $('calcOne').classList.remove('busy'); }
 }
 function cancelCalc() { if (worker) { worker.terminate(); worker = null; setBusy(false); return true; } return false; }
 
@@ -2019,7 +2228,6 @@ function calcSingle() {
     res => { setBusy(false); showResult(res); },
     msg => { setBusy(false); setStatus(msg, true); });
 }
-$('calc').onclick = () => tab === 'single' ? calcSingle() : calcFormation(false);
 $('calcOne').onclick = () => calcFormation(true);
 
 function renderResultPanel() {
@@ -2231,24 +2439,27 @@ renderImago(); renderSlots(); renderGoals();
 const KEYS_URL = window.GFL_KEYS_URL || (ON_WEB ? new URL('data/common_keys.json', location.href).href
   : 'https://raw.githubusercontent.com/stack-overflow-enjoyer/gfl_flower_calc/main/data/common_keys.json');
 const DOLLIDS_URL = new URL('doll_ids.json', KEYS_URL).href;
-const KEYS_CACHE = 'gflKeyDocs', KEYS_CSV = 'gflKeysCsv';
-let keyDoc = null, idDoc = null, ownedKeys = [], keyLoading = false, keyErr = '', keyView = null;
+const CALC_URL = new URL('key_calc.json', KEYS_URL).href;
+const KEYS_CACHE = 'gflKeyDocs', KEYS_CSV = 'gflKeysCsv', CALC_CACHE = 'gflKeyCalc';
+let keyDoc = null, idDoc = null, calcDoc = null, ownedKeys = [], keyLoading = false, keyErr = '', keyView = null;
 const keyFilt = {}, keyStatSel = new Set();
 let keyPin = false;
 try { const c = JSON.parse(localStorage.getItem(KEYS_CACHE) || 'null'); if (c && c.keys && c.ids) { keyDoc = c.keys; idDoc = c.ids; } } catch (_) {}
+try { const c = JSON.parse(localStorage.getItem(CALC_CACHE) || 'null'); if (c && c.dolls) calcDoc = c; } catch (_) {}
 try { const t = localStorage.getItem(KEYS_CSV); if (t) { const r = S.parseKeysCsv(t); if (!r.error) ownedKeys = r.keys; } } catch (_) {}
 
 async function loadKeyData() {
   if (keyLoading) return; keyLoading = true; keyErr = ''; renderKeys();
   try {
     const get = async u => { const r = await fetch(u + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error('The server answered ' + r.status + ' for ' + u.split('/').pop() + '.'); return r.json(); };
-    const [k, i] = await Promise.all([get(KEYS_URL), get(DOLLIDS_URL)]);
+    const [k, i, c] = await Promise.all([get(KEYS_URL), get(DOLLIDS_URL), get(CALC_URL).catch(() => null)]);
     keyDoc = k; idDoc = i;
     try { localStorage.setItem(KEYS_CACHE, JSON.stringify({ keys: k, ids: i })); } catch (_) {}
+    if (c && c.dolls) { calcDoc = c; try { localStorage.setItem(CALC_CACHE, JSON.stringify(c)); } catch (_) {} }
   } catch (e) {
     keyErr = (e instanceof TypeError ? 'Could not reach the key list. Check your internet connection.' : e.message) + (keyDoc ? ' Using the saved list.' : '');
   }
-  keyLoading = false; renderKeys();
+  keyLoading = false; renderKeys(); if (window.kcRefresh) window.kcRefresh();
 }
 const keyImg = k => new URL(k.image, KEYS_URL).href;
 const KEY_OPP = { owned: 'missing', missing: 'owned', upg: 'plain', plain: 'upg', eq: 'neq', neq: 'eq' };
@@ -2356,7 +2567,7 @@ $('keyFile').onchange = async ev => {
   const text = await f.text(), r = S.parseKeysCsv(text);
   if (r.error) { keyErr = r.error; $('keySrc').textContent = ''; renderKeys(); return; }
   keyErr = ''; ownedKeys = r.keys; try { localStorage.setItem(KEYS_CSV, text); } catch (_) {}
-  $('keySrc').textContent = f.name; renderKeys();
+  $('keySrc').textContent = f.name; renderKeys(); if (window.kcRefresh) window.kcRefresh();
 };
 document.querySelectorAll('[data-kf]').forEach(b => b.onclick = () => {
   const f = b.dataset.kf; keyFilt[f] = !keyFilt[f]; if (keyFilt[f]) keyFilt[KEY_OPP[f]] = false;
@@ -2366,6 +2577,186 @@ document.querySelectorAll('[data-kf]').forEach(b => b.onclick = () => {
   onclick: ev => { keyStatSel.has(n) ? keyStatSel.delete(n) : keyStatSel.add(n); ev.currentTarget.setAttribute('aria-pressed', String(keyStatSel.has(n))); renderKeys(); } })));
 $('keyQ').oninput = renderKeys; $('keySort').onchange = renderKeys;
 if (ownedKeys.length) $('keySrc').textContent = 'Saved from last time';
+
+// ---------- Keys on the Single doll and Formation pages ----------
+// Scores the keys you own against the two community sheets (data/key_calc.json, built by scripts/build-key-calc.js).
+// Needs the keys CSV from the logger. Runs on the page itself (it takes a few milliseconds).
+const KC_MODE = 'gflKeyMode', KC_RESTR = 'gflKeyRestr';
+let kcView = false, kcSig = '', kcTips = [];
+let kcMode = 'pri', kcRestr = false;
+try { kcMode = localStorage.getItem(KC_MODE) === 'bal' ? 'bal' : 'pri'; kcRestr = localStorage.getItem(KC_RESTR) === '1'; } catch (_) {}
+const kcOut = { single: null, formation: null };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const KC_S1 = 'https://docs.google.com/spreadsheets/d/1JJaNW9P0SMlK2HgTBm-h8EAgGAnik1YTxOSjQMtPXp8/edit';
+const KC_S2 = 'https://docs.google.com/spreadsheets/d/1zmv9JmMXzHT7eBvUUbeQkpx4lcJlTI9hFI9dzCl3eGo/edit';
+const KC_SRC = `Rankings and stat priorities: <a href="${KC_S1}" target="_blank" rel="noopener">GFL2 EN Gunsmoke Frontline Doll Info</a> (BPD and contributors) and <a href="${KC_S2}" target="_blank" rel="noopener">Common Key Optimizations</a> (Hibiki61). Please send credit, kudos and corrections to them.`;
+const kcAbbr = n => S.KEY_ABBR[n] || n;
+const kcRk = r => `<span class="kc-rk ${esc(r)}" title="${esc((calcDoc && calcDoc.legend && calcDoc.legend[r]) || '')}">${esc(r)}</span>`;
+
+function kcDolls() {
+  const live = (m, n) => (m === 'doll' && n ? n : '');
+  if (tab === 'single') return [live(imagoMode, chosenName)];
+  return cfgs.formation.map((c, i) => i === fIdx ? live(imagoMode, chosenName) : live(c.imagoMode, c.chosenName));
+}
+function kcDataMsg() {
+  if (!keyDoc || !idDoc) return { text: keyLoading ? 'Loading the key list…' : (keyErr || 'The key list is not loaded.'), retry: !keyLoading };
+  if (!calcDoc) return { text: keyLoading ? 'Loading the key rankings…' : 'The key rankings (data/key_calc.json) are not available. Check your internet connection.', retry: !keyLoading };
+  if (!ownedKeys.length) return { text: 'Load the keys CSV from the logger to calculate keys.', csv: true };
+  return null;
+}
+const kcSigNow = () => [tab, kcDolls().join(','), tab === 'single' ? kcRestr : kcMode, ownedKeys.length, ownedKeys.filter(k => k.upgraded).length, keyDoc ? 1 : 0, calcDoc ? calcDoc.generatedAt : 0].join('|');
+const kcElem = n => ((calcDoc.dolls[n] || {}).elem) || '';
+const kcAvatar = name => { const u = findUnit(name); return u && u.avatar ? new URL(u.avatar, UNITS_URL).href : ''; };
+const kcImg = (defs, owner) => defs[owner] ? keyImg({ image: defs[owner].image }) : '';
+
+function kcCalc() {
+  kcSig = kcSigNow();
+  if (kcDataMsg()) { kcOut[tab] = null; kcRender(); return; }
+  const dolls = kcDolls(), defs = S.keyDefs(keyDoc), own = S.keyOwned(keyDoc, idDoc, ownedKeys);
+  if (tab === 'single') {
+    const d = dolls[0];
+    if (!d) kcOut.single = null;
+    else {
+      const all = S.keyScoreAll(calcDoc, defs, own, d, kcRestr ? { dolls: [d], i: 0, elemOf: kcElem } : null);
+      kcOut.single = { d, all, pick: S.keyTop3(all), restr: kcRestr, defs, own };
+    }
+  } else {
+    const a = S.keyAssign(calcDoc, defs, own, dolls, kcMode, kcElem);
+    kcOut.formation = { dolls, mode: kcMode, ...a, blocked: S.keyBlocked(calcDoc, defs, own, dolls, a.alls), defs };
+  }
+  kcRender();
+}
+window.kcRefresh = () => { kcSig = ''; kcCalc(); };
+setInterval(() => { if (document.hidden) return; const s = kcSigNow(); if (s !== kcSig) kcCalc(); }, 300);
+
+function kcSetView(on) {
+  kcView = on; $('vtF').setAttribute('aria-pressed', String(!on)); $('vtK').setAttribute('aria-pressed', String(on));
+  kcRender(); window.scrollTo({ top: 0 });
+}
+$('vtF').onclick = () => kcSetView(false); $('vtK').onclick = () => kcSetView(true);
+$('calcFl').onclick = () => { kcSetView(false); tab === 'single' ? calcSingle() : calcFormation(false); };
+$('calcKeys').onclick = () => { kcCalc(); kcSetView(true); };
+$('calc').onclick = () => {
+  if (cancelCalc()) { setStatus('Calculation cancelled.'); return; }
+  kcCalc();
+  tab === 'single' ? calcSingle() : calcFormation(false);
+};
+
+const kcChip = c => `<span class="kc-sc ${c.state} ${c.i === 0 ? 'base' : 'cr1'}" title="${esc(c.name)}: ${c.val == null ? 'missing' : c.val + '% (max 5.0%)'}"><b>${esc(kcAbbr(c.name))}</b><span>${c.val == null ? 'not crafted' : c.val.toFixed(1) + '%'}</span></span>`;
+const kcUp = x => `<span class="kc-pill ${x.copy.upgraded ? 'up' : 'no'}">${x.copy.upgraded ? 'Upgraded' : 'Not upgraded'}</span>`;
+const kcTeamPill = x => x.rule ? `<span class="kc-pill" title="Formation page only: this key is skipped there unless this is true">team: ${esc(S.keyRuleText(x.rule))}</span>` : '';
+function kcTip(x, defs) {
+  const k = defs[x.owner];
+  const lines = x.chips.map((c, i) => {
+    const want = x.want ? x.want[i] : null, nm = c.name === '-' && want ? want : c.name, pct = c.val == null ? 0 : Math.min(100, c.val / 5 * 100);
+    return `<div class="kc-ln ${c.state} ${i === 0 ? 'base' : ''}"><div class="r"><span><em>${i === 0 ? 'BASE' : 'CRAFT'}</em>${esc(nm)}${want && want !== c.name && c.val != null ? ` <span style="font-weight:400;color:var(--muted)">(wanted ${esc(want)})</span>` : ''}</span><span>${c.val == null ? 'not crafted' : c.val.toFixed(1) + '%'}</span></div><div class="b"><i style="width:${pct}%"></i></div></div>`;
+  }).join('');
+  const rule = x.rule ? `<div class="kc-calc" style="margin-top:6px">Team condition: <b>${esc(S.keyRuleText(x.rule))}</b> ${x.rc && x.rc.ok ? `<span style="color:#a8f0c6">✓ met${x.rc.met && x.rc.met.length ? ' (' + esc(x.rc.met.join(', ')) + ')' : ''}</span>` : ''}</div>` : '';
+  const extra = x.req || x.note ? `<div class="kc-why">${x.req ? 'needs: ' + esc(x.req) : ''}${x.req && x.note ? ' · ' : ''}${esc(x.note || '')}</div>` : '';
+  return `<h4>Common Key - ${esc(k.name)}</h4><div class="sub">${esc(x.owner)}'s key · Universal Key: Skill · ${x.copy.upgraded ? 'Upgraded' : 'Not upgraded'}</div>${lines}
+    <div class="kc-calc">${x.want ? `Wanted: <b>${x.want.map(n => esc(kcAbbr(n))).join(' + ')}</b><br>` : '<b>Guide pick</b> (no stat data for this doll)<br>'}Stats match <b>${Math.round(x.q * 100)}%</b> × rank ${esc(x.rank)} (${x.w.toFixed(2)}) = score <b>${x.score.toFixed(2)}</b></div>${rule}${extra}`;
+}
+function kcSlot(x, defs, own) {
+  const k = defs[x.owner], copies = (own[x.owner] || []).length;
+  return `<div class="kc-slot"><div class="top"><img src="${esc(kcImg(defs, x.owner))}" alt=""><div><div class="nm">Common Key - ${esc(k.name)}</div><div class="ow">${esc(x.owner)}'s key</div></div></div>
+    <div class="kc-tags">${kcRk(x.rank)}${kcUp(x)}${copies > 1 ? `<span class="kc-pill dup">you own ${copies}</span>` : ''}${x.src === 1 ? '<span class="kc-pill" title="This doll is not in the stats sheet, so any stat counts">guide picks</span>' : ''}${kcTeamPill(x)}</div>
+    <div class="kc-chips">${x.chips.map(kcChip).join('')}</div>
+    <div class="kc-bar"><i style="width:${Math.round(x.q * 100)}%"></i></div><div class="kc-meta"><span>stats ${Math.round(x.q * 100)}% of ideal</span><span>score <b>${x.score.toFixed(2)}</b></span></div>
+    ${x.req || x.note ? `<div class="kc-note">${x.req ? 'needs: ' + esc(x.req) : ''}${x.req && x.note ? ' · ' : ''}${esc(x.note || '')}</div>` : ''}</div>`;
+}
+const kcHow = `Each key you own gets a <b>score = rank weight × stat match</b>.<br>• <b>Rank weight</b> (stats sheet): S 1.00, A 0.90, B 0.75, C 0.65, D 0.45. AVOID keys are never suggested. For dolls the stats sheet does not cover, BIS 0.90, Good 0.65, Okay 0.45 from the guide sheet.<br>• <b>Stat match</b>: the sheet lists the stats you want as <i>base + crafted + crafted</i>. Each wanted stat is worth a third; a stat you have at 5.0% counts fully, 2.5% counts half, a missing or wrong stat counts nothing. A key that is not upgraded only has its base stat, so its match is at most 33%.<br>• So a BIS key that is not crafted (1.0 × 0.33 = 0.33) loses to an OK key that is fully crafted (0.45 × 1.0 = 0.45).<br>• Duplicates you own are separate keys: two different dolls can each use one. A doll never uses two copies of the same key. In a formation each key you own can only be used once.<br>• Some keys only work with certain teammates (for example Vector's key needs Vector or Loreley). Those conditions are enforced on the Formation page, and on the Single doll page when "Apply key restrictions" is ticked.`;
+
+function kcMsgHtml(m) {
+  return `<div class="kc-empty">${esc(m.text)}${m.csv ? '<br><button type="button" id="kcCsv" class="primary">Load keys CSV…</button>' : ''}${m.retry ? '<br><button type="button" id="kcRetry">Try again</button>' : ''}</div>`;
+}
+function kcWireMsg() {
+  const a = $('kcCsv'), b = $('kcRetry');
+  if (a) a.onclick = () => $('keyFile').click();
+  if (b) b.onclick = () => loadKeyData();
+}
+function kcRender() {
+  document.body.classList.toggle('kview', kcView); document.body.classList.toggle('tf', tab === 'formation');
+  if (!kcView) return;
+  kcTips = [];
+  const main = $('kcMain'), res = $('kcRes'), msg = kcDataMsg();
+  main.className = 'panel'; res.className = 'panel kc-res';
+  res.hidden = true;
+  if (tab === 'single') kcRenderSingle(main, res, msg); else kcRenderForm(main, res, msg);
+  kcWireMsg();
+}
+function kcRenderSingle(main, res, msg) {
+  const o = kcOut.single, d = kcDolls()[0], av = d ? kcAvatar(d) : '';
+  const head = `<div class="kc-row"><h2>Keys</h2><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><label title="When ticked, keys that only work with certain other dolls in the team (for example Vector's key, which needs Vector or Loreley) are not suggested."><input type="checkbox" id="kcRestr" ${kcRestr ? 'checked' : ''}> Apply key restrictions</label><div class="kc-doll">${av ? `<img src="${esc(av)}" alt="">` : ''}<span>${esc(d || 'No doll chosen')}</span></div></div></div>`;
+  if (msg) { main.innerHTML = head + kcMsgHtml(msg); }
+  else if (!d) { main.innerHTML = head + '<div class="kc-empty">Choose a doll under Ideal Imagoform first.</div>'; }
+  else if (!calcDoc.dolls[d]) { main.innerHTML = head + `<div class="kc-empty">The two sheets have no key recommendations for ${esc(d)} yet.</div>`; }
+  else if (o) {
+    const slots = [0, 1, 2].map(i => o.pick[i] ? kcSlot(o.pick[i], o.defs, o.own) : '<div class="kc-slot empty">No more keys you own are recommended for this doll</div>').join('');
+    main.innerHTML = head + `<div class="kc-slots">${slots}</div>`;
+  }
+  const cb = $('kcRestr'); if (cb) cb.onchange = () => { kcRestr = cb.checked; try { localStorage.setItem(KC_RESTR, kcRestr ? '1' : '0'); } catch (_) {} kcCalc(); };
+  if (!o || msg) return;
+  res.hidden = false;
+  const { all, pick, defs } = o, tot = pick.reduce((a, x) => a + x.score, 0), chosen = new Set(pick.map(x => x.owner + '#' + x.idx));
+  const nb = new Set(all.filter(x => x.blocked).map(x => x.owner)).size;
+  const sorted = [...all].sort((a, b) => b.score - a.score || b.w - a.w);
+  const rows = sorted.map(x => {
+    const ch = chosen.has(x.owner + '#' + x.idx), lost = x.owned && x.q < 0.5 && x.w >= 0.9 && !x.blocked;
+    return `<tr class="${ch ? 'chosen' : lost || x.blocked ? 'lost' : ''}"><td><img src="${esc(kcImg(defs, x.owner))}" alt="">${esc(x.owner)}${x.idx > 0 ? ' (copy ' + (x.idx + 1) + ')' : ''}</td><td>${kcRk(x.rank)}</td><td>${x.want ? x.want.map(n => esc(kcAbbr(n))).join(' + ') : 'any'}</td>
+      <td>${!x.owned ? '<span class="muted">not owned</span>' : x.copy.upgraded ? 'Upgraded' : 'Not upgraded'}${x.owned ? ` <span class="muted">${x.chips.map(c => c.val == null ? '–' : c.val).join(' / ')}</span>` : ''}</td>
+      <td>${x.owned ? `<span class="kc-mini"><i style="width:${x.q * 100}%"></i></span>${Math.round(x.q * 100)}%` : '—'}</td><td>${x.owned ? x.score.toFixed(2) : '—'}</td>
+      <td>${x.blocked ? 'blocked: needs ' + esc(S.keyRuleText(x.rule)) : ch ? '✓ chosen' : lost ? 'high rank, low stats' : ''}</td></tr>`;
+  }).join('');
+  const ups = S.keyUpgrades(all, pick).map(u => u.inTop
+    ? `<li>Upgrade <b>${esc(defs[u.x.owner].name)}</b> (${esc(u.x.owner)}'s key, ${esc(u.x.rank)}): already in your top 3, but only ${Math.round(u.x.q * 100)}% of the ideal stats. <span class="kc-gain">up to +${u.gain.toFixed(2)}</span> if you craft ${u.x.want ? u.x.want.slice(1).map(n => esc(kcAbbr(n))).join(' and ') : 'good stats'}.</li>`
+    : `<li>Upgrade <b>${esc(defs[u.x.owner].name)}</b> (${esc(u.x.owner)}'s key, ${esc(u.x.rank)}): not in your top 3 yet. With ideal stats it would score ${u.x.potential.toFixed(2)} and replace your weakest pick, <span class="kc-gain">+${u.gain.toFixed(2)}</span>.</li>`);
+  res.innerHTML = `<h2>Key results</h2>
+    <div class="kc-sum"><div><b>${tot.toFixed(2)} <span style="font-size:13px">/ 3.00</span></b><span>total key score</span></div><div><b>${pick.filter(x => x.copy.upgraded).length} / ${pick.length}</b><span>upgraded</span></div><div><b>${all.filter(x => x.owned).length}</b><span>candidate keys you own</span></div></div>
+    <details><summary>Why these keys? (all candidates)</summary><div style="margin-top:8px;overflow-x:auto"><table><thead><tr><th>Key</th><th>Rank</th><th>Wanted stats</th><th>Your key</th><th>Stats match</th><th>Score</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></details>
+    <details open><summary>Best upgrades to make</summary>${ups.length ? `<ul class="kc-up">${ups.join('')}</ul>` : '<div class="muted" style="margin-top:8px">Nothing to upgrade: your best keys for this doll are already fully crafted.</div>'}</details>
+    <details><summary>How this is scored</summary><div class="muted" style="font-size:12.5px;margin-top:8px;line-height:1.6">${kcHow}</div></details>
+    <div class="muted" style="font-size:12px;margin-top:10px">${o.restr ? `Key restrictions are on: keys that need other dolls in the team are skipped (${nb} skipped for this doll).` : 'Key restrictions are off: keys that need certain teammates (for example Vector\'s key) can still be suggested. Tick “Apply key restrictions” to leave them out.'}</div>
+    <div class="kc-src">${KC_SRC}</div>`;
+}
+function kcGivenUp(i, o) { return o.solos[i].filter(s => !o.res[i].picks.some(p => p.owner === s.owner && p.idx === s.idx)); }
+function kcRenderForm(main, res, msg) {
+  const o = kcOut.formation, head = `<div class="kc-row"><h2>Keys for the formation</h2><label>Priority: <select id="kcMode"><option value="pri">Earlier dolls first</option><option value="bal">Best total for the team</option></select></label></div>`;
+  if (msg) { main.innerHTML = head + kcMsgHtml(msg); }
+  else if (o) {
+    const cards = o.dolls.map((d, i) => {
+      if (!d) return '';
+      const p = o.res[i].picks, sc = p.reduce((a, x) => a + x.score, 0), lost = kcGivenUp(i, o), av = kcAvatar(d);
+      const rows = p.map(x => `<div class="kc-mk" data-kt="${kcTips.push(kcTip(x, o.defs)) - 1}"><div class="kc-mkh"><img src="${esc(kcImg(o.defs, x.owner))}" alt=""><div><div class="t">${esc(x.owner)}'s key</div><div class="t"><em>${esc(o.defs[x.owner].name)}</em></div><div class="cs">${kcRk(x.rank)}${kcUp(x)}</div></div><div class="kc-chips">${x.chips.map(kcChip).join('')}</div></div></div>`).join('')
+        || `<div class="muted" style="font-size:12px;padding:16px 0;text-align:center">${calcDoc.dolls[d] ? 'No keys you own are recommended for this doll.' : 'The sheets have no key recommendations for this doll yet.'}</div>`;
+      return `<div class="kc-fcard"><div class="hd">${av ? `<img src="${esc(av)}" alt="">` : ''}<div><b>${esc(d)}</b><span>Doll ${i + 1} · score ${sc.toFixed(2)} / 3.00</span></div>${lost.length ? `<span class="n kc-moved" title="Some of this doll's best keys went to dolls earlier in the order. See Trade-offs in the key results.">${lost.length} given up</span>` : ''}</div>${rows}${p.length && p.length < 3 ? `<div class="muted" style="font-size:11.5px;margin-top:4px">${3 - p.length} slot(s) empty: nothing recommended is left.</div>` : ''}</div>`;
+    }).join('');
+    main.innerHTML = head + `<div class="muted" style="font-size:12px;margin:0 0 12px">Keys are given out in tile order, so put your carries first.</div><div class="kc-fgrid">${cards || '<div class="kc-empty">Pick dolls for the formation tiles first.</div>'}</div>`;
+  } else main.innerHTML = head;
+  const sel = $('kcMode'); if (sel) { sel.value = kcMode; sel.onchange = () => { kcMode = sel.value; try { localStorage.setItem(KC_MODE, kcMode); } catch (_) {} kcCalc(); }; }
+  if (!o || msg) return;
+  res.hidden = false;
+  const dolls = o.dolls, n = dolls.filter(Boolean).length, T = o.res.reduce((a, r) => a + r.picks.reduce((x, p) => x + p.score, 0), 0), Ts = o.solos.reduce((a, s) => a + s.reduce((x, y) => x + y.score, 0), 0);
+  const tr = [];
+  dolls.forEach((d, i) => {
+    if (!d) return;
+    const lost = kcGivenUp(i, o); if (!lost.length) return;
+    const soloOw = new Set(o.solos[i].map(x => x.owner)), repl = o.res[i].picks.filter(x => !soloOw.has(x.owner));
+    const where = l => { const j = o.res.findIndex((r, jj) => jj !== i && r.picks.some(x => x.owner === l.owner)); return j >= 0 ? `${esc(l.owner)}'s key (${esc(l.rank)}) to <b>${esc(dolls[j])}</b>` : `${esc(l.owner)}'s key (${esc(l.rank)})`; };
+    const delta = o.res[i].picks.reduce((a, x) => a + x.score, 0) - o.solos[i].reduce((a, x) => a + x.score, 0);
+    tr.push(`<li><b>${esc(d)}</b> (Doll ${i + 1}) gave up ${lost.map(where).join(', ')}${repl.length ? `; uses ${repl.map(x => `${esc(x.owner)}'s key (${esc(x.rank)}, ${x.score.toFixed(2)})`).join(', ')} instead` : ''} <span class="muted">(${delta.toFixed(2)})</span></li>`);
+  });
+  const blk = o.blocked.map(v => `<li><b>${esc(v.owner)}'s key</b> ${kcRk(v.rank)} is not usable in this team: needs <b>${esc(S.keyRuleText(v.rule))}</b>. It would be among the top 3 for ${v.dolls.map(esc).join(', ')} (up to ${v.gain.toFixed(2)} score in total). Treated as <span class="kc-rk">AVOID</span> until the team has it.</li>`).join('');
+  res.innerHTML = `<h2>Key results</h2>
+    <div class="kc-sum"><div><b>${T.toFixed(2)} <span style="font-size:13px">/ ${(n * 3).toFixed(2)}</span></b><span>team key score</span></div><div><b>${Ts.toFixed(2)}</b><span>if every doll could reuse keys</span></div><div><b>${o.res.reduce((a, r) => a + r.picks.filter(x => x.copy.upgraded).length, 0)} / ${o.res.reduce((a, r) => a + r.picks.length, 0)}</b><span>keys upgraded</span></div></div>
+    ${tr.length ? `<details open><summary>Trade-offs (keys can only be used once)</summary><ul class="kc-tr">${tr.join('')}</ul></details>` : '<div class="muted" style="margin-top:10px;font-size:12.5px">No conflicts: every doll gets its own best three.</div>'}
+    ${blk ? `<details open><summary>Unavailable because of team conditions</summary><ul class="kc-tr">${blk}</ul></details>` : ''}
+    <div class="kc-src">${KC_SRC}</div>`;
+}
+// hover tooltip for the key rows on the formation page (reuses the Keys tab tooltip box)
+$('kcMain').addEventListener('mouseover', ev => { const t = ev.target.closest('[data-kt]'); if (!t) return; const tip = $('keyTip'); tip.innerHTML = kcTips[+t.dataset.kt]; tip.style.display = 'block'; placeKeyTip(ev, true); });
+$('kcMain').addEventListener('mousemove', ev => { if (ev.target.closest('[data-kt]')) placeKeyTip(ev, true); });
+$('kcMain').addEventListener('mouseout', ev => { if (ev.target.closest('[data-kt]') && !(ev.relatedTarget && ev.relatedTarget.closest && ev.relatedTarget.closest('[data-kt]') === ev.target.closest('[data-kt]'))) hideKeyTip(); });
+loadKeyData();
 </script>
 </body>
 </html>

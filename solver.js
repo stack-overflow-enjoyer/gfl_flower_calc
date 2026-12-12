@@ -629,4 +629,140 @@ function buildKeyView(keyDoc, idDoc, owned) {
   return { entries, unknown: [...unknown].sort((a, b) => a - b), nameOf };
 }
 
-if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeFormationTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName };
+
+// ---------- key optimiser ----------
+// Scores every key a doll could use from the keys you own. score = rank weight x stat match.
+// calc = data/key_calc.json, defs = keyDefs(keyDoc), own = keyOwned(...) (owner doll name -> your copies).
+const KEY_W2 = { S: 1, A: 0.9, B: 0.75, C: 0.65, D: 0.45 }, KEY_W1 = { BIS: 0.9, Good: 0.65, Okay: 0.45 };
+const KEY_ABBR = { 'Attack Boost': 'ATK', 'Crit DMG': 'CD', 'Crit Rate': 'CR', 'Health Boost': 'HP', 'Defense Boost': 'DEF' };
+const keyWeight = c => ((c.src === 2 ? KEY_W2 : KEY_W1)[c.rank]) || 0;
+function keyDefs(keyDoc) {
+  const out = {};
+  for (const k of (keyDoc && keyDoc.keys) || []) {
+    const a = k.attributes && k.attributes[0], v = a ? parseFloat(a.value) : NaN;
+    out[k.doll.name] = { name: k.name, image: k.image, base: a && isFinite(v) ? { name: keyStatName(a.name), value: v } : null, effect: k.effect || '' };
+  }
+  return out;
+}
+// Your keys, grouped by the doll they belong to: { ownerName: [{ gid, upgraded, equipped, stats }] } (upgraded ones first).
+function keyOwned(keyDoc, idDoc, owned) {
+  const out = {};
+  for (const e of buildKeyView(keyDoc, idDoc, owned).entries) if (e.copies.length) out[e.key.doll.name] = e.copies;
+  return out;
+}
+function keyRuleText(r) {
+  if (!r) return '';
+  if (r.any) return r.any.join(' or ') + ' in the team';
+  if (r.all) return r.all.join(' and ') + ' in the team';
+  if (r.elem) return r.n + ' more ' + r.elem + ' doll in the team' + (r.alt ? ' (' + r.alt + ' also counts, not checked here)' : '');
+  return '';
+}
+// ctx = { dolls:[names of the team], i:index of the doll that would hold the key, elemOf(name) } or null (no team conditions).
+function keyRuleCheck(r, ctx) {
+  if (!r || !ctx) return { ok: true };
+  const team = ctx.dolls;
+  if (r.any) { const met = r.any.filter(n => team.includes(n)); return { ok: met.length > 0, met }; }
+  if (r.all) return { ok: r.all.every(n => team.includes(n)), met: r.all.filter(n => team.includes(n)) };
+  if (r.elem) {
+    const met = team.filter((d, j) => j !== ctx.i && d && ctx.elemOf(d) === r.elem);
+    return { ok: met.length >= r.n || !!r.soft, soft: !!r.soft && met.length < r.n, met };
+  }
+  return { ok: true };
+}
+// How well one of your copies fills the wanted stats: each wanted stat is worth a third, a stat counts min(value, 5) / 5.
+function keyQuality(def, cand, copy) {
+  const have = copy.upgraded && copy.stats.length ? copy.stats : (def && def.base ? [def.base] : []);
+  if (cand.want) {
+    let sum = 0;
+    const chips = cand.want.map((nm, i) => {
+      const f = have.find(x => x.name === nm), v = f ? Math.min(f.value, 5) : 0; sum += v / 5;
+      return { name: nm, val: f ? f.value : null, state: !f ? 'none' : v >= 5 ? 'full' : 'part', i };
+    });
+    return { q: sum / 3, chips };
+  }
+  const sum = have.reduce((a, x) => a + Math.min(x.value, 5) / 5, 0);   // no stat data: any stat counts
+  return { q: sum / 3, chips: [0, 1, 2].map(i => { const f = have[i]; return f ? { name: f.name, val: f.value, state: f.value >= 5 ? 'full' : 'part', i } : { name: '-', val: null, state: 'none', i }; }) };
+}
+// Every candidate for one doll, one row per copy you own (plus a row for keys you do not own).
+function keyScoreAll(calc, defs, own, doll, ctx) {
+  const out = [], d = doll && calc.dolls[doll];
+  if (!d) return out;
+  for (const c0 of d.entries) {
+    const c = { ...c0, owner: c0.key, w: keyWeight(c0) };
+    const copies = own[c.owner] || [], def = defs[c.owner], rc = keyRuleCheck(c.rule, ctx);
+    if (!def) continue;
+    if (!copies.length) out.push({ ...c, copy: null, idx: -1, score: 0, q: 0, owned: false, chips: [], potential: c.w });
+    copies.forEach((cp, i) => {
+      const r = keyQuality(def, c, cp);
+      out.push({ ...c, copy: cp, idx: i, score: rc.ok ? c.w * r.q : 0, rawScore: c.w * r.q, q: r.q, chips: r.chips, owned: true, potential: c.w, blocked: !rc.ok, rc });
+    });
+  }
+  return out;
+}
+// Best three different keys for a doll (a doll cannot use two copies of the same key); `used` holds "owner#copy" ids taken by others.
+function keyTop3(list, used) {
+  const u = used || new Set(), res = [];
+  [...list].filter(x => x.owned && !x.blocked).sort((a, b) => b.score - a.score || a.rank.localeCompare(b.rank)).forEach(x => {
+    if (res.length < 3 && !u.has(x.owner + '#' + x.idx) && !res.some(p => p.owner === x.owner)) res.push(x);
+  });
+  return res;
+}
+// Gives every doll in the formation its keys. Keys can only be used once. mode 'pri': earlier dolls pick first;
+// 'bal': best total for the team (greedy by score, then swaps). Returns { res:[{picks}], alls, solos }.
+function keyAssign(calc, defs, own, dolls, mode, elemOf) {
+  const alls = dolls.map((d, i) => keyScoreAll(calc, defs, own, d, { dolls, i, elemOf }));
+  const used = new Set(), res = dolls.map(() => ({ picks: [] })), id = x => x.owner + '#' + x.idx;
+  if (mode === 'bal') {
+    const cand = []; alls.forEach((all, i) => all.filter(x => x.owned && !x.blocked).forEach(x => cand.push({ i, x })));
+    cand.sort((a, b) => b.x.score - a.x.score);
+    cand.forEach(({ i, x }) => { if (res[i].picks.length < 3 && !used.has(id(x)) && x.score > 0 && !res[i].picks.some(p => p.owner === x.owner)) { used.add(id(x)); res[i].picks.push(x); } });
+    let better = true, guard = 0;
+    while (better && guard++ < 50) {
+      better = false;
+      for (let i = 0; i < dolls.length && !better; i++) for (let a = 0; a < res[i].picks.length && !better; a++) {
+        const cur = res[i].picks[a];
+        for (const x of alls[i]) {
+          if (!x.owned || x.blocked || used.has(id(x)) || res[i].picks.some(p => p.owner === x.owner)) continue;
+          if (x.score > cur.score + 1e-9) { used.delete(id(cur)); used.add(id(x)); res[i].picks[a] = x; better = true; break; }
+        }
+        for (let j = 0; j < dolls.length && !better; j++) {
+          if (j === i) continue;
+          for (let b = 0; b < res[j].picks.length; b++) {
+            const oth = res[j].picks[b];
+            const xi = alls[i].find(y => y.owner === oth.owner && y.idx === oth.idx && y.owned && !y.blocked);
+            const xj = alls[j].find(y => y.owner === cur.owner && y.idx === cur.idx && y.owned && !y.blocked);
+            if (!xi || !xj || res[i].picks.some((p, pi) => pi !== a && p.owner === xi.owner) || res[j].picks.some((p, pi) => pi !== b && p.owner === xj.owner)) continue;
+            if (xi.score + xj.score > cur.score + oth.score + 1e-9) { res[i].picks[a] = xi; res[j].picks[b] = xj; better = true; break; }
+          }
+        }
+      }
+    }
+  } else alls.forEach((all, i) => { const p = keyTop3(all, used); p.forEach(x => used.add(id(x))); res[i].picks = p; });
+  res.forEach(r => r.picks.sort((a, b) => b.score - a.score));
+  const solos = alls.map(a => keyTop3(a));
+  return { res, alls, solos };
+}
+// Keys that would be in a doll's top three if the team condition did not exist, grouped by the doll that owns the key.
+function keyBlocked(calc, defs, own, dolls, alls) {
+  const blk = {};
+  dolls.forEach((d, i) => {
+    keyTop3(keyScoreAll(calc, defs, own, d, null)).forEach(x => {
+      const row = alls[i].find(y => y.owner === x.owner && y.idx === x.idx);
+      if (!row || !row.blocked) return;
+      const o = blk[x.owner] = blk[x.owner] || { owner: x.owner, rule: x.rule, rank: x.rank, dolls: [], gain: 0 };
+      if (!o.dolls.includes(d)) { o.dolls.push(d); o.gain += x.score; }
+    });
+  });
+  return Object.values(blk);
+}
+// Upgrades worth making for one doll: keys you own that are not crafted yet and could beat your weakest pick.
+function keyUpgrades(all, pick) {
+  const chosen = new Set(pick.map(x => x.owner + '#' + x.idx)), worst = pick.length < 3 ? 0 : pick[pick.length - 1].score;
+  const inTop = pick.filter(x => !x.copy.upgraded).map(x => ({ x, gain: x.potential - x.score, inTop: true }));
+  const others = all.filter(x => x.owned && !x.blocked && !x.copy.upgraded && !chosen.has(x.owner + '#' + x.idx) && x.potential > worst + 0.02)
+    .sort((a, b) => b.potential - a.potential).filter((x, i, arr) => arr.findIndex(y => y.owner === x.owner) === i).slice(0, 3)
+    .map(x => ({ x, gain: x.potential - worst, inTop: false }));
+  return [...inTop, ...others];
+}
+
+if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeFormationTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName, keyDefs, keyOwned, keyRuleText, keyRuleCheck, keyQuality, keyScoreAll, keyTop3, keyAssign, keyBlocked, keyUpgrades, KEY_ABBR };

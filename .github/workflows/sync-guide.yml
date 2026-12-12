@@ -8,7 +8,7 @@ on:
   workflow_dispatch:          # run it by hand from the Actions tab
   push:
     branches: [feat-skillkeys]
-    paths: ['scripts/sync-guide.js', 'scripts/sync-optimisation.js', '.github/workflows/sync-guide.yml']
+    paths: ['scripts/sync-guide.js', 'scripts/sync-optimisation.js', 'scripts/build-key-calc.js', 'data/key_calc_config.json', '.github/workflows/sync-guide.yml']
 
 permissions:
   contents: write
@@ -35,6 +35,8 @@ jobs:
         env:
           SHEETS_API_KEY: ${{ secrets.SHEETS_API_KEY }}
         run: node scripts/sync-optimisation.js
+      - name: Combine both sheets for the calculator
+        run: node scripts/build-key-calc.js
       - name: Commit if it changed
         run: |
           if [ -z "$(git status --porcelain data)" ]; then
