@@ -273,6 +273,9 @@
   .klegend { margin-top: 8px; font-size: 11px; color: var(--muted); }
   .ksrc { margin-top: 8px; padding-top: 6px; border-top: 1px solid #243543; font-size: 11px; color: var(--muted); }
   .ksrc a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  #knote { position: fixed; z-index: 90; max-width: 260px; background: #2a1519; border: 1px solid #e08a96; color: #ffe3e7; border-radius: 6px; padding: 6px 9px; font-size: 12px; pointer-events: none; display: none; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
+  .kcredit { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; padding: 9px 12px; border: 1px solid #2c4a52; border-left: 3px solid var(--accent); border-radius: 8px; background: #0e1d24; font-size: 12.5px; line-height: 1.5; }
+  .kcredit a { color: var(--accent); font-weight: 600; text-decoration: none; } .kcredit a:hover { text-decoration: underline; } .kcredit b { color: var(--text); }
   #kpop { position: fixed; z-index: 60; width: 360px; max-width: calc(100vw - 16px); max-height: 82vh; overflow: auto; background: linear-gradient(180deg, #1b2832, #111b23); border: 1px solid var(--accent); border-radius: 10px; padding: 12px 14px; box-shadow: 0 14px 44px rgba(0,0,0,.65); display: none; }
   #kpop.wide { width: 520px; }
   #kpop .hd { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; } #kpop .hd img { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; object-position: top; }
@@ -549,6 +552,7 @@
   <section id="kcRes" aria-live="polite" hidden></section>
 
   <section id="keysView" hidden>
+    <div class="kcredit"><span style="font-size:16px">ⓘ</span><div><b>All key rankings and stat priorities come from two community sheets.</b> Key recommendations (BIS / Good / Okay) come from <a href="https://docs.google.com/spreadsheets/d/1JJaNW9P0SMlK2HgTBm-h8EAgGAnik1YTxOSjQMtPXp8/edit" target="_blank" rel="noopener">GFL2 EN Gunsmoke Frontline Doll Info ↗</a> by BPD and contributors. Stat optimizations (S to AVOID) come from <a href="https://docs.google.com/spreadsheets/d/1zmv9JmMXzHT7eBvUUbeQkpx4lcJlTI9hFI9dzCl3eGo/edit" target="_blank" rel="noopener">Common Key Optimizations ↗</a> by Hibiki61. <b>Please send all credit, kudos and corrections to them.</b></div></div>
     <div class="panel" style="margin-bottom:14px">
       <div class="kbar">
         <span class="kc-tog" id="kvTog" style="margin:0"><button type="button" id="kvK" aria-pressed="true">By keys</button><button type="button" id="kvD" aria-pressed="false">By dolls</button></span>
@@ -576,7 +580,7 @@
   </section>
 </main>
 <div id="keyTip" role="tooltip"></div>
-<div id="kpop" role="dialog" aria-label="Details"></div>
+<div id="kpop" role="dialog" aria-label="Details"></div><div id="knote" role="tooltip"></div>
 
 <dialog id="shotDlg" aria-labelledby="shotTitle"></dialog>
 
@@ -1403,8 +1407,8 @@ if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlo
 <script type="application/json" id="skills-src">{"schemaVersion":1,"primary":{"Bulwark":["Annular Defense","Defense Boost","HP Boost","Pinpoint Defense"],"Vanguard":["Area Smite","Beheading Blade","Precision Blow","Smite Boost"],"Support":["Attack Unity","Fighting Spirit","HP Unity","Healing Boost"],"Sentinel":["Area Specialization","Attack Boost","Pinpoint Specialization","Thronebreaker"]},"secondary":{"Bulwark":["Boss Countermeasures","Breakout Countermeasures","Burn Resistance","Corrosion Resistance","Electric Resistance","Freeze Resistance","Hydro Resistance","Lex Talionis","Lone Rider Countermeasures","Melee Countermeasures","Physical Resistance"],"Vanguard":["Ambush Mastery","Bloodthirst","Burning Smite","CQC Elite","Corrosive Smite","Electric Smite","Freezing Smite","Hydro Smite","Onslaught Mastery","Physical Smite","Shock and Awe"],"Support":["Burn Unity","Corrosion Unity","Electric Unity","Equilibrium Recovery","Freeze Unity","Hydro Unity","Ichor Conversion","Ichor Resonance","Life Recovery","Physical Unity","Purification Feedback"],"Sentinel":["Burn Boost","Corrosion Boost","Critical Boost","Electric Boost","Follow-Up Strike","Freeze Boost","Headhunter","Hydro Boost","Onslaught Stance","Physical Boost","Raid Stance"]}}</script>
 <script>
 'use strict';
-const BUILD = '2026-12-12 22:53 UTC';
-const HASH = 'a7ac81ad2f42';
+const BUILD = '2026-12-12 22:56 UTC';
+const HASH = '7c9376bab7ac';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
 const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName, splitDump, keyVCheck, keyDefs, keyOwned, keyRuleText, keyRuleCheck, keyQuality, keyScoreAll, keyTop3, keyAssign, keyBlocked, keyUpgrades, KEY_ABBR };')();
 const CLASSES = S.CLASSES;
@@ -2652,6 +2656,12 @@ function openPop(node, el, wide) {
   p.style.left = x + 'px'; p.style.top = y + 'px';
   p.querySelector('.x').onclick = ev => { ev.stopPropagation(); closePop(); };
 }
+document.addEventListener('mouseover', ev => {
+  const d = ev.target.closest && ev.target.closest('[data-note]'), n = $('knote');
+  if (!d || !d.dataset.note) { n.style.display = 'none'; return; }
+  n.textContent = d.dataset.note; n.style.display = 'block';
+  const b = d.getBoundingClientRect(); n.style.left = Math.max(8, Math.min(b.left, innerWidth - n.offsetWidth - 8)) + 'px'; n.style.top = (b.bottom + 6) + 'px';
+});
 function closePop() { $('kpop').style.display = 'none'; }
 document.addEventListener('click', ev => { if (!ev.target.closest('#kpop')) closePop(); });
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closePop(); });
@@ -2659,7 +2669,7 @@ const popHead = (img, title, sub) => h('div', { class: 'hd' }, img ? h('img', { 
 function keyPopup(e, el) {
   const r = recFor(e.key.doll.name);
   const sec = lv => h('div', { class: 'sec' }, h('div', { class: 't' }, h('span', { class: 'tag ' + lv, text: LVL[lv] + ' for:' }), h('i', { text: String(r[lv].length) })),
-    r[lv].length ? h('div', { class: 'kchips' }, ...r[lv].map(x => h('span', { class: 'dc' + (x.note ? ' hn' : ''), title: x.note || '', text: x.doll }))) : h('div', { class: 'muted', style: 'font-size:12px', text: 'No one yet.' }));
+    r[lv].length ? h('div', { class: 'kchips' }, ...r[lv].map(x => h('span', { class: 'dc' + (x.note ? ' hn' : ''), 'data-note': x.note || '', text: x.doll }))) : h('div', { class: 'muted', style: 'font-size:12px', text: 'No one yet.' }));
   const any = ['best', 'good', 'okay'].some(l => r[l].some(x => x.note));
   openPop(h('div', {}, popHead(keyImg(e.key), 'Common Key - ' + e.key.name, e.key.doll.name + "'s key · recommended for"), sec('best'), sec('good'), sec('okay'),
     any ? h('div', { class: 'muted', style: 'font-size:11px;margin-top:8px', text: 'Pink = has a condition. Hover to read it.' }) : null, srcLine(srcBpd())), el);
@@ -2683,16 +2693,17 @@ function dollPopup(e, el) {
   } else body = h('div', {}, h('div', { class: 'muted', style: 'font-size:12px;margin-bottom:6px', text: 'No stat data for ' + name + ' yet. Showing the guide\'s picks.' }), dollRec(c, kimg));
   openPop(h('div', {}, popHead(av, name, stats ? 'Best key stats · base + crafted' : 'Recommended keys'), body, srcLine(stats ? srcHib() : srcBpd())), el, true);
 }
-function dollRec(c, kimg) {
+function dollRec(c, kimg, inline) {
   const rec = c.rec || {}, other = c.other || [];
   const sec = lv => {
     const L = rec[lv] || [], g = other.filter(x => x.lv === lv);
     if (!L.length && !g.length) return lv === 'best' ? h('div', { class: 'rl' }, h('span', { class: 'tag ' + lv, text: LVL[lv] }), 'nothing in the guide yet') : null;
     return h('div', { class: 'rl' }, h('span', { class: 'tag ' + lv, text: LVL[lv] }), h('div', { class: 'kchips' },
-      ...L.map(x => h('span', { class: 'kb' + (x.note ? ' hn' : '') + (ownsKey(x.key) ? '' : ' miss'), title: x.note || '' }, kimg(x.key) ? h('img', { alt: '', src: kimg(x.key) }) : null, x.key, ownsKey(x.key) ? h('span', { class: 'ck', text: '✓' }) : null)),
-      ...g.map(x => h('span', { class: 'dc' + (x.note ? ' hn' : ''), title: x.note || '', text: x.text }))));
+      ...L.map(x => h('span', { class: 'kb' + (x.note ? ' hn' : '') + (ownsKey(x.key) ? '' : ' miss'), 'data-note': x.note || '' }, kimg(x.key) ? h('img', { alt: '', src: kimg(x.key) }) : null, x.key, ownsKey(x.key) ? h('span', { class: 'ck', text: '✓' }) : null)),
+      ...g.map(x => h('span', { class: 'dc' + (x.note ? ' hn' : ''), 'data-note': x.note || '', text: x.text }))));
   };
-  return h('div', {}, sec('best'), sec('good'), sec('okay'));
+  const noted = inline ? ['best', 'good', 'okay'].flatMap(lv => (rec[lv] || []).filter(x => x.note).map(x => [x.key, x.note]).concat(other.filter(x => x.lv === lv && x.note).map(x => [x.text, x.note]))) : [];
+  return h('div', {}, sec('best'), sec('good'), sec('okay'), noted.length ? h('div', { class: 'klegend' }, ...noted.flatMap(([k, n]) => [h('b', { text: k }), ': ' + n, h('br')])) : null);
 }
 function dollOwned(e) { return Object.keys(dollInfo).length ? !!(e.gid && dollInfo[e.gid]) : !!e.best; }
 function renderDollTiles() {
@@ -2731,8 +2742,8 @@ function showDollTip(e, own) {
   const c = (calcDoc && calcDoc.dolls[name]) || { rec: {}, other: [], entries: [] }, kimg = n => defs[n] ? keyImg({ image: defs[n].image }) : '';
   const hasRec = ['best', 'good', 'okay'].some(l => (c.rec[l] || []).length) || (c.other || []).length;
   tip.replaceChildren(h('h4', { text: name }), h('div', { class: 'sub', text: e.soon ? 'Not released in Global yet' : own ? (di && di.v != null ? 'V' + di.v + (di.level ? ' · Lv ' + di.level : '') : 'Owned') : 'Not owned' }),
-    hasRec ? dollRec(c, kimg) : h('div', { class: 'muted', text: 'No key recommendations yet.' }),
-    h('div', { class: 'klegend', text: '✓ you own it · pink = has a condition · click for best stats' }), srcLine(srcBpd()));
+    hasRec ? dollRec(c, kimg, true) : h('div', { class: 'muted', text: 'No key recommendations yet.' }),
+    h('div', { class: 'klegend', text: '✓ you own it · pink = has a condition (below) · click for best stats' }), srcLine(srcBpd()));
   tip.style.display = 'block';
 }
 document.querySelectorAll('#kvTog button').forEach(b => b.onclick = () => { kvMode = b.id === 'kvD' ? 'dolls' : 'keys'; keyPin = false; $('keyTip').classList.remove('pinned'); hideKeyTip(); renderKeys(); });
