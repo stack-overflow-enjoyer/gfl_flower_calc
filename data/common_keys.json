@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-12T23:05:06.274Z",
+ "generatedAt": "2026-12-12T23:06:30.748Z",
  "source": "dandegate.net",
  "keyType": "Common Key",
  "keys": [
@@ -1307,6 +1307,19 @@
   }
  ],
  "refs": {
-  "a7fa13c7-15f9-46f5-ac8b-270b32457825": "Justice Is My Strength"
+  "a7fa13c7-15f9-46f5-ac8b-270b32457825": "Justice Is My Strength",
+  "4776f3a1-92cb-4e79-b018-35433bfdc6e2": "Movement Down II",
+  "2eaedbcb-e86c-431a-ac54-2fcb00ebfb70": "Movement Up I",
+  "4b5fd3bb-8d4a-44e7-ba99-b48331d2e194": "Insight",
+  "d85addc9-1d0c-46cb-a37a-377dde1be0ae": "Frozen",
+  "f4fc6af5-7a01-48a3-91e2-e432a7216dbc": "Frigid",
+  "16e665b8-d576-4fc1-9c34-838e33b2e7ad": "Defense Up III",
+  "93f91944-fc00-410d-995a-74155802def7": "Out-of-Turn Attack",
+  "d4fd8953-92c9-4830-ad8b-ac4d56d95b7d": "Conductivity",
+  "10b11942-01c9-4937-b446-1fe44c50d88a": "Shelter",
+  "d5571913-f803-4fc4-b716-d0d2f156dbbe": "Heat Recovery",
+  "4b58c8fc-c426-4b72-91e5-92dfb9e5a600": "Shield",
+  "090c0b74-752c-43bb-8018-88d47ba33511": "Constant Stability Regen II",
+  "d149d223-ac66-4556-ba25-5d4fef2504e9": "Physical Summon"
  }
 }
