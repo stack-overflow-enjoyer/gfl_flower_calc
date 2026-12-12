@@ -258,6 +258,34 @@
   .ktile.dolltile img { object-fit: cover; object-position: top; border-radius: 8px; }
   .ktile .ph { width: 76px; height: 76px; border-radius: 8px; margin: 0 auto 4px; background: #0c151c; display: flex; align-items: center; justify-content: center; font-size: 26px; color: var(--muted); }
   .ktile.off .ph { opacity: .32; }
+  #keyTip .rec { margin-top: 10px; border-top: 1px solid #2c3f4d; padding-top: 8px; }
+  #keyTip .rec h5 { margin: 0 0 6px; font-size: 11px; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .rl { display: flex; gap: 8px; margin: 5px 0; align-items: flex-start; }
+  .rl .tag, .tag.best, .tag.good, .tag.okay { flex: none; width: 46px; text-align: center; font-size: 10.5px; font-weight: 700; border-radius: 4px; padding: 2px 0; color: #1a1a1a; margin-top: 1px; display: inline-block; }
+  .tag.best { background: #ea9999; } .tag.good { background: #c9daf8; } .tag.okay { background: #ffe599; }
+  .cl { display: flex; gap: 14px; align-items: center; font-size: 13px; font-weight: 600; }
+  .cl .tag { width: auto; padding: 1px 7px; margin: 0 3px 0 0; } .cl .hintc { margin-left: auto; font-size: 11px; color: var(--muted); font-weight: 400; }
+  .kchips { display: flex; flex-wrap: wrap; gap: 3px 4px; align-content: flex-start; }
+  .dc { font-size: 12px; padding: 1px 7px; border-radius: 10px; background: #1c2b36; border: 1px solid #2c3f4d; white-space: nowrap; }
+  .dc.hn, .kb.hn { background: #f4cccc; border-color: #ea9999; color: #4a1a20; cursor: help; }
+  .kb { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 1px 7px 1px 2px; border-radius: 12px; background: #1c2b36; border: 1px solid #2c3f4d; white-space: nowrap; }
+  .kb img { width: 18px; height: 18px; border-radius: 50%; } .kb.miss { opacity: .5; } .kb .ck { color: var(--ok, #6fd39a); font-size: 11px; }
+  .klegend { margin-top: 8px; font-size: 11px; color: var(--muted); }
+  .ksrc { margin-top: 8px; padding-top: 6px; border-top: 1px solid #243543; font-size: 11px; color: var(--muted); }
+  .ksrc a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  #kpop { position: fixed; z-index: 60; width: 360px; max-width: calc(100vw - 16px); max-height: 82vh; overflow: auto; background: linear-gradient(180deg, #1b2832, #111b23); border: 1px solid var(--accent); border-radius: 10px; padding: 12px 14px; box-shadow: 0 14px 44px rgba(0,0,0,.65); display: none; }
+  #kpop.wide { width: 520px; }
+  #kpop .hd { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; } #kpop .hd img { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; object-position: top; }
+  #kpop .hd b { display: block; font-size: 15px; } #kpop .hd span { font-size: 12px; color: var(--muted); }
+  #kpop .x { margin-left: auto; align-self: flex-start; border: 0; background: transparent; font-size: 18px; color: var(--muted); cursor: pointer; padding: 0 4px; }
+  #kpop .sec .t .tag { width: auto; padding: 2px 8px; margin: 0; }
+  #kpop .sec { margin: 9px 0; } #kpop .sec .t { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; margin-bottom: 4px; } #kpop .sec .t i { font-style: normal; color: var(--muted); font-weight: 400; }
+  .orow { display: grid; grid-template-columns: 52px 20px minmax(80px, auto) 1fr; gap: 4px 8px; align-items: center; padding: 5px 0; border-top: 1px solid #1f2f3b; } .orow:first-of-type { border-top: 0; }
+  .orow img { width: 20px; height: 20px; border-radius: 50%; } .orow .kn2 { font-weight: 600; font-size: 13px; } .orow .miss2 { opacity: .5; }
+  .orow .osub { grid-column: 2 / -1; font-size: 11.5px; color: var(--muted); }
+  .st { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; } .st i { font-style: normal; color: var(--muted); }
+  .st b { font-weight: 700; padding: 1px 7px; border-radius: 5px; background: #243543; border: 1px solid #3d5566; }
+  .st b.base { background: #1b6f78; border-color: #2fd0c0; color: #e9fbf9; } .st b.CR { background: #3b2a52; border-color: #8a6bc1; } .st b.CD { background: #4a2c2c; border-color: #c77; } .st b.ATK { background: #3a3320; border-color: #b89a3a; }
   .dtip-row { display: flex; gap: 8px; align-items: center; margin: 5px 0; font-size: 12.5px; }
   .dtip-row img { width: 20px; height: 20px; border-radius: 50%; flex: none; }
   .dtip-row .miss { opacity: .45; }
@@ -548,6 +576,7 @@
   </section>
 </main>
 <div id="keyTip" role="tooltip"></div>
+<div id="kpop" role="dialog" aria-label="Details"></div>
 
 <dialog id="shotDlg" aria-labelledby="shotTitle"></dialog>
 
@@ -1783,6 +1812,69 @@ function renderKeys() {
   note.textContent = notes.join(' ');
 }
 let kvMode = 'keys';
+// Guide-sheet recommendations (calcDoc.dolls[doll].rec), turned around: key owner -> who it is recommended for.
+function recFor(owner) {
+  const r = { best: [], good: [], okay: [] };
+  if (!calcDoc) return r;
+  for (const [d, v] of Object.entries(calcDoc.dolls)) for (const lv of ['best', 'good', 'okay']) for (const x of (v.rec && v.rec[lv]) || []) if (x.key === owner) r[lv].push({ doll: d, note: x.note });
+  for (const lv of Object.keys(r)) r[lv].sort((a, b) => a.doll.localeCompare(b.doll));
+  return r;
+}
+const LVL = { best: 'BIS', good: 'Good', okay: 'Okay' };
+const ownsKey = name => keyView.entries.some(k => k.key.doll.name === name && k.best);
+const srcLine = (...links) => h('div', { class: 'ksrc' }, 'Source: ', ...links);
+const srcBpd = () => h('a', { href: KC_S1, target: '_blank', rel: 'noopener', text: 'Gunsmoke Frontline Doll Info' });
+const srcHib = () => h('a', { href: KC_S2, target: '_blank', rel: 'noopener', text: 'Common Key Optimizations' });
+function openPop(node, el, wide) {
+  const p = $('kpop'); hideKeyTip(); keyPin = false; $('keyTip').style.display = 'none';
+  p.className = wide ? 'wide' : ''; p.replaceChildren(node); p.style.display = 'block';
+  const z = parseFloat(document.documentElement.style.zoom) || 1, b = el.getBoundingClientRect(), vw = innerWidth / z, vh = innerHeight / z, w = p.offsetWidth, hh = p.offsetHeight;
+  const x = Math.min(Math.max(8, (b.left + b.width / 2) / z - w / 2), vw - w - 8), y = Math.min(Math.max(8, b.top / z - 8), Math.max(8, vh - hh - 8));
+  p.style.left = x + 'px'; p.style.top = y + 'px';
+  p.querySelector('.x').onclick = ev => { ev.stopPropagation(); closePop(); };
+}
+function closePop() { $('kpop').style.display = 'none'; }
+document.addEventListener('click', ev => { if (!ev.target.closest('#kpop')) closePop(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closePop(); });
+const popHead = (img, title, sub) => h('div', { class: 'hd' }, img ? h('img', { alt: '', src: img }) : null, h('div', {}, h('b', { text: title }), h('span', { text: sub })), h('button', { class: 'x', type: 'button', 'aria-label': 'Close', text: '×' }));
+function keyPopup(e, el) {
+  const r = recFor(e.key.doll.name);
+  const sec = lv => h('div', { class: 'sec' }, h('div', { class: 't' }, h('span', { class: 'tag ' + lv, text: LVL[lv] + ' for:' }), h('i', { text: String(r[lv].length) })),
+    r[lv].length ? h('div', { class: 'kchips' }, ...r[lv].map(x => h('span', { class: 'dc' + (x.note ? ' hn' : ''), title: x.note || '', text: x.doll }))) : h('div', { class: 'muted', style: 'font-size:12px', text: 'No one yet.' }));
+  const any = ['best', 'good', 'okay'].some(l => r[l].some(x => x.note));
+  openPop(h('div', {}, popHead(keyImg(e.key), 'Common Key - ' + e.key.name, e.key.doll.name + "'s key · recommended for"), sec('best'), sec('good'), sec('okay'),
+    any ? h('div', { class: 'muted', style: 'font-size:11px;margin-top:8px', text: 'Pink = has a condition. Hover to read it.' }) : null, srcLine(srcBpd())), el);
+}
+const statCombo = want => {
+  if (!want || !want.length) return h('span', { class: 'st' });
+  const ab = n => S.KEY_ABBR[n] || n;
+  if (want.length < 3) return h('span', { class: 'st' }, ...want.map(n => h('b', { text: ab(n) })));
+  return h('span', { class: 'st' }, h('b', { class: 'base', text: ab(want[0]) }), h('i', { text: '+' }), h('b', { class: ab(want[1]), text: ab(want[1]) }), h('b', { class: ab(want[2]), text: ab(want[2]) }));
+};
+function dollPopup(e, el) {
+  const name = e.key.doll.name, c = (calcDoc && calcDoc.dolls[name]) || { entries: [], rec: {}, avoid: [] }, defs = S.keyDefs(keyDoc), av = kcAvatar(name);
+  const stats = c.src === 2, kimg = n => defs[n] ? keyImg({ image: defs[n].image }) : '';
+  let body;
+  if (stats) {
+    const rows = c.entries.map(x => ({ rank: x.rank, key: x.key, want: x.want, req: x.req, note: x.note })).concat((c.avoid || []).map(x => ({ rank: 'F', key: x.key, note: x.note })));
+    body = h('div', {}, ...rows.map(x => h('div', { class: 'orow' }, h('span', { class: 'kc-rk ' + x.rank, title: (calcDoc.legend || {})[x.rank] || '', text: x.rank === 'F' ? 'AVOID' : x.rank }),
+      kimg(x.key) ? h('img', { alt: '', src: kimg(x.key) }) : h('span'), h('span', { class: 'kn2' + (ownsKey(x.key) ? '' : ' miss2'), text: x.key + (ownsKey(x.key) ? ' ✓' : '') }), x.rank === 'F' ? h('span') : statCombo(x.want),
+      (x.req && x.rank !== 'F') || x.note ? h('div', { class: 'osub', text: [x.req && x.rank !== 'F' ? 'needs ' + x.req : '', x.note].filter(Boolean).join(' · ') }) : null)),
+      h('div', { class: 'klegend' }, ...'SABCDF'.split('').filter(k => (calcDoc.legend || {})[k]).map(k => [h('span', { class: 'kc-rk ' + k, text: k === 'F' ? 'AVOID' : k }), ' ' + calcDoc.legend[k], h('br')]).flat(), h('b', { text: 'Base' }), ' + two crafted stats: pick the key\'s base stat, then craft the other two.'));
+  } else body = h('div', {}, h('div', { class: 'muted', style: 'font-size:12px;margin-bottom:6px', text: 'No stat data for ' + name + ' yet. Showing the guide\'s picks.' }), dollRec(c, kimg));
+  openPop(h('div', {}, popHead(av, name, stats ? 'Best key stats · base + crafted' : 'Recommended keys'), body, srcLine(stats ? srcHib() : srcBpd())), el, true);
+}
+function dollRec(c, kimg) {
+  const rec = c.rec || {}, other = c.other || [];
+  const sec = lv => {
+    const L = rec[lv] || [], g = other.filter(x => x.lv === lv);
+    if (!L.length && !g.length) return lv === 'best' ? h('div', { class: 'rl' }, h('span', { class: 'tag ' + lv, text: LVL[lv] }), 'nothing in the guide yet') : null;
+    return h('div', { class: 'rl' }, h('span', { class: 'tag ' + lv, text: LVL[lv] }), h('div', { class: 'kchips' },
+      ...L.map(x => h('span', { class: 'kb' + (x.note ? ' hn' : '') + (ownsKey(x.key) ? '' : ' miss'), title: x.note || '' }, kimg(x.key) ? h('img', { alt: '', src: kimg(x.key) }) : null, x.key, ownsKey(x.key) ? h('span', { class: 'ck', text: '✓' }) : null)),
+      ...g.map(x => h('span', { class: 'dc' + (x.note ? ' hn' : ''), title: x.note || '', text: x.text }))));
+  };
+  return h('div', {}, sec('best'), sec('good'), sec('okay'));
+}
 function dollOwned(e) { return Object.keys(dollInfo).length ? !!(e.gid && dollInfo[e.gid]) : !!e.best; }
 function renderDollTiles() {
   const q = $('keyQ').value.trim().toLowerCase(), how = $('keySort').value;
@@ -1812,22 +1904,16 @@ function dollTile(e, own) {
   t.addEventListener('mouseenter', () => showDollTip(e, own));
   t.addEventListener('mousemove', ev => placeKeyTip(ev));
   t.addEventListener('mouseleave', hideKeyTip);
-  t.addEventListener('click', ev => { ev.stopPropagation(); keyPin = !keyPin; if (keyPin) { showDollTip(e, own); placeKeyTip(ev, true); $('keyTip').classList.add('pinned'); } else hideKeyTip(); });
+  t.addEventListener('click', ev => { ev.stopPropagation(); dollPopup(e, t); });
   return t;
 }
 function showDollTip(e, own) {
-  const name = e.key.doll.name, di = dollInfo[e.gid], tip = $('keyTip');
-  const L = ((calcDoc && calcDoc.dolls[name]) || { entries: [] }).entries, defs = S.keyDefs(keyDoc);
-  const rows = L.map(x => {
-    const owned = keyView.entries.some(k => k.key.doll.name === x.key && k.best), d = defs[x.key];
-    const want = x.want ? x.want.map(n => S.KEY_ABBR[n] || n).join(' + ') : '';
-    const info = [x.req && x.rank !== 'F' ? 'needs ' + x.req : '', x.note].filter(Boolean).join(' · ');
-    return h('div', {}, h('div', { class: 'dtip-row' }, h('span', { class: 'kc-rk ' + x.rank, text: x.rank === 'F' ? 'AVOID' : x.rank }), d ? h('img', { alt: '', src: keyImg({ image: d.image }) }) : null,
-      h('b', { class: owned ? '' : 'miss', text: x.key }), owned ? h('span', { class: 'ck', text: '✓' }) : null, want ? h('span', { class: 'muted', text: want }) : null),
-      info ? h('div', { class: 'dtip-note', text: info }) : null);
-  });
+  const name = e.key.doll.name, di = dollInfo[e.gid], tip = $('keyTip'), defs = S.keyDefs(keyDoc);
+  const c = (calcDoc && calcDoc.dolls[name]) || { rec: {}, other: [], entries: [] }, kimg = n => defs[n] ? keyImg({ image: defs[n].image }) : '';
+  const hasRec = ['best', 'good', 'okay'].some(l => (c.rec[l] || []).length) || (c.other || []).length;
   tip.replaceChildren(h('h4', { text: name }), h('div', { class: 'sub', text: e.soon ? 'Not released in Global yet' : own ? (di && di.v != null ? 'V' + di.v + (di.level ? ' · Lv ' + di.level : '') : 'Owned') : 'Not owned' }),
-    ...(rows.length ? rows : [h('div', { class: 'muted', text: 'No key recommendations yet.' })]));
+    hasRec ? dollRec(c, kimg) : h('div', { class: 'muted', text: 'No key recommendations yet.' }),
+    h('div', { class: 'klegend', text: '✓ you own it · pink = has a condition · click for best stats' }), srcLine(srcBpd()));
   tip.style.display = 'block';
 }
 document.querySelectorAll('#kvTog button').forEach(b => b.onclick = () => { kvMode = b.id === 'kvD' ? 'dolls' : 'keys'; keyPin = false; $('keyTip').classList.remove('pinned'); hideKeyTip(); renderKeys(); });
@@ -1843,7 +1929,7 @@ function keyTile(e) {
   t.addEventListener('mouseenter', () => showKeyTip(e));
   t.addEventListener('mousemove', ev => placeKeyTip(ev));
   t.addEventListener('mouseleave', hideKeyTip);
-  t.addEventListener('click', ev => { ev.stopPropagation(); keyPin = !keyPin; if (keyPin) { showKeyTip(e); placeKeyTip(ev, true); $('keyTip').classList.add('pinned'); } else hideKeyTip(); });
+  t.addEventListener('click', ev => { ev.stopPropagation(); keyPopup(e, t); });
   return t;
 }
 function keyStatLine(s, upgraded) {
@@ -1867,7 +1953,9 @@ function showKeyTip(e) {
   tip.replaceChildren(h('h4', { text: 'Common Key - ' + k.name }), h('div', { class: 'sub', text: 'Universal Key: Skill' }), ...lines,
     h('div', { class: 'ef', text: k.effect || '' }),
     h('div', { class: 'own' }, 'A Universal Key: Skill, which grants the corresponding skill when equipped. This one belongs to ', h('b', { text: k.doll.name })),
-    h('div', { class: 'own' }, own));
+    h('div', { class: 'own' }, own),
+    (() => { const r = recFor(k.doll.name), c = lv => h('span', {}, h('span', { class: 'tag ' + lv, text: LVL[lv] }), ' ' + r[lv].length);
+      return h('div', { class: 'rec' }, h('h5', { text: 'Recommended for' }), h('div', { class: 'cl' }, c('best'), c('good'), c('okay'), h('span', { class: 'hintc', text: 'click for who' }))); })());
   tip.querySelector('.ef').style.whiteSpace = 'pre-line';
   tip.style.display = 'block';
 }

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-12T22:37:55.182Z",
+ "generatedAt": "2026-12-12T22:52:50.214Z",
  "sources": [
   "GFL2 EN Gunsmoke Frontline Doll Info (BPD and contributors)",
   "Common Key Optimizations (Hibiki61)"
@@ -210,6 +210,72 @@
      "vreq": [],
      "src": 2
     }
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vector",
+      "note": "vector or loreley in a team"
+     },
+     {
+      "key": "OTs-14",
+      "note": "bonded with dps, or high invest asteria supports"
+     },
+     {
+      "key": "Yoohee",
+      "note": ""
+     },
+     {
+      "key": "Lainie",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Harpsy",
+      "note": ""
+     },
+     {
+      "key": "Voymastina",
+      "note": ""
+     },
+     {
+      "key": "Sextans",
+      "note": ""
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     },
+     {
+      "key": "Ullrid",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": [
+    {
+     "key": "Asteria",
+     "note": "low uptime"
+    }
    ]
   },
   "Cheyanne": {
@@ -375,7 +441,60 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vector",
+      "note": "vector or loreley in a team"
+     },
+     {
+      "key": "Yoohee",
+      "note": ""
+     },
+     {
+      "key": "Lainie",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     },
+     {
+      "key": "Harpsy",
+      "note": "fixed key 1"
+     }
+    ],
+    "good": [
+     {
+      "key": "Zhaohui",
+      "note": ""
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     },
+     {
+      "key": "Ullrid",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Voymastina": {
    "elem": "Physical",
@@ -587,7 +706,72 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vector",
+      "note": "vector or loreley in a team"
+     },
+     {
+      "key": "Lainie",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     },
+     {
+      "key": "Harpsy",
+      "note": "voymastina v3"
+     },
+     {
+      "key": "Helen",
+      "note": "enemy def lower than 17k, or 23k in gunsmoke"
+     }
+    ],
+    "good": [
+     {
+      "key": "Voymastina",
+      "note": "doesnt affect start of battle passive"
+     },
+     {
+      "key": "Zhaohui",
+      "note": ""
+     },
+     {
+      "key": "Sakura",
+      "note": "doesnt affect ult passive"
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     },
+     {
+      "key": "Tololo",
+      "note": ""
+     },
+     {
+      "key": "Ullrid",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Balthilde": {
    "elem": "Physical",
@@ -603,7 +787,19 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Balthilde",
+      "note": ""
+     }
+    ],
+    "good": [],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Lainie": {
    "elem": "Physical",
@@ -768,7 +964,61 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vector",
+      "note": "vector or loreley in a team"
+     },
+     {
+      "key": "Zhaohui",
+      "note": ""
+     },
+     {
+      "key": "Florence",
+      "note": ""
+     },
+     {
+      "key": "Lainie",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     },
+     {
+      "key": "Ullrid",
+      "note": ""
+     }
+    ],
+    "okay": [
+     {
+      "key": "Tololo",
+      "note": ""
+     }
+    ]
+   },
+   "other": [],
+   "avoid": []
   },
   "Yoohee": {
    "elem": "Physical",
@@ -933,7 +1183,60 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Faye",
+      "note": "teamwide physical dmg increase"
+     },
+     {
+      "key": "Cheeta",
+      "note": "yoohee v2, \nteamwide random buffs"
+     },
+     {
+      "key": "Papasha",
+      "note": "voymastina"
+     },
+     {
+      "key": "Lainie",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Yoohee",
+      "note": ""
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     },
+     {
+      "key": "Ullrid",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Faye": {
    "elem": "Physical",
@@ -949,7 +1252,19 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Faye",
+      "note": ""
+     }
+    ],
+    "good": [],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Ullrid": {
    "elem": "Physical",
@@ -1147,7 +1462,68 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vector",
+      "note": "loreley or vector in a team"
+     },
+     {
+      "key": "Lainie",
+      "note": ""
+     },
+     {
+      "key": "Voymastina",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     },
+     {
+      "key": "Harpsy",
+      "note": "ullrid v4"
+     }
+    ],
+    "good": [
+     {
+      "key": "Yoohee",
+      "note": ""
+     },
+     {
+      "key": "Sextans",
+      "note": ""
+     },
+     {
+      "key": "Belka",
+      "note": "must move before every skill"
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     },
+     {
+      "key": "Ullrid",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Daiyan": {
    "elem": "Physical",
@@ -1228,7 +1604,45 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Yoohee",
+      "note": ""
+     },
+     {
+      "key": "Lainie",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Ullrid",
+      "note": ""
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ],
+    "okay": [
+     {
+      "key": "Vector",
+      "note": ""
+     }
+    ]
+   },
+   "other": [],
+   "avoid": []
   },
   "Papasha": {
    "elem": "Physical",
@@ -1284,17 +1698,88 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Yoohee",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     },
+     {
+      "key": "Tololo",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Ullrid",
+      "note": ""
+     },
+     {
+      "key": "Papasha",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [
+    {
+     "lv": "good",
+     "text": "crit/cdmg/atk",
+     "note": ""
+    },
+    {
+     "lv": "good",
+     "text": "5% atk",
+     "note": ""
+    },
+    {
+     "lv": "good",
+     "text": "cdmg/atk",
+     "note": ""
+    }
+   ],
+   "avoid": []
   },
   "Vepley": {
    "elem": "Physical",
    "src": 1,
-   "entries": []
+   "entries": [],
+   "rec": {
+    "best": [],
+    "good": [],
+    "okay": []
+   },
+   "other": [
+    {
+     "lv": "best",
+     "text": "Any",
+     "note": ""
+    }
+   ],
+   "avoid": []
   },
   "Littara": {
    "elem": "Physical",
    "src": 1,
-   "entries": []
+   "entries": [],
+   "rec": {
+    "best": [],
+    "good": [],
+    "okay": []
+   },
+   "other": [
+    {
+     "lv": "best",
+     "text": "Any",
+     "note": ""
+    }
+   ],
+   "avoid": []
   },
   "Groza": {
    "elem": "Physical",
@@ -1310,7 +1795,19 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [],
+    "good": [],
+    "okay": [
+     {
+      "key": "Centaureissi",
+      "note": ""
+     }
+    ]
+   },
+   "other": [],
+   "avoid": []
   },
   "Loreley": {
    "elem": "Burn",
@@ -1461,7 +1958,56 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Ksenia",
+      "note": "teamwide random buffs"
+     },
+     {
+      "key": "Vector",
+      "note": ""
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Soppo",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Sakura": {
    "elem": "Burn",
@@ -1625,6 +2171,64 @@
      "rule": null,
      "vreq": [],
      "src": 2
+    }
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vector",
+      "note": ""
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Soppo",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Sakura",
+      "note": "doesnt affect s2"
+     },
+     {
+      "key": "Faelynn",
+      "note": "doesnt affect s2 or t1"
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": [
+    {
+     "key": "Harpsy",
+     "note": "sakura mark doesnt trigger harpsy key"
     }
    ]
   },
@@ -1819,7 +2423,68 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vector",
+      "note": ""
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Soppo",
+      "note": ""
+     },
+     {
+      "key": "Welrod",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     },
+     {
+      "key": "Harpsy",
+      "note": "fixed key 4, attack after tin soldiers"
+     }
+    ],
+    "good": [
+     {
+      "key": "Peri",
+      "note": ""
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     },
+     {
+      "key": "Tololo",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Qiuhua": {
    "elem": "Burn",
@@ -2012,7 +2677,68 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vector",
+      "note": ""
+     },
+     {
+      "key": "Loreley",
+      "note": ""
+     },
+     {
+      "key": "Nikketa",
+      "note": "must stand on lv3 hydro tile"
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Soppo",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Qiuhua",
+      "note": ""
+     },
+     {
+      "key": "Harpsy",
+      "note": "fixed key 4 is needed"
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Peri": {
    "elem": "Burn",
@@ -2078,7 +2804,40 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Mechty",
+      "note": ""
+     },
+     {
+      "key": "Peri",
+      "note": ""
+     },
+     {
+      "key": "Yoohee",
+      "note": ""
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Vepley",
+      "note": ""
+     },
+     {
+      "key": "Ullrid",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Vector": {
    "elem": "Burn",
@@ -2179,7 +2938,52 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vector",
+      "note": ""
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Yoohee",
+      "note": ""
+     },
+     {
+      "key": "Ksenia",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Vepley",
+      "note": ""
+     },
+     {
+      "key": "Tololo",
+      "note": ""
+     },
+     {
+      "key": "Ullrid",
+      "note": ""
+     },
+     {
+      "key": "Qiongjiu",
+      "note": ""
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Centaureissi": {
    "elem": "Burn",
@@ -2205,7 +3009,29 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Ksenia",
+      "note": ""
+     },
+     {
+      "key": "Cheeta",
+      "note": ""
+     }
+    ],
+    "good": [],
+    "okay": []
+   },
+   "other": [
+    {
+     "lv": "good",
+     "text": "Any damage keys",
+     "note": ""
+    }
+   ],
+   "avoid": []
   },
   "Qiongjiu": {
    "elem": "Burn",
@@ -2417,7 +3243,72 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vector",
+      "note": ""
+     },
+     {
+      "key": "Harpsy",
+      "note": "qiongjiu v4"
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Yoohee",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Soppo",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     },
+     {
+      "key": "Qiuhua",
+      "note": "team needs to trigger all 6 sup atks, qj use ult"
+     },
+     {
+      "key": "Asteria",
+      "note": "ult first in round"
+     }
+    ],
+    "good": [
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     },
+     {
+      "key": "Qiongjiu",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Ksenia": {
    "elem": "Burn",
@@ -2473,7 +3364,42 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Ksenia",
+      "note": ""
+     },
+     {
+      "key": "Cheeta",
+      "note": ""
+     }
+    ],
+    "good": [],
+    "okay": [
+     {
+      "key": "Centaureissi",
+      "note": ""
+     },
+     {
+      "key": "Papasha",
+      "note": ""
+     },
+     {
+      "key": "Faye",
+      "note": ""
+     }
+    ]
+   },
+   "other": [
+    {
+     "lv": "good",
+     "text": "Any",
+     "note": ""
+    }
+   ],
+   "avoid": []
   },
   "Cheeta": {
    "elem": "Burn",
@@ -2529,7 +3455,42 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Cheeta",
+      "note": ""
+     },
+     {
+      "key": "Ksenia",
+      "note": ""
+     }
+    ],
+    "good": [],
+    "okay": [
+     {
+      "key": "Centaureissi",
+      "note": ""
+     },
+     {
+      "key": "Papasha",
+      "note": ""
+     },
+     {
+      "key": "Faye",
+      "note": ""
+     }
+    ]
+   },
+   "other": [
+    {
+     "lv": "good",
+     "text": "Any",
+     "note": ""
+    }
+   ],
+   "avoid": []
   },
   "Sharkry": {
    "elem": "Burn",
@@ -2590,7 +3551,37 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Yoohee",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Qiongjiu",
+      "note": ""
+     },
+     {
+      "key": "Ullrid",
+      "note": ""
+     }
+    ],
+    "okay": [
+     {
+      "key": "Vector",
+      "note": ""
+     }
+    ]
+   },
+   "other": [],
+   "avoid": []
   },
   "Krolik": {
    "elem": "Burn",
@@ -2641,7 +3632,32 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vector",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Ullrid",
+      "note": ""
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Sextans": {
    "elem": "Electric",
@@ -2819,6 +3835,68 @@
      "rule": null,
      "vreq": [],
      "src": 2
+    }
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Cheeta",
+      "note": "dummy ranking, \nskills hit enemies and allies. not for auto/mobbing"
+     },
+     {
+      "key": "Vector",
+      "note": "loreley or vector in a team"
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Yoohee",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Sextans",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     },
+     {
+      "key": "Harpsy",
+      "note": "fixed key 2"
+     }
+    ],
+    "good": [
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": [
+    {
+     "key": "Sakura",
+     "note": "doesnt affect lacerating wound, sanguine emblem"
     }
    ]
   },
@@ -3027,7 +4105,72 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vector",
+      "note": "loreley/vector in a team"
+     },
+     {
+      "key": "Jiangyu",
+      "note": ""
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Welrod",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Peri",
+      "note": ""
+     },
+     {
+      "key": "Andoris",
+      "note": ""
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Nagant",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     },
+     {
+      "key": "Leva",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Andoris": {
    "elem": "Electric",
@@ -3083,7 +4226,36 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Andoris",
+      "note": ""
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Yoohee",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Vepley",
+      "note": ""
+     },
+     {
+      "key": "Ullrid",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Belka": {
    "elem": "Electric",
@@ -3139,7 +4311,36 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Belka",
+      "note": ""
+     },
+     {
+      "key": "Yoohee",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Ullrid",
+      "note": ""
+     },
+     {
+      "key": "Tololo",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Jiangyu": {
    "elem": "Electric",
@@ -3290,7 +4491,56 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vector",
+      "note": "vector or loreley in a team"
+     },
+     {
+      "key": "Harpsy",
+      "note": "fixed key 5"
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Yoohee",
+      "note": "doesnt effect s2 or expansion key"
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Lenna": {
    "elem": "Electric",
@@ -3366,7 +4616,44 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Lenna",
+      "note": ""
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Belka",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     },
+     {
+      "key": "Ullrid",
+      "note": ""
+     },
+     {
+      "key": "Yoohee",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Mosin-Nagant": {
    "elem": "Electric",
@@ -3432,7 +4719,40 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Yoohee",
+      "note": ""
+     },
+     {
+      "key": "Mosin-Nagant",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Ullrid",
+      "note": ""
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Soppo": {
    "elem": "Freeze",
@@ -3597,6 +4917,64 @@
      "vreq": [],
      "src": 2
     }
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vector",
+      "note": "slightly better uptime at v6 or with loreley"
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Robella",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Soppo",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Lotta",
+      "note": "frozen/frigid count as movement debuffs"
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": [
+    {
+     "key": "Sakura",
+     "note": "doesnt affect targeted or typeless dmg"
+    }
    ]
   },
   "Helen": {
@@ -3643,7 +5021,32 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Helen",
+      "note": ""
+     },
+     {
+      "key": "Mechty",
+      "note": ""
+     },
+     {
+      "key": "Zhaohui",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Andoris",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Alva": {
    "elem": "Freeze",
@@ -3836,7 +5239,68 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vector",
+      "note": "soppo or loreley in a team"
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Robella",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Soppo",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Harpsy",
+      "note": "no debuff applied before s2"
+     },
+     {
+      "key": "Yoohee",
+      "note": "doesnt affect s2"
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Lotta",
+      "note": "frozen/frigid count as movement debuffs"
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Robella": {
    "elem": "Freeze",
@@ -4043,7 +5507,72 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vector",
+      "note": "soppo or loreley in a team"
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Robella",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Soppo",
+      "note": ""
+     },
+     {
+      "key": "Welrod",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     },
+     {
+      "key": "Harpsy",
+      "note": "atk after linked"
+     }
+    ],
+    "good": [
+     {
+      "key": "Peri",
+      "note": ""
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Lotta",
+      "note": "frozen/frigid count as movement debuffs"
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Dushevnaya": {
    "elem": "Freeze",
@@ -4099,7 +5628,36 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vepley",
+      "note": ""
+     },
+     {
+      "key": "Mosin-Nagant",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Tololo",
+      "note": ""
+     },
+     {
+      "key": "Ullrid",
+      "note": ""
+     },
+     {
+      "key": "Qiongjiu",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Suomi": {
    "elem": "Freeze",
@@ -4125,12 +5683,47 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [],
+    "good": [],
+    "okay": [
+     {
+      "key": "Centaureissi",
+      "note": ""
+     },
+     {
+      "key": "Cheeta",
+      "note": ""
+     }
+    ]
+   },
+   "other": [
+    {
+     "lv": "best",
+     "text": "Any",
+     "note": ""
+    }
+   ],
+   "avoid": []
   },
   "Lotta": {
    "elem": "Freeze",
    "src": 1,
-   "entries": []
+   "entries": [],
+   "rec": {
+    "best": [],
+    "good": [],
+    "okay": []
+   },
+   "other": [
+    {
+     "lv": "best",
+     "text": "Any",
+     "note": ""
+    }
+   ],
+   "avoid": []
   },
   "Makiatto": {
    "elem": "Freeze",
@@ -4221,7 +5814,49 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Yoohee",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     },
+     {
+      "key": "Mosin-Nagant",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Qiongjiu",
+      "note": ""
+     },
+     {
+      "key": "Ullrid",
+      "note": ""
+     }
+    ],
+    "okay": [
+     {
+      "key": "Vector",
+      "note": ""
+     },
+     {
+      "key": "Lotta",
+      "note": ""
+     }
+    ]
+   },
+   "other": [],
+   "avoid": []
   },
   "Faelynn": {
    "elem": "Corrosion",
@@ -4436,12 +6071,84 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vector",
+      "note": "loreley or vector in a team"
+     },
+     {
+      "key": "Nemesis Gnosis",
+      "note": "need 1 more corro doll in team"
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Sakura",
+      "note": ""
+     },
+     {
+      "key": "Basti",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     },
+     {
+      "key": "Faelynn",
+      "note": "needs faelynn fk4, basti v2, 2 spawns within 3x3"
+     }
+    ],
+    "good": [
+     {
+      "key": "Phaetusa",
+      "note": ""
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     },
+     {
+      "key": "Tololo",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Welrod": {
    "elem": "Corrosion",
    "src": 1,
-   "entries": []
+   "entries": [],
+   "rec": {
+    "best": [],
+    "good": [],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Nemesis Gnosis": {
    "elem": "Corrosion",
@@ -4611,7 +6318,60 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vector",
+      "note": "vector or loreley in a team"
+     },
+     {
+      "key": "Nemesis Gnosis",
+      "note": "need 1 more corro or sniper doll in team"
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Basti",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     },
+     {
+      "key": "Yoohee",
+      "note": "bossing"
+     }
+    ],
+    "good": [
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Basti": {
    "elem": "Corrosion",
@@ -4793,7 +6553,64 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Cheeta",
+      "note": "not triggered below v4"
+     },
+     {
+      "key": "Nemesis Gnosis",
+      "note": "need 1 more corro doll in team"
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Sakura",
+      "note": ""
+     },
+     {
+      "key": "Basti",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Faelynn",
+      "note": "doesnt affect t1"
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Harpsy": {
    "elem": "Corrosion",
@@ -4809,7 +6626,19 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Harpsy",
+      "note": ""
+     }
+    ],
+    "good": [],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Phaetusa": {
    "elem": "Corrosion",
@@ -5033,7 +6862,76 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vector",
+      "note": "vector or loreley in a team"
+     },
+     {
+      "key": "Nemesis Gnosis",
+      "note": "need 1 more corro doll in team"
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Yoohee",
+      "note": ""
+     },
+     {
+      "key": "Basti",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Sextans",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Phaetusa",
+      "note": ""
+     },
+     {
+      "key": "Sakura",
+      "note": "doesnt affect lacerating wound"
+     },
+     {
+      "key": "Faelynn",
+      "note": "doesnt affect lacerating wound or t1"
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Lind": {
    "elem": "Corrosion",
@@ -5281,7 +7179,80 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vector",
+      "note": "vector or loreley in a team"
+     },
+     {
+      "key": "Nemesis Gnosis",
+      "note": "need 1 more corro doll in team"
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Sakura",
+      "note": ""
+     },
+     {
+      "key": "Basti",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     },
+     {
+      "key": "Welrod",
+      "note": "fixed key 6"
+     },
+     {
+      "key": "Harpsy",
+      "note": "lind v3"
+     },
+     {
+      "key": "Asteria",
+      "note": "lind v6"
+     }
+    ],
+    "good": [
+     {
+      "key": "Peri",
+      "note": "fixed key 6"
+     },
+     {
+      "key": "Faelynn",
+      "note": "doesnt affect t1"
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Mechty": {
    "elem": "Corrosion",
@@ -5297,7 +7268,30 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Mechty",
+      "note": ""
+     }
+    ],
+    "good": [],
+    "okay": []
+   },
+   "other": [
+    {
+     "lv": "best",
+     "text": "Any",
+     "note": ""
+    },
+    {
+     "lv": "good",
+     "text": "Any",
+     "note": ""
+    }
+   ],
+   "avoid": []
   },
   "Klukai": {
    "elem": "Corrosion",
@@ -5512,6 +7506,76 @@
      "vreq": [],
      "src": 2
     }
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vector",
+      "note": "vector or loreley in a team"
+     },
+     {
+      "key": "Harpsy",
+      "note": ""
+     },
+     {
+      "key": "Nemesis Gnosis",
+      "note": "need 1 more corro doll in team"
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Sakura",
+      "note": ""
+     },
+     {
+      "key": "Basti",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     },
+     {
+      "key": "Asteria",
+      "note": "klukai v2"
+     }
+    ],
+    "good": [
+     {
+      "key": "Faelynn",
+      "note": "doesnt affect t1"
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": [
+    {
+     "key": "Belka",
+     "note": "not affect dmg triggered by allies/drone/end turn"
+    }
    ]
   },
   "Peritya": {
@@ -5558,12 +7622,50 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Yoohee",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Qiongjiu",
+      "note": ""
+     },
+     {
+      "key": "Ullrid",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Nagant": {
    "elem": "Corrosion",
    "src": 1,
-   "entries": []
+   "entries": [],
+   "rec": {
+    "best": [],
+    "good": [],
+    "okay": []
+   },
+   "other": [
+    {
+     "lv": "best",
+     "text": "Any",
+     "note": ""
+    }
+   ],
+   "avoid": []
   },
   "Nemesis": {
    "elem": "Corrosion",
@@ -5629,7 +7731,40 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Yoohee",
+      "note": ""
+     },
+     {
+      "key": "Mosin-Nagant",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Ullrid",
+      "note": ""
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Koleda": {
    "elem": "Hydro",
@@ -5836,7 +7971,60 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Florence",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Liushih",
+      "note": ""
+     },
+     {
+      "key": "Vector",
+      "note": "loreley or vector in a team"
+     },
+     {
+      "key": "Harpsy",
+      "note": ""
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Yoohee",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Mityl",
+      "note": ""
+     },
+     {
+      "key": "Welrod",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Mityl": {
    "elem": "Hydro",
@@ -6029,7 +8217,69 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Florence",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Liushih",
+      "note": "lower value in steam-burn teams"
+     },
+     {
+      "key": "Vector",
+      "note": "loreley or vector in a team"
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Yoohee",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Mityl",
+      "note": ""
+     },
+     {
+      "key": "Welrod",
+      "note": ""
+     }
+    ],
+    "okay": [
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ]
+   },
+   "other": [],
+   "avoid": []
   },
   "Liushih": {
    "elem": "Hydro",
@@ -6263,7 +8513,64 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Koleda",
+      "note": ""
+     },
+     {
+      "key": "Liushih",
+      "note": "can swap cr to atk for flexibility"
+     },
+     {
+      "key": "Mechty",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Harpsy",
+      "note": ""
+     },
+     {
+      "key": "Nemesis Gnosis",
+      "note": "need springfield"
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Yoohee",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Mityl",
+      "note": ""
+     },
+     {
+      "key": "Welrod",
+      "note": ""
+     },
+     {
+      "key": "Belka",
+      "note": "must move before every skill"
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Florence": {
    "elem": "Hydro",
@@ -6279,7 +8586,30 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Florence",
+      "note": ""
+     }
+    ],
+    "good": [],
+    "okay": []
+   },
+   "other": [
+    {
+     "lv": "best",
+     "text": "5% atk",
+     "note": ""
+    },
+    {
+     "lv": "best",
+     "text": "5% atk",
+     "note": ""
+    }
+   ],
+   "avoid": []
   },
   "Nikketa": {
    "elem": "Hydro",
@@ -6490,7 +8820,72 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Vector",
+      "note": "loreley/vector in a team"
+     },
+     {
+      "key": "Nemesis Gnosis",
+      "note": "need springfield"
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Mityl",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Yoohee",
+      "note": ""
+     },
+     {
+      "key": "Lewis",
+      "note": ""
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     },
+     {
+      "key": "Tololo",
+      "note": ""
+     },
+     {
+      "key": "Ullrid",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Springfield": {
    "elem": "Hydro",
@@ -6650,12 +9045,79 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Cheeta",
+      "note": "teamwide random buffs"
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Mityl",
+      "note": ""
+     },
+     {
+      "key": "Welrod",
+      "note": ""
+     },
+     {
+      "key": "Peri",
+      "note": ""
+     },
+     {
+      "key": "Liushih",
+      "note": "higher performance at low dupes or used w mityl"
+     }
+    ],
+    "okay": [
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Ullrid",
+      "note": ""
+     },
+     {
+      "key": "Qiongjiu",
+      "note": ""
+     },
+     {
+      "key": "Colphne",
+      "note": "most content no longer needs cleanse"
+     }
+    ]
+   },
+   "other": [],
+   "avoid": []
   },
   "Zhaohui": {
    "elem": "Hydro",
    "src": 1,
-   "entries": []
+   "entries": [],
+   "rec": {
+    "best": [],
+    "good": [],
+    "okay": []
+   },
+   "other": [
+    {
+     "lv": "best",
+     "text": "Any",
+     "note": ""
+    }
+   ],
+   "avoid": []
   },
   "Sabrina": {
    "elem": "Hydro",
@@ -6701,7 +9163,32 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Yoohee",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Ullrid",
+      "note": ""
+     },
+     {
+      "key": "Qiongjiu",
+      "note": ""
+     }
+    ],
+    "okay": []
+   },
+   "other": [],
+   "avoid": []
   },
   "Tololo": {
    "elem": "Hydro",
@@ -6908,7 +9395,73 @@
      "vreq": [],
      "src": 2
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Florence",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Liushih",
+      "note": ""
+     },
+     {
+      "key": "Vector",
+      "note": "loreley/vector in a team"
+     },
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Mityl",
+      "note": ""
+     },
+     {
+      "key": "Welrod",
+      "note": ""
+     },
+     {
+      "key": "Belka",
+      "note": "must move before every skill"
+     }
+    ],
+    "okay": [
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     },
+     {
+      "key": "Tololo",
+      "note": ""
+     }
+    ]
+   },
+   "other": [],
+   "avoid": []
   },
   "Colphne": {
    "elem": "Hydro",
@@ -6964,7 +9517,42 @@
      "vreq": [],
      "src": 1
     }
-   ]
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "Cheeta",
+      "note": ""
+     }
+    ],
+    "good": [],
+    "okay": [
+     {
+      "key": "Colphne",
+      "note": ""
+     },
+     {
+      "key": "Centaureissi",
+      "note": ""
+     },
+     {
+      "key": "Papasha",
+      "note": ""
+     },
+     {
+      "key": "Faye",
+      "note": ""
+     }
+    ]
+   },
+   "other": [
+    {
+     "lv": "good",
+     "text": "Any",
+     "note": ""
+    }
+   ],
+   "avoid": []
   },
   "OTs-14": {
    "elem": "Resonance",
@@ -7166,6 +9754,73 @@
      "rule": null,
      "vreq": [],
      "src": 2
+    }
+   ],
+   "rec": {
+    "best": [
+     {
+      "key": "OTs-14",
+      "note": ""
+     },
+     {
+      "key": "Zhaohui",
+      "note": ""
+     },
+     {
+      "key": "Vector",
+      "note": "vector or loreley in a team"
+     }
+    ],
+    "good": [
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     },
+     {
+      "key": "Sakura",
+      "note": "v2"
+     },
+     {
+      "key": "Lainie",
+      "note": "v6, zero-form"
+     }
+    ],
+    "okay": [
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Tololo",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     }
+    ]
+   },
+   "other": [],
+   "avoid": [
+    {
+     "key": "Mechty",
+     "note": "currently, little personal dmg is from basic atks"
     }
    ]
   }

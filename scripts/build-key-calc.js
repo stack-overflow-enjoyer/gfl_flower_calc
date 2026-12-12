@@ -55,17 +55,18 @@ function build() {
   const dolls = {};
   for (const g of guide.dolls) {
     const d = resolve(g.doll); if (!d) { warn.add('guide doll: ' + g.doll); continue; }
-    const e = dolls[d] = dolls[d] || { elem: g.tab || '', sheet1: [], sheet2: [] };
+    const e = dolls[d] = dolls[d] || { elem: g.tab || '', sheet1: [], sheet2: [], other: [] };
     if (g.tab) e.elem = g.tab;
     for (const [lv, es] of Object.entries(g.levels || {})) for (const x of es) {
-      const k = resolve(x.name); if (!k) { if (!/^any/i.test(x.name)) warn.add('guide key: ' + x.name); continue; }
+      const k = resolve(x.name);
+      if (!k) { (e.other = e.other || []).push({ level: lv, text: x.name, note: x.note || '' }); if (!/^any/i.test(x.name)) warn.add('guide key: ' + x.name); continue; }
       if (x.note) note1[d + '|' + k] = x.note;
       e.sheet1.push({ key: k, level: lv, note: x.note || '' });
     }
   }
   for (const b of opt.dolls) {
     const d = resolve(b.doll); if (!d) { warn.add('stats doll: ' + b.doll); continue; }
-    const e = dolls[d] = dolls[d] || { elem: b.tab || '', sheet1: [], sheet2: [] };
+    const e = dolls[d] = dolls[d] || { elem: b.tab || '', sheet1: [], sheet2: [], other: [] };
     if (!e.elem && b.tab) e.elem = b.tab;
     for (const x of b.entries) {
       const k = resolve(x.key); if (!k) { warn.add('stats key: ' + x.key); continue; }
@@ -89,7 +90,12 @@ function build() {
       for (const x of e.sheet1) entries.push({ key: x.key, rank: LV[x.level] || x.level, want: null, req: '', note: x.note,
         rule: parseRule(resolve, cfg, x.key, '', x.note), vreq: parseVreq(resolve, x.note), src: 1 });
     }
-    out[d] = { elem: e.elem, src: e.sheet2.length ? 2 : 1, entries };
+    // Display-only data for the Keys page: the guide sheet's BIS/Good/Okay lists, and the AVOID rows of the stats sheet.
+    const rec = { best: [], good: [], okay: [] };
+    for (const x of e.sheet1) (rec[x.level] = rec[x.level] || []).push({ key: x.key, note: x.note });
+    const other = (e.other || []).map(x => ({ lv: x.level, text: x.text, note: x.note }));
+    const avoid = e.sheet2.filter(x => x.rank === 'F').map(x => ({ key: x.key, note: x.note }));
+    out[d] = { elem: e.elem, src: e.sheet2.length ? 2 : 1, entries, rec, other, avoid };
   }
   return { out, warn: [...warn], legend: opt.legend };
 }
