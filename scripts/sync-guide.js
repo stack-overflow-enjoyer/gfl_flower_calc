@@ -82,7 +82,11 @@ async function main() {
     const rowsTxt = rd.map(r => (r.values || []).map(c => c.formattedValue || ''));
     const hits = rowsTxt.filter(r => r.some(t => t.trim() === 'Common Keys')).length;
     console.log(`- "${sh.properties.title}": ${rd.length} rows, ${hits} "Common Keys" rows`);
-    if (process.env.GUIDE_DEBUG && hits) rowsTxt.slice(0, 14).forEach((r, i) => console.log('   ' + i + ': ' + JSON.stringify(r.map(t => t.slice(0, 24)).slice(0, 8))));
+    if (process.env.GUIDE_DEBUG && hits && !globalThis.shown) {
+      globalThis.shown = true;
+      const k = rowsTxt.findIndex(r => r.some(t => t.trim() === 'Common Keys'));
+      rowsTxt.slice(Math.max(0, k - 2), k + 7).forEach((r, i) => console.log('   ' + (k - 2 + i) + ': ' + JSON.stringify(r.map(t => t.slice(0, 20)).slice(0, 14))));
+    }
   }
   const blocks = doc.sheets.flatMap(parseSheet);
   const entries = blocks.reduce((n, b) => n + Object.values(b.levels).reduce((m, l) => m + l.length, 0), 0);
