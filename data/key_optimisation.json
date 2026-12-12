@@ -1,0 +1,3457 @@
+{
+ "schemaVersion": 1,
+ "generatedAt": "2026-12-12T20:02:20.252Z",
+ "source": "Common Key Optimisation (Google Sheet)",
+ "legend": {
+  "S": "outperforms A",
+  "A": "10% keys on non-summoners, and koleda key on summoners",
+  "B": "performs between A and C",
+  "C": "7% keys on non-summoners",
+  "D": "slightly worse than C",
+  "F": "keys that are often overated or misunderstood"
+ },
+ "latestUpdate": "koleda, asteria, tololo ek2, lainie ek2",
+ "dolls": [
+  {
+   "doll": "Asteria",
+   "tab": "Physical",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "loreley",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "S",
+     "key": "ots-14",
+     "requirement": "v1, bonded",
+     "stats": "cd + atk cr",
+     "note": "bonded with dps, or high invest asteria supports"
+    },
+    {
+     "rank": "A",
+     "key": "yoohee",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lainie",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "harpsy",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": "doesnt affect s2"
+    },
+    {
+     "rank": "B",
+     "key": "voymastina",
+     "requirement": "",
+     "stats": "atk + cr cd",
+     "note": "doesnt affect s2"
+    },
+    {
+     "rank": "B",
+     "key": "sextans",
+     "requirement": "",
+     "stats": "cd + atk cr",
+     "note": "doesnt affect s2"
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "ullrid",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "F",
+     "key": "asteria",
+     "requirement": "nuh uh",
+     "stats": "cr + atk cd",
+     "note": "low uptime"
+    }
+   ]
+  },
+  {
+   "doll": "Cheyanne",
+   "tab": "Physical",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "loreley",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "yoohee",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lainie",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "harpsy",
+     "requirement": "fixed key 1",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "zhaohui",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "ullrid",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Voymastina",
+   "tab": "Physical",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "loreley",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lainie",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "harpsy",
+     "requirement": "voymastina v3",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "helen",
+     "requirement": "lainie, def",
+     "stats": "def + atk cd",
+     "note": "enemy initial def lower than 17k, or 23k in gs"
+    },
+    {
+     "rank": "B",
+     "key": "voymastina",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": "doesnt affect start of battle passive"
+    },
+    {
+     "rank": "B",
+     "key": "zhaohui",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "sakura",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": "doesnt affect ult passive"
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "tololo",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "ullrid",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Lainie",
+   "tab": "Physical",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "loreley",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "S",
+     "key": "zhaohui",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "S",
+     "key": "florence",
+     "requirement": "",
+     "stats": "hp + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lainie",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "ullrid",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "D",
+     "key": "tololo",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Ullrid",
+   "tab": "Physical",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "loreley",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lainie",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "voymastina",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "harpsy",
+     "requirement": "ullrid v4",
+     "stats": "cr + atk cd",
+     "note": "lower uptime below v4"
+    },
+    {
+     "rank": "B",
+     "key": "yoohee",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": "doesnt affect mark of prey"
+    },
+    {
+     "rank": "B",
+     "key": "sextans",
+     "requirement": "",
+     "stats": "cd + atk cr",
+     "note": "doesnt affect mark of prey"
+    },
+    {
+     "rank": "B",
+     "key": "belka",
+     "requirement": "movement",
+     "stats": "atk + cd cr",
+     "note": "must move before every skill"
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "ullrid",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Yoohee",
+   "tab": "Physical",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "faye",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": "teamwide physical dmg increase"
+    },
+    {
+     "rank": "S",
+     "key": "cheeta",
+     "requirement": "yoohee v2",
+     "stats": "atk + cd cr",
+     "note": "teamwide random buffs"
+    },
+    {
+     "rank": "S",
+     "key": "papasha",
+     "requirement": "voymastina",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lainie",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "yoohee",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "ullrid",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Qiuhua",
+   "tab": "Burn",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "S",
+     "key": "loreley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "S",
+     "key": "nikketa",
+     "requirement": "mityl",
+     "stats": "atk + cd cr",
+     "note": "must stand on lv3 hydro tile"
+    },
+    {
+     "rank": "A",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "soppo",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "qiuhua",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "harpsy",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": "fixed key 4 is needed"
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Lewis",
+   "tab": "Burn",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "soppo",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "welrod",
+     "requirement": "",
+     "stats": "hp + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "harpsy",
+     "requirement": "atk after fumos",
+     "stats": "cr + atk cd",
+     "note": "fixed key 4, attack after tin soldiers"
+    },
+    {
+     "rank": "B",
+     "key": "peri",
+     "requirement": "",
+     "stats": "hp + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "tololo",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Sakura",
+   "tab": "Burn",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "soppo",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "sakura",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": "doesnt affect s2"
+    },
+    {
+     "rank": "B",
+     "key": "faelynn",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": "doesnt affect s2 or t1"
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "F",
+     "key": "harpsy",
+     "requirement": "nuh uh",
+     "stats": "cr + atk cd",
+     "note": "sakura mark doesnt trigger harpsy key"
+    }
+   ]
+  },
+  {
+   "doll": "Qiongjiu",
+   "tab": "Burn",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "harpsy",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": "qiongjiu v4"
+    },
+    {
+     "rank": "A",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "yoohee",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "soppo",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "qiuhua",
+     "requirement": "6 sup atks",
+     "stats": "cr + atk cd",
+     "note": "team needs to trigger all 6 sup atks, qj use ult"
+    },
+    {
+     "rank": "A",
+     "key": "asteria",
+     "requirement": "ult first in round",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "qiongjiu",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Loreley",
+   "tab": "Burn",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "ksenia",
+     "requirement": "",
+     "stats": "hp + atk cd",
+     "note": "teamwide random buffs"
+    },
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "soppo",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Leva",
+   "tab": "Electric",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "loreley",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "jiangyu",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "welrod",
+     "requirement": "",
+     "stats": "hp + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "peri",
+     "requirement": "",
+     "stats": "hp + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "andoris",
+     "requirement": "",
+     "stats": "def + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "nagant",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "leva",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Sextans",
+   "tab": "Electric",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "cheeta",
+     "requirement": "ranking",
+     "stats": "atk + cd cr",
+     "note": "skills hit enemies and allies. not for auto/mobbing"
+    },
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "loreley",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "yoohee",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "sextans",
+     "requirement": "",
+     "stats": "cd + atk cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "harpsy",
+     "requirement": "fixed key 2",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "F",
+     "key": "sakura",
+     "requirement": "nuh uh",
+     "stats": "cr + atk cd",
+     "note": "doesnt affect lacerating wound, sanguine emblem"
+    }
+   ]
+  },
+  {
+   "doll": "Jiangyu",
+   "tab": "Electric",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "loreley",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "harpsy",
+     "requirement": "fixed key 5",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "yoohee",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": "doesnt effect s2 or expansion key"
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Soppo",
+   "tab": "Freeze",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": "slightly better uptime at v6 or with loreley"
+    },
+    {
+     "rank": "A",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "robella",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "soppo",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "lotta",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": "frozen/frigid count as movement debuffs"
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "F",
+     "key": "sakura",
+     "requirement": "nuh uh",
+     "stats": "cr + atk cd",
+     "note": "doesnt affect targeted or typeless dmg"
+    }
+   ]
+  },
+  {
+   "doll": "Robella",
+   "tab": "Freeze",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "soppo or loreley",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "robella",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "soppo",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "welrod",
+     "requirement": "",
+     "stats": "hp + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "harpsy",
+     "requirement": "atk after linked",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "peri",
+     "requirement": "",
+     "stats": "hp + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "lotta",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": "frozen/frigid count as movement debuffs"
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Alva",
+   "tab": "Freeze",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "soppo or loreley",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "robella",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "soppo",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "harpsy",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": "no debuff applied before s2"
+    },
+    {
+     "rank": "B",
+     "key": "yoohee",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": "doesnt affect s2"
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "lotta",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": "frozen/frigid count as movement debuffs"
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Faelynn",
+   "tab": "Corrosion",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "loreley",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "nemesis gnosis",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": "need 1 more corro doll in team"
+    },
+    {
+     "rank": "A",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "sakura",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "basti",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "faelynn",
+     "requirement": "basti v2, spawn",
+     "stats": "cr + atk cd",
+     "note": "needs faelynn fk4, basti v2, 2 spawns within 3x3"
+    },
+    {
+     "rank": "B",
+     "key": "phaetusa",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "tololo",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Klukai",
+   "tab": "Corrosion",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "loreley",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "harpsy",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "nemesis gnosis",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": "need 1 more corro doll in team"
+    },
+    {
+     "rank": "A",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "sakura",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "basti",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "asteria",
+     "requirement": "klukai v2",
+     "stats": "atk + cd cr",
+     "note": "lind and corro ots act after klukai, or not in team"
+    },
+    {
+     "rank": "B",
+     "key": "faelynn",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": "doesnt affect t1"
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "F",
+     "key": "belka",
+     "requirement": "nuh uh",
+     "stats": "atk + cd cr",
+     "note": "not affect dmg triggered by allies/drone/end turn"
+    }
+   ]
+  },
+  {
+   "doll": "Phaetusa",
+   "tab": "Corrosion",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "loreley",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "nemesis gnosis",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": "need 1 more corro doll in team"
+    },
+    {
+     "rank": "A",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "yoohee",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "basti",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "sextans",
+     "requirement": "",
+     "stats": "cd + atk cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "phaetusa",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "sakura",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": "doesnt affect lacerating wound"
+    },
+    {
+     "rank": "B",
+     "key": "faelynn",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": "doesnt affect lacerating wound or t1"
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Nemesis Gnosis",
+   "tab": "Corrosion",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "loreley",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "nemesis gnosis",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": "need 1 more corro or sniper doll in team"
+    },
+    {
+     "rank": "A",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "basti",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "yoohee",
+     "requirement": "bossing",
+     "stats": "atk + cd cr",
+     "note": "value slightly drops if mobs on field"
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Lind",
+   "tab": "Corrosion",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "loreley",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "nemesis gnosis",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": "need 1 more corro doll in team"
+    },
+    {
+     "rank": "A",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "sakura",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "basti",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "welrod",
+     "requirement": "fixed key 6",
+     "stats": "hp + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "harpsy",
+     "requirement": "lind v3",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "asteria",
+     "requirement": "lind v6",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "peri",
+     "requirement": "fixed key 6",
+     "stats": "hp + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "faelynn",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": "doesnt affect t1"
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Basti",
+   "tab": "Corrosion",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "cheeta",
+     "requirement": "basti v4",
+     "stats": "atk + cd cr",
+     "note": "not triggered below v4"
+    },
+    {
+     "rank": "A",
+     "key": "nemesis gnosis",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": "need 1 more corro doll in team"
+    },
+    {
+     "rank": "A",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "sakura",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "basti",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "faelynn",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": "doesnt affect t1"
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Koleda",
+   "tab": "Hydro",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "florence",
+     "requirement": "",
+     "stats": "hp + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "liushih",
+     "requirement": "",
+     "stats": "hp + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "vector",
+     "requirement": "loreley",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "harpsy",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": "def down from fixed key 5"
+    },
+    {
+     "rank": "C",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "yoohee",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "mityl",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "welrod",
+     "requirement": "",
+     "stats": "hp + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "D",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "D",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "D",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Mityl",
+   "tab": "Hydro",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "florence",
+     "requirement": "",
+     "stats": "hp + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "liushih",
+     "requirement": "",
+     "stats": "hp + atk cd",
+     "note": "lower value in steam-burn teams"
+    },
+    {
+     "rank": "B",
+     "key": "vector",
+     "requirement": "loreley",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "yoohee",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "mityl",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "welrod",
+     "requirement": "",
+     "stats": "hp + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "D",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "D",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "D",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Liushih",
+   "tab": "Hydro",
+   "entries": [
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "liushih",
+     "requirement": "",
+     "stats": "hp + cd cr",
+     "note": "can swap cr to atk for flexibility"
+    },
+    {
+     "rank": "B",
+     "key": "mechty",
+     "requirement": "",
+     "stats": "atk + hp cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "harpsy",
+     "requirement": "",
+     "stats": "cr + hp cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "nemesis gnosis",
+     "requirement": "",
+     "stats": "atk + hp cd",
+     "note": "need springfield"
+    },
+    {
+     "rank": "C",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + hp cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "yoohee",
+     "requirement": "",
+     "stats": "atk + hp cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + hp cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + hp cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "mityl",
+     "requirement": "",
+     "stats": "cr + hp cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "welrod",
+     "requirement": "",
+     "stats": "hp + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "belka",
+     "requirement": "movement",
+     "stats": "atk + hp cd",
+     "note": "must move before every skill"
+    },
+    {
+     "rank": "D",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + hp cd",
+     "note": ""
+    },
+    {
+     "rank": "D",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + hp cd",
+     "note": ""
+    },
+    {
+     "rank": "D",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + hp cd",
+     "note": ""
+    },
+    {
+     "rank": "D",
+     "key": "tololo",
+     "requirement": "",
+     "stats": "atk + hp cd",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Nikketa",
+   "tab": "Hydro",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "loreley",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "nemesis gnosis",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": "need springfield"
+    },
+    {
+     "rank": "A",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "mityl",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "yoohee",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "lewis",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "tololo",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "ullrid",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Tololo",
+   "tab": "Hydro",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "florence",
+     "requirement": "",
+     "stats": "hp + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "liushih",
+     "requirement": "",
+     "stats": "hp + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "vector",
+     "requirement": "loreley",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "mityl",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "welrod",
+     "requirement": "",
+     "stats": "hp + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "belka",
+     "requirement": "movement",
+     "stats": "atk + cd cr",
+     "note": "must move before every skill"
+    },
+    {
+     "rank": "D",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "D",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "D",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "D",
+     "key": "tololo",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "doll": "Springfield",
+   "tab": "Hydro",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "cheeta",
+     "requirement": "",
+     "stats": "atk + hp cd",
+     "note": "teamwide random buffs"
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "mityl",
+     "requirement": "",
+     "stats": "cr + hp cd",
+     "note": ""
+    },
+    {
+     "rank": "B",
+     "key": "welrod",
+     "requirement": "",
+     "stats": "hp + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "peri",
+     "requirement": "",
+     "stats": "hp + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "liushih",
+     "requirement": "",
+     "stats": "hp + cd cr",
+     "note": "higher performance at low dupes or used w mityl"
+    },
+    {
+     "rank": "D",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + hp cd",
+     "note": ""
+    },
+    {
+     "rank": "D",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + hp cd",
+     "note": ""
+    },
+    {
+     "rank": "D",
+     "key": "ullrid",
+     "requirement": "",
+     "stats": "cr + hp cd",
+     "note": ""
+    },
+    {
+     "rank": "D",
+     "key": "qiongjiu",
+     "requirement": "",
+     "stats": "cr + hp cd",
+     "note": ""
+    },
+    {
+     "rank": "D",
+     "key": "colphne",
+     "requirement": "require cleanse",
+     "stats": "hp + cd cr",
+     "note": "most content no longer needs cleanse"
+    }
+   ]
+  },
+  {
+   "doll": "OTs-14",
+   "tab": "Resonance",
+   "entries": [
+    {
+     "rank": "S",
+     "key": "ots-14",
+     "requirement": "",
+     "stats": "cd + atk cr",
+     "note": "value increases with more recorded dmg"
+    },
+    {
+     "rank": "S",
+     "key": "zhaohui",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "S",
+     "key": "vector",
+     "requirement": "loreley",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "dushevnaya",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lind",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "cheyanne",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "koleda",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "sakura",
+     "requirement": "v2",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "A",
+     "key": "lainie",
+     "requirement": "v6, zero-form",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "sharkry",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "littara",
+     "requirement": "",
+     "stats": "cr + atk cd",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "tololo",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "C",
+     "key": "vepley",
+     "requirement": "",
+     "stats": "atk + cd cr",
+     "note": ""
+    },
+    {
+     "rank": "F",
+     "key": "mechty",
+     "requirement": "not yet",
+     "stats": "atk + cd cr",
+     "note": "currently, little personal dmg is from basic atks"
+    }
+   ]
+  }
+ ],
+ "keyList": [
+  {
+   "section": "Damage keys",
+   "key": "agent (cn)",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% atk",
+   "requirement": "holder dealt 10 instances of aoe dmg this battle",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "alva",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% atk",
+   "requirement": "target has a shield",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "andoris",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% def",
+   "requirement": "at start of round the field has 2 electric debuffs",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "asteria",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% atk",
+   "requirement": "holder used ult this round",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "basti",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% cr",
+   "requirement": "target is on a corro tile, phase dmg only",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "belka",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% atk",
+   "requirement": "holder has moved, affects all damage during that command",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "cecilia (cn)",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% atk",
+   "requirement": "holder has a shield, burn dmg only",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "cheyanne",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% atk",
+   "requirement": "target has more hp than holder",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "destroyer (cn)",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% cr",
+   "requirement": "holder has below 80% hp",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "dushevnaya",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% atk",
+   "requirement": "holder is faster than target, phase dmg only",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "eagletta (cn)",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% atk",
+   "requirement": "damage didnt consume CI",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "faelynn",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% cr",
+   "requirement": "at start of round holder is on a lv3 tile, aoe dmg only",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "florence",
+   "tier": "",
+   "substat": "7% atk",
+   "mainstat": "5% hp",
+   "requirement": "damage is from a physical summon",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "harpsy",
+   "tier": "S",
+   "substat": "10% dmg",
+   "mainstat": "5% cr",
+   "requirement": "holder applied a debuff this round",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "helen",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% def",
+   "requirement": "holder has more def than target",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "igla (cn)",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% cr",
+   "requirement": "holder consumed CI this round",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "jiangyu",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% atk",
+   "requirement": "target is stability broken",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "jiang xiaoai (cn)",
+   "tier": "",
+   "substat": "",
+   "mainstat": "",
+   "requirement": "",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "klukai",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% atk",
+   "requirement": "at start of round holder had full CI, aoe dmg only, once per round",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "koleda",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% cr",
+   "requirement": "holder or summon is faster than target",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "kuro (cn)",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% cr",
+   "requirement": "target is on an electric tile",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "lainie",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% atk",
+   "requirement": "target has 0 or less defense",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "lewis",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% atk",
+   "requirement": "damage is an ultimate",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "lind",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% atk",
+   "requirement": "target has a debuff, phase dmg only",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "lisbeth (cn)",
+   "tier": "",
+   "substat": "",
+   "mainstat": "",
+   "requirement": "",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "littara",
+   "tier": "",
+   "substat": "7% dmg",
+   "mainstat": "3% cr",
+   "requirement": "target has a defense debuff",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "liushih",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% hp",
+   "requirement": "damage is from a physical summon",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "loreley",
+   "tier": "",
+   "substat": "10% cr",
+   "mainstat": "5% atk",
+   "requirement": "holder has a burn buff",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "lotta",
+   "tier": "",
+   "substat": "7% dmg",
+   "mainstat": "3% atk",
+   "requirement": "target has a movement debuff",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "mechty",
+   "tier": "",
+   "substat": "20% dmg",
+   "mainstat": "5% atk",
+   "requirement": "damage is a basic attack",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "mityl",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% cr",
+   "requirement": "holder is on a hydro tile",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "mosin",
+   "tier": "S",
+   "substat": "7% dmg",
+   "mainstat": "5% atk",
+   "requirement": "holder has the insight buff",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "nagant",
+   "tier": "",
+   "substat": "7% dmg",
+   "mainstat": "3% atk",
+   "requirement": "target has less stability than holder",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "nemesis gnosis",
+   "tier": "S",
+   "substat": "10% dmg",
+   "mainstat": "5% atk",
+   "requirement": "team has 2 sniper dolls or 2 corro dolls",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "nikketa",
+   "tier": "",
+   "substat": "10% cr",
+   "mainstat": "5% atk",
+   "requirement": "holder has a hydro buff",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "ots-14",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% cd",
+   "requirement": "fixed damage only",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "peri",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% hp",
+   "requirement": "damage hit the same target, phase dmg only",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "phaetusa",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% cr",
+   "requirement": "holder had 0 CI this round",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "qiongjiu",
+   "tier": "S",
+   "substat": "7% dmg",
+   "mainstat": "5% cr",
+   "requirement": "damage is out of turn",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "qiuhua",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% cr",
+   "requirement": "damage is out of turn, burn dmg only",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "robella",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% atk",
+   "requirement": "holder has a shield, phase dmg only",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "sakura",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% cr",
+   "requirement": "target has a debuff, aoe dmg only",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "sextans",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% cd",
+   "requirement": "damage is melee",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "sharkry",
+   "tier": "",
+   "substat": "7% dmg",
+   "mainstat": "3% cr",
+   "requirement": "holder has more than 1 buff",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "soppo",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% cr",
+   "requirement": "target is on a burn or freeze tile, phase dmg only",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "tololo",
+   "tier": "S",
+   "substat": "7% dmg",
+   "mainstat": "5% atk",
+   "requirement": "holder hasnt got full CI",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "vector",
+   "tier": "",
+   "substat": "8% atk",
+   "mainstat": "5% atk",
+   "requirement": "at start of round the field has a fire debuff",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "vepley",
+   "tier": "S",
+   "substat": "7% dmg",
+   "mainstat": "5% atk",
+   "requirement": "holder is faster than target",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "voymastina",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% atk",
+   "requirement": "holder did melee dmg this round, phys dmg only",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "welrod",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% hp",
+   "requirement": "holder has more % hp than target, phase dmg only",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "yoohee",
+   "tier": "",
+   "substat": "10% dmg",
+   "mainstat": "5% atk",
+   "requirement": "damage has an ammo type",
+   "utility": ""
+  },
+  {
+   "section": "Damage keys",
+   "key": "zhaohui",
+   "tier": "",
+   "substat": "10% cd",
+   "mainstat": "5% cr",
+   "requirement": "damage is an active attack, once per round",
+   "utility": ""
+  },
+  {
+   "section": "Utility keys",
+   "key": "cheeta",
+   "tier": "",
+   "substat": "",
+   "mainstat": "3% atk",
+   "requirement": "after using an active heal",
+   "utility": "ally has a 50% chance of receiving a random buff"
+  },
+  {
+   "section": "Utility keys",
+   "key": "colphne",
+   "tier": "",
+   "substat": "",
+   "mainstat": "3% hp",
+   "requirement": "before a single target active heal",
+   "utility": "ally gets 1 debuff cleansed"
+  },
+  {
+   "section": "Utility keys",
+   "key": "faye",
+   "tier": "S",
+   "substat": "5% dmg",
+   "mainstat": "5% cr",
+   "requirement": "target is within 3 tiles, doesnt stack",
+   "utility": "target takes increased physical damage"
+  },
+  {
+   "section": "Utility keys",
+   "key": "ksenia",
+   "tier": "",
+   "substat": "",
+   "mainstat": "3% hp",
+   "requirement": "after applying a burn buff",
+   "utility": "ally has a 50% chance of receiving a random buff"
+  },
+  {
+   "section": "Utility keys",
+   "key": "papasha",
+   "tier": "S",
+   "substat": "10% dmg",
+   "mainstat": "5% atk",
+   "requirement": "ally (except holder) does a support attack, doesnt stack",
+   "utility": "ally damage dealt is increased (1 time per round)"
+  },
+  {
+   "section": "ssr dolls",
+   "key": "standard/shop dolls",
+   "tier": "S",
+   "substat": "",
+   "mainstat": "",
+   "requirement": "",
+   "utility": ""
+  }
+ ]
+}
