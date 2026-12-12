@@ -29,6 +29,7 @@ jobs:
       - name: Read the sheet
         env:
           SHEETS_API_KEY: ${{ secrets.SHEETS_API_KEY }}
+          GUIDE_DEBUG: ${{ github.event_name == 'push' && '1' || '' }}
         run: node scripts/sync-guide.js
       - name: Commit if it changed
         run: |

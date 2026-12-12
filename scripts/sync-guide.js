@@ -77,6 +77,13 @@ async function main() {
     throw new Error(`Sheets API answered ${res.status}: ${body}`);
   }
   const doc = await res.json();
+  for (const sh of doc.sheets) {   // short layout summary for the log
+    const rd = (sh.data && sh.data[0] && sh.data[0].rowData) || [];
+    const rowsTxt = rd.map(r => (r.values || []).map(c => c.formattedValue || ''));
+    const hits = rowsTxt.filter(r => r.some(t => t.trim() === 'Common Keys')).length;
+    console.log(`- "${sh.properties.title}": ${rd.length} rows, ${hits} "Common Keys" rows`);
+    if (process.env.GUIDE_DEBUG && hits) rowsTxt.slice(0, 14).forEach((r, i) => console.log('   ' + i + ': ' + JSON.stringify(r.map(t => t.slice(0, 24)).slice(0, 8))));
+  }
   const blocks = doc.sheets.flatMap(parseSheet);
   const entries = blocks.reduce((n, b) => n + Object.values(b.levels).reduce((m, l) => m + l.length, 0), 0);
   const noted = blocks.reduce((n, b) => n + Object.values(b.levels).reduce((m, l) => m + l.filter(e => e.note).length, 0), 0);
