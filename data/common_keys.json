@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-11T20:34:22.709Z",
+ "generatedAt": "2026-12-12T23:05:06.274Z",
  "source": "dandegate.net",
  "keyType": "Common Key",
  "keys": [
@@ -1305,5 +1305,8 @@
    "imageSrc": "https://cdn.dandegate.net/keys/e9ae1ade-f303-4fb5-bf4c-4ab5e77f3af6-suona-s-realm.webp",
    "image": "common_keys/zhaohui-suona-s-realm-9d2c72.webp"
   }
- ]
+ ],
+ "refs": {
+  "a7fa13c7-15f9-46f5-ac8b-270b32457825": "Justice Is My Strength"
+ }
 }
