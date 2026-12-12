@@ -25,15 +25,17 @@ function parseSheet(sheet) {
   const out = []; let doll = null;
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i], t = r.map(c => c.text);
-    if (t[0] && (t[1] === 'Fixed Keys' || t[2] === 'Fixed Keys')) doll = t[0];
-    if (t[0] !== 'Common Keys' || !doll) continue;
-    const block = { doll, tab, note: [t.slice(1).filter(Boolean).join(' '), r[0].note].filter(Boolean).join(' | '), levels: { best: [], good: [], okay: [] } };
+    const first = t.findIndex(Boolean);                    // columns A and B can be empty, so find things by position, not index
+    if (first === 0 && t.slice(1).filter(Boolean)[0] === 'Fixed Keys') doll = t[0];
+    const col = t.indexOf('Common Keys');
+    if (col < 0 || !doll) continue;
+    const block = { doll, tab, note: [t.slice(col + 1).filter(Boolean).join(' '), r[col].note].filter(Boolean).join(' | '), levels: { best: [], good: [], okay: [] } };
     let cur = null;
     for (let j = i + 1; j < rows.length; j++) {
-      const lab = ((rows[j][0] && rows[j][0].text) || '').toLowerCase();
+      const lab = ((rows[j][col] && rows[j][col].text) || '').toLowerCase();
       if (LEVELS[lab]) cur = LEVELS[lab];
-      else if (!(lab === '' && cur && rows[j].slice(1).some(c => c.text))) break;
-      for (const c of rows[j].slice(1)) {
+      else if (!(lab === '' && cur && rows[j].slice(col + 1).some(c => c.text))) break;
+      for (const c of rows[j].slice(col + 1)) {
         if (!c.text) continue;
         const e = { name: c.text, highlighted: isReddish(c.bg) };
         if (c.note) e.note = c.note;
@@ -50,12 +52,12 @@ function selftest() {
   const pink = { effectiveFormat: { backgroundColor: { red: 0.957, green: 0.8, blue: 0.8 } } };
   const grey = { effectiveFormat: { backgroundColor: { red: 0.953, green: 0.953, blue: 0.953 } } };
   const sheet = { properties: { title: 'Test' }, data: [{ rowData: [
-    { values: [cell('Asteria'), cell('Fixed Keys')] },
-    { values: [cell('Common Keys'), cell('Use main dps first')] },
-    { values: [cell('Best in slot'), cell('vector', { ...pink, note: 'Only with burn team' }), cell('yoohee', grey)] },
-    { values: [cell(''), cell('lainie', grey)] },
-    { values: [cell('Good alternatives'), cell('harpsy', grey)] },
-    { values: [cell('Okay to use')] },
+    { values: [cell('Asteria'), cell(''), cell('Fixed Keys')] },
+    { values: [cell(''), cell(''), cell('Common Keys'), cell('Use main dps first')] },
+    { values: [cell(''), cell(''), cell('Best in slot'), cell('vector', { ...pink, note: 'Only with burn team' }), cell('yoohee', grey)] },
+    { values: [cell(''), cell(''), cell(''), cell('lainie', grey)] },
+    { values: [cell(''), cell(''), cell('Good alternatives'), cell('harpsy', grey)] },
+    { values: [cell(''), cell(''), cell('Okay to use')] },
     { values: [cell('Gunsmoke rotations:')] },
   ] }] };
   const b = parseSheet(sheet);
@@ -69,7 +71,7 @@ async function main() {
   if (process.argv.includes('--selftest')) return selftest();
   const key = process.env.SHEETS_API_KEY;
   if (!key) throw new Error('SHEETS_API_KEY is not set.');
-  const fields = 'sheets(properties.title,data.rowData.values(formattedValue,note,effectiveFormat.backgroundColor))';
+  const fields = 'sheets(properties(title,hidden),data.rowData.values(formattedValue,note,effectiveFormat.backgroundColor))';
   const url = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}?includeGridData=true&fields=${encodeURIComponent(fields)}&key=${key}`;
   const res = await fetch(url);
   if (!res.ok) {
@@ -81,14 +83,18 @@ async function main() {
     const rd = (sh.data && sh.data[0] && sh.data[0].rowData) || [];
     const rowsTxt = rd.map(r => (r.values || []).map(c => c.formattedValue || ''));
     const hits = rowsTxt.filter(r => r.some(t => t.trim() === 'Common Keys')).length;
-    console.log(`- "${sh.properties.title}": ${rd.length} rows, ${hits} "Common Keys" rows`);
-    if (process.env.GUIDE_DEBUG && hits && !globalThis.shown) {
+    console.log(`- "${sh.properties.title}"${sh.properties.hidden ? ' (hidden)' : ''}: ${rd.length} rows, ${hits} "Common Keys" rows`);
+    if (false) {
       globalThis.shown = true;
       const k = rowsTxt.findIndex(r => r.some(t => t.trim() === 'Common Keys'));
       rowsTxt.slice(Math.max(0, k - 2), k + 7).forEach((r, i) => console.log('   ' + (k - 2 + i) + ': ' + JSON.stringify(r.map(t => t.slice(0, 20)).slice(0, 14))));
     }
   }
-  const blocks = doc.sheets.flatMap(parseSheet);
+  // Visible tabs first; hidden tabs (class lists, import helpers) only add dolls the visible ones do not have.
+  const blocks = [], have = new Set();
+  for (const sh of [...doc.sheets.filter(x => !x.properties.hidden), ...doc.sheets.filter(x => x.properties.hidden)]) {
+    for (const b of parseSheet(sh)) if (!have.has(b.doll)) { have.add(b.doll); blocks.push(b); }
+  }
   const entries = blocks.reduce((n, b) => n + Object.values(b.levels).reduce((m, l) => m + l.length, 0), 0);
   const noted = blocks.reduce((n, b) => n + Object.values(b.levels).reduce((m, l) => m + l.filter(e => e.note).length, 0), 0);
   const pinkNoNote = blocks.reduce((n, b) => n + Object.values(b.levels).reduce((m, l) => m + l.filter(e => e.highlighted && !e.note).length, 0), 0);
