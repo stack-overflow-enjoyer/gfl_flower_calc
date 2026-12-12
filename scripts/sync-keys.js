@@ -120,7 +120,7 @@ async function main() {
     if (refs[id]) continue;
     for (const ep of ['effects', 'effect', 'buffs', 'status-effects', 'statuses', 'keys']) {
       const r = await page.evaluate(async u => { try { const res = await fetch(u, { credentials: 'include' }); return { status: res.status, body: res.ok ? await res.json() : null }; } catch (e) { return { status: 0, body: null }; } }, `https://api.dandegate.net/api/${ep}/${id}`);
-      if (r.body) { const n = findNamed(r.body, id) || clean(r.body.name || r.body.title || (r.body.data && (r.body.data.name || r.body.data.title))); if (n) { refs[id] = n; console.log(`ref ${id.slice(0, 8)} via /api/${ep}/: ${n}`); break; } else console.log(`/api/${ep}/ answered but no name; keys: ${Object.keys(r.body).join(', ')}`); }
+      if (r.body) { const dd = r.body.data && typeof r.body.data === 'object' ? r.body.data : r.body, pick = o => ['name', 'title', 'effectName', 'displayName', 'label', 'effectTitle', 'displayTitle'].map(f => o && o[f]).find(v => typeof v === 'string' && v.trim()); const n = findNamed(r.body, id) || clean(pick(dd) || ''); if (n) { refs[id] = n; console.log(`ref ${id.slice(0, 8)} via /api/${ep}/: ${n}`); break; } else console.log(`/api/${ep}/ answered but no name; data fields: ${Object.keys(dd).join(', ')}; sample: ${JSON.stringify(dd).slice(0, 300)}`); }
       await new Promise(r2 => setTimeout(r2, 200));
     }
   }
