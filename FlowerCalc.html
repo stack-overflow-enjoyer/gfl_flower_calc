@@ -563,6 +563,8 @@
         <span class="ksep"></span>
         <button class="chip" type="button" data-kf="owned" aria-pressed="false">Owned</button><button class="chip" type="button" data-kf="missing" aria-pressed="false">Not owned</button>
         <span class="ksep"></span>
+        <span id="kvChips" class="kbar" style="gap:6px" hidden><button class="chip" type="button" data-kv="0" aria-pressed="false">V0</button><button class="chip" type="button" data-kv="1" aria-pressed="false">V1</button><button class="chip" type="button" data-kv="2" aria-pressed="false">V2</button><button class="chip" type="button" data-kv="3" aria-pressed="false">V3</button><button class="chip" type="button" data-kv="4" aria-pressed="false">V4</button><button class="chip" type="button" data-kv="5" aria-pressed="false">V5</button><button class="chip" type="button" data-kv="6" aria-pressed="false">V6</button></span>
+        <span class="ksep"></span>
         <button class="chip" type="button" data-kf="upg" aria-pressed="false">Upgraded</button><button class="chip" type="button" data-kf="plain" aria-pressed="false">Not upgraded</button>
         <span class="ksep"></span>
         <button class="chip" type="button" data-kf="eq" aria-pressed="false">Equipped</button><button class="chip" type="button" data-kf="neq" aria-pressed="false">Not equipped</button>
@@ -1407,8 +1409,8 @@ if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlo
 <script type="application/json" id="skills-src">{"schemaVersion":1,"primary":{"Bulwark":["Annular Defense","Defense Boost","HP Boost","Pinpoint Defense"],"Vanguard":["Area Smite","Beheading Blade","Precision Blow","Smite Boost"],"Support":["Attack Unity","Fighting Spirit","HP Unity","Healing Boost"],"Sentinel":["Area Specialization","Attack Boost","Pinpoint Specialization","Thronebreaker"]},"secondary":{"Bulwark":["Boss Countermeasures","Breakout Countermeasures","Burn Resistance","Corrosion Resistance","Electric Resistance","Freeze Resistance","Hydro Resistance","Lex Talionis","Lone Rider Countermeasures","Melee Countermeasures","Physical Resistance"],"Vanguard":["Ambush Mastery","Bloodthirst","Burning Smite","CQC Elite","Corrosive Smite","Electric Smite","Freezing Smite","Hydro Smite","Onslaught Mastery","Physical Smite","Shock and Awe"],"Support":["Burn Unity","Corrosion Unity","Electric Unity","Equilibrium Recovery","Freeze Unity","Hydro Unity","Ichor Conversion","Ichor Resonance","Life Recovery","Physical Unity","Purification Feedback"],"Sentinel":["Burn Boost","Corrosion Boost","Critical Boost","Electric Boost","Follow-Up Strike","Freeze Boost","Headhunter","Hydro Boost","Onslaught Stance","Physical Boost","Raid Stance"]}}</script>
 <script>
 'use strict';
-const BUILD = '2026-12-12 23:12 UTC';
-const HASH = '333d4eedb27f';
+const BUILD = '2026-12-12 23:14 UTC';
+const HASH = '452badd49e57';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
 const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName, splitDump, keyVCheck, keyDefs, keyOwned, keyRuleText, keyRuleCheck, keyQuality, keyScoreAll, keyTop3, keyAssign, keyBlocked, keyUpgrades, KEY_ABBR };')();
 const CLASSES = S.CLASSES;
@@ -2611,7 +2613,7 @@ function renderKeys() {
   const dv = kvMode === 'dolls';
   $('keyGrid').hidden = dv; $('dollGrid').hidden = !dv; $('kvK').setAttribute('aria-pressed', String(!dv)); $('kvD').setAttribute('aria-pressed', String(dv));
   document.querySelectorAll('[data-kf=upg],[data-kf=plain],[data-kf=eq],[data-kf=neq]').forEach(b => { b.hidden = dv; });
-  $('keyStatChips').parentElement.hidden = dv;
+  $('keyStatChips').parentElement.hidden = dv; $('kvChips').hidden = !dv;
   if (dv) renderDollTiles(); else {
   const q = $('keyQ').value.trim().toLowerCase();
   const gstat = e => e.key.attributes.map(a => S.keyStatName(a.name));
@@ -2640,6 +2642,8 @@ function renderKeys() {
   note.textContent = notes.join(' ');
 }
 let kvMode = 'keys';
+const keyV = new Set();
+document.querySelectorAll('[data-kv]').forEach(b => b.onclick = () => { const v = +b.dataset.kv; keyV.has(v) ? keyV.delete(v) : keyV.add(v); b.setAttribute('aria-pressed', String(keyV.has(v))); renderKeys(); });
 // Guide-sheet recommendations (calcDoc.dolls[doll].rec), turned around: key owner -> who it is recommended for.
 function recFor(owner) {
   const r = { best: [], good: [], okay: [] };
@@ -2716,15 +2720,17 @@ function renderDollTiles() {
   const ents = keyView.entries.map(e => ({ e, own: !e.soon && dollOwned(e) }));
   const list = ents.filter(x => {
     if (q && !x.e.key.doll.name.toLowerCase().includes(q)) return false;
-    if (x.e.soon && (keyFilt.owned || keyFilt.missing)) return false;
+    if (x.e.soon && (keyFilt.owned || keyFilt.missing || keyV.size)) return false;
     if (keyFilt.owned && !x.own) return false; if (keyFilt.missing && x.own) return false;
+    if (keyV.size) { const v = dollInfo[x.e.gid] && dollInfo[x.e.gid].v; if (!x.own || v == null || !keyV.has(v)) return false; }
     return true;
   });
   list.sort((a, b) => (!!a.e.soon - !!b.e.soon) || (how === 'id' ? (a.e.gid || 1e9) - (b.e.gid || 1e9) : how === 'state' ? (b.own - a.own) || a.e.key.doll.name.localeCompare(b.e.key.doll.name) : a.e.key.doll.name.localeCompare(b.e.key.doll.name)));
   $('dollGrid').replaceChildren(...list.map(x => dollTile(x.e, x.own)));
   $('keyEmpty').hidden = list.length > 0; $('keyEmpty').textContent = 'No dolls match.';
   const rel = ents.filter(x => !x.e.soon), vOf = x => dollInfo[x.e.gid] ? dollInfo[x.e.gid].v : null;
-  $('keyStats').replaceChildren(...[['Dolls owned', rel.filter(x => x.own).length + ' / ' + rel.length], ['At V6', rel.filter(x => x.own && vOf(x) === 6).length], ['At V0', rel.filter(x => x.own && vOf(x) === 0).length]]
+  const cnt = v => rel.filter(x => x.own && vOf(x) === v).length;
+  $('keyStats').replaceChildren(...[['Dolls owned', rel.filter(x => x.own).length + ' / ' + rel.length], ...[0, 1, 2, 3, 4, 5, 6].map(v => ['V' + v, cnt(v)])]
     .map(([a, b]) => h('div', {}, h('b', { text: String(b) }), h('span', { text: a }))));
 }
 // V0 teal -> V6 gold, blended in between.
