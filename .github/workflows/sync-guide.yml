@@ -1,6 +1,6 @@
 name: Sync key guide
 
-# Reads the community Google Sheet (Common Keys: best in slot / good alternatives / okay to use, with notes) into data/common_keys_guide.json.
+# Reads two community Google Sheets (key guide + key optimisation stats). Guide sheet: (Common Keys: best in slot / good alternatives / okay to use, with notes) into data/common_keys_guide.json.
 # Needs the repository secret SHEETS_API_KEY (a Google API key with only the Sheets API enabled).
 on:
   schedule:
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:          # run it by hand from the Actions tab
   push:
     branches: [feat-skillkeys]
-    paths: ['scripts/sync-guide.js', '.github/workflows/sync-guide.yml']
+    paths: ['scripts/sync-guide.js', 'scripts/sync-optimisation.js', '.github/workflows/sync-guide.yml']
 
 permissions:
   contents: write
@@ -31,6 +31,10 @@ jobs:
           SHEETS_API_KEY: ${{ secrets.SHEETS_API_KEY }}
           GUIDE_DEBUG: ${{ github.event_name == 'push' && '1' || '' }}
         run: node scripts/sync-guide.js
+      - name: Read the key optimisation sheet
+        env:
+          SHEETS_API_KEY: ${{ secrets.SHEETS_API_KEY }}
+        run: node scripts/sync-optimisation.js
       - name: Commit if it changed
         run: |
           if [ -z "$(git status --porcelain data)" ]; then
