@@ -246,7 +246,7 @@
   #keyQ { width: 210px; background: #0c151c; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
   .kgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
   .ktile { position: relative; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 6px 6px; text-align: center; cursor: default; }
-  .ktile:hover, .ktile.pin { border-color: var(--accent); }
+  .ktile:hover { border-color: var(--accent); }
   .ktile img { width: 76px; height: 76px; object-fit: contain; display: block; margin: 0 auto 4px; }
   .ktile .dn { font-size: 12px; font-weight: 600; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ktile .kn { font-size: 10.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -290,18 +290,10 @@
   .st { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; } .st i { font-style: normal; color: var(--muted); }
   .st b { font-weight: 700; padding: 1px 7px; border-radius: 5px; background: #243543; border: 1px solid #3d5566; }
   .st b.base { background: #1b6f78; border-color: #2fd0c0; color: #e9fbf9; } .st b.CR { background: #3b2a52; border-color: #8a6bc1; } .st b.CD { background: #4a2c2c; border-color: #c77; } .st b.ATK { background: #3a3320; border-color: #b89a3a; }
-  .dtip-row { display: flex; gap: 8px; align-items: center; margin: 5px 0; font-size: 12.5px; }
-  .dtip-row img { width: 20px; height: 20px; border-radius: 50%; flex: none; }
-  .dtip-row .miss { opacity: .45; }
-  .dtip-row .ck { color: var(--ok, #6fd39a); font-size: 11px; }
-  .dtip-note { font-size: 11px; color: var(--muted); margin: -2px 0 4px 30px; }
   .ksoon { position: absolute; top: 5px; left: 5px; font-size: 10px; border-radius: 9px; padding: 0 6px; border: 1px solid #3d5566; background: #0c151c; color: var(--muted); }
   .kbadge { position: absolute; top: 5px; right: 5px; width: 18px; height: 18px; border-radius: 4px; background: #1b6f78; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #e9fbf9; }
-  .kpill { position: absolute; top: 5px; left: 5px; font-size: 10px; border-radius: 9px; padding: 0 6px; border: 1px solid var(--line); background: #0c151c; color: var(--muted); }
-  .kpill.other { border-color: #a77a1c; color: #f2d98a; }
   .kdup { position: absolute; bottom: 26px; right: 6px; font-size: 10px; background: #a77a1c; color: #1a1400; border-radius: 8px; padding: 0 5px; font-weight: 700; }
   #keyTip { position: fixed; z-index: 50; width: 340px; max-width: calc(100vw - 16px); background: linear-gradient(180deg, #1a242c, #10181e); border: 1px solid #3d5566; border-radius: 6px; padding: 14px 16px; box-shadow: 0 12px 40px rgba(0,0,0,.6); pointer-events: none; display: none; }
-  #keyTip.pinned { pointer-events: auto; }
   #keyTip h4 { margin: 0 0 2px; font-size: 18px; line-height: 1.15; }
   #keyTip .sub { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
   #keyTip .ksl { margin: 8px 0; }
@@ -1415,8 +1407,8 @@ if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlo
 <script type="application/json" id="skills-src">{"schemaVersion":1,"primary":{"Bulwark":["Annular Defense","Defense Boost","HP Boost","Pinpoint Defense"],"Vanguard":["Area Smite","Beheading Blade","Precision Blow","Smite Boost"],"Support":["Attack Unity","Fighting Spirit","HP Unity","Healing Boost"],"Sentinel":["Area Specialization","Attack Boost","Pinpoint Specialization","Thronebreaker"]},"secondary":{"Bulwark":["Boss Countermeasures","Breakout Countermeasures","Burn Resistance","Corrosion Resistance","Electric Resistance","Freeze Resistance","Hydro Resistance","Lex Talionis","Lone Rider Countermeasures","Melee Countermeasures","Physical Resistance"],"Vanguard":["Ambush Mastery","Bloodthirst","Burning Smite","CQC Elite","Corrosive Smite","Electric Smite","Freezing Smite","Hydro Smite","Onslaught Mastery","Physical Smite","Shock and Awe"],"Support":["Burn Unity","Corrosion Unity","Electric Unity","Equilibrium Recovery","Freeze Unity","Hydro Unity","Ichor Conversion","Ichor Resonance","Life Recovery","Physical Unity","Purification Feedback"],"Sentinel":["Burn Boost","Corrosion Boost","Critical Boost","Electric Boost","Follow-Up Strike","Freeze Boost","Headhunter","Hydro Boost","Onslaught Stance","Physical Boost","Raid Stance"]}}</script>
 <script>
 'use strict';
-const BUILD = '2026-12-12 23:23 UTC';
-const HASH = '20faea986786';
+const BUILD = '2026-12-12 23:29 UTC';
+const HASH = 'da4072deeed0';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
 const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName, splitDump, keyVCheck, keyDefs, keyOwned, keyRuleText, keyRuleCheck, keyQuality, keyScoreAll, keyTop3, keyAssign, keyBlocked, keyUpgrades, KEY_ABBR };')();
 const CLASSES = S.CLASSES;
@@ -1532,7 +1524,7 @@ function setStatus(msg, err) { const s = $('status'); s.textContent = msg; s.cla
 
 // Doll info from the export (the "doll" rows): game doll id -> { v: 0-6, level }. Kept in this browser like the keys CSV.
 const DOLLS_KEY = 'gflDollInfo';
-let dollInfo = {}, loadMsg = '';
+let dollInfo = {}, dollVer = 0, loadMsg = '';
 try { dollInfo = JSON.parse(localStorage.getItem(DOLLS_KEY) || '{}') || {}; } catch (_) {}
 // V level and level of a doll by its dandegate id, via data/doll_ids.json (game id -> doll id).
 function dollByUuid() {
@@ -1558,7 +1550,7 @@ async function loadFile(file) {
       else { ownedKeys = k.keys; keyErr = ''; try { localStorage.setItem(KEYS_CSV, dump.keysText); } catch (_) {} notes.push(`${k.keys.length} keys`); }
     }
     if (dump.dolls.length) {
-      dollInfo = {}; for (const d of dump.dolls) dollInfo[d.gid] = { v: d.v, level: d.level };
+      dollInfo = {}; dollVer++; for (const d of dump.dolls) dollInfo[d.gid] = { v: d.v, level: d.level };
       try { localStorage.setItem(DOLLS_KEY, JSON.stringify(dollInfo)); } catch (_) {}
       notes.push(`${dump.dolls.length} dolls`);
     }
@@ -2581,7 +2573,6 @@ const CALC_URL = new URL('key_calc.json', KEYS_URL).href;
 const KEYS_CACHE = 'gflKeyDocs', KEYS_CSV = 'gflKeysCsv', CALC_CACHE = 'gflKeyCalc';
 let keyDoc = null, idDoc = null, calcDoc = null, ownedKeys = [], keyLoading = false, keyErr = '', keyView = null;
 const keyFilt = {}, keyStatSel = new Set();
-let keyPin = false;
 try { const c = JSON.parse(localStorage.getItem(KEYS_CACHE) || 'null'); if (c && c.keys && c.ids) { keyDoc = c.keys; idDoc = c.ids; } } catch (_) {}
 try { const c = JSON.parse(localStorage.getItem(CALC_CACHE) || 'null'); if (c && c.dolls) calcDoc = c; } catch (_) {}
 try { const t = localStorage.getItem(KEYS_CSV); if (t) { const r = S.parseKeysCsv(t); if (!r.error) ownedKeys = r.keys; } } catch (_) {}
@@ -2616,6 +2607,7 @@ function renderKeys() {
     return;
   }
   keyView = S.buildKeyView(keyDoc, idDoc, ownedKeys);
+  ownedOwners = new Set(keyView.entries.filter(e => e.best).map(e => e.key.doll.name));
   const dv = kvMode === 'dolls';
   $('keyGrid').hidden = dv; $('dollGrid').hidden = !dv; $('kvK').setAttribute('aria-pressed', String(!dv)); $('kvD').setAttribute('aria-pressed', String(dv));
   document.querySelectorAll('[data-kf=upg],[data-kf=plain],[data-kf=eq],[data-kf=neq]').forEach(b => { b.hidden = dv; });
@@ -2651,20 +2643,26 @@ let kvMode = 'keys';
 const keyV = new Set();
 document.querySelectorAll('[data-kv]').forEach(b => b.onclick = () => { const v = +b.dataset.kv; keyV.has(v) ? keyV.delete(v) : keyV.add(v); b.setAttribute('aria-pressed', String(keyV.has(v))); renderKeys(); });
 // Guide-sheet recommendations (calcDoc.dolls[doll].rec), turned around: key owner -> who it is recommended for.
+let recCache = null;
 function recFor(owner) {
-  const r = { best: [], good: [], okay: [] };
-  if (!calcDoc) return r;
-  for (const [d, v] of Object.entries(calcDoc.dolls)) for (const lv of ['best', 'good', 'okay']) for (const x of (v.rec && v.rec[lv]) || []) if (x.key === owner) r[lv].push({ doll: d, note: x.note });
-  for (const lv of Object.keys(r)) r[lv].sort((a, b) => a.doll.localeCompare(b.doll));
-  return r;
+  if (!recCache || recCache.doc !== calcDoc) {
+    const map = {};
+    for (const [d, v] of Object.entries((calcDoc && calcDoc.dolls) || {})) for (const lv of ['best', 'good', 'okay']) for (const x of (v.rec && v.rec[lv]) || []) {
+      const m = map[x.key] = map[x.key] || { best: [], good: [], okay: [] }; m[lv].push({ doll: d, note: x.note });
+    }
+    for (const m of Object.values(map)) for (const lv of Object.keys(m)) m[lv].sort((a, b) => a.doll.localeCompare(b.doll));
+    recCache = { doc: calcDoc, map };
+  }
+  return recCache.map[owner] || { best: [], good: [], okay: [] };
 }
 const LVL = { best: 'BIS', good: 'Good', okay: 'Okay' };
-const ownsKey = name => keyView.entries.some(k => k.key.doll.name === name && k.best);
+let ownedOwners = new Set();   // names of the dolls whose key you own; rebuilt on every render
+const ownsKey = name => ownedOwners.has(name);
 const srcLine = (...links) => h('div', { class: 'ksrc' }, 'Source: ', ...links);
 const srcBpd = () => h('a', { href: KC_S1, target: '_blank', rel: 'noopener', text: 'Gunsmoke Frontline Doll Info' });
 const srcHib = () => h('a', { href: KC_S2, target: '_blank', rel: 'noopener', text: 'Common Key Optimizations' });
 function openPop(node, el, wide) {
-  const p = $('kpop'); hideKeyTip(); keyPin = false; $('keyTip').style.display = 'none';
+  const p = $('kpop'); hideKeyTip();
   p.className = wide ? 'wide' : ''; p.replaceChildren(node); p.style.display = 'block';
   const z = parseFloat(document.documentElement.style.zoom) || 1, b = el.getBoundingClientRect(), vw = innerWidth / z, vh = innerHeight / z, w = p.offsetWidth, hh = p.offsetHeight;
   const x = Math.min(Math.max(8, (b.left + b.width / 2) / z - w / 2), vw - w - 8), y = Math.min(Math.max(8, b.top / z - 8), Math.max(8, vh - hh - 8));
@@ -2747,7 +2745,7 @@ function vColor(v) {
 function dollTile(e, own) {
   const name = e.key.doll.name, di = dollInfo[e.gid], av = kcAvatar(name);
   const ranked = ((calcDoc && calcDoc.dolls[name]) || { entries: [] }).entries.filter(x => x.rank !== 'F' && x.rank !== 'AVOID');
-  const have = ranked.filter(x => keyView.entries.some(k => k.key.doll.name === x.key && k.best)).length;
+  const have = ranked.filter(x => ownsKey(x.key)).length;
   const t = h('div', { class: 'ktile dolltile' + (own ? '' : ' off') + (e.soon ? ' soon' : '') });
   if (e.soon) t.append(h('span', { class: 'ksoon', text: 'Coming soon' }));
   else if (own && di && di.v != null) t.append(h('span', { class: 'dvb', style: vColor(di.v), title: 'Doll level V' + di.v + (di.level ? ', level ' + di.level : ''), text: 'V' + di.v }));
@@ -2768,7 +2766,7 @@ function showDollTip(e, own) {
     h('div', { class: 'klegend', text: '✓ you own it · pink = has a condition (below) · click for best stats' }), srcLine(srcBpd()));
   tip.style.display = 'block';
 }
-document.querySelectorAll('#kvTog button').forEach(b => b.onclick = () => { kvMode = b.id === 'kvD' ? 'dolls' : 'keys'; keyPin = false; $('keyTip').classList.remove('pinned'); hideKeyTip(); renderKeys(); });
+document.querySelectorAll('#kvTog button').forEach(b => b.onclick = () => { kvMode = b.id === 'kvD' ? 'dolls' : 'keys'; hideKeyTip(); renderKeys(); });
 function keyTile(e) {
   const o = e.best, k = e.key;
   const t = h('div', { class: 'ktile' + (o ? '' : ' off') + (e.soon ? ' soon' : '') });
@@ -2811,8 +2809,7 @@ function showKeyTip(e) {
   tip.querySelector('.ef').style.whiteSpace = 'pre-line';
   tip.style.display = 'block';
 }
-function placeKeyTip(ev, force) {
-  if (keyPin && !force) return;
+function placeKeyTip(ev) {
   const t = $('keyTip'), z = parseFloat(document.documentElement.style.zoom) || 1;
   const vw = innerWidth / z, vh = innerHeight / z, w = t.offsetWidth, hh = t.offsetHeight;
   let x = ev.clientX / z + 18, y = ev.clientY / z + 14;
@@ -2820,8 +2817,7 @@ function placeKeyTip(ev, force) {
   if (y + hh > vh - 8) y = Math.max(8, vh - hh - 8);
   t.style.left = x + 'px'; t.style.top = y + 'px';
 }
-function hideKeyTip() { if (!keyPin) $('keyTip').style.display = 'none'; }
-document.addEventListener('click', () => { if (keyPin) { keyPin = false; $('keyTip').classList.remove('pinned'); $('keyTip').style.display = 'none'; } });
+function hideKeyTip() { $('keyTip').style.display = 'none'; }
 
 function showKeys(on) {
   document.querySelector('main').classList.toggle('keys-on', on);
@@ -2829,7 +2825,7 @@ function showKeys(on) {
   $('tabKeys').setAttribute('aria-selected', String(on));
   $('tabSingle').setAttribute('aria-selected', String(!on && tab === 'single'));
   $('tabForm').setAttribute('aria-selected', String(!on && tab === 'formation'));
-  if (on) { cancelCalc(); keyPin = false; hideKeyTip(); if (!keyDoc || !idDoc) loadKeyData(); else { renderKeys(); loadKeyData(); } }
+  if (on) { cancelCalc(); hideKeyTip(); if (!keyDoc || !idDoc) loadKeyData(); else { renderKeys(); loadKeyData(); } }
 }
 $('tabKeys').onclick = () => showKeys(true);
 $('tabSingle').onclick = () => { showKeys(false); switchTab('single'); kcSetView(false); };
@@ -2868,7 +2864,7 @@ function kcDataMsg() {
   if (!ownedKeys.length) return { text: 'Load your data CSV (button at the top) to calculate keys.' };
   return null;
 }
-const kcSigNow = () => [tab, kcDolls().join(','), tab === 'single' ? kcRestr : kcMode, ownedKeys.length, ownedKeys.filter(k => k.upgraded).length, keyDoc ? 1 : 0, JSON.stringify(dollInfo).length, calcDoc ? calcDoc.generatedAt : 0].join('|');
+const kcSigNow = () => [tab, kcDolls().join(','), tab === 'single' ? kcRestr : kcMode, ownedKeys.length, ownedKeys.filter(k => k.upgraded).length, keyDoc ? 1 : 0, dollVer, calcDoc ? calcDoc.generatedAt : 0].join('|');
 // Doll levels by key-calc doll name (the names the sheets use), from the doll rows of the export.
 function kcVinfo() {
   const v = {}, lv = {};
@@ -3030,8 +3026,8 @@ function kcRenderForm(main, res, msg) {
     <div class="kc-src">${KC_SRC}</div>`;
 }
 // hover tooltip for the key rows on the formation page (reuses the Keys tab tooltip box)
-$('kcMain').addEventListener('mouseover', ev => { const t = ev.target.closest('[data-kt]'); if (!t) return; const tip = $('keyTip'); tip.innerHTML = kcTips[+t.dataset.kt]; tip.style.display = 'block'; placeKeyTip(ev, true); });
-$('kcMain').addEventListener('mousemove', ev => { if (ev.target.closest('[data-kt]')) placeKeyTip(ev, true); });
+$('kcMain').addEventListener('mouseover', ev => { const t = ev.target.closest('[data-kt]'); if (!t) return; const tip = $('keyTip'); tip.innerHTML = kcTips[+t.dataset.kt]; tip.style.display = 'block'; placeKeyTip(ev); });
+$('kcMain').addEventListener('mousemove', ev => { if (ev.target.closest('[data-kt]')) placeKeyTip(ev); });
 $('kcMain').addEventListener('mouseout', ev => { if (ev.target.closest('[data-kt]') && !(ev.relatedTarget && ev.relatedTarget.closest && ev.relatedTarget.closest('[data-kt]') === ev.target.closest('[data-kt]'))) hideKeyTip(); });
 loadKeyData();
 </script>
