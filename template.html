@@ -1908,13 +1908,18 @@ function renderDollTiles() {
   $('keyStats').replaceChildren(...[['Dolls owned', rel.filter(x => x.own).length + ' / ' + rel.length], ['At V6', rel.filter(x => x.own && vOf(x) === 6).length], ['At V0', rel.filter(x => x.own && vOf(x) === 0).length]]
     .map(([a, b]) => h('div', {}, h('b', { text: String(b) }), h('span', { text: a }))));
 }
+// V0 teal -> V6 gold, blended in between.
+function vColor(v) {
+  const f = Math.max(0, Math.min(6, v)) / 6, mix = (a, b) => Math.round(a + (b - a) * f), bg = [mix(0x1b, 0xe0), mix(0x6f, 0xa8), mix(0x78, 0x1c)];
+  return `background:rgb(${bg.join(',')});color:${f > .5 ? '#2a1c00' : '#e9fbf9'}`;
+}
 function dollTile(e, own) {
   const name = e.key.doll.name, di = dollInfo[e.gid], av = kcAvatar(name);
   const ranked = ((calcDoc && calcDoc.dolls[name]) || { entries: [] }).entries.filter(x => x.rank !== 'F' && x.rank !== 'AVOID');
   const have = ranked.filter(x => keyView.entries.some(k => k.key.doll.name === x.key && k.best)).length;
   const t = h('div', { class: 'ktile dolltile' + (own ? '' : ' off') + (e.soon ? ' soon' : '') });
   if (e.soon) t.append(h('span', { class: 'ksoon', text: 'Coming soon' }));
-  else if (own && di && di.v != null) t.append(h('span', { class: 'dvb', title: 'Doll level V' + di.v + (di.level ? ', level ' + di.level : ''), text: 'V' + di.v }));
+  else if (own && di && di.v != null) t.append(h('span', { class: 'dvb', style: vColor(di.v), title: 'Doll level V' + di.v + (di.level ? ', level ' + di.level : ''), text: 'V' + di.v }));
   t.append(av ? h('img', { alt: '', loading: 'lazy', src: av }) : h('div', { class: 'ph', text: name.charAt(0) }), h('div', { class: 'dn', text: name }),
     h('div', { class: 'kn', text: ranked.length ? have + ' / ' + ranked.length + ' keys owned' : '\u00a0' }));
   t.addEventListener('mouseenter', () => showDollTip(e, own));
