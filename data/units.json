@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-09T21:24:10.283Z",
+ "generatedAt": "2026-12-16T02:25:24.058Z",
  "source": "dandegate.net",
  "units": [
   {
@@ -1572,6 +1572,62 @@
    "avatarSrc": "https://cdn.dandegate.net/dolls/ksenia/133ee89eb801cba7afc8b7211edeab61.webp"
   },
   {
+   "id": "dcfcb0f1-ae05-4222-8b1a-c0cb84fbf9dc",
+   "name": "Kuro",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 1,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 1,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 7
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 2,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 3,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 4,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 5,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 18
+    }
+   ],
+   "slots": {
+    "bulwark": 1,
+    "vanguard": 1,
+    "support": 0,
+    "sentinel": 4
+   },
+   "avatar": "DollAvatar/kuro.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/kuro/bc883cf95e06a1de2c85813f01a45939ad181f90d5fdffff4468283123e0fb6f.webp"
+  },
+  {
    "id": "1505ba90-8b03-4247-ac9c-98d9d224e66d",
    "name": "Lainie",
    "stages": [
@@ -2172,7 +2228,7 @@
     },
     {
      "name": "Blossom",
-     "bulwark": 6,
+     "bulwark": 9,
      "vanguard": 0,
      "support": 15,
      "sentinel": 5
