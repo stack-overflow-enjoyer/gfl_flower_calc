@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-12T20:02:20.252Z",
+ "generatedAt": "2026-12-21T13:00:46.656Z",
  "source": "Common Key Optimisation (Google Sheet)",
  "legend": {
   "S": "outperforms A",
@@ -3151,9 +3151,9 @@
    "section": "Damage keys",
    "key": "lisbeth (cn)",
    "tier": "",
-   "substat": "",
-   "mainstat": "",
-   "requirement": "",
+   "substat": "10% dmg",
+   "mainstat": "5% atk",
+   "requirement": "team has 3 sniper dolls",
    "utility": ""
   },
   {
