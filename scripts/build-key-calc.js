@@ -30,7 +30,21 @@ function parseRule(resolve, cfg, owner, req, note) {
   if (/need (?:s )?springfield/.test(txt)) { const d = resolve('springfield'); if (d) return { all: [d] }; }
   m = txt.match(/need (\d) more (\w+)(?: or (\w+))? doll in team/);
   if (m && (cfg.elements || {})[m[2]]) { const r = { elem: cfg.elements[m[2]], n: +m[1] }; if (m[3]) { r.soft = true; r.alt = m[3]; } return r; }
-  return (cfg.ownerRules || {})[owner] || null;
+  if ((cfg.ownerRules || {})[owner]) return cfg.ownerRules[owner];
+  // A requirement that simply names other dolls ("Cecilia", "V6 & Mityl", "Requirement: mityl") needs them all in the team.
+  // Notes only count when written as "Requirement: ..."; negatives ("No Loreley") and soft preferences are ignored.
+  const segs = [];
+  for (const t of String(req || '').toLowerCase().split('|')) segs.push(t);
+  const rm = String(note || '').toLowerCase().match(/requirement:\s*([^\n]+)/);
+  if (rm) segs.push(rm[1]);
+  const all = [];
+  for (const sg of segs) for (const tok of sg.split(/[,;&\n]|\band\b/)) {
+    const t = tok.trim();
+    if (!t || /^no\b|^not\b|\bnot\b|\bwithout\b/.test(t)) continue;
+    const d = resolve(t);
+    if (d && !all.includes(d)) all.push(d);
+  }
+  return all.length ? { all } : null;
 }
 
 // Doll level conditions written like "v3", "lind v6" or "basti v2, spawn". No name means the doll that holds the key.
@@ -108,6 +122,11 @@ if (process.argv.includes('--selftest')) {
   eq(parseRule(r, cfg, 'Nemesis Gnosis', '', 'need 1 more corro doll in team'), { elem: 'Corrosion', n: 1 }, 'elem');
   eq(parseRule(r, cfg, 'Nemesis Gnosis', '', 'need springfield'), { all: ['Springfield'] }, 'all');
   eq(parseRule(r, cfg, 'Yoohee', '', ''), null, 'none');
+  eq(parseRule(r, cfg, 'Robella', 'Cecilia', ''), { all: ['Cecilia'] }, 'named doll');
+  eq(parseRule(r, cfg, 'Nikketa', 'V6 & Mityl', ''), { all: ['Mityl'] }, 'named doll with v');
+  eq(parseRule(r, cfg, 'Nikketa', '', 'Requirement: mityl\nmust stand on tile'), { all: ['Mityl'] }, 'note requirement');
+  eq(parseRule(r, cfg, 'Ksenia', 'No Loreley', ''), null, 'negative');
+  eq(parseRule(r, cfg, 'Robella', '', 'Slightly lower uptime without Cecilia'), null, 'soft');
   eq(parseVreq(r, 'basti v2, spawn', 'v6, zero-form'), [{ doll: 'Basti', min: 2 }, { doll: null, min: 6 }], 'vreq');
   eq(parseVreq(r, 'V1 & Bonded', 'v6 and basti v2'), [{ doll: null, min: 1 }, { doll: null, min: 6 }, { doll: 'Basti', min: 2 }], 'vreq &');
   eq(parseVreq(r, 'slightly better uptime at v6 or with loreley'), [], 'vreq prose');

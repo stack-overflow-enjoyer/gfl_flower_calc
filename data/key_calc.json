@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-31T20:13:51.012Z",
+ "generatedAt": "2026-12-31T21:17:14.431Z",
  "sources": [
   "GFL2 EN Gunsmoke Frontline Doll Info (BPD and contributors)",
   "Common Key Optimizations (Hibiki61)"
@@ -592,7 +592,11 @@
      ],
      "req": "Lainie & DEF",
      "note": "Enemy initial DEF lower than 17k",
-     "rule": null,
+     "rule": {
+      "all": [
+       "Lainie"
+      ]
+     },
      "vreq": [],
      "src": 2
     },
@@ -1026,7 +1030,11 @@
      ],
      "req": "Voymastina",
      "note": "",
-     "rule": null,
+     "rule": {
+      "all": [
+       "Voymastina"
+      ]
+     },
      "vreq": [],
      "src": 2
     },
@@ -1723,7 +1731,11 @@
      ],
      "req": "V6 & Mityl",
      "note": "Hydro buff from Lv3 hydro tiles",
-     "rule": null,
+     "rule": {
+      "all": [
+       "Mityl"
+      ]
+     },
      "vreq": [
       {
        "doll": null,
@@ -2080,7 +2092,11 @@
      ],
      "req": "Cecilia",
      "note": "",
-     "rule": null,
+     "rule": {
+      "all": [
+       "Cecilia"
+      ]
+     },
      "vreq": [],
      "src": 2
     },
@@ -2094,7 +2110,11 @@
      ],
      "req": "Cecilia",
      "note": "",
-     "rule": null,
+     "rule": {
+      "all": [
+       "Cecilia"
+      ]
+     },
      "vreq": [],
      "src": 2
     },
@@ -2302,7 +2322,11 @@
      ],
      "req": "Cecilia",
      "note": "",
-     "rule": null,
+     "rule": {
+      "all": [
+       "Cecilia"
+      ]
+     },
      "vreq": [],
      "src": 2
     },
@@ -2316,7 +2340,11 @@
      ],
      "req": "Cecilia",
      "note": "",
-     "rule": null,
+     "rule": {
+      "all": [
+       "Cecilia"
+      ]
+     },
      "vreq": [],
      "src": 2
     },
@@ -2589,7 +2617,11 @@
      ],
      "req": "Cecilia",
      "note": "",
-     "rule": null,
+     "rule": {
+      "all": [
+       "Cecilia"
+      ]
+     },
      "vreq": [],
      "src": 2
     },
@@ -2603,7 +2635,11 @@
      ],
      "req": "Cecilia",
      "note": "",
-     "rule": null,
+     "rule": {
+      "all": [
+       "Cecilia"
+      ]
+     },
      "vreq": [],
      "src": 2
     },
@@ -2783,7 +2819,11 @@
      "want": null,
      "req": "",
      "note": "Requirement: mityl\nmust stand on lv3 hydro tile",
-     "rule": null,
+     "rule": {
+      "all": [
+       "Mityl"
+      ]
+     },
      "vreq": [],
      "src": 1
     },
@@ -2843,7 +2883,11 @@
      "want": null,
      "req": "",
      "note": "Requirement: cecilia",
-     "rule": null,
+     "rule": {
+      "all": [
+       "Cecilia"
+      ]
+     },
      "vreq": [],
      "src": 1
     },
@@ -2853,7 +2897,11 @@
      "want": null,
      "req": "",
      "note": "Requirement: cecilia",
-     "rule": null,
+     "rule": {
+      "all": [
+       "Cecilia"
+      ]
+     },
      "vreq": [],
      "src": 1
     },
@@ -3668,7 +3716,11 @@
      ],
      "req": "Cecilia",
      "note": "",
-     "rule": null,
+     "rule": {
+      "all": [
+       "Cecilia"
+      ]
+     },
      "vreq": [],
      "src": 2
     },
@@ -3696,7 +3748,11 @@
      ],
      "req": "Cecilia",
      "note": "",
-     "rule": null,
+     "rule": {
+      "all": [
+       "Cecilia"
+      ]
+     },
      "vreq": [],
      "src": 2
     },
