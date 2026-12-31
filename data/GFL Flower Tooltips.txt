@@ -1,5 +1,5 @@
-HP Boost			Max HP is increased by **0.8/1.2/2/2.4/3.2/3.6**.
-Defense Boost			Defense is increased by **0.8/1.2/2/2.4/3.2/3.6**.
+HP Boost			Max HP is increased by **0.8/1.2/2/2.4/3.2/3.6%**.
+Defense Boost			Defense is increased by **0.8/1.2/2/2.4/3.2/3.6%**.
 Pinpoint Defense		Targeted damage taken is reduced by **2/2.5/3.5/4/5/5.5%**.
 Annular Defense			AoE damage taken is reduced by **2/2.5/3.5/4/5/5.5%**.
 	
