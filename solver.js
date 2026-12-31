@@ -678,6 +678,7 @@ const KEY_W2 = { S: 1, A: 0.9, B: 0.6, C: 0.4, D: 0.1 }, KEY_W1 = { BIS: 0.9, Go
 const KEY_CRAFT = 0.5;
 const keyValue = (w, q) => w * (KEY_CRAFT + (1 - KEY_CRAFT) * q);
 const KEY_ABBR = { 'Attack Boost': 'ATK', 'Crit DMG': 'CD', 'Crit Rate': 'CR', 'Health Boost': 'HP', 'Defense Boost': 'DEF' };
+const KEY_FALLBACK = ['Attack Boost', 'Crit DMG', 'Crit Rate'];   // stat priority for dolls with no stat data
 const keyWeight = c => ((c.src === 2 ? KEY_W2 : KEY_W1)[c.rank]) || 0;
 function keyDefs(keyDoc) {
   const out = {};
@@ -748,7 +749,9 @@ function keyScoreAll(calc, defs, own, doll, ctx, vinfo) {
   if (!d) return out;
   for (const c0 of d.entries) {
     const c = { ...c0, owner: c0.key, w: keyWeight(c0) };
-    const copies = own[c.owner] || [], def = defs[c.owner], rc = keyRuleCheck(c.rule, ctx);
+    const def = defs[c.owner];
+    if (!c.want && def) { const b = def.base && def.base.name; c.want = [b, ...KEY_FALLBACK.filter(n => n !== b)].filter(Boolean).slice(0, 3); c.fallback = true; }
+    const copies = own[c.owner] || [], rc = keyRuleCheck(c.rule, ctx);
     const fails = []; if (!rc.ok) fails.push('needs ' + keyRuleText(c.rule)); fails.push(...keyVCheck(c.vreq, doll, ctx, vinfo));
     if (!def) continue;
     if (!copies.length) out.push({ ...c, copy: null, idx: -1, score: 0, q: 0, owned: false, chips: [], potential: c.w });
