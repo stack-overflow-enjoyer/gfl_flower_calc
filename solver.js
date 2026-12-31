@@ -770,6 +770,33 @@ function keyTop3(list, used) {
   });
   return res;
 }
+// Tier order for the 'pri' allocation: S and guide BIS first, then A, B and guide Good, C, D and guide Okay.
+const KEY_PASS = { S: 0, BIS: 0, A: 1, B: 2, Good: 2, C: 3, D: 4, Okay: 4 };
+// A key that is badly crafted drops one tier, so crafting you actually have still counts (an uncrafted S key does not beat a crafted A key).
+const keyPass = x => Math.min(4, (KEY_PASS[x.rank] == null ? 4 : KEY_PASS[x.rank]) + (x.q < 0.5 ? 1 : 0));
+// Hands keys out one tier at a time. In each tier a key only one team doll can use at that tier goes to that doll first,
+// then the rest go left to right (earlier dolls pick first, up to three keys each). Free keys that beat a pick finish it off.
+function keyTiered(alls, used, res) {
+  const id = x => x.owner + '#' + x.idx, n = alls.length;
+  const pool = alls.map(a => a.filter(x => x.owned && !x.blocked));
+  const has = (i, x) => res[i].picks.some(p => p.owner === x.owner);
+  const open = (i, p) => pool[i].filter(x => keyPass(x) === p && !used.has(id(x)) && !has(i, x)).sort((a, b) => b.score - a.score || a.rank.localeCompare(b.rank));
+  const give = (i, x) => { res[i].picks.push(x); used.add(id(x)); };
+  for (let p = 0; p < 5; p++) {
+    const holders = {};
+    for (let i = 0; i < n; i++) if (res[i].picks.length < 3) for (const x of open(i, p)) (holders[x.owner] = holders[x.owner] || new Set()).add(i);
+    for (const [owner, set] of Object.entries(holders)) {
+      if (set.size !== 1) continue;
+      const i = [...set][0], x = open(i, p).find(y => y.owner === owner);
+      if (x && res[i].picks.length < 3) give(i, x);
+    }
+    for (let i = 0; i < n; i++) for (const x of open(i, p)) if (res[i].picks.length < 3 && !used.has(id(x)) && !has(i, x)) give(i, x);
+  }
+  for (let i = 0; i < n; i++) for (let a = 0; a < res[i].picks.length; a++) {   // an unused key that scores higher replaces the pick
+    const cur = res[i].picks[a], b = pool[i].filter(x => !used.has(id(x)) && !res[i].picks.some((q, k) => k !== a && q.owner === x.owner)).sort((u, v) => v.score - u.score)[0];
+    if (b && b.score > cur.score + 1e-9) { used.delete(id(cur)); used.add(id(b)); res[i].picks[a] = b; }
+  }
+}
 // Gives every doll in the formation its keys. Keys can only be used once. mode 'pri': earlier dolls pick first;
 // 'bal': best total for the team (greedy by score, then swaps). Returns { res:[{picks}], alls, solos }.
 function keyAssign(calc, defs, own, dolls, mode, elemOf, vinfo) {
@@ -800,7 +827,7 @@ function keyAssign(calc, defs, own, dolls, mode, elemOf, vinfo) {
         }
       }
     }
-  } else alls.forEach((all, i) => { const p = keyTop3(all, used); p.forEach(x => used.add(id(x))); res[i].picks = p; });
+  } else keyTiered(alls, used, res);
   res.forEach(r => r.picks.sort((a, b) => b.score - a.score));
   const solos = alls.map(a => keyTop3(a));
   return { res, alls, solos };
