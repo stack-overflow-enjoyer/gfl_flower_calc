@@ -670,7 +670,13 @@ function splitDump(text) {
 // ---------- key optimiser ----------
 // Scores every key a doll could use from the keys you own. score = rank weight x stat match.
 // calc = data/key_calc.json, defs = keyDefs(keyDoc), own = keyOwned(...) (owner doll name -> your copies).
-const KEY_W2 = { S: 1, A: 0.9, B: 0.75, C: 0.65, D: 0.45 }, KEY_W1 = { BIS: 0.9, Good: 0.65, Okay: 0.45 };
+// Rank weights follow the stats sheet's damage tiers (S: more than 10%, A: 10%, B: 7-10%, C: 7%) and are steep on purpose: a key that can be used
+// without a penalty or a team conflict should be used, and D is only a last resort. AVOID (F) is never suggested.
+// The guide sheet (dolls the stats sheet does not cover) has BIS / Good / Okay only, so those sit on the same scale.
+const KEY_W2 = { S: 1, A: 0.9, B: 0.6, C: 0.4, D: 0.1 }, KEY_W1 = { BIS: 0.9, Good: 0.5, Okay: 0.15 };
+// Crafting is the smaller part of a key's value: an uncrafted key keeps half of its rank's weight, a perfectly rolled one all of it.
+const KEY_CRAFT = 0.5;
+const keyValue = (w, q) => w * (KEY_CRAFT + (1 - KEY_CRAFT) * q);
 const KEY_ABBR = { 'Attack Boost': 'ATK', 'Crit DMG': 'CD', 'Crit Rate': 'CR', 'Health Boost': 'HP', 'Defense Boost': 'DEF' };
 const keyWeight = c => ((c.src === 2 ? KEY_W2 : KEY_W1)[c.rank]) || 0;
 function keyDefs(keyDoc) {
@@ -708,6 +714,7 @@ function keyRuleCheck(r, ctx) {
 }
 // How well one of your copies fills the wanted stats: each wanted stat is worth a third, a stat counts min(value, 5) / 5.
 function keyQuality(def, cand, copy) {
+  if (copy.ideal) return { q: 1, chips: (cand.want || [0, 1, 2]).map((nm, i) => ({ name: cand.want ? nm : '-', val: 5, state: 'full', i })) };   // the ideal layout assumes a fully crafted key
   const have = copy.upgraded && copy.stats.length ? copy.stats : (def && def.base ? [def.base] : []);
   if (cand.want) {
     let sum = 0;
@@ -747,7 +754,7 @@ function keyScoreAll(calc, defs, own, doll, ctx, vinfo) {
     if (!copies.length) out.push({ ...c, copy: null, idx: -1, score: 0, q: 0, owned: false, chips: [], potential: c.w });
     copies.forEach((cp, i) => {
       const r = keyQuality(def, c, cp);
-      out.push({ ...c, copy: cp, idx: i, score: fails.length ? 0 : c.w * r.q, rawScore: c.w * r.q, q: r.q, chips: r.chips, owned: true, potential: c.w, blocked: fails.length > 0, why: fails.join('; '), rc });
+      out.push({ ...c, copy: cp, idx: i, score: fails.length ? 0 : keyValue(c.w, r.q), rawScore: keyValue(c.w, r.q), q: r.q, chips: r.chips, owned: true, potential: c.w, blocked: fails.length > 0, why: fails.join('; '), rc });
     });
   }
   return out;
@@ -809,6 +816,33 @@ function keyBlocked(calc, defs, own, dolls, alls) {   // groups by key owner; `w
   });
   return Object.values(blk);
 }
+// ---- the "ideal" layout: every key counts, owned or not, upgraded or not ----
+// One fully crafted copy of every key (as many copies as you already own, or `copies` if given); copy.real is your actual copy, if any.
+function idealOwn(defs, own, copies) {
+  const out = {};
+  for (const owner of Object.keys(defs)) {
+    const real = own[owner] || [], n = copies || Math.max(1, real.length);
+    out[owner] = Array.from({ length: n }, (_, i) => ({ ideal: true, upgraded: true, stats: [], equipped: false, real: real[i] || null }));
+  }
+  return out;
+}
+// The ideal layout plus a cloning footnote. A key can be cloned up to 3 times (4 copies in all). The footnote is separate from the layout:
+// for every key the team would use more often than you have copies of it, how many clones and how much the team score would rise.
+function keyIdeal(calc, defs, own, dolls, mode, elemOf, vinfo) {
+  const io = idealOwn(defs, own), a = keyAssign(calc, defs, io, dolls, mode, elemOf, vinfo);
+  const total = r => r.res.reduce((t, x) => t + x.picks.reduce((u, p) => u + p.score, 0), 0), base = total(a);
+  const wish = keyAssign(calc, defs, idealOwn(defs, own, 4), dolls, mode, elemOf, vinfo), demand = {};
+  wish.res.forEach((r, i) => r.picks.forEach(p => { (demand[p.owner] = demand[p.owner] || []).push(dolls[i]); }));
+  const clones = [];
+  for (const [owner, who] of Object.entries(demand)) {
+    const have = io[owner].length, need = Math.min(3, who.length - have);
+    if (need <= 0) continue;
+    const o2 = { ...io, [owner]: idealOwn(defs, own, have + need)[owner] };
+    clones.push({ owner, have, need, dolls: who, gain: total(keyAssign(calc, defs, o2, dolls, mode, elemOf, vinfo)) - base });
+  }
+  clones.sort((x, y) => y.gain - x.gain);
+  return { ...a, ideal: true, clones, wishTotal: total(wish), base };
+}
 // Upgrades worth making for one doll: keys you own that are not crafted yet and could beat your weakest pick.
 function keyUpgrades(all, pick) {
   const chosen = new Set(pick.map(x => x.owner + '#' + x.idx)), worst = pick.length < 3 ? 0 : pick[pick.length - 1].score;
@@ -819,4 +853,4 @@ function keyUpgrades(all, pick) {
   return [...inTop, ...others];
 }
 
-if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeFormationTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName, splitDump, keyVCheck, keyDefs, keyOwned, keyRuleText, keyRuleCheck, keyQuality, keyScoreAll, keyTop3, keyAssign, keyBlocked, keyUpgrades, KEY_ABBR };
+if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeFormationTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName, splitDump, keyVCheck, keyDefs, keyOwned, keyRuleText, keyRuleCheck, keyQuality, keyScoreAll, keyTop3, keyAssign, keyIdeal, idealOwn, keyQuality, keyValue, keyBlocked, keyUpgrades, KEY_ABBR };
