@@ -132,10 +132,6 @@
   .sk-row.man { flex-direction: column; align-items: stretch; gap: 5px; }
   .sk-line { display: flex; align-items: center; gap: 8px; }
   .sk-row.man .sk-l2 .pips { margin: 0 auto 0 0; }
-  .modes { display: flex; gap: 6px; margin: 4px 0 8px; }
-  .modes button { flex: 1; text-align: left; border-radius: 8px; padding: 6px 8px; font-size: 12px; background: #0e171e; }
-  .modes button[aria-pressed=true] { border-color: var(--accent); background: #12303a; }
-  .modes b { display: block; font-size: 12.5px; }
   .manual { display: flex; gap: 8px; align-items: center; margin: 0 0 8px; font-size: 12.5px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #0e171e; }
   .manual[hidden] { display: none; }
   .manual input { accent-color: var(--accent); }
@@ -498,8 +494,7 @@
         </div>
         <div>
           <h3 class="sk-h">Secondary skills <small>can roll on any flower</small></h3>
-          <div class="modes" id="modes" role="group" aria-label="How secondary skills are scored"></div>
-          <label class="manual" id="manualBox" hidden><input type="checkbox" id="manualChk"> <b>Manual weighting</b> <small>set each weight yourself</small></label>
+          <label class="manual" id="manualBox"><input type="checkbox" id="manualChk"> <b>Manual weighting</b> <small>set each weight yourself</small></label>
           <div class="expl" id="expl"></div>
           <div id="goals"></div>
           <button id="addSec" class="add-sec" type="button">+ Add secondary skills…</button>
@@ -672,12 +667,11 @@ function loadFlowers(text) {
 // imagoGoals: { Bulwark, Vanguard, Support, Sentinel } minimum Imago Factor wanted
 // statGoals : [{ stat, level, pool?, w? }] minimum total level wanted per stat. pool 'secondary' marks a ranked,
 //             optional goal (list order = rank); anything else is a required one (primary skills).
-// sec       : { mode: 'strict' | 'weighted', manual: bool } how secondaries are scored (default strict).
+// sec       : { manual: bool } how secondaries are weighted: by rank (N, N-1 ... 1) or by the typed-in w of each goal.
 //
 // Objective, in this order:
 //   1. minimise the shortfall on required goals (Imago Factor + primary skills)
-//   2. maximise the secondary score: strict = rank 1 first, then rank 2 ...; weighted = sum of weight x share of
-//      the goal's pips reached (unreachable goals still earn what they reach)
+//   2. maximise the secondary score: the sum of weight x share of the goal's pips reached (unreachable goals still earn what they reach)
 //   3. then maximise the total pips of the chosen flowers
 // Branch & bound over the slots; exact unless the time limit is hit.
 
@@ -696,16 +690,16 @@ function buildGoals(imagoGoals, statGoals, sec) {
     else req.set(g.stat, Math.max(req.get(g.stat) || 0, t));
   }
   for (const [stat, t] of req) dims.push({ kind: 'stat', key: stat, target: t, req: true });
-  const mode = sec && sec.mode === 'weighted' ? 'weighted' : 'strict', manual = !!(sec && sec.manual);
+  const manual = !!(sec && sec.manual);
   const list = [...secs].filter(([stat]) => !req.has(stat));
   list.forEach(([stat, o], i) => {
-    // weighted + automatic: the ranks step down one at a time (N, N-1 ... 1). Strict ignores weights; the report still uses the ladder.
-    const w = mode === 'weighted' && manual ? o.w : list.length - i;
+    // automatic weights: the ranks step down one at a time (N, N-1 ... 1)
+    const w = manual ? o.w : list.length - i;
     dims.push({ kind: 'stat', key: stat, target: o.t, req: false, w });
   });
   const reqIdx = [], secIdx = [];
   dims.forEach((d, i) => (d.req ? reqIdx : secIdx).push(i));
-  return { dims, reqIdx, secIdx, strict: mode === 'strict' };
+  return { dims, reqIdx, secIdx };
 }
 // Fills out[] with the objective vector (compare lexicographically, bigger is better). `rem` is what the remaining
 // slots could still add at best (omit it for a finished pick).
@@ -713,9 +707,7 @@ function objective(G, cur, rem, pips, out) {
   let k = 0, short = 0;
   for (const i of G.reqIdx) { const gap = G.dims[i].target - cur[i] - (rem ? rem[i] : 0); if (gap > 0) short += gap; }
   out[k++] = -short;
-  if (G.strict) {
-    for (const i of G.secIdx) out[k++] = Math.min(G.dims[i].target, cur[i] + (rem ? rem[i] : 0));
-  } else if (G.secIdx.length) {
+  if (G.secIdx.length) {
     let sum = 0;
     for (const i of G.secIdx) { const d = G.dims[i]; sum += d.w * Math.min(d.target, cur[i] + (rem ? rem[i] : 0)) / d.target; }
     out[k++] = sum;
@@ -1090,9 +1082,10 @@ function cleanSkillList(list, clean) {
   }
   return [...byName.values()];
 }
-// Scoring options shared by both template kinds: mode 'weighted' (default strict) and manual weights.
+// Scoring options shared by both template kinds. Secondaries are always weighted; "mode" is still written so older copies can read the file,
+// and a template saved as "strict" is simply scored by weight now.
 function applySecOptions(out, t) {
-  if (t.mode === 'weighted') { out.mode = 'weighted'; if (t.manual === true) out.manual = true; }
+  out.mode = 'weighted'; if (t.manual === true) out.manual = true;
 }
 function normalizeTemplate(t) {
   if (!t || typeof t !== 'object' || Array.isArray(t)) throw new Error('This is not a template.');
@@ -1414,8 +1407,8 @@ if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlo
 <script type="application/json" id="tips-src">{"HP Boost":[["t","Max HP is increased by ",""],["v",["0.8","1.2","2","2.4","3.2","3.6"],"%"],["t",".",""]],"Defense Boost":[["t","Defense is increased by ",""],["v",["0.8","1.2","2","2.4","3.2","3.6"],"%"],["t",".",""]],"Pinpoint Defense":[["t","Targeted damage taken is reduced by ",""],["v",["2","2.5","3.5","4","5","5.5"],"%"],["t",".",""]],"Annular Defense":[["t","AoE damage taken is reduced by ",""],["v",["2","2.5","3.5","4","5","5.5"],"%"],["t",".",""]],"Smite Boost":[["t","Critical damage is increased by ",""],["v",["1.2","1.6","2.4","2.8","3.6","4.0"],"%"],["t",".",""]],"Beheading Blade":[["t","Critical damage dealt to boss units is increased by ",""],["v",["1.5","2","3","3.5","4.5","5"],"%"],["t",".",""]],"Precision Blow":[["t","When dealing targeted damage, critical damage is increased by ",""],["v",["1.5","2","3","3.5","4.5","5"],"%"],["t",".",""]],"Area Smite":[["t","When dealing AoE damage, critical damage is increased by ",""],["v",["1.5","2","3","3.5","4.5","5"],"%"],["t",".",""]],"Attack Unity":[["t","All allied units' attack is increased by ",""],["v",["0.3","0.4","0.6","0.7","0.9","1"],"%"],["t",". Does not stack.",""]],"HP Unity":[["t","All allied units' max HP is increased by ",""],["v",["0.3","0.4","0.6","0.7","0.9","1"],"%"],["t",". Does not stack.",""]],"Healing Boost":[["t","Healing and shield effects applied are increased by ",""],["v",["1.5","2","3","3.5","4.5","5"],"%"],["t",".",""]],"Fighting Spirit":[["t","Attack and max HP is increased by ",""],["v",["0.4","0.6","1","1.2","1.6","1.8"],"%"],["t",".",""]],"Attack Boost":[["t","Attack is increased by ",""],["v",["0.8","1.2","2","2.4","3.2","3.6"],"%"],["t",".",""]],"Thronebreaker":[["t","Damage dealt to boss units is increased by ",""],["v",["2","2.5","3.5","4","5","5.5"],"%"],["t",".",""]],"Pinpoint Specialization":[["t","Targeted damage dealt is increased by ",""],["v",["2","2.5","3.5","4","5","5.5"],"%"],["t",".",""]],"Area Specialization":[["t","AoE damage dealt is increased by ",""],["v",["2","2.5","3.5","4","5","5.5"],"%"],["t",".",""]],"Burn Resistance":[["t","Burn damage","o"],["t"," taken is reduced by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Freeze Resistance":[["t","Freeze damage","c"],["t"," taken is reduced by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Corrosion Resistance":[["t","Corrosion damage","p"],["t"," taken is reduced by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Hydro Resistance":[["t","Hydro damage","b"],["t"," taken is reduced by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Electric Resistance":[["t","Electric damage","y"],["t"," taken is reduced by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Physical Resistance":[["t","Physical damage taken is reduced by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Breakout Countermeasures":[["t","When there are ",""],["t","2 or more","o"],["t"," enemy units ",""],["t","within 3 tiles","o"],["t"," of this unit, damage taken is reduced by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Lone Rider Countermeasures":[["t","When there is only 1 enemy unit ",""],["t","within 3 tiles","o"],["t"," of this unit, damage taken is reduced by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Boss Countermeasures":[["t","Damage taken from boss units is reduced by ",""],["v",["0.4","0.8"],"%"],["t",".",""]],"Melee Countermeasures":[["t","Damage taken from enemy units ",""],["t","within 3 tiles","o"],["t"," of this unit is reduced by ",""],["v",["0.3","0.6","0.9"],"%"],["t",".",""]],"Lex Talionis":[["t","When taking damage, deals fixed damage to the attacker equal to ",""],["v",["2","4","6"],"%"],["t"," of the user's max HP. This damage cannot exceed ",""],["t","100%","o"],["t"," of this unit's attack.",""]],"Burning Smite":[["t","When dealing ",""],["t","Burn damage","o"],["t",", critical damage is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Freezing Smite":[["t","When dealing ",""],["t","Freeze damage","c"],["t",", critical damage is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Corrosive Smite":[["t","When dealing ",""],["t","Corrosion damage","p"],["t",", critical damage is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Hydro Smite":[["t","When dealing ",""],["t","Hydro damage","b"],["t",", critical damage is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Electric Smite":[["t","When dealing ",""],["t","Electric damage","y"],["t",", critical damage is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Physical Smite":[["t","When dealing Physical damage, critical damage is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Onslaught Mastery":[["t","When making an active attack, critical damage is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Ambush Mastery":[["t","When making an out-of-turn attack, critical damage is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Shock and Awe":[["t","The first enemy unit damaged each turn takes an additional ",""],["v",["1","2"]," point/s"],["t"," of fixed stability damage. This effect can trigger once per turn.",""]],"CQC Elite":[["t","Damage dealt to enemy units ",""],["t","within 3 tiles","o"],["t"," is increased by ",""],["v",["0.4","0.8","1.2"],"%"],["t",".",""]],"Bloodthirst":[["t","When attacking, recovers HP equal to ",""],["v",["2","4","6"],"%"],["t"," of the user's attack.",""]],"Burn Unity":[["t","Burn damage","o"],["t"," dealt by all allied units is increased by ",""],["v",["0.1","0.3","0.5","0.7","0.9"],"%"],["t",". Does not stack.",""]],"Freeze Unity":[["t","Freeze damage","c"],["t"," dealt by all allied units is increased by ",""],["v",["0.1","0.3","0.5","0.7","0.9"],"%"],["t",". Does not stack.",""]],"Corrosion Unity":[["t","Corrosion damage","p"],["t"," dealt by all allied units is increased by ",""],["v",["0.1","0.3","0.5","0.7","0.9"],"%"],["t",". Does not stack.",""]],"Hydro Unity":[["t","Hydro damage","b"],["t"," dealt by all allied units is increased by ",""],["v",["0.1","0.3","0.5","0.7","0.9"],"%"],["t",". Does not stack.",""]],"Electric Unity":[["t","Electric damage","y"],["t"," dealt by all allied units is increased by ",""],["v",["0.1","0.3","0.5","0.7","0.9"],"%"],["t",". Does not stack.",""]],"Physical Unity":[["t","Physical damage dealt by all allied units is increased by ",""],["v",["0.1","0.3","0.5","0.7","0.9"],"%"],["t",". Does not stack.",""]],"Ichor Conversion":[["t","Attack is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t"," of initial max HP.",""]],"Ichor Resonance":[["t","Max HP is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t"," of initial attack.",""]],"Equilibrium Recovery":[["t","At the end of this unit's action, restores ",""],["v",["1","2"]," point/s"],["t"," of stability. This effect can be triggered ",""],["t","once","o"],["t"," every turn.",""]],"Life Recovery":[["t","At the end of this unit's action, restores HP equal to ",""],["v",["0.5","1","1.5"],"%"],["t"," of max HP. This effect can be triggered ",""],["t","once","o"],["t"," every turn.",""]],"Purification Feedback":[["t","After cleansing an allied unit's debuffs, this unit's attack and max HP are increased by ",""],["v",["1","2","3"],"%"],["t"," for ",""],["t","2 rounds","o"],["t",".",""]],"Burn Boost":[["t","Burn damage","o"],["t"," dealt is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Freeze Boost":[["t","Freeze damage","c"],["t"," dealt is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Corrosion Boost":[["t","Corrosion damage","p"],["t"," dealt is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Hydro Boost":[["t","Hydro damage","b"],["t"," dealt is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Electric Boost":[["t","Electric damage","y"],["t"," dealt is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Physical Boost":[["t","Physical damage dealt is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Onslaught Stance":[["t","Damage dealt by active skills is increased by ",""],["v",["0.2","0.6","1","1.4","1.8"],"%"],["t",".",""]],"Raid Stance":[["t","Damage dealt by out-of-turn attacks is increased by ",""],["v",["0.2","0.6","1","1.4","1.8"],"%"],["t",".",""]],"Follow-Up Strike":[["t","Damage dealt to enemy units in Stability Break is increased by ",""],["v",["0.5","1"],"%"],["t",".",""]],"Headhunter":[["t","Damage dealt to enemy units ",""],["t","more than 6 tiles","o"],["t"," away is increased by ",""],["v",["0.4","0.8","1.2"],"%"],["t",".",""]],"Critical Boost":[["t","Critical rate is increased by ",""],["v",["1","2","3"],"%"],["t",".",""]]}</script>
 <script>
 'use strict';
-const BUILD = '2026-12-31 20:32 UTC';
-const HASH = '9896ca725187';
+const BUILD = '2026-12-31 20:37 UTC';
+const HASH = 'c0ace33b5f57';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
 const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName, splitDump, keyVCheck, keyDefs, keyOwned, keyRuleText, keyRuleCheck, keyQuality, keyScoreAll, keyTop3, keyAssign, keyBlocked, keyUpgrades, KEY_ABBR };')();
 const CLASSES = S.CLASSES;
@@ -1515,13 +1508,13 @@ try {
 let result = null;                     // last solve result
 const slotTypes = Array(6).fill('');
 const goals = [];                      // [{ stat, level, w? }]: primaries (any order), then secondaries in rank order
-let skillMode = 'strict', manualW = false;   // how secondaries are scored: 'strict' | 'weighted', and whether weights are typed by hand
+let manualW = false;   // whether the secondary weights are typed by hand (otherwise they step down one per rank)
 const imagoVals = { Bulwark: 0, Vanguard: 0, Support: 0, Sentinel: 0 };
 let worker = null;
 let stageIndex = -1;                   // chosen Imagoform stage of the doll (-1 = the last one)
 // One set of inputs per doll. The editor always edits the "live" globals above; switching tab or tile saves
 // them into their config object and loads the other one (see switchTab / selectDoll below).
-const newCfg = () => ({ slotTypes: Array(6).fill(''), goals: [], mode: 'strict', manual: false, imago: { Bulwark: 0, Vanguard: 0, Support: 0, Sentinel: 0 }, imagoMode: '', chosenName: '', stage: -1, result: null });
+const newCfg = () => ({ slotTypes: Array(6).fill(''), goals: [], manual: false, imago: { Bulwark: 0, Vanguard: 0, Support: 0, Sentinel: 0 }, imagoMode: '', chosenName: '', stage: -1, result: null });
 const cfgs = { single: newCfg(), formation: Array.from({ length: 6 }, newCfg) };
 let tab = 'single', fIdx = 0;
 const stale = { single: false, formation: false };
@@ -1727,16 +1720,12 @@ function renderPrimary(rowsByName) {
 }
 
 function renderSecondary(rowsByName) {
-  const weighted = skillMode === 'weighted', man = weighted && manualW;
-  $('modes').replaceChildren(
-    h('button', { type: 'button', 'aria-pressed': String(!weighted), onclick: () => { skillMode = 'strict'; touch(); renderGoals(); } }, h('b', { text: 'Strict order' }), 'Rank 1 is satisfied first, then rank 2, and so on.'),
-    h('button', { type: 'button', 'aria-pressed': String(weighted), onclick: () => { skillMode = 'weighted'; touch(); renderGoals(); } }, h('b', { text: 'Weighted' }), 'Higher ranks count more, but trade-offs are allowed.'));
-  $('manualBox').hidden = !weighted; $('manualChk').checked = manualW;
+  const man = manualW;
+  $('manualChk').checked = manualW;
   $('expl').textContent = '';
   $('expl').append(...(man
     ? ['Each secondary earns ', h('b', { text: 'its weight × the share of its pips reached' }), '. Set any weight from 0.5 to 10 (decimals are fine). Drag still reorders the list; the weights, not the order, decide the score. The percentage is that skill\'s share of your total score.']
-    : weighted ? ['Among secondaries, each earns ', h('b', { text: 'weight × the share of its pips reached' }), ' (2 of 3 pips counts as 67%), so a small miss on #1 can be worth a big win on #4. Weights step down one per rank.']
-    : ['Then #1 is maximised towards its pips, then #2 with what is left, and so on. A lower rank never beats a higher one. ', h('b', { text: 'Primary skills are always met first.' })]));
+    : ['Each secondary earns ', h('b', { text: 'weight × the share of its pips reached' }), ' (2 of 3 pips counts as 67%), so a small miss on #1 can be worth a big win on #4. Weights step down one per rank; ', h('b', { text: 'primary skills are always met first.' })]));
   const box = $('goals'); box.replaceChildren();
   const secs = secOf(goals), tot = secs.reduce((a, g) => a + (g.w || 0), 0);
   secs.forEach((g, i) => {
@@ -1754,7 +1743,7 @@ function renderSecondary(rowsByName) {
     const l1 = man ? h('div', { class: 'sk-line' }) : row, l2 = man ? h('div', { class: 'sk-line sk-l2' }) : row;
     l1.append(handle, h('span', { class: 'sk-rank', text: String(i + 1) }), h('span', { class: 'sk-lv', text: 'Lv.' + g.level }),
       h('span', { class: 'sk-nm' }, h('span', { class: 'dot' }), g.stat));
-    if (weighted && !man) l1.append(h('span', { class: 'wchip', title: 'Weight from rank', text: '×' + (secs.length - i) }));
+    if (!man) l1.append(h('span', { class: 'wchip', title: 'Weight from rank', text: '×' + (secs.length - i) }));
     const rb = resultBadge(rowsByName[g.stat]); if (rb) l1.append(rb);
     const pipsNode = pipsEl(g.level, max, v => { if (v) g.level = v; else secs.splice(i, 1); setSecOrder(secs); touch(); renderGoals(); }, g.stat, 'secondary');
     const xBtn = h('button', { class: 'sk-x', type: 'button', 'aria-label': `Remove ${g.stat}`, text: '✕', onclick: () => { secs.splice(i, 1); setSecOrder(secs); touch(); renderGoals(); renderSlots(); } });
@@ -1988,11 +1977,12 @@ function currentTemplate() {
   return { schemaVersion: 1, name: tplForm.name, author: tplForm.author, description: tplForm.description,
     doll: tplForm.withDoll && imagoMode === 'doll' ? chosenName : '',
     stage: tplForm.withDoll && imagoMode === 'doll' ? stageNumber(findUnit(chosenName), stageIndex) : undefined,
-    ...tplSecOpts(skillMode, manualW), skills: tplSkills(goals, manualW) };
+    ...tplSecOpts(manualW), skills: tplSkills(goals, manualW) };
 }
 // Skills in saved order (the order ranks the secondaries); manual weights are only saved when they are in use.
 const tplSkills = (list, manual) => list.filter(g => g.stat).map(g => ({ name: g.stat, level: g.level, ...(manual && g.w > 0 && !isPrim(g.stat) ? { w: g.w } : {}) }));
-const tplSecOpts = (mode, manual) => mode === 'weighted' ? { mode, ...(manual ? { manual: true } : {}) } : {};
+// Templates still say mode "weighted" so that older copies of the app can read them.
+const tplSecOpts = manual => ({ mode: 'weighted', ...(manual ? { manual: true } : {}) });
 
 // Match a template's skill names to the ones in the player's own CSV (exact, else close spelling).
 const orderGoals = list => [...list.filter(g => isPrim(g.stat)), ...list.filter(g => !isPrim(g.stat))];   // primaries first, secondaries keep their rank order
@@ -2024,7 +2014,7 @@ function applyFormationTemplate(t) {
     else { c.imagoMode = 'custom'; c.imago = { ...d.imago }; if (d.doll) noDoll.push(d.doll); }
     const m = matchTemplateSkills(d.skills);
     c.goals = orderGoals(m.list); m.missing.forEach(x => missing.add(x));
-    c.mode = d.mode === 'weighted' ? 'weighted' : 'strict'; c.manual = c.mode === 'weighted' && d.manual === true;
+    c.manual = d.manual === true;
   });
   cfgs.formation.splice(0, 6, ...next); fIdx = 0;
   $('prio').checked = t.priority !== false;
@@ -2042,7 +2032,7 @@ function applyFormationTemplate(t) {
 function applyTemplate(t) {
   const { list, missing } = matchTemplateSkills(t.skills);
   goals.length = 0; goals.push(...orderGoals(list));
-  skillMode = t.mode === 'weighted' ? 'weighted' : 'strict'; manualW = skillMode === 'weighted' && t.manual === true;
+  manualW = t.manual === true;
   let note = '';
   if (t.doll) {
     if (units && findUnit(t.doll)) {
@@ -2091,7 +2081,7 @@ function currentFormationTemplate() {
   const members = cfgs.formation.map((c, i) => ({ c, i })).filter(({ c }) => !cfgEmpty(c));
   for (const { c, i } of members) if (c.slotTypes.some(t => !t)) throw new Error(`${dollLabel(c, i)}: choose a flower type for all six slots first.`);
   return { schemaVersion: 1, name: tplForm.name, author: tplForm.author, description: tplForm.description, priority: $('prio').checked,
-    dolls: members.map(({ c }) => ({ ...tplSecOpts(c.mode, c.manual), doll: c.imagoMode === 'doll' ? c.chosenName : '', stage: c.imagoMode === 'doll' ? stageNumber(findUnit(c.chosenName), c.stage) : undefined, slots: c.slotTypes.slice(), imago: { ...c.imago },
+    dolls: members.map(({ c }) => ({ ...tplSecOpts(c.manual), doll: c.imagoMode === 'doll' ? c.chosenName : '', stage: c.imagoMode === 'doll' ? stageNumber(findUnit(c.chosenName), c.stage) : undefined, slots: c.slotTypes.slice(), imago: { ...c.imago },
       skills: tplSkills(c.goals, c.manual) })) };
 }
 
@@ -2361,7 +2351,7 @@ function calcSingle() {
   if (slotTypes.some(t => !t)) { setStatus('Choose a flower type for all six slots first.', true); return; }
   const stats = solverGoals(goals, slotTypes);
   setBusy(true);
-  runSolver({ flowers: data.flowers, slots: slotTypes.slice(), imago: { ...imagoVals }, stats, sec: { mode: skillMode, manual: manualW } },
+  runSolver({ flowers: data.flowers, slots: slotTypes.slice(), imago: { ...imagoVals }, stats, sec: { manual: manualW } },
     res => { setBusy(false); showResult(res); },
     msg => { setBusy(false); setStatus(msg, true); });
 }
@@ -2411,13 +2401,13 @@ let formNote = '';
 
 function saveActive() {
   const c = activeCfg();
-  c.slotTypes = slotTypes.slice(); c.goals = goals.map(g => ({ ...g })); c.mode = skillMode; c.manual = manualW; c.imago = { ...imagoVals };
+  c.slotTypes = slotTypes.slice(); c.goals = goals.map(g => ({ ...g })); c.manual = manualW; c.imago = { ...imagoVals };
   c.imagoMode = imagoMode; c.chosenName = chosenName; c.stage = stageIndex; c.result = result;
   persistSoon();
 }
 function activeCfg() { return tab === 'single' ? cfgs.single : cfgs.formation[fIdx]; }
 function loadCfg(c) {
-  slotTypes.splice(0, 6, ...c.slotTypes); goals.splice(0, goals.length, ...c.goals.map(g => ({ ...g }))); skillMode = c.mode || 'strict'; manualW = !!c.manual; Object.assign(imagoVals, c.imago);
+  slotTypes.splice(0, 6, ...c.slotTypes); goals.splice(0, goals.length, ...c.goals.map(g => ({ ...g }))); manualW = !!c.manual; Object.assign(imagoVals, c.imago);
   imagoMode = c.imagoMode; chosenName = c.chosenName; stageIndex = c.stage; result = c.result;
   renderUnitList(); showAvatar(imagoMode === 'doll' ? findUnit(chosenName) : null);
   renderImago(); renderSlots(); renderGoals(); renderResultPanel();
@@ -2483,7 +2473,7 @@ function calcFormation(oneOnly) {
     flowers = flowers.filter(f => !taken.has(f.id));
   }
   const dolls = members.map(({ c, i }) => ({ label: dollLabel(c, i), slots: c.slotTypes.slice(), imago: { ...c.imago },
-    stats: solverGoals(c.goals, c.slotTypes), sec: { mode: c.mode, manual: c.manual } }));
+    stats: solverGoals(c.goals, c.slotTypes), sec: { manual: c.manual } }));
   setBusy(true, oneOnly ? 'one' : 'all');
   runSolver({ kind: 'formation', flowers, dolls, priority: $('prio').checked },
     res => {
@@ -2523,7 +2513,7 @@ $('sendBtn').onclick = () => {
   saveActive();
   const pick = k => {
     const src = cfgs.single;
-    cfgs.formation[k] = { slotTypes: src.slotTypes.slice(), goals: src.goals.map(g => ({ ...g })), mode: src.mode, manual: src.manual, imago: { ...src.imago }, imagoMode: src.imagoMode, chosenName: src.chosenName, stage: src.stage, result: null };
+    cfgs.formation[k] = { slotTypes: src.slotTypes.slice(), goals: src.goals.map(g => ({ ...g })), manual: src.manual, imago: { ...src.imago }, imagoMode: src.imagoMode, chosenName: src.chosenName, stage: src.stage, result: null };
     dlg.close(); setStatus(`Sent to formation slot ${k + 1}.`);
   };
   openDialog(h('h3', { id: 'shotTitle', text: 'Send to formation' }),
@@ -2538,7 +2528,7 @@ const FORM_KEY = 'gflSetup';
 let persistTimer = 0;
 function persistNow() {
   clearTimeout(persistTimer);
-  const strip = c => ({ slotTypes: c.slotTypes, goals: c.goals, mode: c.mode, manual: c.manual, imago: c.imago, imagoMode: c.imagoMode, chosenName: c.chosenName, stage: c.stage });
+  const strip = c => ({ slotTypes: c.slotTypes, goals: c.goals, manual: c.manual, imago: c.imago, imagoMode: c.imagoMode, chosenName: c.chosenName, stage: c.stage });
   try { localStorage.setItem(FORM_KEY, JSON.stringify({ v: 1, single: strip(cfgs.single), formation: cfgs.formation.map(strip), prio: $('prio').checked })); } catch (_) {}
 }
 function persistSoon() { clearTimeout(persistTimer); persistTimer = setTimeout(persistNow, 400); }
@@ -2548,7 +2538,6 @@ function cleanCfg(raw) {
   if (Array.isArray(raw.slotTypes) && raw.slotTypes.length === 6) c.slotTypes = raw.slotTypes.map(t => CLASSES.includes(t) ? t : '');
   if (Array.isArray(raw.goals)) c.goals = raw.goals.filter(g => g && typeof g.stat === 'string' && g.stat.length < 80 && Number.isFinite(+g.level))
     .map(g => ({ stat: g.stat, level: Math.min(99, Math.max(1, Math.floor(+g.level))), ...(+g.w > 0 ? { w: Math.min(10, Math.round(+g.w * 10) / 10) } : {}) }));
-  if (raw.mode === 'weighted') c.mode = 'weighted';
   c.manual = raw.manual === true;
   if (raw.imago && typeof raw.imago === 'object') for (const k of CLASSES) c.imago[k] = Math.min(99, Math.max(0, Math.floor(+raw.imago[k]) || 0));
   if (['doll', 'custom'].includes(raw.imagoMode)) c.imagoMode = raw.imagoMode;

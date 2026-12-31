@@ -132,10 +132,6 @@
   .sk-row.man { flex-direction: column; align-items: stretch; gap: 5px; }
   .sk-line { display: flex; align-items: center; gap: 8px; }
   .sk-row.man .sk-l2 .pips { margin: 0 auto 0 0; }
-  .modes { display: flex; gap: 6px; margin: 4px 0 8px; }
-  .modes button { flex: 1; text-align: left; border-radius: 8px; padding: 6px 8px; font-size: 12px; background: #0e171e; }
-  .modes button[aria-pressed=true] { border-color: var(--accent); background: #12303a; }
-  .modes b { display: block; font-size: 12.5px; }
   .manual { display: flex; gap: 8px; align-items: center; margin: 0 0 8px; font-size: 12.5px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #0e171e; }
   .manual[hidden] { display: none; }
   .manual input { accent-color: var(--accent); }
@@ -498,8 +494,7 @@
         </div>
         <div>
           <h3 class="sk-h">Secondary skills <small>can roll on any flower</small></h3>
-          <div class="modes" id="modes" role="group" aria-label="How secondary skills are scored"></div>
-          <label class="manual" id="manualBox" hidden><input type="checkbox" id="manualChk"> <b>Manual weighting</b> <small>set each weight yourself</small></label>
+          <label class="manual" id="manualBox"><input type="checkbox" id="manualChk"> <b>Manual weighting</b> <small>set each weight yourself</small></label>
           <div class="expl" id="expl"></div>
           <div id="goals"></div>
           <button id="addSec" class="add-sec" type="button">+ Add secondary skills…</button>
@@ -691,13 +686,13 @@ try {
 let result = null;                     // last solve result
 const slotTypes = Array(6).fill('');
 const goals = [];                      // [{ stat, level, w? }]: primaries (any order), then secondaries in rank order
-let skillMode = 'strict', manualW = false;   // how secondaries are scored: 'strict' | 'weighted', and whether weights are typed by hand
+let manualW = false;   // whether the secondary weights are typed by hand (otherwise they step down one per rank)
 const imagoVals = { Bulwark: 0, Vanguard: 0, Support: 0, Sentinel: 0 };
 let worker = null;
 let stageIndex = -1;                   // chosen Imagoform stage of the doll (-1 = the last one)
 // One set of inputs per doll. The editor always edits the "live" globals above; switching tab or tile saves
 // them into their config object and loads the other one (see switchTab / selectDoll below).
-const newCfg = () => ({ slotTypes: Array(6).fill(''), goals: [], mode: 'strict', manual: false, imago: { Bulwark: 0, Vanguard: 0, Support: 0, Sentinel: 0 }, imagoMode: '', chosenName: '', stage: -1, result: null });
+const newCfg = () => ({ slotTypes: Array(6).fill(''), goals: [], manual: false, imago: { Bulwark: 0, Vanguard: 0, Support: 0, Sentinel: 0 }, imagoMode: '', chosenName: '', stage: -1, result: null });
 const cfgs = { single: newCfg(), formation: Array.from({ length: 6 }, newCfg) };
 let tab = 'single', fIdx = 0;
 const stale = { single: false, formation: false };
@@ -903,16 +898,12 @@ function renderPrimary(rowsByName) {
 }
 
 function renderSecondary(rowsByName) {
-  const weighted = skillMode === 'weighted', man = weighted && manualW;
-  $('modes').replaceChildren(
-    h('button', { type: 'button', 'aria-pressed': String(!weighted), onclick: () => { skillMode = 'strict'; touch(); renderGoals(); } }, h('b', { text: 'Strict order' }), 'Rank 1 is satisfied first, then rank 2, and so on.'),
-    h('button', { type: 'button', 'aria-pressed': String(weighted), onclick: () => { skillMode = 'weighted'; touch(); renderGoals(); } }, h('b', { text: 'Weighted' }), 'Higher ranks count more, but trade-offs are allowed.'));
-  $('manualBox').hidden = !weighted; $('manualChk').checked = manualW;
+  const man = manualW;
+  $('manualChk').checked = manualW;
   $('expl').textContent = '';
   $('expl').append(...(man
     ? ['Each secondary earns ', h('b', { text: 'its weight × the share of its pips reached' }), '. Set any weight from 0.5 to 10 (decimals are fine). Drag still reorders the list; the weights, not the order, decide the score. The percentage is that skill\'s share of your total score.']
-    : weighted ? ['Among secondaries, each earns ', h('b', { text: 'weight × the share of its pips reached' }), ' (2 of 3 pips counts as 67%), so a small miss on #1 can be worth a big win on #4. Weights step down one per rank.']
-    : ['Then #1 is maximised towards its pips, then #2 with what is left, and so on. A lower rank never beats a higher one. ', h('b', { text: 'Primary skills are always met first.' })]));
+    : ['Each secondary earns ', h('b', { text: 'weight × the share of its pips reached' }), ' (2 of 3 pips counts as 67%), so a small miss on #1 can be worth a big win on #4. Weights step down one per rank; ', h('b', { text: 'primary skills are always met first.' })]));
   const box = $('goals'); box.replaceChildren();
   const secs = secOf(goals), tot = secs.reduce((a, g) => a + (g.w || 0), 0);
   secs.forEach((g, i) => {
@@ -930,7 +921,7 @@ function renderSecondary(rowsByName) {
     const l1 = man ? h('div', { class: 'sk-line' }) : row, l2 = man ? h('div', { class: 'sk-line sk-l2' }) : row;
     l1.append(handle, h('span', { class: 'sk-rank', text: String(i + 1) }), h('span', { class: 'sk-lv', text: 'Lv.' + g.level }),
       h('span', { class: 'sk-nm' }, h('span', { class: 'dot' }), g.stat));
-    if (weighted && !man) l1.append(h('span', { class: 'wchip', title: 'Weight from rank', text: '×' + (secs.length - i) }));
+    if (!man) l1.append(h('span', { class: 'wchip', title: 'Weight from rank', text: '×' + (secs.length - i) }));
     const rb = resultBadge(rowsByName[g.stat]); if (rb) l1.append(rb);
     const pipsNode = pipsEl(g.level, max, v => { if (v) g.level = v; else secs.splice(i, 1); setSecOrder(secs); touch(); renderGoals(); }, g.stat, 'secondary');
     const xBtn = h('button', { class: 'sk-x', type: 'button', 'aria-label': `Remove ${g.stat}`, text: '✕', onclick: () => { secs.splice(i, 1); setSecOrder(secs); touch(); renderGoals(); renderSlots(); } });
@@ -1164,11 +1155,12 @@ function currentTemplate() {
   return { schemaVersion: 1, name: tplForm.name, author: tplForm.author, description: tplForm.description,
     doll: tplForm.withDoll && imagoMode === 'doll' ? chosenName : '',
     stage: tplForm.withDoll && imagoMode === 'doll' ? stageNumber(findUnit(chosenName), stageIndex) : undefined,
-    ...tplSecOpts(skillMode, manualW), skills: tplSkills(goals, manualW) };
+    ...tplSecOpts(manualW), skills: tplSkills(goals, manualW) };
 }
 // Skills in saved order (the order ranks the secondaries); manual weights are only saved when they are in use.
 const tplSkills = (list, manual) => list.filter(g => g.stat).map(g => ({ name: g.stat, level: g.level, ...(manual && g.w > 0 && !isPrim(g.stat) ? { w: g.w } : {}) }));
-const tplSecOpts = (mode, manual) => mode === 'weighted' ? { mode, ...(manual ? { manual: true } : {}) } : {};
+// Templates still say mode "weighted" so that older copies of the app can read them.
+const tplSecOpts = manual => ({ mode: 'weighted', ...(manual ? { manual: true } : {}) });
 
 // Match a template's skill names to the ones in the player's own CSV (exact, else close spelling).
 const orderGoals = list => [...list.filter(g => isPrim(g.stat)), ...list.filter(g => !isPrim(g.stat))];   // primaries first, secondaries keep their rank order
@@ -1200,7 +1192,7 @@ function applyFormationTemplate(t) {
     else { c.imagoMode = 'custom'; c.imago = { ...d.imago }; if (d.doll) noDoll.push(d.doll); }
     const m = matchTemplateSkills(d.skills);
     c.goals = orderGoals(m.list); m.missing.forEach(x => missing.add(x));
-    c.mode = d.mode === 'weighted' ? 'weighted' : 'strict'; c.manual = c.mode === 'weighted' && d.manual === true;
+    c.manual = d.manual === true;
   });
   cfgs.formation.splice(0, 6, ...next); fIdx = 0;
   $('prio').checked = t.priority !== false;
@@ -1218,7 +1210,7 @@ function applyFormationTemplate(t) {
 function applyTemplate(t) {
   const { list, missing } = matchTemplateSkills(t.skills);
   goals.length = 0; goals.push(...orderGoals(list));
-  skillMode = t.mode === 'weighted' ? 'weighted' : 'strict'; manualW = skillMode === 'weighted' && t.manual === true;
+  manualW = t.manual === true;
   let note = '';
   if (t.doll) {
     if (units && findUnit(t.doll)) {
@@ -1267,7 +1259,7 @@ function currentFormationTemplate() {
   const members = cfgs.formation.map((c, i) => ({ c, i })).filter(({ c }) => !cfgEmpty(c));
   for (const { c, i } of members) if (c.slotTypes.some(t => !t)) throw new Error(`${dollLabel(c, i)}: choose a flower type for all six slots first.`);
   return { schemaVersion: 1, name: tplForm.name, author: tplForm.author, description: tplForm.description, priority: $('prio').checked,
-    dolls: members.map(({ c }) => ({ ...tplSecOpts(c.mode, c.manual), doll: c.imagoMode === 'doll' ? c.chosenName : '', stage: c.imagoMode === 'doll' ? stageNumber(findUnit(c.chosenName), c.stage) : undefined, slots: c.slotTypes.slice(), imago: { ...c.imago },
+    dolls: members.map(({ c }) => ({ ...tplSecOpts(c.manual), doll: c.imagoMode === 'doll' ? c.chosenName : '', stage: c.imagoMode === 'doll' ? stageNumber(findUnit(c.chosenName), c.stage) : undefined, slots: c.slotTypes.slice(), imago: { ...c.imago },
       skills: tplSkills(c.goals, c.manual) })) };
 }
 
@@ -1537,7 +1529,7 @@ function calcSingle() {
   if (slotTypes.some(t => !t)) { setStatus('Choose a flower type for all six slots first.', true); return; }
   const stats = solverGoals(goals, slotTypes);
   setBusy(true);
-  runSolver({ flowers: data.flowers, slots: slotTypes.slice(), imago: { ...imagoVals }, stats, sec: { mode: skillMode, manual: manualW } },
+  runSolver({ flowers: data.flowers, slots: slotTypes.slice(), imago: { ...imagoVals }, stats, sec: { manual: manualW } },
     res => { setBusy(false); showResult(res); },
     msg => { setBusy(false); setStatus(msg, true); });
 }
@@ -1587,13 +1579,13 @@ let formNote = '';
 
 function saveActive() {
   const c = activeCfg();
-  c.slotTypes = slotTypes.slice(); c.goals = goals.map(g => ({ ...g })); c.mode = skillMode; c.manual = manualW; c.imago = { ...imagoVals };
+  c.slotTypes = slotTypes.slice(); c.goals = goals.map(g => ({ ...g })); c.manual = manualW; c.imago = { ...imagoVals };
   c.imagoMode = imagoMode; c.chosenName = chosenName; c.stage = stageIndex; c.result = result;
   persistSoon();
 }
 function activeCfg() { return tab === 'single' ? cfgs.single : cfgs.formation[fIdx]; }
 function loadCfg(c) {
-  slotTypes.splice(0, 6, ...c.slotTypes); goals.splice(0, goals.length, ...c.goals.map(g => ({ ...g }))); skillMode = c.mode || 'strict'; manualW = !!c.manual; Object.assign(imagoVals, c.imago);
+  slotTypes.splice(0, 6, ...c.slotTypes); goals.splice(0, goals.length, ...c.goals.map(g => ({ ...g }))); manualW = !!c.manual; Object.assign(imagoVals, c.imago);
   imagoMode = c.imagoMode; chosenName = c.chosenName; stageIndex = c.stage; result = c.result;
   renderUnitList(); showAvatar(imagoMode === 'doll' ? findUnit(chosenName) : null);
   renderImago(); renderSlots(); renderGoals(); renderResultPanel();
@@ -1659,7 +1651,7 @@ function calcFormation(oneOnly) {
     flowers = flowers.filter(f => !taken.has(f.id));
   }
   const dolls = members.map(({ c, i }) => ({ label: dollLabel(c, i), slots: c.slotTypes.slice(), imago: { ...c.imago },
-    stats: solverGoals(c.goals, c.slotTypes), sec: { mode: c.mode, manual: c.manual } }));
+    stats: solverGoals(c.goals, c.slotTypes), sec: { manual: c.manual } }));
   setBusy(true, oneOnly ? 'one' : 'all');
   runSolver({ kind: 'formation', flowers, dolls, priority: $('prio').checked },
     res => {
@@ -1699,7 +1691,7 @@ $('sendBtn').onclick = () => {
   saveActive();
   const pick = k => {
     const src = cfgs.single;
-    cfgs.formation[k] = { slotTypes: src.slotTypes.slice(), goals: src.goals.map(g => ({ ...g })), mode: src.mode, manual: src.manual, imago: { ...src.imago }, imagoMode: src.imagoMode, chosenName: src.chosenName, stage: src.stage, result: null };
+    cfgs.formation[k] = { slotTypes: src.slotTypes.slice(), goals: src.goals.map(g => ({ ...g })), manual: src.manual, imago: { ...src.imago }, imagoMode: src.imagoMode, chosenName: src.chosenName, stage: src.stage, result: null };
     dlg.close(); setStatus(`Sent to formation slot ${k + 1}.`);
   };
   openDialog(h('h3', { id: 'shotTitle', text: 'Send to formation' }),
@@ -1714,7 +1706,7 @@ const FORM_KEY = 'gflSetup';
 let persistTimer = 0;
 function persistNow() {
   clearTimeout(persistTimer);
-  const strip = c => ({ slotTypes: c.slotTypes, goals: c.goals, mode: c.mode, manual: c.manual, imago: c.imago, imagoMode: c.imagoMode, chosenName: c.chosenName, stage: c.stage });
+  const strip = c => ({ slotTypes: c.slotTypes, goals: c.goals, manual: c.manual, imago: c.imago, imagoMode: c.imagoMode, chosenName: c.chosenName, stage: c.stage });
   try { localStorage.setItem(FORM_KEY, JSON.stringify({ v: 1, single: strip(cfgs.single), formation: cfgs.formation.map(strip), prio: $('prio').checked })); } catch (_) {}
 }
 function persistSoon() { clearTimeout(persistTimer); persistTimer = setTimeout(persistNow, 400); }
@@ -1724,7 +1716,6 @@ function cleanCfg(raw) {
   if (Array.isArray(raw.slotTypes) && raw.slotTypes.length === 6) c.slotTypes = raw.slotTypes.map(t => CLASSES.includes(t) ? t : '');
   if (Array.isArray(raw.goals)) c.goals = raw.goals.filter(g => g && typeof g.stat === 'string' && g.stat.length < 80 && Number.isFinite(+g.level))
     .map(g => ({ stat: g.stat, level: Math.min(99, Math.max(1, Math.floor(+g.level))), ...(+g.w > 0 ? { w: Math.min(10, Math.round(+g.w * 10) / 10) } : {}) }));
-  if (raw.mode === 'weighted') c.mode = 'weighted';
   c.manual = raw.manual === true;
   if (raw.imago && typeof raw.imago === 'object') for (const k of CLASSES) c.imago[k] = Math.min(99, Math.max(0, Math.floor(+raw.imago[k]) || 0));
   if (['doll', 'custom'].includes(raw.imagoMode)) c.imagoMode = raw.imagoMode;

@@ -85,12 +85,11 @@ function loadFlowers(text) {
 // imagoGoals: { Bulwark, Vanguard, Support, Sentinel } minimum Imago Factor wanted
 // statGoals : [{ stat, level, pool?, w? }] minimum total level wanted per stat. pool 'secondary' marks a ranked,
 //             optional goal (list order = rank); anything else is a required one (primary skills).
-// sec       : { mode: 'strict' | 'weighted', manual: bool } how secondaries are scored (default strict).
+// sec       : { manual: bool } how secondaries are weighted: by rank (N, N-1 ... 1) or by the typed-in w of each goal.
 //
 // Objective, in this order:
 //   1. minimise the shortfall on required goals (Imago Factor + primary skills)
-//   2. maximise the secondary score: strict = rank 1 first, then rank 2 ...; weighted = sum of weight x share of
-//      the goal's pips reached (unreachable goals still earn what they reach)
+//   2. maximise the secondary score: the sum of weight x share of the goal's pips reached (unreachable goals still earn what they reach)
 //   3. then maximise the total pips of the chosen flowers
 // Branch & bound over the slots; exact unless the time limit is hit.
 
@@ -109,16 +108,16 @@ function buildGoals(imagoGoals, statGoals, sec) {
     else req.set(g.stat, Math.max(req.get(g.stat) || 0, t));
   }
   for (const [stat, t] of req) dims.push({ kind: 'stat', key: stat, target: t, req: true });
-  const mode = sec && sec.mode === 'weighted' ? 'weighted' : 'strict', manual = !!(sec && sec.manual);
+  const manual = !!(sec && sec.manual);
   const list = [...secs].filter(([stat]) => !req.has(stat));
   list.forEach(([stat, o], i) => {
-    // weighted + automatic: the ranks step down one at a time (N, N-1 ... 1). Strict ignores weights; the report still uses the ladder.
-    const w = mode === 'weighted' && manual ? o.w : list.length - i;
+    // automatic weights: the ranks step down one at a time (N, N-1 ... 1)
+    const w = manual ? o.w : list.length - i;
     dims.push({ kind: 'stat', key: stat, target: o.t, req: false, w });
   });
   const reqIdx = [], secIdx = [];
   dims.forEach((d, i) => (d.req ? reqIdx : secIdx).push(i));
-  return { dims, reqIdx, secIdx, strict: mode === 'strict' };
+  return { dims, reqIdx, secIdx };
 }
 // Fills out[] with the objective vector (compare lexicographically, bigger is better). `rem` is what the remaining
 // slots could still add at best (omit it for a finished pick).
@@ -126,9 +125,7 @@ function objective(G, cur, rem, pips, out) {
   let k = 0, short = 0;
   for (const i of G.reqIdx) { const gap = G.dims[i].target - cur[i] - (rem ? rem[i] : 0); if (gap > 0) short += gap; }
   out[k++] = -short;
-  if (G.strict) {
-    for (const i of G.secIdx) out[k++] = Math.min(G.dims[i].target, cur[i] + (rem ? rem[i] : 0));
-  } else if (G.secIdx.length) {
+  if (G.secIdx.length) {
     let sum = 0;
     for (const i of G.secIdx) { const d = G.dims[i]; sum += d.w * Math.min(d.target, cur[i] + (rem ? rem[i] : 0)) / d.target; }
     out[k++] = sum;
@@ -503,9 +500,10 @@ function cleanSkillList(list, clean) {
   }
   return [...byName.values()];
 }
-// Scoring options shared by both template kinds: mode 'weighted' (default strict) and manual weights.
+// Scoring options shared by both template kinds. Secondaries are always weighted; "mode" is still written so older copies can read the file,
+// and a template saved as "strict" is simply scored by weight now.
 function applySecOptions(out, t) {
-  if (t.mode === 'weighted') { out.mode = 'weighted'; if (t.manual === true) out.manual = true; }
+  out.mode = 'weighted'; if (t.manual === true) out.manual = true;
 }
 function normalizeTemplate(t) {
   if (!t || typeof t !== 'object' || Array.isArray(t)) throw new Error('This is not a template.');

@@ -13,11 +13,10 @@ Open `FlowerCalc.html` in a browser (double-click it). It's one self-contained f
 - Skill goals = minimum total level of that skill across the six flowers.
 - **Primary skills** (the four per flower type, guaranteed rolls) and the Imago Factor targets are required: the calculator always tries to meet them first and, if that is impossible, gets as close as it can. A red box warns when a type's primary goals need more pips than its flowers can hold (one gold flower gives 3 of a primary).
 - **Secondary skills** can roll on any flower. They form a ranked list (drag to reorder, or use the arrow keys on the handle). Click pips for the minimum level; the number of pips differs per skill.
+  - Secondaries are scored by weight: each secondary earns its weight × the share of its pips reached (2 of 3 pips counts as 67%), so partial progress counts. By default the weights step down one per rank (×N … ×1). Tick **Manual weighting** to type your own weight for each skill (0.5 to 10, decimals allowed); the list keeps its order and the weights decide the score.
 - **Calculate keys:** on the Single doll and Formation pages, switch between **Flowers** and **Keys**. Load your data CSV and press **Calculate** (flowers and keys together) or **Keys only**. It scores every key you own against the two community sheets below, taking into account whether a key is upgraded and how well its rolled stats match, and (in a formation) never uses a key twice. Keys that only work with certain teammates, such as Vector's key (needs Vector or Loreley), are skipped in a formation unless the team has them; on the Single doll page tick *Apply key restrictions* to skip them too. The rankings are merged into `data/key_calc.json` by `scripts/build-key-calc.js`; nicknames and per-key team conditions can be edited in `data/key_calc_config.json`.
-  - **Strict order** (default): rank 1 is maximised first, then rank 2 with what is left, and so on.
-  - **Weighted**: each secondary earns its weight × the share of its pips reached (2 of 3 pips counts as 67%), so partial progress counts. By default the weights step down one per rank (×N … ×1). Tick **Manual weighting** to type your own weight for each skill (0.5 to 10, decimals allowed); the list keeps its order and the weights decide the score.
 - Ties are broken by the most total pips. Each flower is used at most once.
-- Every doll in a formation keeps its own secondary ranking and mode.
+- Every doll in a formation keeps its own secondary ranking and weighting.
 
 ## Screenshot import
 Text recognition (Tesseract.js) is downloaded from a CDN the first time you use it, so that step needs internet. The rest of the app is offline. The image is read in your browser and is not uploaded anywhere. Best results come from a screenshot of the skill list where each row starts with "Lv.".
@@ -46,7 +45,7 @@ The **Templates…** button (Skill goals panel) opens a dialog:
   { "schemaVersion": 1, "name": "My build", "author": "you", "description": "optional", "doll": "Agent",
     "skills": [ { "name": "Attack Boost", "level": 6 } ] }
   ```
-  Names are limited in length, markup characters are stripped, and `doll` and `author` are optional. The order of `skills` is the secondary ranking. Optional extras: `"mode": "weighted"`, `"manual": true` (with a weight `"w"` on each secondary skill, 0.5 to 10). Templates without them are strict.
+  Names are limited in length, markup characters are stripped, and `doll` and `author` are optional. The order of `skills` is the secondary ranking. Optional extra: `"manual": true` (with a weight `"w"` on each secondary skill, 0.5 to 10). Secondary skills are always scored by weight; a `"mode"` field in older templates is ignored.
 
 ## Screen size
 The layout is designed for about 1500px of width. **Size: Auto** (top bar) scales the whole page up on larger windows, up to 200% (about 1.7x on a 1440p screen at 100% display scaling, 2x on 4K). Pick a fixed 100%-200% from the menu to override it; the choice is remembered. Browser zoom (Ctrl +/-) also works and Auto adapts to it.
