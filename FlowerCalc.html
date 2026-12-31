@@ -274,6 +274,11 @@
   .klegend { margin-top: 8px; font-size: 11px; color: var(--muted); }
   .ksrc { margin-top: 8px; padding-top: 6px; border-top: 1px solid #243543; font-size: 11px; color: var(--muted); }
   .ksrc a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  #flTip { position: fixed; z-index: 55; width: 320px; max-width: calc(100vw - 16px); background: linear-gradient(180deg, #1a242c, #10181e); border: 1px solid #3d5566; border-radius: 6px; padding: 12px 14px; box-shadow: 0 12px 40px rgba(0,0,0,.6); pointer-events: none; display: none; font-size: 14px; line-height: 1.5; }
+  #flTip h4 { margin: 0 0 6px; font-size: 16px; display: flex; justify-content: space-between; gap: 10px; } #flTip h4 span { color: var(--muted); font-size: 12px; font-weight: 600; align-self: center; }
+  #flTip .o { color: #ff9f43; } #flTip .p { color: #c19cff; } #flTip .b { color: #6fa8ff; } #flTip .c { color: #6fe3ff; } #flTip .y { color: #ffe066; }
+  #flTip .vs { color: #ff9f43; } #flTip .vs i { font-style: normal; opacity: .5; } #flTip .vs i.on { opacity: 1; font-weight: 800; color: #ffc27a; background: rgba(255,159,67,.18); border-radius: 4px; padding: 0 3px; box-shadow: inset 0 -2px 0 #ff9f43; }
+  #flTip .vs s { text-decoration: none; opacity: .35; margin: 0 1px; }
   #knote { position: fixed; z-index: 90; max-width: 260px; background: #2a1519; border: 1px solid #e08a96; color: #ffe3e7; border-radius: 6px; padding: 6px 9px; font-size: 12px; pointer-events: none; display: none; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
   .kcredit { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; padding: 9px 12px; border: 1px solid #2c4a52; border-left: 3px solid var(--accent); border-radius: 8px; background: #0e1d24; font-size: 12.5px; line-height: 1.5; }
   .kcredit a { color: var(--accent); font-weight: 600; text-decoration: none; } .kcredit a:hover { text-decoration: underline; } .kcredit b { color: var(--text); }
@@ -575,6 +580,7 @@
   </section>
 </main>
 <div id="keyTip" role="tooltip"></div>
+<div id="flTip" role="tooltip"></div>
 <div id="kpop" role="dialog" aria-label="Details"></div><div id="knote" role="tooltip"></div>
 
 <dialog id="shotDlg" aria-labelledby="shotTitle"></dialog>
@@ -1405,10 +1411,11 @@ function keyUpgrades(all, pick) {
 if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeFormationTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName, splitDump, keyVCheck, keyDefs, keyOwned, keyRuleText, keyRuleCheck, keyQuality, keyScoreAll, keyTop3, keyAssign, keyBlocked, keyUpgrades, KEY_ABBR };
 </script>
 <script type="application/json" id="skills-src">{"schemaVersion":1,"primary":{"Bulwark":["Annular Defense","Defense Boost","HP Boost","Pinpoint Defense"],"Vanguard":["Area Smite","Beheading Blade","Precision Blow","Smite Boost"],"Support":["Attack Unity","Fighting Spirit","HP Unity","Healing Boost"],"Sentinel":["Area Specialization","Attack Boost","Pinpoint Specialization","Thronebreaker"]},"secondary":{"Bulwark":["Boss Countermeasures","Breakout Countermeasures","Burn Resistance","Corrosion Resistance","Electric Resistance","Freeze Resistance","Hydro Resistance","Lex Talionis","Lone Rider Countermeasures","Melee Countermeasures","Physical Resistance"],"Vanguard":["Ambush Mastery","Bloodthirst","Burning Smite","CQC Elite","Corrosive Smite","Electric Smite","Freezing Smite","Hydro Smite","Onslaught Mastery","Physical Smite","Shock and Awe"],"Support":["Burn Unity","Corrosion Unity","Electric Unity","Equilibrium Recovery","Freeze Unity","Hydro Unity","Ichor Conversion","Ichor Resonance","Life Recovery","Physical Unity","Purification Feedback"],"Sentinel":["Burn Boost","Corrosion Boost","Critical Boost","Electric Boost","Follow-Up Strike","Freeze Boost","Headhunter","Hydro Boost","Onslaught Stance","Physical Boost","Raid Stance"]}}</script>
+<script type="application/json" id="tips-src">{"HP Boost":[["t","Max HP is increased by ",""],["v",["0.8","1.2","2","2.4","3.2","3.6"],""],["t",".",""]],"Defense Boost":[["t","Defense is increased by ",""],["v",["0.8","1.2","2","2.4","3.2","3.6"],""],["t",".",""]],"Pinpoint Defense":[["t","Targeted damage taken is reduced by ",""],["v",["2","2.5","3.5","4","5","5.5"],"%"],["t",".",""]],"Annular Defense":[["t","AoE damage taken is reduced by ",""],["v",["2","2.5","3.5","4","5","5.5"],"%"],["t",".",""]],"Smite Boost":[["t","Critical damage is increased by ",""],["v",["1.2","1.6","2.4","2.8","3.6","4.0"],"%"],["t",".",""]],"Beheading Blade":[["t","Critical damage dealt to boss units is increased by ",""],["v",["1.5","2","3","3.5","4.5","5"],"%"],["t",".",""]],"Precision Blow":[["t","When dealing targeted damage, critical damage is increased by ",""],["v",["1.5","2","3","3.5","4.5","5"],"%"],["t",".",""]],"Area Smite":[["t","When dealing AoE damage, critical damage is increased by ",""],["v",["1.5","2","3","3.5","4.5","5"],"%"],["t",".",""]],"Attack Unity":[["t","All allied units' attack is increased by ",""],["v",["0.3","0.4","0.6","0.7","0.9","1"],"%"],["t",". Does not stack.",""]],"HP Unity":[["t","All allied units' max HP is increased by ",""],["v",["0.3","0.4","0.6","0.7","0.9","1"],"%"],["t",". Does not stack.",""]],"Healing Boost":[["t","Healing and shield effects applied are increased by ",""],["v",["1.5","2","3","3.5","4.5","5"],"%"],["t",".",""]],"Fighting Spirit":[["t","Attack and max HP is increased by ",""],["v",["0.4","0.6","1","1.2","1.6","1.8"],"%"],["t",".",""]],"Attack Boost":[["t","Attack is increased by ",""],["v",["0.8","1.2","2","2.4","3.2","3.6"],"%"],["t",".",""]],"Thronebreaker":[["t","Damage dealt to boss units is increased by ",""],["v",["2","2.5","3.5","4","5","5.5"],"%"],["t",".",""]],"Pinpoint Specialization":[["t","Targeted damage dealt is increased by ",""],["v",["2","2.5","3.5","4","5","5.5"],"%"],["t",".",""]],"Area Specialization":[["t","AoE damage dealt is increased by ",""],["v",["2","2.5","3.5","4","5","5.5"],"%"],["t",".",""]],"Burn Resistance":[["t","Burn damage","o"],["t"," taken is reduced by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Freeze Resistance":[["t","Freeze damage","c"],["t"," taken is reduced by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Corrosion Resistance":[["t","Corrosion damage","p"],["t"," taken is reduced by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Hydro Resistance":[["t","Hydro damage","b"],["t"," taken is reduced by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Electric Resistance":[["t","Electric damage","y"],["t"," taken is reduced by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Physical Resistance":[["t","Physical damage taken is reduced by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Breakout Countermeasures":[["t","When there are ",""],["t","2 or more","o"],["t"," enemy units ",""],["t","within 3 tiles","o"],["t"," of this unit, damage taken is reduced by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Lone Rider Countermeasures":[["t","When there is only 1 enemy unit ",""],["t","within 3 tiles","o"],["t"," of this unit, damage taken is reduced by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Boss Countermeasures":[["t","Damage taken from boss units is reduced by ",""],["v",["0.4","0.8"],"%"],["t",".",""]],"Melee Countermeasures":[["t","Damage taken from enemy units ",""],["t","within 3 tiles","o"],["t"," of this unit is reduced by ",""],["v",["0.3","0.6","0.9"],"%"],["t",".",""]],"Lex Talionis":[["t","When taking damage, deals fixed damage to the attacker equal to ",""],["v",["2","4","6"],"%"],["t"," of the user's max HP. This damage cannot exceed ",""],["t","100%","o"],["t"," of this unit's attack.",""]],"Burning Smite":[["t","When dealing ",""],["t","Burn damage","o"],["t",", critical damage is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Freezing Smite":[["t","When dealing ",""],["t","Freeze damage","c"],["t",", critical damage is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Corrosive Smite":[["t","When dealing ",""],["t","Corrosion damage","p"],["t",", critical damage is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Hydro Smite":[["t","When dealing ",""],["t","Hydro damage","b"],["t",", critical damage is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Electric Smite":[["t","When dealing ",""],["t","Electric damage","y"],["t",", critical damage is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Physical Smite":[["t","When dealing Physical damage, critical damage is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Onslaught Mastery":[["t","When making an active attack, critical damage is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Ambush Mastery":[["t","When making an out-of-turn attack, critical damage is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Shock and Awe":[["t","The first enemy unit damaged each turn takes an additional ",""],["v",["1","2"]," point/s"],["t"," of fixed stability damage. This effect can trigger once per turn.",""]],"CQC Elite":[["t","Damage dealt to enemy units ",""],["t","within 3 tiles","o"],["t"," is increased by ",""],["v",["0.4","0.8","1.2"],"%"],["t",".",""]],"Bloodthirst":[["t","When attacking, recovers HP equal to ",""],["v",["2","4","6"],"%"],["t"," of the user's attack.",""]],"Burn Unity":[["t","Burn damage","o"],["t"," dealt by all allied units is increased by ",""],["v",["0.1","0.3","0.5","0.7","0.9"],"%"],["t",". Does not stack.",""]],"Freeze Unity":[["t","Freeze damage","c"],["t"," dealt by all allied units is increased by ",""],["v",["0.1","0.3","0.5","0.7","0.9"],"%"],["t",". Does not stack.",""]],"Corrosion Unity":[["t","Corrosion damage","p"],["t"," dealt by all allied units is increased by ",""],["v",["0.1","0.3","0.5","0.7","0.9"],"%"],["t",". Does not stack.",""]],"Hydro Unity":[["t","Hydro damage","b"],["t"," dealt by all allied units is increased by ",""],["v",["0.1","0.3","0.5","0.7","0.9"],"%"],["t",". Does not stack.",""]],"Electric Unity":[["t","Electric damage","y"],["t"," dealt by all allied units is increased by ",""],["v",["0.1","0.3","0.5","0.7","0.9"],"%"],["t",". Does not stack.",""]],"Physical Unity":[["t","Physical damage dealt by all allied units is increased by ",""],["v",["0.1","0.3","0.5","0.7","0.9"],"%"],["t",". Does not stack.",""]],"Ichor Conversion":[["t","Attack is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t"," of initial max HP.",""]],"Ichor Resonance":[["t","Max HP is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t"," of initial attack.",""]],"Equilibrium Recovery":[["t","At the end of this unit's action, restores ",""],["v",["1","2"]," point/s"],["t"," of stability. This effect can be triggered ",""],["t","once","o"],["t"," every turn.",""]],"Life Recovery":[["t","At the end of this unit's action, restores HP equal to ",""],["v",["0.5","1","1.5"],"%"],["t"," of max HP. This effect can be triggered ",""],["t","once","o"],["t"," every turn.",""]],"Purification Feedback":[["t","After cleansing an allied unit's debuffs, this unit's attack and max HP are increased by ",""],["v",["1","2","3"],"%"],["t"," for ",""],["t","2 rounds","o"],["t",".",""]],"Burn Boost":[["t","Burn damage","o"],["t"," dealt is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Freeze Boost":[["t","Freeze damage","c"],["t"," dealt is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Corrosion Boost":[["t","Corrosion damage","p"],["t"," dealt is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Hydro Boost":[["t","Hydro damage","b"],["t"," dealt is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Electric Boost":[["t","Electric damage","y"],["t"," dealt is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Physical Boost":[["t","Physical damage dealt is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Onslaught Stance":[["t","Damage dealt by active skills is increased by ",""],["v",["0.2","0.6","1","1.4","1.8"],"%"],["t",".",""]],"Raid Stance":[["t","Damage dealt by out-of-turn attacks is increased by ",""],["v",["0.2","0.6","1","1.4","1.8"],"%"],["t",".",""]],"Follow-Up Strike":[["t","Damage dealt to enemy units in Stability Break is increased by ",""],["v",["0.5","1"],"%"],["t",".",""]],"Headhunter":[["t","Damage dealt to enemy units ",""],["t","more than 6 tiles","o"],["t"," away is increased by ",""],["v",["0.4","0.8","1.2"],"%"],["t",".",""]],"Critical Boost":[["t","Critical rate is increased by ",""],["v",["1","2","3"],"%"],["t",".",""]]}</script>
 <script>
 'use strict';
-const BUILD = '2026-12-12 23:29 UTC';
-const HASH = 'da4072deeed0';
+const BUILD = '2026-12-31 20:23 UTC';
+const HASH = '6b92a4b87e78';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
 const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName, splitDump, keyVCheck, keyDefs, keyOwned, keyRuleText, keyRuleCheck, keyQuality, keyScoreAll, keyTop3, keyAssign, keyBlocked, keyUpgrades, KEY_ABBR };')();
 const CLASSES = S.CLASSES;
@@ -1639,7 +1646,7 @@ function renderSlots() {
       f ? h('div', { class: 'flower' },
         h('div', { class: 'meta' }, h('span', { class: 'tier', text: f.tier || '—' }), h('span', { text: `${f.pips} pips` })),
         h('ul', {}, Object.entries(f.levels).map(([stat, lvl]) =>
-          h('li', { class: (goalStats.has(stat) ? 'goal ' : '') + (CAT.statClass[stat] || '') },
+          h('li', { class: (goalStats.has(stat) ? 'goal ' : '') + (CAT.statClass[stat] || ''), 'data-stip': stat, 'data-slv': lvl },
             h('span', {}, h('span', { class: 'dot' }), stat), h('span', { text: `Lv.${lvl}` })))),
         h('div', { class: 'id', title: 'instance_id from your CSV', text: f.id }))
         : h('div', { class: 'empty', text: type ? 'Run Calculate to fill this slot.' : 'Pick a flower type.' })));
@@ -1708,7 +1715,7 @@ function renderPrimary(rowsByName) {
     for (const nm of names) {
       const goal = goals.find(x => x.stat === nm), lv = goal ? Math.min(goal.level, PRIMARY_MAX) : 0;
       if (goal) goal.level = lv;
-      g.append(h('div', { class: 'sk-row ' + (lv ? 'set' : '') },
+      g.append(h('div', { class: 'sk-row ' + (lv ? 'set' : ''), 'data-stip': nm, 'data-slv': lv || '' },
         h('span', { class: 'sk-lv', text: lv ? 'Lv.' + lv : '—' }), h('span', { class: 'sk-nm', text: nm }),
         lv ? resultBadge(rowsByName[nm]) : null,
         pipsEl(lv, PRIMARY_MAX, v => setPrimary(nm, v), nm, 'primary')));
@@ -1735,7 +1742,7 @@ function renderSecondary(rowsByName) {
   secs.forEach((g, i) => {
     const max = secMax(g.stat); g.level = Math.min(g.level, max);
     if (man && !(g.w > 0)) g.w = secs.length - i;
-    const row = h('div', { class: `sk-row set ${CAT.statClass[g.stat] || ''}` + (man ? ' man' : '') });
+    const row = h('div', { class: `sk-row set ${CAT.statClass[g.stat] || ''}` + (man ? ' man' : ''), 'data-stip': g.stat, 'data-slv': g.level });
     const handle = h('button', { type: 'button', class: 'sk-handle', title: 'Drag to reorder (or focus and press ↑ ↓)', 'aria-label': `Reorder ${g.stat}`, text: '⋮⋮',
       onmousedown: () => { row.draggable = true; }, onmouseup: () => { row.draggable = false; },
       onkeydown: e => {
@@ -1800,7 +1807,7 @@ function renderPicks() {
   $('secPicks').replaceChildren(...CLASSES.map(c => {
     const names = Object.keys(CAT.statClass).filter(n => !isPrim(n) && CAT.statClass[n] === c && q.every(t => n.toLowerCase().includes(t))).sort();
     return names.length ? h('div', { class: `sk-cls ${c}` }, h('div', { class: 'sk-clshead', text: c.toUpperCase() }),
-      names.map(n => h('button', { type: 'button', class: `pick${have.has(n) ? ' added' : ''}`, 'aria-pressed': String(have.has(n)),
+      names.map(n => h('button', { type: 'button', class: `pick${have.has(n) ? ' added' : ''}`, 'aria-pressed': String(have.has(n)), 'data-stip': n,
         onclick: () => toggleSecondary(n) }, h('span', { class: 'dot' }), n))) : null;
   }));
 }
@@ -2381,7 +2388,7 @@ function renderResultPanel() {
     const imago = res.imagoRows.find(r => r.name === c);
     totals.append(h('div', { class: c },
       h('h3', { text: `${c} — Imago Factor ${imago.got}` }),
-      names.length ? names.map(s => h('div', { class: 'line' + (goalStats.has(s) ? ' goal' : '') }, h('span', { text: s }), h('span', { text: `Lv.${res.stats[s]}` })))
+      names.length ? names.map(s => h('div', { class: 'line' + (goalStats.has(s) ? ' goal' : ''), 'data-stip': s, 'data-slv': res.stats[s] }, h('span', { text: s }), h('span', { text: `Lv.${res.stats[s]}` })))
         : h('div', { class: 'muted', text: 'None' })));
   }
 }
@@ -2809,14 +2816,34 @@ function showKeyTip(e) {
   tip.querySelector('.ef').style.whiteSpace = 'pre-line';
   tip.style.display = 'block';
 }
-function placeKeyTip(ev) {
-  const t = $('keyTip'), z = parseFloat(document.documentElement.style.zoom) || 1;
+function placeKeyTip(ev, el) {
+  const t = el || $('keyTip'), z = parseFloat(document.documentElement.style.zoom) || 1;
   const vw = innerWidth / z, vh = innerHeight / z, w = t.offsetWidth, hh = t.offsetHeight;
   let x = ev.clientX / z + 18, y = ev.clientY / z + 14;
   if (x + w > vw - 8) x = ev.clientX / z - w - 18; if (x < 8) x = 8;
   if (y + hh > vh - 8) y = Math.max(8, vh - hh - 8);
   t.style.left = x + 'px'; t.style.top = y + 'px';
 }
+// ---------- Flower stat tooltips ----------
+// Text from data/GFL Flower Tooltips.txt (parsed by scripts/flower-tooltips.js at build time). The value for the stat's current level is lit.
+const TIPS = JSON.parse($('tips-src').textContent);
+function flTipHtml(stat, lv) {
+  const segs = TIPS[stat]; if (!segs) return '';
+  lv = parseInt(lv, 10) || 0;
+  const body = segs.map(s => {
+    if (s[0] === 't') return s[2] ? `<span class="${s[2]}">${esc(s[1])}</span>` : esc(s[1]);
+    const on = Math.min(lv, s[1].length) - 1;   // a level past the last value lights the last one
+    return `<span class="vs">${s[1].map((v, i) => `<i${i === on ? ' class="on"' : ''}>${esc(v)}</i>`).join('<s>/</s>')}${esc(s[2])}</span>`;
+  }).join('');
+  return `<h4>${esc(stat)}${lv ? `<span>Lv.${lv}</span>` : ''}</h4>${body}`;
+}
+document.addEventListener('mouseover', ev => {
+  const el = ev.target.closest && ev.target.closest('[data-stip]'), tip = $('flTip');
+  if (!el || !TIPS[el.dataset.stip]) { tip.style.display = 'none'; return; }
+  tip.innerHTML = flTipHtml(el.dataset.stip, el.dataset.slv); tip.style.display = 'block'; placeKeyTip(ev, tip);
+});
+document.addEventListener('mousemove', ev => { const tip = $('flTip'); if (tip.style.display === 'block') placeKeyTip(ev, tip); });
+document.addEventListener('mouseleave', () => { $('flTip').style.display = 'none'; });
 function hideKeyTip() { $('keyTip').style.display = 'none'; }
 
 function showKeys(on) {
