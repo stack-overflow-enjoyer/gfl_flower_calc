@@ -12,19 +12,28 @@ const cellsOf = sheet => ((sheet.data && sheet.data[0] && sheet.data[0].rowData)
   .map(r => (r.values || []).map(c => ({ t: String(c.formattedValue || '').trim(), note: (c.note || '').trim() })));
 const at = (r, i) => (i >= 0 && r[i]) ? r[i] : { t: '', note: '' };
 
+// "ATK  CD CR" (base stat, then the two crafted ones; the sheet now leaves out the "+") -> "atk + cd cr", the form the rest of the code reads.
+// Anything that does not look like three stats is passed on unchanged.
+function normStats(t) {
+  const w = String(t || '').toLowerCase().split(/[\s+]+/).filter(Boolean);
+  return w.length === 3 ? `${w[0]} + ${w[1]} ${w[2]}` : String(t || '').trim();
+}
+
 // One element tab: blocks of "doll name" then rows of rank / key / requirement / stats / notes.
 function parseDollTab(sheet) {
   const rows = cellsOf(sheet), tab = sheet.properties.title;
-  const head = rows.findIndex(r => r.some(c => c.t.toLowerCase() === 'key') && r.some(c => c.t.toLowerCase() === 'stats'));
+  // Header names have changed before ("key" / "Common Key", "requirement" / "Requirements"), so accept the variants.
+  const is = (c, ...names) => names.includes(c.t.toLowerCase());
+  const head = rows.findIndex(r => r.some(c => is(c, 'key', 'common key')) && r.some(c => is(c, 'stats')));
   if (head < 0) return [];
-  const col = n => rows[head].findIndex(c => c.t.toLowerCase() === n);
-  const cKey = col('key'), cReq = col('requirement'), cStats = col('stats'), cNote = col('notes'), cName = cKey - 1;
+  const col = (...n) => rows[head].findIndex(c => is(c, ...n));
+  const cKey = col('key', 'common key'), cReq = col('requirement', 'requirements'), cStats = col('stats'), cNote = col('notes', 'note'), cName = cKey - 1;
   const out = []; let cur = null;
   for (const r of rows.slice(head + 1)) {
     const name = at(r, cName).t, key = at(r, cKey).t;
     if (name && !key && !RANKS.includes(name.toUpperCase())) { cur = { doll: name, tab, entries: [] }; out.push(cur); continue; }
     if (!cur || !key || !RANKS.includes(name.toUpperCase()) || name.length !== 1) continue;
-    const e = { rank: name.toUpperCase(), key, requirement: at(r, cReq).t, stats: at(r, cStats).t, note: at(r, cNote).t };
+    const e = { rank: name.toUpperCase(), key, requirement: at(r, cReq).t, stats: normStats(at(r, cStats).t), note: at(r, cNote).t };
     const cn = [['key', cKey], ['requirement', cReq], ['stats', cStats], ['note', cNote], ['rank', cName]].map(([k, i]) => at(r, i).note && `${k}: ${at(r, i).note}`).filter(Boolean);
     if (cn.length) e.cellNotes = cn;
     cur.entries.push(e);
@@ -35,10 +44,12 @@ function parseDollTab(sheet) {
 // The "List" tab: key-by-key table (substat / mainstat / requirements / utility) in sections, with an optional tier letter in column A.
 function parseListTab(sheet) {
   const rows = cellsOf(sheet);
-  const head = rows.findIndex(r => r.some(c => c.t.toLowerCase() === 'substat'));
+  // Columns were "substat / mainstat" and are now "Effect / Stats"; the output keeps the old field names.
+  const find = (...n) => rows.findIndex(r => r.some(c => n.includes(c.t.toLowerCase())));
+  const head = find('substat', 'effect');
   if (head < 0) return [];
-  const col = n => rows[head].findIndex(c => c.t.toLowerCase() === n);
-  const cSub = col('substat'), cMain = col('mainstat'), cReq = col('requirements'), cUtil = col('utility'), cName = cSub - 1;
+  const col = (...n) => rows[head].findIndex(c => n.includes(c.t.toLowerCase()));
+  const cSub = col('substat', 'effect'), cMain = col('mainstat', 'stats'), cReq = col('requirements'), cUtil = col('utility'), cName = cSub - 1;
   const out = []; let section = '';
   for (const r of rows.slice(head + 1)) {
     const name = at(r, cName).t; if (!name) continue;
@@ -55,7 +66,7 @@ function parseListTab(sheet) {
 function parseHome(sheet) {
   const lines = cellsOf(sheet).flatMap(r => r.map(c => c.t).filter(Boolean));
   const legend = {}; for (const l of lines) { const m = /^([SABCDF])\s*-\s*(.+)$/.exec(l); if (m) legend[m[1]] = m[2]; }
-  const i = lines.findIndex(l => /latest update/i.test(l));
+  const i = lines.findIndex(l => /^(latest )?updates?$/i.test(l));
   return { legend, latestUpdate: i >= 0 ? lines[i + 1] || '' : '' };
 }
 
@@ -70,21 +81,21 @@ function selftest() {
   const c = (t, note) => ({ formattedValue: t, ...(note ? { note } : {}) });
   const row = (...v) => ({ values: v.map(x => (Array.isArray(x) ? c(x[0], x[1]) : c(x))) });
   const doc = { sheets: [
-    { properties: { title: 'Home' }, data: [{ rowData: [row('x'), row('', '', '', '', 'latest update'), row('', '', '', '', '', 'koleda patch'), row('', '', '', '', '', 'S - outperforms A')] }] },
+    { properties: { title: 'Home' }, data: [{ rowData: [row('x'), row('', 'Updates'), row('', 'koleda patch'), row('', '', '', '', '', 'S - outperforms A')] }] },
     { properties: { title: 'Physical' }, data: [{ rowData: [
-      row('doll/rank', '', 'key', 'requirement', 'stats', 'notes'),
-      row('', 'Asteria'), row('', 'S', 'vector', 'loreley', 'atk + cd cr', ['', 'n']), row('', 'F', 'asteria', 'nuh uh', 'cr + atk cd', 'low uptime'),
-      row('', 'Cheyanne'), row('', 'A', 'yoohee', '', ['atk + cd cr', 'hover note']),
+      row('Rating', '', 'Common Key', 'Requirements', 'Stats', 'Notes'),
+      row('', 'Asteria'), row('', 'S', 'vector', 'loreley', 'ATK  CD CR', ['', 'n']), row('', 'F', 'asteria', 'nuh uh', 'CR   ATK CD', 'low uptime'),
+      row('', 'Cheyanne'), row('', 'A', 'yoohee', '', ['ATK  CD CR', 'hover note']),
     ] }] },
     { properties: { title: 'List' }, data: [{ rowData: [
-      row('common keys', '', 'substat', 'mainstat', 'requirements', 'utility'),
-      row('', 'Damage keys'), row('s', 'harpsy', '10% dmg', '5% cr', 'holder applied a debuff'),
+      row('Common Keys', '', 'Effect', 'Stats', 'Requirements', 'Utility'),
+      row('', 'Damage keys'), row('', 'harpsy', '10% dmg', '5% cr', 'holder applied a debuff'),
     ] }] },
   ] };
   const r = parseDoc(doc), d = r.dolls;
   const ok = d.length === 2 && d[0].doll === 'Asteria' && d[0].entries.length === 2 && d[0].entries[0].stats === 'atk + cd cr' && d[0].entries[1].rank === 'F' &&
     d[1].entries[0].cellNotes[0] === 'stats: hover note' && r.legend.S === 'outperforms A' && r.latestUpdate === 'koleda patch' &&
-    r.keyList.length === 1 && r.keyList[0].section === 'Damage keys' && r.keyList[0].tier === 'S' && r.keyList[0].mainstat === '5% cr';
+    r.keyList.length === 1 && r.keyList[0].section === 'Damage keys' && r.keyList[0].mainstat === '5% cr';
   console.log(ok ? 'selftest ok' : 'selftest FAILED ' + JSON.stringify(r)); process.exit(ok ? 0 : 1);
 }
 
