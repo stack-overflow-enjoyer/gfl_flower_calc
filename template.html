@@ -235,7 +235,8 @@
   #exploreView[hidden] { display: none; }
   .ex-tiers { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; font-size: 13px; color: var(--muted); }
   .ex-split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 14px; align-items: start; }
-  @media (max-width: 1000px) { .ex-split { grid-template-columns: minmax(0, 1fr); } }
+  .ex-split > .panel:last-child { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
+  @media (max-width: 1000px) { .ex-split { grid-template-columns: minmax(0, 1fr); } .ex-split > .panel:last-child { position: static; max-height: none; } }
   .ex-note { font-size: 12px; color: var(--muted); margin: 2px 0 10px; }
   table.ex-m { border-collapse: separate; border-spacing: 2px; font-size: 11px; }
   table.ex-m th { font-weight: 500; color: var(--muted); padding: 2px 3px; }
@@ -2332,15 +2333,15 @@ function exRender() {
 function exMatrix(fl, prims, secs, d) {
   const cnt = {}; for (const f of fl) for (const s of Object.keys(f.levels)) if (s !== f.primary) (cnt[f.primary + '|' + s] = cnt[f.primary + '|' + s] || []).push(f);
   const max = Math.max(1, ...Object.values(cnt).map(a => a.length)), sel = exSt.sel;
-  const head = '<tr><th></th>' + secs.map(s => `<th class="col" style="color:${exCol(exClassOf(s, d))}">${esc(s)}</th>`).join('') + '</tr>';
-  const rows = prims.map(p => `<tr><th class="row" style="color:${exCol(exClassOf(p, d))}">${esc(p)}</th>` + secs.map(s => {
+  const head = '<tr><th></th>' + prims.map(p => `<th class="col" style="color:${exCol(exClassOf(p, d))}">${esc(p)}</th>`).join('') + '</tr>';
+  const rows = secs.map(s => `<tr><th class="row" style="color:${exCol(exClassOf(s, d))}">${esc(s)}</th>` + prims.map(p => {
     const a = cnt[p + '|' + s] || [], r = a.length / max;
     return a.length ? `<td data-exp="${esc(p)}" data-exs="${esc(s)}" class="${sel && sel[0] === p && sel[1] === s ? 'sel' : ''}" title="${esc(p)} + ${esc(s)}: ${a.length}" style="background:rgba(47,208,192,${(0.18 + 0.82 * r).toFixed(2)});color:${r > .5 ? '#04201d' : 'var(--text)'}">${a.length}</td>` : `<td class="z" title="${esc(p)} + ${esc(s)}: none">·</td>`;
   }).join('') + '</tr>').join('');
   const list = sel ? (cnt[sel[0] + '|' + sel[1]] || []).slice().sort((a, b) => b.tier.localeCompare(a.tier) || (b.levels[sel[1]] - a.levels[sel[1]])) : [];
   const right = sel ? `<div class="ex-big">${list.length}</div><div class="muted">${esc(sel[0])} + ${esc(sel[1])}</div><div class="ex-note">by tier, then secondary level</div>${list.slice(0, 80).map(f => exFlowerRow(f, d)).join('')}${list.length > 80 ? `<div class="muted">+ ${list.length - 80} more</div>` : ''}`
     : '<div class="muted">Click a cell to list the flowers with that primary and secondary stat. Bright means many; a dark "·" means you own none, so the gaps in your collection show at a glance.</div>';
-  return `<div class="ex-split"><div class="panel" style="overflow:auto"><div class="ex-note">Rows: primary stat. Columns: secondary stat. Each cell counts the flowers you own with that pairing.</div><table class="ex-m">${head}${rows}</table></div><div class="panel">${right}</div></div>`;
+  return `<div class="ex-split"><div class="panel"><div class="ex-note">Rows: secondary stat. Columns: primary stat. Each cell counts the flowers you own with that pairing.</div><table class="ex-m">${head}${rows}</table></div><div class="panel">${right}</div></div>`;
 }
 function exFinder(fl, prims, secs, d) {
   const q = exSt, res = fl.filter(f => (!q.cls || f.cls === q.cls) && (!q.prim || f.primary === q.prim) && Object.entries(q.sec).every(([s, m]) => s !== f.primary && (f.levels[s] || 0) >= m));
