@@ -2047,8 +2047,8 @@ $('keyQ').oninput = renderKeys; $('keySort').onchange = renderKeys;
 // Needs the keys CSV from the logger. Runs on the page itself (it takes a few milliseconds).
 const KC_MODE = 'gflKeyMode', KC_RESTR = 'gflKeyRestr';
 let kcView = false, kcSig = '', kcTips = [], kcFTab = 'own';
-let kcMode = 'pri', kcRestr = false;
-try { kcMode = localStorage.getItem(KC_MODE) === 'bal' ? 'bal' : 'pri'; kcRestr = localStorage.getItem(KC_RESTR) === '1'; } catch (_) {}
+let kcMode = 'pri', kcRestr = true;
+try { kcMode = localStorage.getItem(KC_MODE) === 'bal' ? 'bal' : 'pri'; kcRestr = localStorage.getItem(KC_RESTR) !== '0'; } catch (_) {}
 const kcOut = { single: null, formation: null };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KC_S1 = 'https://docs.google.com/spreadsheets/d/1JJaNW9P0SMlK2HgTBm-h8EAgGAnik1YTxOSjQMtPXp8/edit';
