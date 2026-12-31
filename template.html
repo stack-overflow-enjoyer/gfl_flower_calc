@@ -230,6 +230,34 @@
   /* ---- Keys tab ---- */
   main.keys-on > :not(#keysView) { display: none !important; }
   #keysView[hidden] { display: none; }
+  /* ---- Explore tab ---- */
+  main.ex-on > :not(#exploreView) { display: none !important; }
+  #exploreView[hidden] { display: none; }
+  .ex-tiers { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+  .ex-split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 14px; align-items: start; }
+  @media (max-width: 1000px) { .ex-split { grid-template-columns: minmax(0, 1fr); } }
+  .ex-note { font-size: 12px; color: var(--muted); margin: 2px 0 10px; }
+  table.ex-m { border-collapse: separate; border-spacing: 2px; font-size: 11px; }
+  table.ex-m th { font-weight: 500; color: var(--muted); padding: 2px 3px; }
+  table.ex-m th.col { writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; height: 160px; white-space: nowrap; }
+  table.ex-m th.row { text-align: right; white-space: nowrap; padding-right: 6px; }
+  table.ex-m td { width: 26px; height: 24px; text-align: center; border-radius: 4px; cursor: pointer; font-size: 11px; }
+  table.ex-m td.z { background: #0e1820; color: #2d4152; cursor: default; }
+  table.ex-m td.sel { outline: 2px solid #fff; }
+  .ex-fl { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; background: var(--panel2); margin-bottom: 5px; font-size: 12.5px; flex-wrap: wrap; }
+  .ex-fl .tier { font-size: 10px; padding: 1px 5px; border-radius: 4px; background: #24394a; }
+  .ex-fl .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .ex-fl .pp { letter-spacing: 1px; font-size: 11px; }
+  .ex-fl .sc { display: inline-flex; gap: 4px; align-items: center; padding: 1px 7px; border-radius: 999px; border: 1px solid; font-size: 11.5px; }
+  .ex-big { font-size: 26px; font-weight: 700; }
+  .ex-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 8px 0 4px; }
+  .ex-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 6px; }
+  .ex-chip { border-radius: 999px; padding: 3px 9px; font-size: 12px; background: var(--panel2); border: 1px solid var(--line); color: var(--text); cursor: pointer; }
+  .ex-chip.on { background: var(--accent); border-color: var(--accent); color: #04211e; font-weight: 600; }
+  .ex-bar { display: flex; height: 14px; border-radius: 4px; overflow: hidden; background: #0e1820; }
+  .ex-bar i { display: block; }
+  .ex-srow { display: grid; grid-template-columns: 170px 1fr 90px; gap: 8px; align-items: center; margin: 3px 0; font-size: 12px; }
+  .ex-grp { margin: 12px 0 2px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
   .kbar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
   .kbar + .kbar { margin-top: 12px; }
   .kstats { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; }
@@ -442,6 +470,7 @@
   <button class="tab" id="tabSingle" type="button" role="tab" aria-selected="true">Single doll</button>
   <button class="tab" id="tabForm" type="button" role="tab" aria-selected="false">Formation</button>
   <button class="tab" id="tabKeys" type="button" role="tab" aria-selected="false">Keys <sup class="beta" title="Work in progress">BETA</sup></button>
+  <button class="tab" id="tabExplore" type="button" role="tab" aria-selected="false">Explore</button>
 </div>
 
 <main>
@@ -551,6 +580,14 @@
   </section>
 
   <section id="kcRes" aria-live="polite" hidden></section>
+
+  <section id="exploreView" hidden>
+    <div class="panel">
+      <div class="kc-sub" id="exViews" role="tablist"><button type="button" data-exv="matrix">Pairing matrix</button><button type="button" data-exv="finder">Flower finder</button><button type="button" data-exv="stats">Stat coverage</button></div>
+      <div class="ex-tiers" id="exTiers"></div>
+      <div id="exBody"></div>
+    </div>
+  </section>
 
   <section id="keysView" hidden>
     <div class="kcredit"><span style="font-size:16px">ⓘ</span><div><b>All key rankings and stat priorities come from two community sheets.</b> Key recommendations (BIS / Good / Okay) come from <a href="https://docs.google.com/spreadsheets/d/1JJaNW9P0SMlK2HgTBm-h8EAgGAnik1YTxOSjQMtPXp8/edit" target="_blank" rel="noopener">GFL2 EN Gunsmoke Frontline Doll Info ↗</a> by BPD and contributors. Stat optimizations (S to AVOID) come from <a href="https://docs.google.com/spreadsheets/d/1zmv9JmMXzHT7eBvUUbeQkpx4lcJlTI9hFI9dzCl3eGo/edit" target="_blank" rel="noopener">Common Key Optimizations ↗</a> by Hibiki61. <b>Please send all credit, kudos and corrections to them.</b></div></div>
@@ -726,6 +763,7 @@ async function loadFile(file) {
     if (dump.flowersText) {
       data = S.loadFlowers(dump.flowersText);
       Object.assign(CAT.statClass, data.statClass); Object.assign(CAT.primaryClass, data.primaryClass);
+      if (window.exRefresh) exRefresh();
       $('addSec').disabled = false; $('calcOne').disabled = false; $('shotBtn').disabled = false;
       $('calc').disabled = false; $('needCsv').hidden = true;
       notes.push(`${data.flowers.length} flowers (${CLASSES.map(c => `${data.flowers.filter(f => f.cls === c).length} ${c}`).join(', ')})` + (data.skipped ? `, ${data.skipped} rows skipped` : ''));
@@ -1753,6 +1791,7 @@ const KEYS_URL = window.GFL_KEYS_URL || (ON_WEB ? new URL('data/common_keys.json
 const DOLLIDS_URL = new URL('doll_ids.json', KEYS_URL).href;
 const CALC_URL = new URL('key_calc.json', KEYS_URL).href;
 const KEYS_CACHE = 'gflKeyDocs', KEYS_CSV = 'gflKeysCsv', CALC_CACHE = 'gflKeyCalc';
+let exOn = false;
 let keyDoc = null, idDoc = null, calcDoc = null, ownedKeys = [], keyLoading = false, keyErr = '', keyView = null;
 const keyFilt = {}, keyStatSel = new Set();
 try { const c = JSON.parse(localStorage.getItem(KEYS_CACHE) || 'null'); if (c && c.keys && c.ids) { keyDoc = c.keys; idDoc = c.ids; } } catch (_) {}
@@ -2024,16 +2063,17 @@ document.addEventListener('mouseleave', () => { $('flTip').style.display = 'none
 function hideKeyTip() { $('keyTip').style.display = 'none'; }
 
 function showKeys(on) {
+  if (on && window.showExplore) showExplore(false);
   document.querySelector('main').classList.toggle('keys-on', on);
   $('keysView').hidden = !on;
   $('tabKeys').setAttribute('aria-selected', String(on));
-  $('tabSingle').setAttribute('aria-selected', String(!on && tab === 'single'));
-  $('tabForm').setAttribute('aria-selected', String(!on && tab === 'formation'));
+  $('tabSingle').setAttribute('aria-selected', String(!on && tab === 'single' && !exOn));
+  $('tabForm').setAttribute('aria-selected', String(!on && tab === 'formation' && !exOn));
   if (on) { cancelCalc(); hideKeyTip(); if (!keyDoc || !idDoc) loadKeyData(); else { renderKeys(); loadKeyData(); } }
 }
 $('tabKeys').onclick = () => showKeys(true);
-$('tabSingle').onclick = () => { showKeys(false); switchTab('single'); kcSetView(false); };
-$('tabForm').onclick = () => { showKeys(false); switchTab('formation'); kcSetView(false); };
+$('tabSingle').onclick = () => { showExplore(false); showKeys(false); switchTab('single'); kcSetView(false); };
+$('tabForm').onclick = () => { showExplore(false); showKeys(false); switchTab('formation'); kcSetView(false); };
 document.querySelectorAll('[data-kf]').forEach(b => b.onclick = () => {
   const f = b.dataset.kf; keyFilt[f] = !keyFilt[f]; if (keyFilt[f]) keyFilt[KEY_OPP[f]] = false;
   document.querySelectorAll('[data-kf]').forEach(x => x.setAttribute('aria-pressed', String(!!keyFilt[x.dataset.kf]))); renderKeys();
@@ -2253,6 +2293,91 @@ function kcRenderForm(main, res, msg) {
 $('kcMain').addEventListener('mouseover', ev => { const t = ev.target.closest('[data-kt]'); if (!t) return; const tip = $('keyTip'); tip.innerHTML = kcTips[+t.dataset.kt]; tip.style.display = 'block'; placeKeyTip(ev); });
 $('kcMain').addEventListener('mousemove', ev => { if (ev.target.closest('[data-kt]')) placeKeyTip(ev); });
 $('kcMain').addEventListener('mouseout', ev => { if (ev.target.closest('[data-kt]') && !(ev.relatedTarget && ev.relatedTarget.closest && ev.relatedTarget.closest('[data-kt]') === ev.target.closest('[data-kt]'))) hideKeyTip(); });
+// ---------- Explore tab: browse the flowers you own ----------
+const exSt = { tiers: new Set(['T4']), view: 'matrix', sel: null, cls: '', prim: '', sec: {} };
+const exCol = c => `var(--${c})`, exDots = n => '●'.repeat(n) + '○'.repeat(Math.max(0, 3 - n));
+const exClassOf = (s, d) => d.statClass[s] || d.primaryClass[s] || CLASSES[0];
+function showExplore(on) {
+  exOn = on;
+  document.querySelector('main').classList.toggle('ex-on', on);
+  $('exploreView').hidden = !on;
+  $('tabExplore').setAttribute('aria-selected', String(on));
+  if (on) {
+    showKeys(false); cancelCalc(); hideKeyTip();
+    $('tabSingle').setAttribute('aria-selected', 'false'); $('tabForm').setAttribute('aria-selected', 'false');
+    exRender();
+  }
+}
+$('tabExplore').onclick = () => showExplore(true);
+window.exRefresh = () => { if (exOn) exRender(); };
+function exFlowerRow(f, d) {
+  const sec = Object.entries(f.levels).filter(([k]) => k !== f.primary);
+  return `<div class="ex-fl"><span class="tier">${esc(f.tier)}</span><span class="dot" style="background:${exCol(f.cls)}"></span><b>${esc(f.primary)}</b><span class="pp" style="color:${exCol(f.cls)}">${exDots(f.levels[f.primary])}</span>`
+    + sec.map(([k, v]) => `<span class="sc" style="border-color:${exCol(exClassOf(k, d))};color:${exCol(exClassOf(k, d))}">${esc(k)} <span class="pp">${exDots(v)}</span></span>`).join('') + '</div>';
+}
+function exRender() {
+  const body = $('exBody'), d = data;
+  document.querySelectorAll('#exViews button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.exv === exSt.view)));
+  if (!d) { $('exTiers').innerHTML = ''; body.innerHTML = '<div class="kc-empty">Load your data .csv first (top left) to explore your flowers.</div>'; return; }
+  const allTiers = [...new Set(d.flowers.map(f => f.tier))].sort();
+  for (const t of [...exSt.tiers]) if (!allTiers.includes(t)) exSt.tiers.delete(t);
+  if (!exSt.tiers.size) exSt.tiers.add(allTiers.includes('T4') ? 'T4' : allTiers[allTiers.length - 1]);
+  const fl = d.flowers.filter(f => exSt.tiers.has(f.tier));
+  $('exTiers').innerHTML = 'Tier ' + allTiers.map(t => `<button type="button" class="ex-chip${exSt.tiers.has(t) ? ' on' : ''}" data-ext="${esc(t)}">${esc(t)}</button>`).join('') + ` <span>${fl.length} flowers${exSt.tiers.size === 1 && exSt.tiers.has('T4') ? ' (T4 only, the ones that matter most)' : ''}</span>`;
+  const ord = (a, b) => CLASSES.indexOf(exClassOf(a, d)) - CLASSES.indexOf(exClassOf(b, d)) || a.localeCompare(b);
+  const prims = [...new Set(d.flowers.map(f => f.primary))].sort(ord);
+  const secs = [...new Set(d.flowers.flatMap(f => Object.keys(f.levels).filter(k => k !== f.primary)))].sort(ord);
+  body.innerHTML = exSt.view === 'matrix' ? exMatrix(fl, prims, secs, d) : exSt.view === 'finder' ? exFinder(fl, prims, secs, d) : exStats(fl, prims, secs, d);
+}
+function exMatrix(fl, prims, secs, d) {
+  const cnt = {}; for (const f of fl) for (const s of Object.keys(f.levels)) if (s !== f.primary) (cnt[f.primary + '|' + s] = cnt[f.primary + '|' + s] || []).push(f);
+  const max = Math.max(1, ...Object.values(cnt).map(a => a.length)), sel = exSt.sel;
+  const head = '<tr><th></th>' + secs.map(s => `<th class="col" style="color:${exCol(exClassOf(s, d))}">${esc(s)}</th>`).join('') + '</tr>';
+  const rows = prims.map(p => `<tr><th class="row" style="color:${exCol(exClassOf(p, d))}">${esc(p)}</th>` + secs.map(s => {
+    const a = cnt[p + '|' + s] || [], r = a.length / max;
+    return a.length ? `<td data-exp="${esc(p)}" data-exs="${esc(s)}" class="${sel && sel[0] === p && sel[1] === s ? 'sel' : ''}" title="${esc(p)} + ${esc(s)}: ${a.length}" style="background:rgba(47,208,192,${(0.18 + 0.82 * r).toFixed(2)});color:${r > .5 ? '#04201d' : 'var(--text)'}">${a.length}</td>` : `<td class="z" title="${esc(p)} + ${esc(s)}: none">·</td>`;
+  }).join('') + '</tr>').join('');
+  const list = sel ? (cnt[sel[0] + '|' + sel[1]] || []).slice().sort((a, b) => b.tier.localeCompare(a.tier) || (b.levels[sel[1]] - a.levels[sel[1]])) : [];
+  const right = sel ? `<div class="ex-big">${list.length}</div><div class="muted">${esc(sel[0])} + ${esc(sel[1])}</div><div class="ex-note">by tier, then secondary level</div>${list.slice(0, 80).map(f => exFlowerRow(f, d)).join('')}${list.length > 80 ? `<div class="muted">+ ${list.length - 80} more</div>` : ''}`
+    : '<div class="muted">Click a cell to list the flowers with that primary and secondary stat. Bright means many; a dark "·" means you own none, so the gaps in your collection show at a glance.</div>';
+  return `<div class="ex-split"><div class="panel" style="overflow:auto"><div class="ex-note">Rows: primary stat. Columns: secondary stat. Each cell counts the flowers you own with that pairing.</div><table class="ex-m">${head}${rows}</table></div><div class="panel">${right}</div></div>`;
+}
+function exFinder(fl, prims, secs, d) {
+  const q = exSt, res = fl.filter(f => (!q.cls || f.cls === q.cls) && (!q.prim || f.primary === q.prim) && Object.entries(q.sec).every(([s, m]) => s !== f.primary && (f.levels[s] || 0) >= m));
+  const tot = f => Object.values(f.levels).reduce((a, b) => a + b, 0);
+  res.sort((a, b) => tot(b) - tot(a) || b.tier.localeCompare(a.tier));
+  const chip = (attr, val, text, on, c) => `<button type="button" class="ex-chip${on ? ' on' : ''}" ${attr}="${esc(val)}"${c && !on ? ` style="border-color:${exCol(c)}"` : ''}>${esc(text)}</button>`;
+  const left = `<div class="ex-lbl">Class</div><div class="ex-chips">${chip('data-exc', '', 'Any', !q.cls)}${CLASSES.map(c => chip('data-exc', c, c, q.cls === c, c)).join('')}</div>`
+    + `<div class="ex-lbl">Primary stat</div><div class="ex-chips">${prims.filter(p => !q.cls || exClassOf(p, d) === q.cls).map(p => chip('data-exm', p, p, q.prim === p, exClassOf(p, d))).join('')}</div>`
+    + `<div class="ex-lbl">Must also have (click to cycle the minimum level: off, L1+, L2+, L3)</div><div class="ex-chips">${secs.map(s => { const m = q.sec[s] || 0; return chip('data-exq', s, s + (m ? ' L' + m + (m < 3 ? '+' : '') : ''), !!m, exClassOf(s, d)); }).join('')}</div>`;
+  const right = `<div class="ex-big">${res.length} match${res.length === 1 ? '' : 'es'}</div><div class="ex-note">Strongest first. Zero results means you cannot build that combination from the flowers you have.</div>${res.slice(0, 60).map(f => exFlowerRow(f, d)).join('')}${res.length > 60 ? `<div class="muted">+ ${res.length - 60} more</div>` : ''}`;
+  return `<div class="ex-split"><div class="panel">${left}</div><div class="panel">${right}</div></div>`;
+}
+function exStats(fl, prims, secs, d) {
+  const n = {}; for (const f of fl) for (const [s, v] of Object.entries(f.levels)) (n[s] = n[s] || [0, 0, 0, 0])[Math.min(3, v)]++;
+  const mx = Math.max(1, ...Object.values(n).map(a => a[1] + a[2] + a[3]));
+  let out = '<div class="ex-note">Every stat on your flowers: how many carry it, split by level (L1 dim, L3 bright). A primary stat counts at its pips.</div>';
+  for (const c of CLASSES) {
+    const rows = [...new Set([...prims, ...secs])].filter(s => exClassOf(s, d) === c).sort();
+    out += `<div class="ex-grp" style="color:${exCol(c)}">${esc(c)}</div>` + rows.map(s => {
+      const a = n[s] || [0, 0, 0, 0], t = a[1] + a[2] + a[3];
+      return `<div class="ex-srow"><span>${esc(s)}</span><div class="ex-bar" title="L1 ${a[1]} · L2 ${a[2]} · L3 ${a[3]}">${[1, 2, 3].map(l => `<i style="width:${(a[l] / mx * 100).toFixed(1)}%;background:${exCol(c)};opacity:${(0.35 + 0.3 * (l - 1)).toFixed(2)}"></i>`).join('')}</div><span class="muted">${t} · L3 ${a[3]}</span></div>`;
+    }).join('');
+  }
+  return `<div>${out}</div>`;
+}
+$('exploreView').addEventListener('click', ev => {
+  const t = ev.target.closest('button, td'); if (!t) return; const ds = t.dataset, q = exSt;
+  if (ds.exv) q.view = ds.exv;
+  else if (ds.ext) { q.tiers.has(ds.ext) ? q.tiers.delete(ds.ext) : q.tiers.add(ds.ext); q.sel = null; }
+  else if (ds.exp !== undefined) q.sel = [ds.exp, ds.exs];
+  else if (ds.exc !== undefined) { q.cls = ds.exc; q.prim = ''; }
+  else if (ds.exm !== undefined) q.prim = q.prim === ds.exm ? '' : ds.exm;
+  else if (ds.exq !== undefined) { const m = ((q.sec[ds.exq] || 0) + 1) % 4; m ? q.sec[ds.exq] = m : delete q.sec[ds.exq]; }
+  else return;
+  exRender();
+});
+
 loadKeyData();
 </script>
 </body>
