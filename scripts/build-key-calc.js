@@ -37,7 +37,7 @@ function parseRule(resolve, cfg, owner, req, note) {
 // Returns [{ doll: name|null, min }].
 function parseVreq(resolve, ...texts) {
   const out = [];
-  for (const t of texts) for (const tok of String(t || '').toLowerCase().split(/[,;|\n]/)) {
+  for (const t of texts) for (const tok of String(t || '').toLowerCase().split(/[,;|&\n]|\band\b/)) {
     const m = tok.trim().match(/^(?:([a-z\- ]+?)\s+)?v([0-6])$/);
     if (!m) continue;
     const doll = m[1] ? resolve(m[1].trim()) : null;
@@ -109,6 +109,7 @@ if (process.argv.includes('--selftest')) {
   eq(parseRule(r, cfg, 'Nemesis Gnosis', '', 'need springfield'), { all: ['Springfield'] }, 'all');
   eq(parseRule(r, cfg, 'Yoohee', '', ''), null, 'none');
   eq(parseVreq(r, 'basti v2, spawn', 'v6, zero-form'), [{ doll: 'Basti', min: 2 }, { doll: null, min: 6 }], 'vreq');
+  eq(parseVreq(r, 'V1 & Bonded', 'v6 and basti v2'), [{ doll: null, min: 1 }, { doll: null, min: 6 }, { doll: 'Basti', min: 2 }], 'vreq &');
   eq(parseVreq(r, 'slightly better uptime at v6 or with loreley'), [], 'vreq prose');
   console.log('selftest ok'); process.exit(0);
 }

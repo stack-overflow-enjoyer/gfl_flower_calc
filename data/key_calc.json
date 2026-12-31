@@ -1,17 +1,17 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-21T13:00:46.744Z",
+ "generatedAt": "2026-12-31T20:13:51.012Z",
  "sources": [
   "GFL2 EN Gunsmoke Frontline Doll Info (BPD and contributors)",
   "Common Key Optimizations (Hibiki61)"
  ],
  "legend": {
-  "S": "outperforms A",
-  "A": "10% keys on non-summoners, and koleda key on summoners",
-  "B": "performs between A and C",
-  "C": "7% keys on non-summoners",
-  "D": "slightly worse than C",
-  "F": "keys that are often overated or misunderstood"
+  "S": "Better than 10% DMG",
+  "A": "10% DMG / Koleda Common Key on summoners",
+  "B": "Between 10% DMG and 7% DMG",
+  "C": "7% DMG",
+  "D": "Worse than 7% DMG",
+  "F": "Common misunderstandings"
  },
  "dolls": {
   "Asteria": {
@@ -26,7 +26,7 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "loreley",
+     "req": "Loreley",
      "note": "",
      "rule": {
       "any": [
@@ -45,8 +45,8 @@
       "Attack Boost",
       "Crit Rate"
      ],
-     "req": "v1, bonded",
-     "note": "bonded with dps, or high invest asteria supports",
+     "req": "V1 & Bonded",
+     "note": "Bonded or high invest supports",
      "rule": null,
      "vreq": [
       {
@@ -121,7 +121,7 @@
       "Crit DMG"
      ],
      "req": "",
-     "note": "doesnt affect s2",
+     "note": "Doesn't affect S2",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -135,7 +135,7 @@
       "Crit DMG"
      ],
      "req": "",
-     "note": "doesnt affect s2",
+     "note": "Doesn't affect S2",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -149,7 +149,7 @@
       "Crit Rate"
      ],
      "req": "",
-     "note": "doesnt affect s2",
+     "note": "Doesn't affect S2",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -215,12 +215,14 @@
     "best": [
      {
       "key": "Vector",
-      "note": "vector or loreley in a team"
+      "note": "Requirement: Loreley"
      },
      {
       "key": "OTs-14",
-      "note": "bonded with dps, or high invest asteria supports"
-     },
+      "note": "Requirement: V1, and be bonded to DPS or have high-invest Asteria supports"
+     }
+    ],
+    "good": [
      {
       "key": "Yoohee",
       "note": ""
@@ -238,18 +240,18 @@
       "note": ""
      }
     ],
-    "good": [
+    "okay": [
      {
       "key": "Harpsy",
-      "note": ""
+      "note": "Doesn't affect S2"
      },
      {
       "key": "Voymastina",
-      "note": ""
+      "note": "Doesn't affect S2"
      },
      {
       "key": "Sextans",
-      "note": ""
+      "note": "Doesn't affect S2"
      },
      {
       "key": "Sharkry",
@@ -267,14 +269,13 @@
       "key": "Ullrid",
       "note": ""
      }
-    ],
-    "okay": []
+    ]
    },
    "other": [],
    "avoid": [
     {
      "key": "Asteria",
-     "note": "low uptime"
+     "note": "Low uptime"
     }
    ]
   },
@@ -290,7 +291,7 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "loreley",
+     "req": "Loreley",
      "note": "",
      "rule": {
       "any": [
@@ -365,7 +366,7 @@
       "Attack Boost",
       "Crit DMG"
      ],
-     "req": "fixed key 1",
+     "req": "Fixed key 1",
      "note": "",
      "rule": null,
      "vreq": [],
@@ -446,8 +447,10 @@
     "best": [
      {
       "key": "Vector",
-      "note": "vector or loreley in a team"
-     },
+      "note": "Requirement: Loreley"
+     }
+    ],
+    "good": [
      {
       "key": "Yoohee",
       "note": ""
@@ -466,10 +469,10 @@
      },
      {
       "key": "Harpsy",
-      "note": "fixed key 1"
+      "note": "Requirement: Fixed key 1"
      }
     ],
-    "good": [
+    "okay": [
      {
       "key": "Zhaohui",
       "note": ""
@@ -490,8 +493,7 @@
       "key": "Ullrid",
       "note": ""
      }
-    ],
-    "okay": []
+    ]
    },
    "other": [],
    "avoid": []
@@ -508,7 +510,7 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "loreley",
+     "req": "Loreley",
      "note": "",
      "rule": {
       "any": [
@@ -569,12 +571,12 @@
       "Attack Boost",
       "Crit DMG"
      ],
-     "req": "voymastina v3",
+     "req": "V3",
      "note": "",
      "rule": null,
      "vreq": [
       {
-       "doll": "Voymastina",
+       "doll": null,
        "min": 3
       }
      ],
@@ -588,8 +590,8 @@
       "Attack Boost",
       "Crit DMG"
      ],
-     "req": "lainie, def",
-     "note": "enemy initial def lower than 17k, or 23k in gs",
+     "req": "Lainie & DEF",
+     "note": "Enemy initial DEF lower than 17k",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -603,7 +605,7 @@
       "Crit Rate"
      ],
      "req": "",
-     "note": "doesnt affect start of battle passive",
+     "note": "Doesn't affect start of battle passive",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -631,7 +633,7 @@
       "Crit DMG"
      ],
      "req": "",
-     "note": "doesnt affect ult passive",
+     "note": "Doesn't affect Ult passive",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -711,8 +713,10 @@
     "best": [
      {
       "key": "Vector",
-      "note": "vector or loreley in a team"
-     },
+      "note": "Requirement: Loreley"
+     }
+    ],
+    "good": [
      {
       "key": "Lainie",
       "note": ""
@@ -727,17 +731,17 @@
      },
      {
       "key": "Harpsy",
-      "note": "voymastina v3"
+      "note": "Requirement: V3"
      },
      {
       "key": "Helen",
-      "note": "enemy def lower than 17k, or 23k in gunsmoke"
+      "note": "Requirement: Lainie & enemy initial DEF lower than 17k (22k in GS)"
      }
     ],
-    "good": [
+    "okay": [
      {
       "key": "Voymastina",
-      "note": "doesnt affect start of battle passive"
+      "note": "Doesn't affect start of round passive"
      },
      {
       "key": "Zhaohui",
@@ -745,7 +749,7 @@
      },
      {
       "key": "Sakura",
-      "note": "doesnt affect ult passive"
+      "note": ""
      },
      {
       "key": "Sharkry",
@@ -767,8 +771,7 @@
       "key": "Ullrid",
       "note": ""
      }
-    ],
-    "okay": []
+    ]
    },
    "other": [],
    "avoid": []
@@ -803,18 +806,14 @@
   },
   "Lainie": {
    "elem": "Physical",
-   "src": 2,
+   "src": 1,
    "entries": [
     {
      "key": "Vector",
-     "rank": "S",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
-     "req": "loreley",
-     "note": "",
+     "rank": "BIS",
+     "want": null,
+     "req": "",
+     "note": "Requirement: Loreley",
      "rule": {
       "any": [
        "Vector",
@@ -822,154 +821,114 @@
       ]
      },
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Zhaohui",
-     "rank": "S",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Florence",
-     "rank": "S",
-     "want": [
-      "Health Boost",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Lainie",
-     "rank": "A",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "Good",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Cheyanne",
-     "rank": "A",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "Good",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Koleda",
-     "rank": "A",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "Good",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Sharkry",
-     "rank": "C",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "Okay",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Littara",
-     "rank": "C",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "Okay",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Vepley",
-     "rank": "C",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "Okay",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Ullrid",
-     "rank": "C",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "Okay",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Tololo",
-     "rank": "D",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "Okay",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     }
    ],
    "rec": {
     "best": [
      {
       "key": "Vector",
-      "note": "vector or loreley in a team"
+      "note": "Requirement: Loreley"
      },
      {
       "key": "Zhaohui",
@@ -978,7 +937,9 @@
      {
       "key": "Florence",
       "note": ""
-     },
+     }
+    ],
+    "good": [
      {
       "key": "Lainie",
       "note": ""
@@ -992,7 +953,7 @@
       "note": ""
      }
     ],
-    "good": [
+    "okay": [
      {
       "key": "Sharkry",
       "note": ""
@@ -1008,9 +969,7 @@
      {
       "key": "Ullrid",
       "note": ""
-     }
-    ],
-    "okay": [
+     },
      {
       "key": "Tololo",
       "note": ""
@@ -1033,7 +992,7 @@
       "Crit DMG"
      ],
      "req": "",
-     "note": "teamwide physical dmg increase",
+     "note": "Teamwide physical DMG increase",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -1046,12 +1005,12 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "yoohee v2",
-     "note": "teamwide random buffs",
+     "req": "V2",
+     "note": "Teamwide random buffs",
      "rule": null,
      "vreq": [
       {
-       "doll": "Yoohee",
+       "doll": null,
        "min": 2
       }
      ],
@@ -1065,9 +1024,28 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "voymastina",
+     "req": "Voymastina",
      "note": "",
      "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Vector",
+     "rank": "S",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "Loreley",
+     "note": "",
+     "rule": {
+      "any": [
+       "Vector",
+       "Loreley"
+      ]
+     },
      "vreq": [],
      "src": 2
     },
@@ -1188,16 +1166,22 @@
     "best": [
      {
       "key": "Faye",
-      "note": "teamwide physical dmg increase"
+      "note": "Teamwide physical DMG increase"
      },
      {
       "key": "Cheeta",
-      "note": "yoohee v2, \nteamwide random buffs"
+      "note": "Requirement: V2\nTeamwide random buffs"
      },
      {
       "key": "Papasha",
-      "note": "voymastina"
+      "note": "Requirement: Voymastina"
      },
+     {
+      "key": "Vector",
+      "note": "Requirement: Loreley"
+     }
+    ],
+    "good": [
      {
       "key": "Lainie",
       "note": ""
@@ -1211,7 +1195,7 @@
       "note": ""
      }
     ],
-    "good": [
+    "okay": [
      {
       "key": "Yoohee",
       "note": ""
@@ -1232,8 +1216,7 @@
       "key": "Ullrid",
       "note": ""
      }
-    ],
-    "okay": []
+    ]
    },
    "other": [],
    "avoid": []
@@ -1268,207 +1251,152 @@
   },
   "Ullrid": {
    "elem": "Physical",
-   "src": 2,
+   "src": 1,
    "entries": [
     {
      "key": "Vector",
-     "rank": "S",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
-     "req": "loreley",
-     "note": "",
+     "rank": "BIS",
+     "want": null,
+     "req": "",
+     "note": "Requirement: Loreley",
      "rule": {
       "any": [
-       "Loreley",
-       "Vector"
+       "Vector",
+       "Loreley"
       ]
      },
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Lainie",
-     "rank": "A",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "Good",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Voymastina",
-     "rank": "A",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "Good",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Cheyanne",
-     "rank": "A",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "Good",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Koleda",
-     "rank": "A",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "Good",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Harpsy",
-     "rank": "A",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
-     "req": "ullrid v4",
-     "note": "lower uptime below v4",
+     "rank": "Good",
+     "want": null,
+     "req": "",
+     "note": "Requirement: V4\nSlightly lower uptime below V4",
      "rule": null,
-     "vreq": [
-      {
-       "doll": "Ullrid",
-       "min": 4
-      }
-     ],
-     "src": 2
+     "vreq": [],
+     "src": 1
     },
     {
      "key": "Yoohee",
-     "rank": "B",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "Okay",
+     "want": null,
      "req": "",
-     "note": "doesnt affect mark of prey",
+     "note": "Doesn't affect Mark of Prey",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Sextans",
-     "rank": "B",
-     "want": [
-      "Crit DMG",
-      "Attack Boost",
-      "Crit Rate"
-     ],
+     "rank": "Okay",
+     "want": null,
      "req": "",
-     "note": "doesnt affect mark of prey",
+     "note": "Doesn't affect Mark of Prey",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Belka",
-     "rank": "B",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
-     "req": "movement",
-     "note": "must move before every skill",
+     "rank": "Okay",
+     "want": null,
+     "req": "",
+     "note": "Requirement: Movement before every skill",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Sharkry",
-     "rank": "C",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "Okay",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Littara",
-     "rank": "C",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "Okay",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Vepley",
-     "rank": "C",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "Okay",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Ullrid",
-     "rank": "C",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "Okay",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     }
    ],
    "rec": {
     "best": [
      {
       "key": "Vector",
-      "note": "loreley or vector in a team"
-     },
+      "note": "Requirement: Loreley"
+     }
+    ],
+    "good": [
      {
       "key": "Lainie",
       "note": ""
@@ -1487,21 +1415,21 @@
      },
      {
       "key": "Harpsy",
-      "note": "ullrid v4"
+      "note": "Requirement: V4\nSlightly lower uptime below V4"
      }
     ],
-    "good": [
+    "okay": [
      {
       "key": "Yoohee",
-      "note": ""
+      "note": "Doesn't affect Mark of Prey"
      },
      {
       "key": "Sextans",
-      "note": ""
+      "note": "Doesn't affect Mark of Prey"
      },
      {
       "key": "Belka",
-      "note": "must move before every skill"
+      "note": "Requirement: Movement before every skill"
      },
      {
       "key": "Sharkry",
@@ -1519,8 +1447,7 @@
       "key": "Ullrid",
       "note": ""
      }
-    ],
-    "okay": []
+    ]
    },
    "other": [],
    "avoid": []
@@ -1530,8 +1457,23 @@
    "src": 1,
    "entries": [
     {
-     "key": "Yoohee",
+     "key": "Vector",
      "rank": "BIS",
+     "want": null,
+     "req": "",
+     "note": "Requirement: Loreley",
+     "rule": {
+      "any": [
+       "Vector",
+       "Loreley"
+      ]
+     },
+     "vreq": [],
+     "src": 1
+    },
+    {
+     "key": "Yoohee",
+     "rank": "Good",
      "want": null,
      "req": "",
      "note": "",
@@ -1541,7 +1483,7 @@
     },
     {
      "key": "Lainie",
-     "rank": "BIS",
+     "rank": "Good",
      "want": null,
      "req": "",
      "note": "",
@@ -1550,7 +1492,17 @@
      "src": 1
     },
     {
-     "key": "Ullrid",
+     "key": "Cheyanne",
+     "rank": "Good",
+     "want": null,
+     "req": "",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 1
+    },
+    {
+     "key": "Koleda",
      "rank": "Good",
      "want": null,
      "req": "",
@@ -1561,7 +1513,7 @@
     },
     {
      "key": "Sharkry",
-     "rank": "Good",
+     "rank": "Okay",
      "want": null,
      "req": "",
      "note": "",
@@ -1571,7 +1523,7 @@
     },
     {
      "key": "Littara",
-     "rank": "Good",
+     "rank": "Okay",
      "want": null,
      "req": "",
      "note": "",
@@ -1581,7 +1533,7 @@
     },
     {
      "key": "Vepley",
-     "rank": "Good",
+     "rank": "Okay",
      "want": null,
      "req": "",
      "note": "",
@@ -1590,17 +1542,12 @@
      "src": 1
     },
     {
-     "key": "Vector",
+     "key": "Ullrid",
      "rank": "Okay",
      "want": null,
      "req": "",
      "note": "",
-     "rule": {
-      "any": [
-       "Vector",
-       "Loreley"
-      ]
-     },
+     "rule": null,
      "vreq": [],
      "src": 1
     }
@@ -1608,19 +1555,29 @@
    "rec": {
     "best": [
      {
+      "key": "Vector",
+      "note": "Requirement: Loreley"
+     }
+    ],
+    "good": [
+     {
       "key": "Yoohee",
       "note": ""
      },
      {
       "key": "Lainie",
       "note": ""
-     }
-    ],
-    "good": [
+     },
      {
-      "key": "Ullrid",
+      "key": "Cheyanne",
       "note": ""
      },
+     {
+      "key": "Koleda",
+      "note": ""
+     }
+    ],
+    "okay": [
      {
       "key": "Sharkry",
       "note": ""
@@ -1632,11 +1589,9 @@
      {
       "key": "Vepley",
       "note": ""
-     }
-    ],
-    "okay": [
+     },
      {
-      "key": "Vector",
+      "key": "Ullrid",
       "note": ""
      }
     ]
@@ -1647,99 +1602,16 @@
   "Papasha": {
    "elem": "Physical",
    "src": 1,
-   "entries": [
-    {
-     "key": "Yoohee",
-     "rank": "BIS",
-     "want": null,
-     "req": "",
-     "note": "",
-     "rule": null,
-     "vreq": [],
-     "src": 1
-    },
-    {
-     "key": "Vepley",
-     "rank": "BIS",
-     "want": null,
-     "req": "",
-     "note": "",
-     "rule": null,
-     "vreq": [],
-     "src": 1
-    },
-    {
-     "key": "Tololo",
-     "rank": "BIS",
-     "want": null,
-     "req": "",
-     "note": "",
-     "rule": null,
-     "vreq": [],
-     "src": 1
-    },
-    {
-     "key": "Ullrid",
-     "rank": "Good",
-     "want": null,
-     "req": "",
-     "note": "",
-     "rule": null,
-     "vreq": [],
-     "src": 1
-    },
-    {
-     "key": "Papasha",
-     "rank": "Good",
-     "want": null,
-     "req": "",
-     "note": "",
-     "rule": null,
-     "vreq": [],
-     "src": 1
-    }
-   ],
+   "entries": [],
    "rec": {
-    "best": [
-     {
-      "key": "Yoohee",
-      "note": ""
-     },
-     {
-      "key": "Vepley",
-      "note": ""
-     },
-     {
-      "key": "Tololo",
-      "note": ""
-     }
-    ],
-    "good": [
-     {
-      "key": "Ullrid",
-      "note": ""
-     },
-     {
-      "key": "Papasha",
-      "note": ""
-     }
-    ],
+    "best": [],
+    "good": [],
     "okay": []
    },
    "other": [
     {
-     "lv": "good",
-     "text": "crit/cdmg/atk",
-     "note": ""
-    },
-    {
-     "lv": "good",
-     "text": "5% atk",
-     "note": ""
-    },
-    {
-     "lv": "good",
-     "text": "cdmg/atk",
+     "lv": "best",
+     "text": "Any",
      "note": ""
     }
    ],
@@ -1784,30 +1656,312 @@
   "Groza": {
    "elem": "Physical",
    "src": 1,
+   "entries": [],
+   "rec": {
+    "best": [],
+    "good": [],
+    "okay": []
+   },
+   "other": [
+    {
+     "lv": "best",
+     "text": "Any",
+     "note": ""
+    }
+   ],
+   "avoid": []
+  },
+  "Cecilia": {
+   "elem": "Burn",
+   "src": 2,
    "entries": [
     {
-     "key": "Centaureissi",
-     "rank": "Okay",
-     "want": null,
+     "key": "Vector",
+     "rank": "S",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "",
+     "note": "",
+     "rule": {
+      "any": [
+       "Vector",
+       "Loreley"
+      ]
+     },
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Loreley",
+     "rank": "S",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "V6",
+     "note": "Needs testing",
+     "rule": null,
+     "vreq": [
+      {
+       "doll": null,
+       "min": 6
+      }
+     ],
+     "src": 2
+    },
+    {
+     "key": "Nikketa",
+     "rank": "S",
+     "want": [
+      "Crit Rate",
+      "Attack Boost",
+      "Crit DMG"
+     ],
+     "req": "V6 & Mityl",
+     "note": "Hydro buff from Lv3 hydro tiles",
+     "rule": null,
+     "vreq": [
+      {
+       "doll": null,
+       "min": 6
+      }
+     ],
+     "src": 2
+    },
+    {
+     "key": "Dushevnaya",
+     "rank": "A",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 1
+     "src": 2
+    },
+    {
+     "key": "Robella",
+     "rank": "A",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Lind",
+     "rank": "A",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Cheyanne",
+     "rank": "A",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Soppo",
+     "rank": "A",
+     "want": [
+      "Crit Rate",
+      "Attack Boost",
+      "Crit DMG"
+     ],
+     "req": "",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Koleda",
+     "rank": "A",
+     "want": [
+      "Crit Rate",
+      "Attack Boost",
+      "Crit DMG"
+     ],
+     "req": "",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Cecilia",
+     "rank": "A",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Harpsy",
+     "rank": "B",
+     "want": [
+      "Crit Rate",
+      "Attack Boost",
+      "Crit DMG"
+     ],
+     "req": "",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Sharkry",
+     "rank": "C",
+     "want": [
+      "Crit Rate",
+      "Attack Boost",
+      "Crit DMG"
+     ],
+     "req": "",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Littara",
+     "rank": "C",
+     "want": [
+      "Crit Rate",
+      "Attack Boost",
+      "Crit DMG"
+     ],
+     "req": "",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Vepley",
+     "rank": "C",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
     }
    ],
    "rec": {
-    "best": [],
-    "good": [],
+    "best": [
+     {
+      "key": "Vector",
+      "note": ""
+     },
+     {
+      "key": "Loreley",
+      "note": "Requirement: V6\nNeeds testing"
+     },
+     {
+      "key": "Nikketa",
+      "note": "Requirement: V6 & Mityl\nHydro buff from Lv3 hydro tiles"
+     }
+    ],
+    "good": [
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Robella",
+      "note": ""
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Soppo",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     },
+     {
+      "key": "Cecilia",
+      "note": ""
+     }
+    ],
     "okay": [
      {
-      "key": "Centaureissi",
+      "key": "Harpsy",
+      "note": ""
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     },
+     {
+      "key": "Ullrid",
       "note": ""
      }
     ]
    },
    "other": [],
-   "avoid": []
+   "avoid": [
+    {
+     "key": "Mechty",
+     "note": "Sup with same effect as BA isn't BA"
+    }
+   ]
   },
   "Loreley": {
    "elem": "Burn",
@@ -1822,7 +1976,7 @@
       "Crit DMG"
      ],
      "req": "",
-     "note": "teamwide random buffs",
+     "note": "Teamwide random buffs",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -1917,6 +2071,34 @@
      "src": 2
     },
     {
+     "key": "Robella",
+     "rank": "A",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "Cecilia",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Cecilia",
+     "rank": "A",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "Cecilia",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
      "key": "Sharkry",
      "rank": "C",
      "want": [
@@ -1963,7 +2145,7 @@
     "best": [
      {
       "key": "Ksenia",
-      "note": "teamwide random buffs"
+      "note": "Teamwide random buffs"
      },
      {
       "key": "Vector",
@@ -1988,6 +2170,14 @@
      {
       "key": "Koleda",
       "note": ""
+     },
+     {
+      "key": "Robella",
+      "note": "Requirement: Cecilia"
+     },
+     {
+      "key": "Cecilia",
+      "note": "Requirement: Cecilia"
      }
     ],
     "good": [
@@ -2103,6 +2293,34 @@
      "src": 2
     },
     {
+     "key": "Robella",
+     "rank": "A",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "Cecilia",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Cecilia",
+     "rank": "A",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "Cecilia",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
      "key": "Sakura",
      "rank": "B",
      "want": [
@@ -2111,7 +2329,7 @@
       "Crit DMG"
      ],
      "req": "",
-     "note": "doesnt affect s2",
+     "note": "Doesn't affect S2",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -2125,7 +2343,7 @@
       "Crit DMG"
      ],
      "req": "",
-     "note": "doesnt affect s2 or t1",
+     "note": "Doesn't affect S2 or T1",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -2198,16 +2416,24 @@
      {
       "key": "Koleda",
       "note": ""
+     },
+     {
+      "key": "Robella",
+      "note": "Requirement: Cecilia"
+     },
+     {
+      "key": "Cecilia",
+      "note": "Requirement: Cecilia"
      }
     ],
     "good": [
      {
       "key": "Sakura",
-      "note": "doesnt affect s2"
+      "note": "Doesn't affect S2"
      },
      {
       "key": "Faelynn",
-      "note": "doesnt affect s2 or t1"
+      "note": "Doesn't affect S2 or T1"
      },
      {
       "key": "Sharkry",
@@ -2228,7 +2454,7 @@
    "avoid": [
     {
      "key": "Harpsy",
-     "note": "sakura mark doesnt trigger harpsy key"
+     "note": "Sakura mark doesnt trigger Harpsy key"
     }
    ]
   },
@@ -2347,8 +2573,36 @@
       "Attack Boost",
       "Crit DMG"
      ],
-     "req": "atk after fumos",
-     "note": "fixed key 4, attack after tin soldiers",
+     "req": "After fumos",
+     "note": "Fixed key 4, attack after tin soldiers",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Robella",
+     "rank": "A",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "Cecilia",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Cecilia",
+     "rank": "A",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "Cecilia",
+     "note": "",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -2456,7 +2710,15 @@
      },
      {
       "key": "Harpsy",
-      "note": "fixed key 4, attack after tin soldiers"
+      "note": "Requirement: After fumos\nFixed key 4, attack after tin soldiers"
+     },
+     {
+      "key": "Robella",
+      "note": "Requirement: Cecilia"
+     },
+     {
+      "key": "Cecilia",
+      "note": "Requirement: Cecilia"
      }
     ],
     "good": [
@@ -2488,16 +2750,12 @@
   },
   "Qiuhua": {
    "elem": "Burn",
-   "src": 2,
+   "src": 1,
    "entries": [
     {
      "key": "Vector",
-     "rank": "S",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "",
      "rule": {
@@ -2507,175 +2765,147 @@
       ]
      },
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Loreley",
-     "rank": "S",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Nikketa",
-     "rank": "S",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
-     "req": "mityl",
-     "note": "must stand on lv3 hydro tile",
+     "rank": "BIS",
+     "want": null,
+     "req": "",
+     "note": "Requirement: mityl\nmust stand on lv3 hydro tile",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Dushevnaya",
-     "rank": "A",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Lind",
-     "rank": "A",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Cheyanne",
-     "rank": "A",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Soppo",
-     "rank": "A",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Koleda",
-     "rank": "A",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
+    },
+    {
+     "key": "Robella",
+     "rank": "BIS",
+     "want": null,
+     "req": "",
+     "note": "Requirement: cecilia",
+     "rule": null,
+     "vreq": [],
+     "src": 1
+    },
+    {
+     "key": "Cecilia",
+     "rank": "BIS",
+     "want": null,
+     "req": "",
+     "note": "Requirement: cecilia",
+     "rule": null,
+     "vreq": [],
+     "src": 1
     },
     {
      "key": "Qiuhua",
-     "rank": "B",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "Good",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Harpsy",
-     "rank": "B",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "Good",
+     "want": null,
      "req": "",
      "note": "fixed key 4 is needed",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Sharkry",
-     "rank": "C",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "Good",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Littara",
-     "rank": "C",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "Good",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Vepley",
-     "rank": "C",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "Good",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     }
    ],
    "rec": {
@@ -2690,7 +2920,7 @@
      },
      {
       "key": "Nikketa",
-      "note": "must stand on lv3 hydro tile"
+      "note": "Requirement: mityl\nmust stand on lv3 hydro tile"
      },
      {
       "key": "Dushevnaya",
@@ -2711,6 +2941,14 @@
      {
       "key": "Koleda",
       "note": ""
+     },
+     {
+      "key": "Robella",
+      "note": "Requirement: cecilia"
+     },
+     {
+      "key": "Cecilia",
+      "note": "Requirement: cecilia"
      }
     ],
     "good": [
@@ -2987,54 +3225,301 @@
   },
   "Centaureissi": {
    "elem": "Burn",
-   "src": 1,
+   "src": 2,
    "entries": [
     {
-     "key": "Ksenia",
-     "rank": "BIS",
-     "want": null,
+     "key": "Vector",
+     "rank": "S",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "",
+     "note": "",
+     "rule": {
+      "any": [
+       "Vector",
+       "Loreley"
+      ]
+     },
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Dushevnaya",
+     "rank": "A",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 1
+     "src": 2
+    },
+    {
+     "key": "Robella",
+     "rank": "A",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "",
+     "note": "Slightly lower uptime without Cecilia",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Lind",
+     "rank": "A",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Cheyanne",
+     "rank": "A",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Soppo",
+     "rank": "A",
+     "want": [
+      "Crit Rate",
+      "Attack Boost",
+      "Crit DMG"
+     ],
+     "req": "",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Koleda",
+     "rank": "A",
+     "want": [
+      "Crit Rate",
+      "Attack Boost",
+      "Crit DMG"
+     ],
+     "req": "",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Cecilia",
+     "rank": "A",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "",
+     "note": "Slightly lower uptime without Cecilia",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Qiuhua",
+     "rank": "B",
+     "want": [
+      "Crit Rate",
+      "Attack Boost",
+      "Crit DMG"
+     ],
+     "req": "",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Sharkry",
+     "rank": "C",
+     "want": [
+      "Crit Rate",
+      "Attack Boost",
+      "Crit DMG"
+     ],
+     "req": "",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Littara",
+     "rank": "C",
+     "want": [
+      "Crit Rate",
+      "Attack Boost",
+      "Crit DMG"
+     ],
+     "req": "",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Vepley",
+     "rank": "C",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Qiongjiu",
+     "rank": "D",
+     "want": [
+      "Crit Rate",
+      "Attack Boost",
+      "Crit DMG"
+     ],
+     "req": "",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
     },
     {
      "key": "Cheeta",
-     "rank": "BIS",
-     "want": null,
+     "rank": "D",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
      "req": "",
-     "note": "",
+     "note": "Reissi DMG is high, reducing value",
      "rule": null,
      "vreq": [],
-     "src": 1
+     "src": 2
+    },
+    {
+     "key": "Ksenia",
+     "rank": "D",
+     "want": [
+      "Health Boost",
+      "Attack Boost",
+      "Crit DMG"
+     ],
+     "req": "No Loreley",
+     "note": "Reissi DMG is high, reducing value",
+     "rule": null,
+     "vreq": [],
+     "src": 2
     }
    ],
    "rec": {
     "best": [
      {
-      "key": "Ksenia",
+      "key": "Vector",
+      "note": ""
+     }
+    ],
+    "good": [
+     {
+      "key": "Dushevnaya",
+      "note": ""
+     },
+     {
+      "key": "Robella",
+      "note": "Slightly lower uptime without Cecilia"
+     },
+     {
+      "key": "Lind",
+      "note": ""
+     },
+     {
+      "key": "Cheyanne",
+      "note": ""
+     },
+     {
+      "key": "Soppo",
+      "note": ""
+     },
+     {
+      "key": "Koleda",
+      "note": ""
+     },
+     {
+      "key": "Cecilia",
+      "note": "Slightly lower uptime without Cecilia"
+     }
+    ],
+    "okay": [
+     {
+      "key": "Qiuhua",
+      "note": ""
+     },
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     },
+     {
+      "key": "Ullrid",
+      "note": ""
+     },
+     {
+      "key": "Qiongjiu",
       "note": ""
      },
      {
       "key": "Cheeta",
-      "note": ""
+      "note": "Reissi DMG is high, reducing value"
+     },
+     {
+      "key": "Ksenia",
+      "note": "Requirement: No Loreley\nReissi DMG is high, reducing value"
      }
-    ],
-    "good": [],
-    "okay": []
+    ]
    },
-   "other": [
-    {
-     "lv": "good",
-     "text": "Any damage keys",
-     "note": ""
-    }
-   ],
+   "other": [],
    "avoid": []
   },
   "Qiongjiu": {
-   "elem": "Burn",
+   "elem": "Sentinel",
    "src": 2,
    "entries": [
     {
@@ -3064,12 +3549,12 @@
       "Attack Boost",
       "Crit DMG"
      ],
-     "req": "",
-     "note": "qiongjiu v4",
+     "req": "V4",
+     "note": "",
      "rule": null,
      "vreq": [
       {
-       "doll": "Qiongjiu",
+       "doll": null,
        "min": 4
       }
      ],
@@ -3167,8 +3652,22 @@
       "Attack Boost",
       "Crit DMG"
      ],
-     "req": "6 sup atks",
-     "note": "team needs to trigger all 6 sup atks, qj use ult",
+     "req": "Ult only",
+     "note": "",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Robella",
+     "rank": "A",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "Cecilia",
+     "note": "",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -3181,7 +3680,21 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "ult first in round",
+     "req": "Ult only",
+     "note": "Ult 1st every round",
+     "rule": null,
+     "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Cecilia",
+     "rank": "A",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "Cecilia",
      "note": "",
      "rule": null,
      "vreq": [],
@@ -3252,7 +3765,7 @@
      },
      {
       "key": "Harpsy",
-      "note": "qiongjiu v4"
+      "note": "Requirement: V4"
      },
      {
       "key": "Dushevnaya",
@@ -3280,11 +3793,19 @@
      },
      {
       "key": "Qiuhua",
-      "note": "team needs to trigger all 6 sup atks, qj use ult"
+      "note": "Requirement: Ult only"
+     },
+     {
+      "key": "Robella",
+      "note": "Requirement: Cecilia"
      },
      {
       "key": "Asteria",
-      "note": "ult first in round"
+      "note": "Requirement: Ult only\nUlt 1st every round"
+     },
+     {
+      "key": "Cecilia",
+      "note": "Requirement: Cecilia"
      }
     ],
     "good": [
@@ -3307,7 +3828,23 @@
     ],
     "okay": []
    },
-   "other": [],
+   "other": [
+    {
+     "lv": "best",
+     "text": "#REF!",
+     "note": ""
+    },
+    {
+     "lv": "good",
+     "text": "#REF!",
+     "note": ""
+    },
+    {
+     "lv": "okay",
+     "text": "#REF!",
+     "note": ""
+    }
+   ],
    "avoid": []
   },
   "Ksenia": {
@@ -3671,8 +4208,8 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "ranking",
-     "note": "skills hit enemies and allies. not for auto/mobbing",
+     "req": "Ranking",
+     "note": "S1/S2 hit both enemies and allies",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -3685,12 +4222,12 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "loreley",
+     "req": "Loreley",
      "note": "",
      "rule": {
       "any": [
-       "Loreley",
-       "Vector"
+       "Vector",
+       "Loreley"
       ]
      },
      "vreq": [],
@@ -3788,7 +4325,7 @@
       "Attack Boost",
       "Crit DMG"
      ],
-     "req": "fixed key 2",
+     "req": "Fixed key 2",
      "note": "",
      "rule": null,
      "vreq": [],
@@ -3841,11 +4378,11 @@
     "best": [
      {
       "key": "Cheeta",
-      "note": "dummy ranking, \nskills hit enemies and allies. not for auto/mobbing"
+      "note": "Requirement: Ranking\nS1/S2 hit both enemies and allies"
      },
      {
       "key": "Vector",
-      "note": "loreley or vector in a team"
+      "note": "Requirement: Loreley"
      },
      {
       "key": "Dushevnaya",
@@ -3873,7 +4410,7 @@
      },
      {
       "key": "Harpsy",
-      "note": "fixed key 2"
+      "note": "Requirement: Fixed key 2"
      }
     ],
     "good": [
@@ -3896,7 +4433,7 @@
    "avoid": [
     {
      "key": "Sakura",
-     "note": "doesnt affect lacerating wound, sanguine emblem"
+     "note": "Doesn't affect lacerating or sanguine"
     }
    ]
   },
@@ -3912,12 +4449,12 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "loreley",
+     "req": "Loreley",
      "note": "",
      "rule": {
       "any": [
-       "Loreley",
-       "Vector"
+       "Vector",
+       "Loreley"
       ]
      },
      "vreq": [],
@@ -4110,7 +4647,7 @@
     "best": [
      {
       "key": "Vector",
-      "note": "loreley/vector in a team"
+      "note": "Requirement: Loreley"
      },
      {
       "key": "Jiangyu",
@@ -4354,7 +4891,7 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "loreley",
+     "req": "Loreley",
      "note": "",
      "rule": {
       "any": [
@@ -4373,7 +4910,7 @@
       "Attack Boost",
       "Crit DMG"
      ],
-     "req": "fixed key 5",
+     "req": "Fixed key 5",
      "note": "",
      "rule": null,
      "vreq": [],
@@ -4444,7 +4981,7 @@
       "Crit Rate"
      ],
      "req": "",
-     "note": "doesnt effect s2 or expansion key",
+     "note": "Doesn't affect S2 or expansion key",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -4496,11 +5033,11 @@
     "best": [
      {
       "key": "Vector",
-      "note": "vector or loreley in a team"
+      "note": "Requirement: Loreley"
      },
      {
       "key": "Harpsy",
-      "note": "fixed key 5"
+      "note": "Requirement: Fixed key 5"
      },
      {
       "key": "Dushevnaya",
@@ -4522,7 +5059,7 @@
     "good": [
      {
       "key": "Yoohee",
-      "note": "doesnt effect s2 or expansion key"
+      "note": "Doesn't affect S2 or expansion key"
      },
      {
       "key": "Sharkry",
@@ -4767,7 +5304,7 @@
       "Crit Rate"
      ],
      "req": "",
-     "note": "slightly better uptime at v6 or with loreley",
+     "note": "Bit better uptime with V6 or Loreley",
      "rule": {
       "any": [
        "Vector",
@@ -4898,7 +5435,7 @@
       "Crit Rate"
      ],
      "req": "",
-     "note": "frozen/frigid count as movement debuffs",
+     "note": "Frozen & frigid are movement debuffs",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -4922,7 +5459,7 @@
     "best": [
      {
       "key": "Vector",
-      "note": "slightly better uptime at v6 or with loreley"
+      "note": "Bit better uptime with V6 or Loreley"
      },
      {
       "key": "Dushevnaya",
@@ -4960,7 +5497,7 @@
      },
      {
       "key": "Lotta",
-      "note": "frozen/frigid count as movement debuffs"
+      "note": "Frozen & frigid are movement debuffs"
      },
      {
       "key": "Vepley",
@@ -4973,7 +5510,7 @@
    "avoid": [
     {
      "key": "Sakura",
-     "note": "doesnt affect targeted or typeless dmg"
+     "note": "Doesn't affect targeted or typeless DMG"
     }
    ]
   },
@@ -5060,11 +5597,11 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "soppo or loreley",
+     "req": "Soppo or Lore",
      "note": "",
      "rule": {
       "any": [
-       "Soppo",
+       "Vector",
        "Loreley"
       ]
      },
@@ -5164,7 +5701,7 @@
       "Crit DMG"
      ],
      "req": "",
-     "note": "no debuff applied before s2",
+     "note": "No debuff applied before S2",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -5178,7 +5715,7 @@
       "Crit Rate"
      ],
      "req": "",
-     "note": "doesnt affect s2",
+     "note": "Doesn't affect S2",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -5220,7 +5757,7 @@
       "Crit Rate"
      ],
      "req": "",
-     "note": "frozen/frigid count as movement debuffs",
+     "note": "Frozen & frigid are movement debuffs",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -5244,7 +5781,7 @@
     "best": [
      {
       "key": "Vector",
-      "note": "soppo or loreley in a team"
+      "note": "Requirement: Soppo or Lore"
      },
      {
       "key": "Dushevnaya",
@@ -5274,11 +5811,11 @@
     "good": [
      {
       "key": "Harpsy",
-      "note": "no debuff applied before s2"
+      "note": "No debuff applied before S2"
      },
      {
       "key": "Yoohee",
-      "note": "doesnt affect s2"
+      "note": "Doesn't affect S2"
      },
      {
       "key": "Sharkry",
@@ -5290,7 +5827,7 @@
      },
      {
       "key": "Lotta",
-      "note": "frozen/frigid count as movement debuffs"
+      "note": "Frozen & frigid are movement debuffs"
      },
      {
       "key": "Vepley",
@@ -5314,11 +5851,11 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "soppo or loreley",
+     "req": "Soppo or Lore",
      "note": "",
      "rule": {
       "any": [
-       "Soppo",
+       "Vector",
        "Loreley"
       ]
      },
@@ -5424,20 +5961,6 @@
      "src": 2
     },
     {
-     "key": "Harpsy",
-     "rank": "A",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
-     "req": "atk after linked",
-     "note": "",
-     "rule": null,
-     "vreq": [],
-     "src": 2
-    },
-    {
      "key": "Peri",
      "rank": "B",
      "want": [
@@ -5488,7 +6011,7 @@
       "Crit Rate"
      ],
      "req": "",
-     "note": "frozen/frigid count as movement debuffs",
+     "note": "Frozen & frigid are movement debuffs",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -5512,7 +6035,7 @@
     "best": [
      {
       "key": "Vector",
-      "note": "soppo or loreley in a team"
+      "note": "Requirement: Soppo or Lore"
      },
      {
       "key": "Dushevnaya",
@@ -5541,10 +6064,6 @@
      {
       "key": "Koleda",
       "note": ""
-     },
-     {
-      "key": "Harpsy",
-      "note": "atk after linked"
      }
     ],
     "good": [
@@ -5562,7 +6081,7 @@
      },
      {
       "key": "Lotta",
-      "note": "frozen/frigid count as movement debuffs"
+      "note": "Frozen & frigid are movement debuffs"
      },
      {
       "key": "Vepley",
@@ -5870,12 +6389,12 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "loreley",
+     "req": "Loreley",
      "note": "",
      "rule": {
       "any": [
-       "Loreley",
-       "Vector"
+       "Vector",
+       "Loreley"
       ]
      },
      "vreq": [],
@@ -5890,7 +6409,7 @@
       "Crit Rate"
      ],
      "req": "",
-     "note": "need 1 more corro doll in team",
+     "note": "Need 1 more corro doll in team",
      "rule": {
       "elem": "Corrosion",
       "n": 1
@@ -5983,25 +6502,6 @@
      "src": 2
     },
     {
-     "key": "Faelynn",
-     "rank": "A",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
-     "req": "basti v2, spawn",
-     "note": "needs faelynn fk4, basti v2, 2 spawns within 3x3",
-     "rule": null,
-     "vreq": [
-      {
-       "doll": "Basti",
-       "min": 2
-      }
-     ],
-     "src": 2
-    },
-    {
      "key": "Phaetusa",
      "rank": "B",
      "want": [
@@ -6013,6 +6513,25 @@
      "note": "",
      "rule": null,
      "vreq": [],
+     "src": 2
+    },
+    {
+     "key": "Faelynn",
+     "rank": "B",
+     "want": [
+      "Crit Rate",
+      "Attack Boost",
+      "Crit DMG"
+     ],
+     "req": "",
+     "note": "FK4 & Basti V2 & nearby spawns for full",
+     "rule": null,
+     "vreq": [
+      {
+       "doll": "Basti",
+       "min": 2
+      }
+     ],
      "src": 2
     },
     {
@@ -6076,11 +6595,11 @@
     "best": [
      {
       "key": "Vector",
-      "note": "loreley or vector in a team"
+      "note": "Requirement: Loreley"
      },
      {
       "key": "Nemesis Gnosis",
-      "note": "need 1 more corro doll in team"
+      "note": "Need 1 more corro doll in team"
      },
      {
       "key": "Dushevnaya",
@@ -6105,16 +6624,16 @@
      {
       "key": "Koleda",
       "note": ""
-     },
-     {
-      "key": "Faelynn",
-      "note": "needs faelynn fk4, basti v2, 2 spawns within 3x3"
      }
     ],
     "good": [
      {
       "key": "Phaetusa",
       "note": ""
+     },
+     {
+      "key": "Faelynn",
+      "note": "FK4 & Basti V2 & nearby spawns for full"
      },
      {
       "key": "Sharkry",
@@ -6162,7 +6681,7 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "loreley",
+     "req": "Loreley",
      "note": "",
      "rule": {
       "any": [
@@ -6182,12 +6701,10 @@
       "Crit Rate"
      ],
      "req": "",
-     "note": "need 1 more corro or sniper doll in team",
+     "note": "Need 1 more corro doll in team",
      "rule": {
       "elem": "Corrosion",
-      "n": 1,
-      "soft": true,
-      "alt": "sniper"
+      "n": 1
      },
      "vreq": [],
      "src": 2
@@ -6270,8 +6787,8 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "bossing",
-     "note": "value slightly drops if mobs on field",
+     "req": "Bossing",
+     "note": "Value drops if mobs on field",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -6323,11 +6840,11 @@
     "best": [
      {
       "key": "Vector",
-      "note": "vector or loreley in a team"
+      "note": "Requirement: Loreley"
      },
      {
       "key": "Nemesis Gnosis",
-      "note": "need 1 more corro or sniper doll in team"
+      "note": "Need 1 more corro doll in team"
      },
      {
       "key": "Dushevnaya",
@@ -6351,7 +6868,7 @@
      },
      {
       "key": "Yoohee",
-      "note": "bossing"
+      "note": "Requirement: Bossing\nValue drops if mobs on field"
      }
     ],
     "good": [
@@ -6385,15 +6902,34 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "basti v4",
-     "note": "not triggered below v4",
+     "req": "V4",
+     "note": "",
      "rule": null,
      "vreq": [
       {
-       "doll": "Basti",
+       "doll": null,
        "min": 4
       }
      ],
+     "src": 2
+    },
+    {
+     "key": "Vector",
+     "rank": "S",
+     "want": [
+      "Attack Boost",
+      "Crit DMG",
+      "Crit Rate"
+     ],
+     "req": "Loreley",
+     "note": "",
+     "rule": {
+      "any": [
+       "Vector",
+       "Loreley"
+      ]
+     },
+     "vreq": [],
      "src": 2
     },
     {
@@ -6405,7 +6941,7 @@
       "Crit Rate"
      ],
      "req": "",
-     "note": "need 1 more corro doll in team",
+     "note": "Need 1 more corro doll in team",
      "rule": {
       "elem": "Corrosion",
       "n": 1
@@ -6506,7 +7042,7 @@
       "Crit DMG"
      ],
      "req": "",
-     "note": "doesnt affect t1",
+     "note": "Doesn't affect T1",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -6558,11 +7094,15 @@
     "best": [
      {
       "key": "Cheeta",
-      "note": "not triggered below v4"
+      "note": "Requirement: V4"
+     },
+     {
+      "key": "Vector",
+      "note": "Requirement: Loreley"
      },
      {
       "key": "Nemesis Gnosis",
-      "note": "need 1 more corro doll in team"
+      "note": "Need 1 more corro doll in team"
      },
      {
       "key": "Dushevnaya",
@@ -6592,7 +7132,7 @@
     "good": [
      {
       "key": "Faelynn",
-      "note": "doesnt affect t1"
+      "note": "Doesn't affect T1"
      },
      {
       "key": "Sharkry",
@@ -6642,18 +7182,14 @@
   },
   "Phaetusa": {
    "elem": "Corrosion",
-   "src": 2,
+   "src": 1,
    "entries": [
     {
      "key": "Vector",
-     "rank": "S",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
-     "req": "loreley",
-     "note": "",
+     "rank": "BIS",
+     "want": null,
+     "req": "",
+     "note": "Requirement: loreley",
      "rule": {
       "any": [
        "Vector",
@@ -6661,16 +7197,12 @@
       ]
      },
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Nemesis Gnosis",
-     "rank": "A",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "need 1 more corro doll in team",
      "rule": {
@@ -6678,196 +7210,144 @@
       "n": 1
      },
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Dushevnaya",
-     "rank": "A",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Lind",
-     "rank": "A",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Yoohee",
-     "rank": "A",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Basti",
-     "rank": "A",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Cheyanne",
-     "rank": "A",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Sextans",
-     "rank": "A",
-     "want": [
-      "Crit DMG",
-      "Attack Boost",
-      "Crit Rate"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Koleda",
-     "rank": "A",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Phaetusa",
-     "rank": "B",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "Good",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Sakura",
-     "rank": "B",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "Good",
+     "want": null,
      "req": "",
      "note": "doesnt affect lacerating wound",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Faelynn",
-     "rank": "B",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "Good",
+     "want": null,
      "req": "",
      "note": "doesnt affect lacerating wound or t1",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Sharkry",
-     "rank": "C",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "Good",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Littara",
-     "rank": "C",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "Good",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Vepley",
-     "rank": "C",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "Good",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     }
    ],
    "rec": {
     "best": [
      {
       "key": "Vector",
-      "note": "vector or loreley in a team"
+      "note": "Requirement: loreley"
      },
      {
       "key": "Nemesis Gnosis",
@@ -6935,18 +7415,14 @@
   },
   "Lind": {
    "elem": "Corrosion",
-   "src": 2,
+   "src": 1,
    "entries": [
     {
      "key": "Vector",
-     "rank": "S",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
-     "req": "loreley",
-     "note": "",
+     "rank": "BIS",
+     "want": null,
+     "req": "",
+     "note": "Requirement: loreley",
      "rule": {
       "any": [
        "Vector",
@@ -6954,16 +7430,12 @@
       ]
      },
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Nemesis Gnosis",
-     "rank": "A",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "need 1 more corro doll in team",
      "rule": {
@@ -6971,220 +7443,154 @@
       "n": 1
      },
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Dushevnaya",
-     "rank": "A",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Lind",
-     "rank": "A",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Sakura",
-     "rank": "A",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Basti",
-     "rank": "A",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Cheyanne",
-     "rank": "A",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Koleda",
-     "rank": "A",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "BIS",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Welrod",
-     "rank": "A",
-     "want": [
-      "Health Boost",
-      "Attack Boost",
-      "Crit DMG"
-     ],
-     "req": "fixed key 6",
-     "note": "",
+     "rank": "BIS",
+     "want": null,
+     "req": "",
+     "note": "Requirement: fixed key 6",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Harpsy",
-     "rank": "A",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
-     "req": "lind v3",
-     "note": "",
+     "rank": "BIS",
+     "want": null,
+     "req": "",
+     "note": "Requirement: lind v3",
      "rule": null,
-     "vreq": [
-      {
-       "doll": "Lind",
-       "min": 3
-      }
-     ],
-     "src": 2
+     "vreq": [],
+     "src": 1
     },
     {
      "key": "Asteria",
-     "rank": "A",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
-     "req": "lind v6",
-     "note": "",
+     "rank": "BIS",
+     "want": null,
+     "req": "",
+     "note": "Requirement: lind v6",
      "rule": null,
-     "vreq": [
-      {
-       "doll": "Lind",
-       "min": 6
-      }
-     ],
-     "src": 2
+     "vreq": [],
+     "src": 1
     },
     {
      "key": "Peri",
-     "rank": "B",
-     "want": [
-      "Health Boost",
-      "Attack Boost",
-      "Crit DMG"
-     ],
-     "req": "fixed key 6",
-     "note": "",
+     "rank": "Good",
+     "want": null,
+     "req": "",
+     "note": "Requirement: fixed key 6",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Faelynn",
-     "rank": "B",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "Good",
+     "want": null,
      "req": "",
      "note": "doesnt affect t1",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Sharkry",
-     "rank": "C",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "Good",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Littara",
-     "rank": "C",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
+     "rank": "Good",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     },
     {
      "key": "Vepley",
-     "rank": "C",
-     "want": [
-      "Attack Boost",
-      "Crit DMG",
-      "Crit Rate"
-     ],
+     "rank": "Good",
+     "want": null,
      "req": "",
      "note": "",
      "rule": null,
      "vreq": [],
-     "src": 2
+     "src": 1
     }
    ],
    "rec": {
     "best": [
      {
       "key": "Vector",
-      "note": "vector or loreley in a team"
+      "note": "Requirement: loreley"
      },
      {
       "key": "Nemesis Gnosis",
@@ -7216,21 +7622,21 @@
      },
      {
       "key": "Welrod",
-      "note": "fixed key 6"
+      "note": "Requirement: fixed key 6"
      },
      {
       "key": "Harpsy",
-      "note": "lind v3"
+      "note": "Requirement: lind v3"
      },
      {
       "key": "Asteria",
-      "note": "lind v6"
+      "note": "Requirement: lind v6"
      }
     ],
     "good": [
      {
       "key": "Peri",
-      "note": "fixed key 6"
+      "note": "Requirement: fixed key 6"
      },
      {
       "key": "Faelynn",
@@ -7305,7 +7711,7 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "loreley",
+     "req": "Loreley",
      "note": "",
      "rule": {
       "any": [
@@ -7339,7 +7745,7 @@
       "Crit Rate"
      ],
      "req": "",
-     "note": "need 1 more corro doll in team",
+     "note": "Need 1 more corro doll in team",
      "rule": {
       "elem": "Corrosion",
       "n": 1
@@ -7439,12 +7845,12 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "klukai v2",
-     "note": "lind and corro ots act after klukai, or not in team",
+     "req": "V2 & team",
+     "note": "Corro OTs or Lind not in team",
      "rule": null,
      "vreq": [
       {
-       "doll": "Klukai",
+       "doll": null,
        "min": 2
       }
      ],
@@ -7459,7 +7865,7 @@
       "Crit DMG"
      ],
      "req": "",
-     "note": "doesnt affect t1",
+     "note": "Doesn't affect T1",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -7511,7 +7917,7 @@
     "best": [
      {
       "key": "Vector",
-      "note": "vector or loreley in a team"
+      "note": "Requirement: Loreley"
      },
      {
       "key": "Harpsy",
@@ -7519,7 +7925,7 @@
      },
      {
       "key": "Nemesis Gnosis",
-      "note": "need 1 more corro doll in team"
+      "note": "Need 1 more corro doll in team"
      },
      {
       "key": "Dushevnaya",
@@ -7547,13 +7953,13 @@
      },
      {
       "key": "Asteria",
-      "note": "klukai v2"
+      "note": "Requirement: V2 & team\nCorro OTs or Lind not in team"
      }
     ],
     "good": [
      {
       "key": "Faelynn",
-      "note": "doesnt affect t1"
+      "note": "Doesn't affect T1"
      },
      {
       "key": "Sharkry",
@@ -7574,7 +7980,7 @@
    "avoid": [
     {
      "key": "Belka",
-     "note": "not affect dmg triggered by allies/drone/end turn"
+     "note": "Not affect drone, end DOT, ally proc DOT"
     }
    ]
   },
@@ -7820,12 +8226,12 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "loreley",
+     "req": "Loreley",
      "note": "",
      "rule": {
       "any": [
-       "Loreley",
-       "Vector"
+       "Vector",
+       "Loreley"
       ]
      },
      "vreq": [],
@@ -7840,7 +8246,7 @@
       "Crit DMG"
      ],
      "req": "",
-     "note": "def down from fixed key 5",
+     "note": "DEF down from fixed key 5",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -7990,11 +8396,11 @@
      },
      {
       "key": "Vector",
-      "note": "loreley or vector in a team"
+      "note": "Requirement: Loreley"
      },
      {
       "key": "Harpsy",
-      "note": ""
+      "note": "DEF down from fixed key 5"
      },
      {
       "key": "Dushevnaya",
@@ -8067,7 +8473,7 @@
       "Crit DMG"
      ],
      "req": "",
-     "note": "lower value in steam-burn teams",
+     "note": "Lower value in steam-tile teams",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -8080,12 +8486,12 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "loreley",
+     "req": "Loreley",
      "note": "",
      "rule": {
       "any": [
-       "Loreley",
-       "Vector"
+       "Vector",
+       "Loreley"
       ]
      },
      "vreq": [],
@@ -8232,11 +8638,11 @@
     "good": [
      {
       "key": "Liushih",
-      "note": "lower value in steam-burn teams"
+      "note": "Lower value in steam-tile teams"
      },
      {
       "key": "Vector",
-      "note": "loreley or vector in a team"
+      "note": "Requirement: Loreley"
      },
      {
       "key": "Dushevnaya",
@@ -8290,7 +8696,7 @@
      "rank": "A",
      "want": [
       "Crit Rate",
-      "Attack Boost",
+      "Health Boost",
       "Crit DMG"
      ],
      "req": "",
@@ -8308,7 +8714,7 @@
       "Crit Rate"
      ],
      "req": "",
-     "note": "can swap cr to atk for flexibility",
+     "note": "Can swap CR to ATK for flexibility",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -8350,7 +8756,7 @@
       "Crit DMG"
      ],
      "req": "",
-     "note": "need springfield",
+     "note": "Need Springfield",
      "rule": {
       "all": [
        "Springfield"
@@ -8451,8 +8857,8 @@
       "Health Boost",
       "Crit DMG"
      ],
-     "req": "movement",
-     "note": "must move before every skill",
+     "req": "Movement",
+     "note": "Move before every skill",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -8519,24 +8925,24 @@
      {
       "key": "Koleda",
       "note": ""
-     },
+     }
+    ],
+    "good": [
      {
       "key": "Liushih",
-      "note": "can swap cr to atk for flexibility"
+      "note": "Can swap CR to ATK for flexibility"
      },
      {
       "key": "Mechty",
       "note": ""
-     }
-    ],
-    "good": [
+     },
      {
       "key": "Harpsy",
       "note": ""
      },
      {
       "key": "Nemesis Gnosis",
-      "note": "need springfield"
+      "note": "Need Springfield"
      },
      {
       "key": "Dushevnaya",
@@ -8564,10 +8970,27 @@
      },
      {
       "key": "Belka",
-      "note": "must move before every skill"
+      "note": "Requirement: Movement\nMove before every skill"
      }
     ],
-    "okay": []
+    "okay": [
+     {
+      "key": "Sharkry",
+      "note": ""
+     },
+     {
+      "key": "Littara",
+      "note": ""
+     },
+     {
+      "key": "Vepley",
+      "note": ""
+     },
+     {
+      "key": "Tololo",
+      "note": ""
+     }
+    ]
    },
    "other": [],
    "avoid": []
@@ -8623,12 +9046,12 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "loreley",
+     "req": "Loreley",
      "note": "",
      "rule": {
       "any": [
-       "Loreley",
-       "Vector"
+       "Vector",
+       "Loreley"
       ]
      },
      "vreq": [],
@@ -8643,7 +9066,7 @@
       "Crit Rate"
      ],
      "req": "",
-     "note": "need springfield",
+     "note": "Need Springfield",
      "rule": {
       "all": [
        "Springfield"
@@ -8805,31 +9228,17 @@
      "rule": null,
      "vreq": [],
      "src": 2
-    },
-    {
-     "key": "Ullrid",
-     "rank": "C",
-     "want": [
-      "Crit Rate",
-      "Attack Boost",
-      "Crit DMG"
-     ],
-     "req": "",
-     "note": "",
-     "rule": null,
-     "vreq": [],
-     "src": 2
     }
    ],
    "rec": {
     "best": [
      {
       "key": "Vector",
-      "note": "loreley/vector in a team"
+      "note": "Requirement: Loreley"
      },
      {
       "key": "Nemesis Gnosis",
-      "note": "need springfield"
+      "note": "Need Springfield"
      },
      {
       "key": "Dushevnaya",
@@ -8876,10 +9285,6 @@
      {
       "key": "Tololo",
       "note": ""
-     },
-     {
-      "key": "Ullrid",
-      "note": ""
      }
     ],
     "okay": []
@@ -8900,7 +9305,7 @@
       "Crit DMG"
      ],
      "req": "",
-     "note": "teamwide random buffs",
+     "note": "Teamwide random buffs",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -8910,7 +9315,7 @@
      "rank": "A",
      "want": [
       "Crit Rate",
-      "Attack Boost",
+      "Health Boost",
       "Crit DMG"
      ],
      "req": "",
@@ -8970,7 +9375,7 @@
       "Crit Rate"
      ],
      "req": "",
-     "note": "higher performance at low dupes or used w mityl",
+     "note": "Performs better with low-invest or Mityl",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -9039,8 +9444,8 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "require cleanse",
-     "note": "most content no longer needs cleanse",
+     "req": "Want cleanse",
+     "note": "Most content no longer needs cleanse",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -9050,7 +9455,7 @@
     "best": [
      {
       "key": "Cheeta",
-      "note": "teamwide random buffs"
+      "note": "Teamwide random buffs"
      },
      {
       "key": "Koleda",
@@ -9072,7 +9477,7 @@
      },
      {
       "key": "Liushih",
-      "note": "higher performance at low dupes or used w mityl"
+      "note": "Performs better with low-invest or Mityl"
      }
     ],
     "okay": [
@@ -9094,7 +9499,7 @@
      },
      {
       "key": "Colphne",
-      "note": "most content no longer needs cleanse"
+      "note": "Requirement: Want cleanse\nMost content no longer needs cleanse"
      }
     ]
    },
@@ -9244,12 +9649,12 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "loreley",
+     "req": "Loreley",
      "note": "",
      "rule": {
       "any": [
-       "Loreley",
-       "Vector"
+       "Vector",
+       "Loreley"
       ]
      },
      "vreq": [],
@@ -9333,8 +9738,8 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "movement",
-     "note": "must move before every skill",
+     "req": "Movement",
+     "note": "Move before every skill",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -9414,7 +9819,7 @@
      },
      {
       "key": "Vector",
-      "note": "loreley/vector in a team"
+      "note": "Requirement: Loreley"
      },
      {
       "key": "Dushevnaya",
@@ -9438,7 +9843,7 @@
      },
      {
       "key": "Belka",
-      "note": "must move before every skill"
+      "note": "Requirement: Movement\nMove before every skill"
      }
     ],
     "okay": [
@@ -9567,7 +9972,7 @@
       "Crit Rate"
      ],
      "req": "",
-     "note": "value increases with more recorded dmg",
+     "note": "Value inceases with more recorded dmg",
      "rule": null,
      "vreq": [],
      "src": 2
@@ -9594,8 +9999,8 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "loreley",
-     "note": "",
+     "req": "Loreley",
+     "note": "Cecilia, Soppo, Vector work aswell",
      "rule": {
       "any": [
        "Vector",
@@ -9669,7 +10074,7 @@
       "Attack Boost",
       "Crit DMG"
      ],
-     "req": "v2",
+     "req": "V2",
      "note": "",
      "rule": null,
      "vreq": [
@@ -9688,8 +10093,8 @@
       "Crit DMG",
       "Crit Rate"
      ],
-     "req": "v6, zero-form",
-     "note": "",
+     "req": "V6 & zero",
+     "note": "Easy to hit 100% DEF pen in zero-form",
      "rule": null,
      "vreq": [
       {
@@ -9760,7 +10165,7 @@
     "best": [
      {
       "key": "OTs-14",
-      "note": ""
+      "note": "Value inceases with more recorded dmg"
      },
      {
       "key": "Zhaohui",
@@ -9768,10 +10173,8 @@
      },
      {
       "key": "Vector",
-      "note": "vector or loreley in a team"
-     }
-    ],
-    "good": [
+      "note": "Requirement: Loreley\nCecilia, Soppo, Vector work aswell"
+     },
      {
       "key": "Dushevnaya",
       "note": ""
@@ -9790,14 +10193,14 @@
      },
      {
       "key": "Sakura",
-      "note": "v2"
+      "note": "Requirement: V2"
      },
      {
       "key": "Lainie",
-      "note": "v6, zero-form"
+      "note": "Requirement: V6 & zero\nEasy to hit 100% DEF pen in zero-form"
      }
     ],
-    "okay": [
+    "good": [
      {
       "key": "Sharkry",
       "note": ""
@@ -9814,13 +10217,14 @@
       "key": "Vepley",
       "note": ""
      }
-    ]
+    ],
+    "okay": []
    },
    "other": [],
    "avoid": [
     {
      "key": "Mechty",
-     "note": "currently, little personal dmg is from basic atks"
+     "note": "For now, little personal DMG is from BA"
     }
    ]
   }
