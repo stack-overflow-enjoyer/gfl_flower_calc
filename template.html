@@ -270,6 +270,11 @@
   .klegend { margin-top: 8px; font-size: 11px; color: var(--muted); }
   .ksrc { margin-top: 8px; padding-top: 6px; border-top: 1px solid #243543; font-size: 11px; color: var(--muted); }
   .ksrc a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  #flTip { position: fixed; z-index: 55; width: 320px; max-width: calc(100vw - 16px); background: linear-gradient(180deg, #1a242c, #10181e); border: 1px solid #3d5566; border-radius: 6px; padding: 12px 14px; box-shadow: 0 12px 40px rgba(0,0,0,.6); pointer-events: none; display: none; font-size: 14px; line-height: 1.5; }
+  #flTip h4 { margin: 0 0 6px; font-size: 16px; display: flex; justify-content: space-between; gap: 10px; } #flTip h4 span { color: var(--muted); font-size: 12px; font-weight: 600; align-self: center; }
+  #flTip .o { color: #ff9f43; } #flTip .p { color: #c19cff; } #flTip .b { color: #6fa8ff; } #flTip .c { color: #6fe3ff; } #flTip .y { color: #ffe066; }
+  #flTip .vs { color: #ff9f43; } #flTip .vs i { font-style: normal; color: #7d8d99; } #flTip .vs i.on { font-weight: 800; color: #ffc27a; background: rgba(255,159,67,.18); border-radius: 4px; padding: 0 3px; box-shadow: inset 0 -2px 0 #ff9f43; }
+  #flTip .vs s { text-decoration: none; color: #5d6c78; margin: 0 1px; }
   #knote { position: fixed; z-index: 90; max-width: 260px; background: #2a1519; border: 1px solid #e08a96; color: #ffe3e7; border-radius: 6px; padding: 6px 9px; font-size: 12px; pointer-events: none; display: none; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
   .kcredit { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; padding: 9px 12px; border: 1px solid #2c4a52; border-left: 3px solid var(--accent); border-radius: 8px; background: #0e1d24; font-size: 12.5px; line-height: 1.5; }
   .kcredit a { color: var(--accent); font-weight: 600; text-decoration: none; } .kcredit a:hover { text-decoration: underline; } .kcredit b { color: var(--text); }
@@ -570,12 +575,14 @@
   </section>
 </main>
 <div id="keyTip" role="tooltip"></div>
+<div id="flTip" role="tooltip"></div>
 <div id="kpop" role="dialog" aria-label="Details"></div><div id="knote" role="tooltip"></div>
 
 <dialog id="shotDlg" aria-labelledby="shotTitle"></dialog>
 
 <script type="text/plain" id="solver-src">/*SOLVER*/</script>
 <script type="application/json" id="skills-src">/*SKILLS*/</script>
+<script type="application/json" id="tips-src">/*TIPS*/</script>
 <script>
 'use strict';
 const BUILD = '/*BUILD*/';
@@ -810,7 +817,7 @@ function renderSlots() {
       f ? h('div', { class: 'flower' },
         h('div', { class: 'meta' }, h('span', { class: 'tier', text: f.tier || '—' }), h('span', { text: `${f.pips} pips` })),
         h('ul', {}, Object.entries(f.levels).map(([stat, lvl]) =>
-          h('li', { class: (goalStats.has(stat) ? 'goal ' : '') + (CAT.statClass[stat] || '') },
+          h('li', { class: (goalStats.has(stat) ? 'goal ' : '') + (CAT.statClass[stat] || ''), 'data-stip': stat, 'data-slv': lvl },
             h('span', {}, h('span', { class: 'dot' }), stat), h('span', { text: `Lv.${lvl}` })))),
         h('div', { class: 'id', title: 'instance_id from your CSV', text: f.id }))
         : h('div', { class: 'empty', text: type ? 'Run Calculate to fill this slot.' : 'Pick a flower type.' })));
@@ -879,7 +886,7 @@ function renderPrimary(rowsByName) {
     for (const nm of names) {
       const goal = goals.find(x => x.stat === nm), lv = goal ? Math.min(goal.level, PRIMARY_MAX) : 0;
       if (goal) goal.level = lv;
-      g.append(h('div', { class: 'sk-row ' + (lv ? 'set' : '') },
+      g.append(h('div', { class: 'sk-row ' + (lv ? 'set' : ''), 'data-stip': nm, 'data-slv': lv || '' },
         h('span', { class: 'sk-lv', text: lv ? 'Lv.' + lv : '—' }), h('span', { class: 'sk-nm', text: nm }),
         lv ? resultBadge(rowsByName[nm]) : null,
         pipsEl(lv, PRIMARY_MAX, v => setPrimary(nm, v), nm, 'primary')));
@@ -902,7 +909,7 @@ function renderSecondary(rowsByName) {
   secs.forEach((g, i) => {
     const max = secMax(g.stat); g.level = Math.min(g.level, max);
     if (man && !(g.w > 0)) g.w = secs.length - i;
-    const row = h('div', { class: `sk-row set ${CAT.statClass[g.stat] || ''}` + (man ? ' man' : '') });
+    const row = h('div', { class: `sk-row set ${CAT.statClass[g.stat] || ''}` + (man ? ' man' : ''), 'data-stip': g.stat, 'data-slv': g.level });
     const handle = h('button', { type: 'button', class: 'sk-handle', title: 'Drag to reorder (or focus and press ↑ ↓)', 'aria-label': `Reorder ${g.stat}`, text: '⋮⋮',
       onmousedown: () => { row.draggable = true; }, onmouseup: () => { row.draggable = false; },
       onkeydown: e => {
@@ -967,7 +974,7 @@ function renderPicks() {
   $('secPicks').replaceChildren(...CLASSES.map(c => {
     const names = Object.keys(CAT.statClass).filter(n => !isPrim(n) && CAT.statClass[n] === c && q.every(t => n.toLowerCase().includes(t))).sort();
     return names.length ? h('div', { class: `sk-cls ${c}` }, h('div', { class: 'sk-clshead', text: c.toUpperCase() }),
-      names.map(n => h('button', { type: 'button', class: `pick${have.has(n) ? ' added' : ''}`, 'aria-pressed': String(have.has(n)),
+      names.map(n => h('button', { type: 'button', class: `pick${have.has(n) ? ' added' : ''}`, 'aria-pressed': String(have.has(n)), 'data-stip': n,
         onclick: () => toggleSecondary(n) }, h('span', { class: 'dot' }), n))) : null;
   }));
 }
@@ -1549,7 +1556,7 @@ function renderResultPanel() {
     const imago = res.imagoRows.find(r => r.name === c);
     totals.append(h('div', { class: c },
       h('h3', { text: `${c} — Imago Factor ${imago.got}` }),
-      names.length ? names.map(s => h('div', { class: 'line' + (goalStats.has(s) ? ' goal' : '') }, h('span', { text: s }), h('span', { text: `Lv.${res.stats[s]}` })))
+      names.length ? names.map(s => h('div', { class: 'line' + (goalStats.has(s) ? ' goal' : ''), 'data-stip': s, 'data-slv': res.stats[s] }, h('span', { text: s }), h('span', { text: `Lv.${res.stats[s]}` })))
         : h('div', { class: 'muted', text: 'None' })));
   }
 }
@@ -1976,14 +1983,36 @@ function showKeyTip(e) {
   tip.querySelector('.ef').style.whiteSpace = 'pre-line';
   tip.style.display = 'block';
 }
-function placeKeyTip(ev) {
-  const t = $('keyTip'), z = parseFloat(document.documentElement.style.zoom) || 1;
+function placeKeyTip(ev, el) {
+  const t = el || $('keyTip'), z = parseFloat(document.documentElement.style.zoom) || 1;
   const vw = innerWidth / z, vh = innerHeight / z, w = t.offsetWidth, hh = t.offsetHeight;
   let x = ev.clientX / z + 18, y = ev.clientY / z + 14;
   if (x + w > vw - 8) x = ev.clientX / z - w - 18; if (x < 8) x = 8;
   if (y + hh > vh - 8) y = Math.max(8, vh - hh - 8);
   t.style.left = x + 'px'; t.style.top = y + 'px';
 }
+// ---------- Flower stat tooltips ----------
+// Text from data/GFL Flower Tooltips.txt (parsed by scripts/flower-tooltips.js at build time). The value for the stat's current level is lit.
+const TIPS = JSON.parse($('tips-src').textContent);
+function flTipHtml(stat, lv) {
+  const segs = TIPS[stat]; if (!segs) return '';
+  lv = parseInt(lv, 10) || 0;
+  const body = segs.map(s => {
+    if (s[0] === 't') return s[2] ? `<span class="${s[2]}">${esc(s[1])}</span>` : esc(s[1]);
+    const on = Math.min(lv, s[1].length) - 1;   // a level past the last value lights the last one
+    return `<span class="vs">${s[1].map((v, i) => `<i${i === on ? ' class="on"' : ''}>${esc(v)}</i>`).join('<s>/</s>')}${esc(s[2])}</span>`;
+  }).join('');
+  return `<h4>${esc(stat)}${lv ? `<span>Lv.${lv}</span>` : ''}</h4>${body}`;
+}
+document.addEventListener('mouseover', ev => {
+  const el = ev.target.closest && ev.target.closest('[data-stip]'), tip = $('flTip');
+  if (!el || !TIPS[el.dataset.stip]) { tip.style.display = 'none'; return; }
+  // Over one of the level pips the tooltip previews that level; anywhere else on the row it shows the stat's current level.
+  const pip = ev.target.closest('.pips > i'), lv = pip ? [...pip.parentNode.children].indexOf(pip) + 1 : el.dataset.slv;
+  tip.innerHTML = flTipHtml(el.dataset.stip, lv); tip.style.display = 'block'; placeKeyTip(ev, tip);
+});
+document.addEventListener('mousemove', ev => { const tip = $('flTip'); if (tip.style.display === 'block') placeKeyTip(ev, tip); });
+document.addEventListener('mouseleave', () => { $('flTip').style.display = 'none'; });
 function hideKeyTip() { $('keyTip').style.display = 'none'; }
 
 function showKeys(on) {
