@@ -2380,7 +2380,9 @@ function exFinder(fl, prims, secs, d) {
   const left = `<div class="ex-lbl">Class</div><div class="ex-chips">${chip('data-exc', '', 'Any', !q.cls)}${EX_CLS.map(c => chip('data-exc', c, c, q.cls === c, c)).join('')}</div>`
     + `<div class="ex-lbl">Primary stat</div><div class="ex-chips">${prims.filter(p => !q.cls || exClassOf(p, d) === q.cls).map(p => chip('data-exm', p, p, q.prim === p, exClassOf(p, d))).join('')}</div>`
     + `<div class="ex-lbl">Must also have (click to cycle the minimum level: off, L1+, L2+, L3)</div><div class="ex-chips">${secs.map(s => { const m = q.sec[s] || 0; return chip('data-exq', s, s + (m ? ' L' + m + (m < 3 ? '+' : '') : ''), !!m, exClassOf(s, d)); }).join('')}</div>`;
-  const right = `<div class="ex-big">${res.length} match${res.length === 1 ? '' : 'es'}</div><div class="ex-note">Strongest first. Zero results means you cannot build that combination from the flowers you have.</div>${res.slice(0, 60).map(f => exFlowerRow(f, d)).join('')}${res.length > 60 ? `<div class="muted">+ ${res.length - 60} more</div>` : ''}`;
+  const any = q.cls || q.prim || Object.keys(q.sec).length;
+  const right = !any ? `<div class="ex-big">${fl.length}</div><div class="muted">flowers in the selected tiers</div><div class="ex-note" style="margin-top:8px">Pick a class, a primary stat or a secondary stat on the left to see the flowers that match.</div>`
+    : `<div class="ex-big">${res.length} match${res.length === 1 ? '' : 'es'}</div><div class="ex-note">Strongest first. Zero results means you cannot build that combination from the flowers you have.</div>${res.slice(0, 60).map(f => exFlowerRow(f, d)).join('')}${res.length > 60 ? `<div class="muted">+ ${res.length - 60} more</div>` : ''}`;
   return `<div class="ex-split"><div class="panel">${left}</div><div class="panel">${right}</div></div>`;
 }
 function exStats(fl, prims, secs, d) {
