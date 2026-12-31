@@ -1,0 +1,76 @@
+HP Boost			Max HP is increased by **0.8/1.2/2/2.4/3.2/3.6**.
+Defense Boost			Defense is increased by **0.8/1.2/2/2.4/3.2/3.6**.
+Pinpoint Defense		Targeted damage taken is reduced by **2/2.5/3.5/4/5/5.5%**.
+Annular Defense			AoE damage taken is reduced by **2/2.5/3.5/4/5/5.5%**.
+	
+Smite Boost			Critical damage is increased by **1.2/1.6/2.4/2.8/3.6/4.0%**.
+Beheading Blade			Critical damage dealt to boss units is increased by **1.5/2/3/3.5/4.5/5%**.
+Precision Blow			When dealing targeted damage, critical damage is increased by **1.5/2/3/3.5/4.5/5%**.
+Area Smite			When dealing AoE damage, critical damage is increased by **1.5/2/3/3.5/4.5/5%**.
+
+Attack Unity			All allied units' attack is increased by **0.3/0.4/0.6/0.7/0.9/1%**. Does not stack.
+HP Unity			All allied units' max HP is increased by **0.3/0.4/0.6/0.7/0.9/1%**. Does not stack.
+Healing Boost			Healing and shield effects applied are increased by **1.5/2/3/3.5/4.5/5%**.
+Fighting Spirit			Attack and max HP is increased by **0.4/0.6/1/1.2/1.6/1.8%**.
+
+Attack Boost			Attack is increased by **0.8/1.2/2/2.4/3.2/3.6%**.
+Thronebreaker			Damage dealt to boss units is increased by **2/2.5/3.5/4/5/5.5%**.
+Pinpoint Specialization		Targeted damage dealt is increased by **2/2.5/3.5/4/5/5.5%**.
+Area Specialization		AoE damage dealt is increased by **2/2.5/3.5/4/5/5.5%**.
+
+
+Burn Resistance			**Burn damage** taken is reduced by **0.2/0.4/0.6/0.8/1%**.	
+Freeze Resistance		(cyan)Freeze damage(/cyan) taken is reduced by **0.2/0.4/0.6/0.8/1%**.
+Corrosion Resistance		(purp)Corrosion damage(/purp) taken is reduced by **0.2/0.4/0.6/0.8/1%**.
+Hydro Resistance		(blue)Hydro damage(/blue) taken is reduced by **0.2/0.4/0.6/0.8/1%**.
+Electric Resistance		(yelw)Electric damage(/yelw) taken is reduced by **0.2/0.4/0.6/0.8/1%**.
+Physical Resistance		Physical damage taken is reduced by **0.2/0.4/0.6/0.8/1%**.
+Breakout Countermeasures	When there are **2 or more** enemy units **within 3 tiles** of this unit, damage taken is reduced by **0.2/0.5/0.8/1.1/1.4%**.
+Lone Rider Countermeasures	When there is only 1 enemy unit **within 3 tiles** of this unit, damage taken is reduced by **0.2/0.5/0.8/1.1/1.4%**.
+Boss Countermeasures		Damage taken from boss units is reduced by **0.4/0.8%**.
+Melee Countermeasures		Damage taken from enemy units **within 3 tiles** of this unit is reduced by <**0.3/0.6/0.9%**.
+Lex Talionis			When taking damage, deals fixed damage to the attacker equal to **2/4/6%** of the user's max HP. This damage cannot exceed **100%** of this unit's attack.
+
+Burning Smite			When dealing **Burn damage**, critical damage is increased by **0.2/0.4/0.6/0.8/1%**.
+Freezing Smite			When dealing (cyan)Freeze damage(/cyan), critical damage is increased by **0.2/0.4/0.6/0.8/1%**.
+Corrosive Smite			When dealing (purp)Corrosion damage(/purp), critical damage is increased by **0.2/0.4/0.6/0.8/1%**.
+Hydro Smite			When dealing (blue)Hydro damage(/blue), critical damage is increased by **0.2/0.4/0.6/0.8/1%**.
+Electric Smite			When dealing (yelw)Electric damage(/yelw), critical damage is increased by **0.2/0.4/0.6/0.8/1%**.
+Physical Smite			When dealing Physical damage, critical damage is increased by **0.2/0.4/0.6/0.8/1%**.
+Onslaught Mastery		When making an active attack, critical damage is increased by **0.2/0.5/0.8/1.1/1.4%**.
+Ambush Mastery			When making an out-of-turn attack, critical damage is increased by **0.2/0.5/0.8/1.1/1.4%**.
+Shock and Awe			The first enemy unit damaged each turn takes an additional **1/2 point/s** of fixed stability damage. This effect can trigger once per turn.
+CQC Elite			Damage dealt to enemy units **within 3 tiles** is increased by **0.4/0.8/1.2%**.
+Bloodthirst			When attacking, recovers HP equal to **2/4/6%** of the user's attack.
+
+Burn Unity			**Burn damage** dealt by all allied units is increased by **0.1/0.3/0.5/0.7/0.9%**. Does not stack.
+Freeze Unity			(cyan)Freeze damage(/cyan) dealt by all allied units is increased by **0.1/0.3/0.5/0.7/0.9%**. Does not stack.	
+Corrosion Unity			(purp)Corrosion damage(/purp) dealt by all allied units is increased by **0.1/0.3/0.5/0.7/0.9%**. Does not stack.
+Hydro Unity			(blue)Hydro damage(/blue) dealt by all allied units is increased by **0.1/0.3/0.5/0.7/0.9%**. Does not stack.
+Electric Unity			(yelw)Electric damage(/yelw) dealt by all allied units is increased by **0.1/0.3/0.5/0.7/0.9%**. Does not stack.
+Physical Unity			Physical damage dealt by all allied units is increased by **0.1/0.3/0.5/0.7/0.9%**. Does not stack.
+Ichor Conversion		Attack is increased by **0.2/0.4/0.6/0.8/1%** of initial max HP.
+Ichor Resonance			Max HP is increased by **0.2/0.4/0.6/0.8/1%** of initial attack.
+Equilibrium Recovery		At the end of this unit's action, restores **1/2 point/s** of stability. This effect can be triggered **once** every turn.
+Life Recovery			At the end of this unit's action, restores HP equal to **0.5/1/1.5%** of max HP. This effect can be triggered **once** every turn.
+Purification Feedback		After cleansing an allied unit's debuffs, this unit's attack and max HP are increased by **1/2/3%** for **2 rounds**.
+
+Burn Boost			**Burn damage** dealt is increased by **0.2/0.5/0.8/1.1/1.4%**.
+Freeze Boost			(cyan)Freeze damage(/cyan) dealt is increased by **0.2/0.5/0.8/1.1/1.4%**.
+Corrosion Boost			(purp)Corrosion damage(/purp) dealt is increased by **0.2/0.5/0.8/1.1/1.4%**.
+Hydro Boost			(blue)Hydro damage(/blue) dealt is increased by **0.2/0.5/0.8/1.1/1.4%**.
+Electric Boost			(yelw)Electric damage(/yelw) dealt is increased by **0.2/0.5/0.8/1.1/1.4%**.
+Physical Boost			Physical damage dealt is increased by **0.2/0.5/0.8/1.1/1.4%**.
+Onslaught Stance		Damage dealt by active skills is increased by **0.2/0.6/1/1.4/1.8%**.
+Raid Stance			Damage dealt by out-of-turn attacks is increased by **0.2/0.6/1/1.4/1.8%**.
+Follow-Up Strike		Damage dealt to enemy units in Stability Break is increased by **0.5/1%**.
+Headhunter			Damage dealt to enemy units **more than 6 tiles** away is increased by **0.4/0.8/1.2%**.
+Critical Boost			Critical rate is increased by **1/2/3%**.
+
+
+____COLOR CODING LEGEND____
+** 		Orange Text
+(purp)(/purp)	Purple Text
+(blue)(/blue)	Blue Text
+(cyan)(/cyan)	Cyan/Light Blue Text
+(yelw)(/yelw)	Yellow Text
