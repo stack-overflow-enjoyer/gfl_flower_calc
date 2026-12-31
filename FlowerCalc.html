@@ -245,6 +245,11 @@
   table.ex-m td { width: 26px; height: 24px; text-align: center; border-radius: 4px; cursor: pointer; font-size: 11px; }
   table.ex-m td.z { background: #0e1820; color: #2d4152; cursor: default; }
   table.ex-m td.sel { outline: 2px solid #fff; }
+  table.ex-m th.cband { cursor: pointer; text-align: center; font-size: 10.5px; text-transform: uppercase; letter-spacing: .8px; border-radius: 4px; padding: 3px 0; user-select: none; }
+  table.ex-m th.cband.fold { writing-mode: vertical-rl; transform: rotate(180deg); padding: 6px 0; }
+  table.ex-m th.gh { cursor: pointer; text-align: left; padding: 6px 8px; border-radius: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .8px; font-weight: 700; white-space: nowrap; user-select: none; }
+  table.ex-m th.gh .muted { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 11.5px; }
+  table.ex-m td.sub { cursor: default; font-weight: 700; }
   .ex-fl { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; background: var(--panel2); margin-bottom: 5px; font-size: 12.5px; flex-wrap: wrap; }
   .ex-fl .tier { font-size: 10px; padding: 1px 5px; border-radius: 4px; background: #24394a; }
   .ex-fl .dot { width: 9px; height: 9px; border-radius: 50%; }
@@ -1517,8 +1522,8 @@ if (typeof module !== 'undefined') module.exports = { CLASSES, parseCSV, loadFlo
 <script type="application/json" id="tips-src">{"HP Boost":[["t","Max HP is increased by ",""],["v",["0.8","1.2","2","2.4","3.2","3.6"],"%"],["t",".",""]],"Defense Boost":[["t","Defense is increased by ",""],["v",["0.8","1.2","2","2.4","3.2","3.6"],"%"],["t",".",""]],"Pinpoint Defense":[["t","Targeted damage taken is reduced by ",""],["v",["2","2.5","3.5","4","5","5.5"],"%"],["t",".",""]],"Annular Defense":[["t","AoE damage taken is reduced by ",""],["v",["2","2.5","3.5","4","5","5.5"],"%"],["t",".",""]],"Smite Boost":[["t","Critical damage is increased by ",""],["v",["1.2","1.6","2.4","2.8","3.6","4.0"],"%"],["t",".",""]],"Beheading Blade":[["t","Critical damage dealt to boss units is increased by ",""],["v",["1.5","2","3","3.5","4.5","5"],"%"],["t",".",""]],"Precision Blow":[["t","When dealing targeted damage, critical damage is increased by ",""],["v",["1.5","2","3","3.5","4.5","5"],"%"],["t",".",""]],"Area Smite":[["t","When dealing AoE damage, critical damage is increased by ",""],["v",["1.5","2","3","3.5","4.5","5"],"%"],["t",".",""]],"Attack Unity":[["t","All allied units' attack is increased by ",""],["v",["0.3","0.4","0.6","0.7","0.9","1"],"%"],["t",". Does not stack.",""]],"HP Unity":[["t","All allied units' max HP is increased by ",""],["v",["0.3","0.4","0.6","0.7","0.9","1"],"%"],["t",". Does not stack.",""]],"Healing Boost":[["t","Healing and shield effects applied are increased by ",""],["v",["1.5","2","3","3.5","4.5","5"],"%"],["t",".",""]],"Fighting Spirit":[["t","Attack and max HP is increased by ",""],["v",["0.4","0.6","1","1.2","1.6","1.8"],"%"],["t",".",""]],"Attack Boost":[["t","Attack is increased by ",""],["v",["0.8","1.2","2","2.4","3.2","3.6"],"%"],["t",".",""]],"Thronebreaker":[["t","Damage dealt to boss units is increased by ",""],["v",["2","2.5","3.5","4","5","5.5"],"%"],["t",".",""]],"Pinpoint Specialization":[["t","Targeted damage dealt is increased by ",""],["v",["2","2.5","3.5","4","5","5.5"],"%"],["t",".",""]],"Area Specialization":[["t","AoE damage dealt is increased by ",""],["v",["2","2.5","3.5","4","5","5.5"],"%"],["t",".",""]],"Burn Resistance":[["t","Burn damage","o"],["t"," taken is reduced by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Freeze Resistance":[["t","Freeze damage","c"],["t"," taken is reduced by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Corrosion Resistance":[["t","Corrosion damage","p"],["t"," taken is reduced by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Hydro Resistance":[["t","Hydro damage","b"],["t"," taken is reduced by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Electric Resistance":[["t","Electric damage","y"],["t"," taken is reduced by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Physical Resistance":[["t","Physical damage taken is reduced by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Breakout Countermeasures":[["t","When there are ",""],["t","2 or more","o"],["t"," enemy units ",""],["t","within 3 tiles","o"],["t"," of this unit, damage taken is reduced by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Lone Rider Countermeasures":[["t","When there is only 1 enemy unit ",""],["t","within 3 tiles","o"],["t"," of this unit, damage taken is reduced by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Boss Countermeasures":[["t","Damage taken from boss units is reduced by ",""],["v",["0.4","0.8"],"%"],["t",".",""]],"Melee Countermeasures":[["t","Damage taken from enemy units ",""],["t","within 3 tiles","o"],["t"," of this unit is reduced by ",""],["v",["0.3","0.6","0.9"],"%"],["t",".",""]],"Lex Talionis":[["t","When taking damage, deals fixed damage to the attacker equal to ",""],["v",["2","4","6"],"%"],["t"," of the user's max HP. This damage cannot exceed ",""],["t","100%","o"],["t"," of this unit's attack.",""]],"Burning Smite":[["t","When dealing ",""],["t","Burn damage","o"],["t",", critical damage is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Freezing Smite":[["t","When dealing ",""],["t","Freeze damage","c"],["t",", critical damage is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Corrosive Smite":[["t","When dealing ",""],["t","Corrosion damage","p"],["t",", critical damage is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Hydro Smite":[["t","When dealing ",""],["t","Hydro damage","b"],["t",", critical damage is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Electric Smite":[["t","When dealing ",""],["t","Electric damage","y"],["t",", critical damage is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Physical Smite":[["t","When dealing Physical damage, critical damage is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t",".",""]],"Onslaught Mastery":[["t","When making an active attack, critical damage is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Ambush Mastery":[["t","When making an out-of-turn attack, critical damage is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Shock and Awe":[["t","The first enemy unit damaged each turn takes an additional ",""],["v",["1","2"]," point/s"],["t"," of fixed stability damage. This effect can trigger once per turn.",""]],"CQC Elite":[["t","Damage dealt to enemy units ",""],["t","within 3 tiles","o"],["t"," is increased by ",""],["v",["0.4","0.8","1.2"],"%"],["t",".",""]],"Bloodthirst":[["t","When attacking, recovers HP equal to ",""],["v",["2","4","6"],"%"],["t"," of the user's attack.",""]],"Burn Unity":[["t","Burn damage","o"],["t"," dealt by all allied units is increased by ",""],["v",["0.1","0.3","0.5","0.7","0.9"],"%"],["t",". Does not stack.",""]],"Freeze Unity":[["t","Freeze damage","c"],["t"," dealt by all allied units is increased by ",""],["v",["0.1","0.3","0.5","0.7","0.9"],"%"],["t",". Does not stack.",""]],"Corrosion Unity":[["t","Corrosion damage","p"],["t"," dealt by all allied units is increased by ",""],["v",["0.1","0.3","0.5","0.7","0.9"],"%"],["t",". Does not stack.",""]],"Hydro Unity":[["t","Hydro damage","b"],["t"," dealt by all allied units is increased by ",""],["v",["0.1","0.3","0.5","0.7","0.9"],"%"],["t",". Does not stack.",""]],"Electric Unity":[["t","Electric damage","y"],["t"," dealt by all allied units is increased by ",""],["v",["0.1","0.3","0.5","0.7","0.9"],"%"],["t",". Does not stack.",""]],"Physical Unity":[["t","Physical damage dealt by all allied units is increased by ",""],["v",["0.1","0.3","0.5","0.7","0.9"],"%"],["t",". Does not stack.",""]],"Ichor Conversion":[["t","Attack is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t"," of initial max HP.",""]],"Ichor Resonance":[["t","Max HP is increased by ",""],["v",["0.2","0.4","0.6","0.8","1"],"%"],["t"," of initial attack.",""]],"Equilibrium Recovery":[["t","At the end of this unit's action, restores ",""],["v",["1","2"]," point/s"],["t"," of stability. This effect can be triggered ",""],["t","once","o"],["t"," every turn.",""]],"Life Recovery":[["t","At the end of this unit's action, restores HP equal to ",""],["v",["0.5","1","1.5"],"%"],["t"," of max HP. This effect can be triggered ",""],["t","once","o"],["t"," every turn.",""]],"Purification Feedback":[["t","After cleansing an allied unit's debuffs, this unit's attack and max HP are increased by ",""],["v",["1","2","3"],"%"],["t"," for ",""],["t","2 rounds","o"],["t",".",""]],"Burn Boost":[["t","Burn damage","o"],["t"," dealt is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Freeze Boost":[["t","Freeze damage","c"],["t"," dealt is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Corrosion Boost":[["t","Corrosion damage","p"],["t"," dealt is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Hydro Boost":[["t","Hydro damage","b"],["t"," dealt is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Electric Boost":[["t","Electric damage","y"],["t"," dealt is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Physical Boost":[["t","Physical damage dealt is increased by ",""],["v",["0.2","0.5","0.8","1.1","1.4"],"%"],["t",".",""]],"Onslaught Stance":[["t","Damage dealt by active skills is increased by ",""],["v",["0.2","0.6","1","1.4","1.8"],"%"],["t",".",""]],"Raid Stance":[["t","Damage dealt by out-of-turn attacks is increased by ",""],["v",["0.2","0.6","1","1.4","1.8"],"%"],["t",".",""]],"Follow-Up Strike":[["t","Damage dealt to enemy units in Stability Break is increased by ",""],["v",["0.5","1"],"%"],["t",".",""]],"Headhunter":[["t","Damage dealt to enemy units ",""],["t","more than 6 tiles","o"],["t"," away is increased by ",""],["v",["0.4","0.8","1.2"],"%"],["t",".",""]],"Critical Boost":[["t","Critical rate is increased by ",""],["v",["1","2","3"],"%"],["t",".",""]]}</script>
 <script>
 'use strict';
-const BUILD = '2026-12-31 22:33 UTC';
-const HASH = '16721fb4ae7e';
+const BUILD = '2026-12-31 22:43 UTC';
+const HASH = '06874f781cee';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
 const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName, splitDump, keyVCheck, keyDefs, keyOwned, keyRuleText, keyRuleCheck, keyQuality, keyScoreAll, keyTop3, keyAssign, keyIdeal, idealOwn, keyQuality, keyValue, keyBlocked, keyUpgrades, KEY_ABBR };')();
 const CLASSES = S.CLASSES;
@@ -3181,7 +3186,8 @@ $('kcMain').addEventListener('mouseover', ev => { const t = ev.target.closest('[
 $('kcMain').addEventListener('mousemove', ev => { if (ev.target.closest('[data-kt]')) placeKeyTip(ev); });
 $('kcMain').addEventListener('mouseout', ev => { if (ev.target.closest('[data-kt]') && !(ev.relatedTarget && ev.relatedTarget.closest && ev.relatedTarget.closest('[data-kt]') === ev.target.closest('[data-kt]'))) hideKeyTip(); });
 // ---------- Explore tab: browse the flowers you own ----------
-const exSt = { tiers: new Set(['T4']), view: 'matrix', sel: null, cls: '', prim: '', sec: {} };
+const EX_CLS = ['Sentinel', 'Vanguard', 'Support', 'Bulwark'];   // class order used by every Explore view
+const exSt = { tiers: new Set(['T4']), view: 'matrix', sel: null, cls: '', prim: '', sec: {}, rowOpen: {}, colOpen: {} };   // matrix: rows start folded, columns open
 const exCol = c => `var(--${c})`, exDots = n => '●'.repeat(n) + '○'.repeat(Math.max(0, 3 - n));
 const exClassOf = (s, d) => d.statClass[s] || d.primaryClass[s] || CLASSES[0];
 function showExplore(on) {
@@ -3211,30 +3217,53 @@ function exRender() {
   if (!exSt.tiers.size) exSt.tiers.add(allTiers.includes('T4') ? 'T4' : allTiers[allTiers.length - 1]);
   const fl = d.flowers.filter(f => exSt.tiers.has(f.tier));
   $('exTiers').innerHTML = 'Tier ' + allTiers.map(t => `<button type="button" class="ex-chip${exSt.tiers.has(t) ? ' on' : ''}" data-ext="${esc(t)}">${esc(t)}</button>`).join('') + ` <span>${fl.length} flowers${exSt.tiers.size === 1 && exSt.tiers.has('T4') ? ' (T4 only, the ones that matter most)' : ''}</span>`;
-  const ord = (a, b) => CLASSES.indexOf(exClassOf(a, d)) - CLASSES.indexOf(exClassOf(b, d)) || a.localeCompare(b);
+  const ord = (a, b) => EX_CLS.indexOf(exClassOf(a, d)) - EX_CLS.indexOf(exClassOf(b, d)) || a.localeCompare(b);
   const prims = [...new Set(d.flowers.map(f => f.primary))].sort(ord);
   const secs = [...new Set(d.flowers.flatMap(f => Object.keys(f.levels).filter(k => k !== f.primary)))].sort(ord);
   body.innerHTML = exSt.view === 'matrix' ? exMatrix(fl, prims, secs, d) : exSt.view === 'finder' ? exFinder(fl, prims, secs, d) : exStats(fl, prims, secs, d);
 }
 function exMatrix(fl, prims, secs, d) {
   const cnt = {}; for (const f of fl) for (const s of Object.keys(f.levels)) if (s !== f.primary) (cnt[f.primary + '|' + s] = cnt[f.primary + '|' + s] || []).push(f);
-  const max = Math.max(1, ...Object.values(cnt).map(a => a.length)), sel = exSt.sel;
-  const head = '<tr><th></th>' + prims.map(p => `<th class="col" style="color:${exCol(exClassOf(p, d))}">${esc(p)}</th>`).join('') + '</tr>';
-  const rows = secs.map(s => `<tr><th class="row" style="color:${exCol(exClassOf(s, d))}">${esc(s)}</th>` + prims.map(p => {
-    const a = cnt[p + '|' + s] || [], r = a.length / max;
-    return a.length ? `<td data-exp="${esc(p)}" data-exs="${esc(s)}" class="${sel && sel[0] === p && sel[1] === s ? 'sel' : ''}" title="${esc(p)} + ${esc(s)}: ${a.length}" style="background:rgba(47,208,192,${(0.18 + 0.82 * r).toFixed(2)});color:${r > .5 ? '#04201d' : 'var(--text)'}">${a.length}</td>` : `<td class="z" title="${esc(p)} + ${esc(s)}: none">·</td>`;
-  }).join('') + '</tr>').join('');
+  const n = (p, s) => (cnt[p + '|' + s] || []).length, sel = exSt.sel, cl = x => exClassOf(x, d);
+  const max = Math.max(1, ...Object.values(cnt).map(a => a.length));
+  const heat = (v, m) => { const r = Math.min(1, v / m); return `background:rgba(47,208,192,${(0.18 + 0.82 * r).toFixed(2)});color:${r > .5 ? '#04201d' : 'var(--text)'}`; };
+  const colsAgg = []; for (const c of EX_CLS) { if (exSt.colOpen[c] !== false) prims.filter(p => cl(p) === c).forEach(p => colsAgg.push({ p })); else colsAgg.push({ agg: c }); }
+  const primsOf = x => x.p ? [x.p] : prims.filter(p => cl(p) === x.agg);
+  let h1 = '<tr><th></th>', h2 = '<tr><th></th>';
+  for (const c of EX_CLS) {
+    const k = prims.filter(p => cl(p) === c).length;
+    if (!k) continue;
+    if (exSt.colOpen[c] !== false) h1 += `<th class="cband" data-exgc="${c}" colspan="${k}" style="background:color-mix(in srgb,${exCol(c)} 14%,transparent);color:${exCol(c)}" title="Fold the ${c} columns">▾ ${c}</th>`;
+    else h1 += `<th class="cband fold" data-exgc="${c}" rowspan="2" style="background:color-mix(in srgb,${exCol(c)} 14%,transparent);color:${exCol(c)}" title="Open the ${c} columns">▸ ${c} (${k})</th>`;
+  }
+  h1 += '</tr>';
+  h2 += colsAgg.filter(x => x.p).map(x => `<th class="col" style="color:${exCol(cl(x.p))}">${esc(x.p)}</th>`).join('') + '</tr>';
+  let body = '';
+  for (const c of EX_CLS) {
+    const rs = secs.filter(x => cl(x) === c); if (!rs.length) continue;
+    const total = rs.reduce((a, x) => a + prims.reduce((b, p) => b + n(p, x), 0), 0), bg = `color-mix(in srgb,${exCol(c)} 14%,transparent)`;
+    if (exSt.rowOpen[c]) {
+      body += `<tr><th class="gh" data-exrc="${c}" colspan="${colsAgg.length + 1}" style="background:${bg};color:${exCol(c)}" title="Fold these rows">▾ ${c} secondaries <span class="muted">· ${total} pairings</span></th></tr>`;
+      for (const x of rs) body += `<tr><th class="row" style="color:${exCol(c)}">${esc(x)}</th>` + colsAgg.map(col => {
+        if (col.p) { const v = n(col.p, x); return v ? `<td data-exp="${esc(col.p)}" data-exs="${esc(x)}" class="${sel && sel[0] === col.p && sel[1] === x ? 'sel' : ''}" title="${esc(col.p)} + ${esc(x)}: ${v}" style="${heat(v, max)}">${v}</td>` : `<td class="z" title="${esc(col.p)} + ${esc(x)}: none">·</td>`; }
+        const v = primsOf(col).reduce((a, p) => a + n(p, x), 0); return v ? `<td class="sub" style="${heat(v, max * 3)}">${v}</td>` : '<td class="z">·</td>';
+      }).join('') + '</tr>';
+    } else {
+      const sums = colsAgg.map(col => primsOf(col).reduce((a, p) => a + rs.reduce((b, x) => b + n(p, x), 0), 0)), mx = Math.max(1, ...sums);
+      body += `<tr><th class="gh" data-exrc="${c}" style="background:${bg};color:${exCol(c)}" title="Open these rows">▸ ${c} secondaries<br><span class="muted">${rs.length} stats · ${total} pairings</span></th>` + colsAgg.map((col, i) => `<td class="sub" style="${heat(sums[i], mx)}" title="${c} secondaries on ${esc(col.p || col.agg)}: ${sums[i]}">${sums[i]}</td>`).join('') + '</tr>';
+    }
+  }
   const list = sel ? (cnt[sel[0] + '|' + sel[1]] || []).slice().sort((a, b) => b.tier.localeCompare(a.tier) || (b.levels[sel[1]] - a.levels[sel[1]])) : [];
   const right = sel ? `<div class="ex-big">${list.length}</div><div class="muted">${esc(sel[0])} + ${esc(sel[1])}</div><div class="ex-note">by tier, then secondary level</div>${list.slice(0, 80).map(f => exFlowerRow(f, d)).join('')}${list.length > 80 ? `<div class="muted">+ ${list.length - 80} more</div>` : ''}`
-    : '<div class="muted">Click a cell to list the flowers with that primary and secondary stat. Bright means many; a dark "·" means you own none, so the gaps in your collection show at a glance.</div>';
-  return `<div class="ex-split"><div class="panel"><div class="ex-note">Rows: secondary stat. Columns: primary stat. Each cell counts the flowers you own with that pairing.</div><table class="ex-m">${head}${rows}</table></div><div class="panel">${right}</div></div>`;
+    : '<div class="muted">Open a secondary-stat row group on the left, then click a cell to list the flowers with that primary and secondary stat. Bright means many; a dark "·" means you own none, so the gaps in your collection show at a glance.</div>';
+  return `<div class="ex-split"><div class="panel"><div class="ex-note">Rows: secondary stat. Columns: primary stat. Each cell counts the flowers you own with that pairing. Click a class name (rows or columns) to open or fold it.</div><table class="ex-m">${h1}${h2}${body}</table></div><div class="panel">${right}</div></div>`;
 }
 function exFinder(fl, prims, secs, d) {
   const q = exSt, res = fl.filter(f => (!q.cls || f.cls === q.cls) && (!q.prim || f.primary === q.prim) && Object.entries(q.sec).every(([s, m]) => s !== f.primary && (f.levels[s] || 0) >= m));
   const tot = f => Object.values(f.levels).reduce((a, b) => a + b, 0);
   res.sort((a, b) => tot(b) - tot(a) || b.tier.localeCompare(a.tier));
   const chip = (attr, val, text, on, c) => `<button type="button" class="ex-chip${on ? ' on' : ''}" ${attr}="${esc(val)}"${c && !on ? ` style="border-color:${exCol(c)}"` : ''}>${esc(text)}</button>`;
-  const left = `<div class="ex-lbl">Class</div><div class="ex-chips">${chip('data-exc', '', 'Any', !q.cls)}${CLASSES.map(c => chip('data-exc', c, c, q.cls === c, c)).join('')}</div>`
+  const left = `<div class="ex-lbl">Class</div><div class="ex-chips">${chip('data-exc', '', 'Any', !q.cls)}${EX_CLS.map(c => chip('data-exc', c, c, q.cls === c, c)).join('')}</div>`
     + `<div class="ex-lbl">Primary stat</div><div class="ex-chips">${prims.filter(p => !q.cls || exClassOf(p, d) === q.cls).map(p => chip('data-exm', p, p, q.prim === p, exClassOf(p, d))).join('')}</div>`
     + `<div class="ex-lbl">Must also have (click to cycle the minimum level: off, L1+, L2+, L3)</div><div class="ex-chips">${secs.map(s => { const m = q.sec[s] || 0; return chip('data-exq', s, s + (m ? ' L' + m + (m < 3 ? '+' : '') : ''), !!m, exClassOf(s, d)); }).join('')}</div>`;
   const right = `<div class="ex-big">${res.length} match${res.length === 1 ? '' : 'es'}</div><div class="ex-note">Strongest first. Zero results means you cannot build that combination from the flowers you have.</div>${res.slice(0, 60).map(f => exFlowerRow(f, d)).join('')}${res.length > 60 ? `<div class="muted">+ ${res.length - 60} more</div>` : ''}`;
@@ -3244,7 +3273,7 @@ function exStats(fl, prims, secs, d) {
   const n = {}; for (const f of fl) for (const [s, v] of Object.entries(f.levels)) (n[s] = n[s] || [0, 0, 0, 0])[Math.min(3, v)]++;
   const mx = Math.max(1, ...Object.values(n).map(a => a[1] + a[2] + a[3]));
   let out = '<div class="ex-note">Every stat on your flowers: how many carry it, split by level (L1 dim, L3 bright). A primary stat counts at its pips.</div>';
-  for (const c of CLASSES) {
+  for (const c of EX_CLS) {
     const rows = [...new Set([...prims, ...secs])].filter(s => exClassOf(s, d) === c).sort();
     out += `<div class="ex-grp" style="color:${exCol(c)}">${esc(c)}</div>` + rows.map(s => {
       const a = n[s] || [0, 0, 0, 0], t = a[1] + a[2] + a[3];
@@ -3254,9 +3283,11 @@ function exStats(fl, prims, secs, d) {
   return `<div>${out}</div>`;
 }
 $('exploreView').addEventListener('click', ev => {
-  const t = ev.target.closest('button, td'); if (!t) return; const ds = t.dataset, q = exSt;
+  const t = ev.target.closest('button, td, th'); if (!t) return; const ds = t.dataset, q = exSt;
   if (ds.exv) q.view = ds.exv;
   else if (ds.ext) { q.tiers.has(ds.ext) ? q.tiers.delete(ds.ext) : q.tiers.add(ds.ext); q.sel = null; }
+  else if (ds.exrc) q.rowOpen[ds.exrc] = !q.rowOpen[ds.exrc];
+  else if (ds.exgc) q.colOpen[ds.exgc] = q.colOpen[ds.exgc] === false;
   else if (ds.exp !== undefined) q.sel = [ds.exp, ds.exs];
   else if (ds.exc !== undefined) { q.cls = ds.exc; q.prim = ''; }
   else if (ds.exm !== undefined) q.prim = q.prim === ds.exm ? '' : ds.exm;

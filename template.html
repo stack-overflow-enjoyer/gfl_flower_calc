@@ -245,6 +245,11 @@
   table.ex-m td { width: 26px; height: 24px; text-align: center; border-radius: 4px; cursor: pointer; font-size: 11px; }
   table.ex-m td.z { background: #0e1820; color: #2d4152; cursor: default; }
   table.ex-m td.sel { outline: 2px solid #fff; }
+  table.ex-m th.cband { cursor: pointer; text-align: center; font-size: 10.5px; text-transform: uppercase; letter-spacing: .8px; border-radius: 4px; padding: 3px 0; user-select: none; }
+  table.ex-m th.cband.fold { writing-mode: vertical-rl; transform: rotate(180deg); padding: 6px 0; }
+  table.ex-m th.gh { cursor: pointer; text-align: left; padding: 6px 8px; border-radius: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .8px; font-weight: 700; white-space: nowrap; user-select: none; }
+  table.ex-m th.gh .muted { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 11.5px; }
+  table.ex-m td.sub { cursor: default; font-weight: 700; }
   .ex-fl { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; background: var(--panel2); margin-bottom: 5px; font-size: 12.5px; flex-wrap: wrap; }
   .ex-fl .tier { font-size: 10px; padding: 1px 5px; border-radius: 4px; background: #24394a; }
   .ex-fl .dot { width: 9px; height: 9px; border-radius: 50%; }
@@ -2295,7 +2300,8 @@ $('kcMain').addEventListener('mouseover', ev => { const t = ev.target.closest('[
 $('kcMain').addEventListener('mousemove', ev => { if (ev.target.closest('[data-kt]')) placeKeyTip(ev); });
 $('kcMain').addEventListener('mouseout', ev => { if (ev.target.closest('[data-kt]') && !(ev.relatedTarget && ev.relatedTarget.closest && ev.relatedTarget.closest('[data-kt]') === ev.target.closest('[data-kt]'))) hideKeyTip(); });
 // ---------- Explore tab: browse the flowers you own ----------
-const exSt = { tiers: new Set(['T4']), view: 'matrix', sel: null, cls: '', prim: '', sec: {} };
+const EX_CLS = ['Sentinel', 'Vanguard', 'Support', 'Bulwark'];   // class order used by every Explore view
+const exSt = { tiers: new Set(['T4']), view: 'matrix', sel: null, cls: '', prim: '', sec: {}, rowOpen: {}, colOpen: {} };   // matrix: rows start folded, columns open
 const exCol = c => `var(--${c})`, exDots = n => '●'.repeat(n) + '○'.repeat(Math.max(0, 3 - n));
 const exClassOf = (s, d) => d.statClass[s] || d.primaryClass[s] || CLASSES[0];
 function showExplore(on) {
@@ -2325,30 +2331,53 @@ function exRender() {
   if (!exSt.tiers.size) exSt.tiers.add(allTiers.includes('T4') ? 'T4' : allTiers[allTiers.length - 1]);
   const fl = d.flowers.filter(f => exSt.tiers.has(f.tier));
   $('exTiers').innerHTML = 'Tier ' + allTiers.map(t => `<button type="button" class="ex-chip${exSt.tiers.has(t) ? ' on' : ''}" data-ext="${esc(t)}">${esc(t)}</button>`).join('') + ` <span>${fl.length} flowers${exSt.tiers.size === 1 && exSt.tiers.has('T4') ? ' (T4 only, the ones that matter most)' : ''}</span>`;
-  const ord = (a, b) => CLASSES.indexOf(exClassOf(a, d)) - CLASSES.indexOf(exClassOf(b, d)) || a.localeCompare(b);
+  const ord = (a, b) => EX_CLS.indexOf(exClassOf(a, d)) - EX_CLS.indexOf(exClassOf(b, d)) || a.localeCompare(b);
   const prims = [...new Set(d.flowers.map(f => f.primary))].sort(ord);
   const secs = [...new Set(d.flowers.flatMap(f => Object.keys(f.levels).filter(k => k !== f.primary)))].sort(ord);
   body.innerHTML = exSt.view === 'matrix' ? exMatrix(fl, prims, secs, d) : exSt.view === 'finder' ? exFinder(fl, prims, secs, d) : exStats(fl, prims, secs, d);
 }
 function exMatrix(fl, prims, secs, d) {
   const cnt = {}; for (const f of fl) for (const s of Object.keys(f.levels)) if (s !== f.primary) (cnt[f.primary + '|' + s] = cnt[f.primary + '|' + s] || []).push(f);
-  const max = Math.max(1, ...Object.values(cnt).map(a => a.length)), sel = exSt.sel;
-  const head = '<tr><th></th>' + prims.map(p => `<th class="col" style="color:${exCol(exClassOf(p, d))}">${esc(p)}</th>`).join('') + '</tr>';
-  const rows = secs.map(s => `<tr><th class="row" style="color:${exCol(exClassOf(s, d))}">${esc(s)}</th>` + prims.map(p => {
-    const a = cnt[p + '|' + s] || [], r = a.length / max;
-    return a.length ? `<td data-exp="${esc(p)}" data-exs="${esc(s)}" class="${sel && sel[0] === p && sel[1] === s ? 'sel' : ''}" title="${esc(p)} + ${esc(s)}: ${a.length}" style="background:rgba(47,208,192,${(0.18 + 0.82 * r).toFixed(2)});color:${r > .5 ? '#04201d' : 'var(--text)'}">${a.length}</td>` : `<td class="z" title="${esc(p)} + ${esc(s)}: none">·</td>`;
-  }).join('') + '</tr>').join('');
+  const n = (p, s) => (cnt[p + '|' + s] || []).length, sel = exSt.sel, cl = x => exClassOf(x, d);
+  const max = Math.max(1, ...Object.values(cnt).map(a => a.length));
+  const heat = (v, m) => { const r = Math.min(1, v / m); return `background:rgba(47,208,192,${(0.18 + 0.82 * r).toFixed(2)});color:${r > .5 ? '#04201d' : 'var(--text)'}`; };
+  const colsAgg = []; for (const c of EX_CLS) { if (exSt.colOpen[c] !== false) prims.filter(p => cl(p) === c).forEach(p => colsAgg.push({ p })); else colsAgg.push({ agg: c }); }
+  const primsOf = x => x.p ? [x.p] : prims.filter(p => cl(p) === x.agg);
+  let h1 = '<tr><th></th>', h2 = '<tr><th></th>';
+  for (const c of EX_CLS) {
+    const k = prims.filter(p => cl(p) === c).length;
+    if (!k) continue;
+    if (exSt.colOpen[c] !== false) h1 += `<th class="cband" data-exgc="${c}" colspan="${k}" style="background:color-mix(in srgb,${exCol(c)} 14%,transparent);color:${exCol(c)}" title="Fold the ${c} columns">▾ ${c}</th>`;
+    else h1 += `<th class="cband fold" data-exgc="${c}" rowspan="2" style="background:color-mix(in srgb,${exCol(c)} 14%,transparent);color:${exCol(c)}" title="Open the ${c} columns">▸ ${c} (${k})</th>`;
+  }
+  h1 += '</tr>';
+  h2 += colsAgg.filter(x => x.p).map(x => `<th class="col" style="color:${exCol(cl(x.p))}">${esc(x.p)}</th>`).join('') + '</tr>';
+  let body = '';
+  for (const c of EX_CLS) {
+    const rs = secs.filter(x => cl(x) === c); if (!rs.length) continue;
+    const total = rs.reduce((a, x) => a + prims.reduce((b, p) => b + n(p, x), 0), 0), bg = `color-mix(in srgb,${exCol(c)} 14%,transparent)`;
+    if (exSt.rowOpen[c]) {
+      body += `<tr><th class="gh" data-exrc="${c}" colspan="${colsAgg.length + 1}" style="background:${bg};color:${exCol(c)}" title="Fold these rows">▾ ${c} secondaries <span class="muted">· ${total} pairings</span></th></tr>`;
+      for (const x of rs) body += `<tr><th class="row" style="color:${exCol(c)}">${esc(x)}</th>` + colsAgg.map(col => {
+        if (col.p) { const v = n(col.p, x); return v ? `<td data-exp="${esc(col.p)}" data-exs="${esc(x)}" class="${sel && sel[0] === col.p && sel[1] === x ? 'sel' : ''}" title="${esc(col.p)} + ${esc(x)}: ${v}" style="${heat(v, max)}">${v}</td>` : `<td class="z" title="${esc(col.p)} + ${esc(x)}: none">·</td>`; }
+        const v = primsOf(col).reduce((a, p) => a + n(p, x), 0); return v ? `<td class="sub" style="${heat(v, max * 3)}">${v}</td>` : '<td class="z">·</td>';
+      }).join('') + '</tr>';
+    } else {
+      const sums = colsAgg.map(col => primsOf(col).reduce((a, p) => a + rs.reduce((b, x) => b + n(p, x), 0), 0)), mx = Math.max(1, ...sums);
+      body += `<tr><th class="gh" data-exrc="${c}" style="background:${bg};color:${exCol(c)}" title="Open these rows">▸ ${c} secondaries<br><span class="muted">${rs.length} stats · ${total} pairings</span></th>` + colsAgg.map((col, i) => `<td class="sub" style="${heat(sums[i], mx)}" title="${c} secondaries on ${esc(col.p || col.agg)}: ${sums[i]}">${sums[i]}</td>`).join('') + '</tr>';
+    }
+  }
   const list = sel ? (cnt[sel[0] + '|' + sel[1]] || []).slice().sort((a, b) => b.tier.localeCompare(a.tier) || (b.levels[sel[1]] - a.levels[sel[1]])) : [];
   const right = sel ? `<div class="ex-big">${list.length}</div><div class="muted">${esc(sel[0])} + ${esc(sel[1])}</div><div class="ex-note">by tier, then secondary level</div>${list.slice(0, 80).map(f => exFlowerRow(f, d)).join('')}${list.length > 80 ? `<div class="muted">+ ${list.length - 80} more</div>` : ''}`
-    : '<div class="muted">Click a cell to list the flowers with that primary and secondary stat. Bright means many; a dark "·" means you own none, so the gaps in your collection show at a glance.</div>';
-  return `<div class="ex-split"><div class="panel"><div class="ex-note">Rows: secondary stat. Columns: primary stat. Each cell counts the flowers you own with that pairing.</div><table class="ex-m">${head}${rows}</table></div><div class="panel">${right}</div></div>`;
+    : '<div class="muted">Open a secondary-stat row group on the left, then click a cell to list the flowers with that primary and secondary stat. Bright means many; a dark "·" means you own none, so the gaps in your collection show at a glance.</div>';
+  return `<div class="ex-split"><div class="panel"><div class="ex-note">Rows: secondary stat. Columns: primary stat. Each cell counts the flowers you own with that pairing. Click a class name (rows or columns) to open or fold it.</div><table class="ex-m">${h1}${h2}${body}</table></div><div class="panel">${right}</div></div>`;
 }
 function exFinder(fl, prims, secs, d) {
   const q = exSt, res = fl.filter(f => (!q.cls || f.cls === q.cls) && (!q.prim || f.primary === q.prim) && Object.entries(q.sec).every(([s, m]) => s !== f.primary && (f.levels[s] || 0) >= m));
   const tot = f => Object.values(f.levels).reduce((a, b) => a + b, 0);
   res.sort((a, b) => tot(b) - tot(a) || b.tier.localeCompare(a.tier));
   const chip = (attr, val, text, on, c) => `<button type="button" class="ex-chip${on ? ' on' : ''}" ${attr}="${esc(val)}"${c && !on ? ` style="border-color:${exCol(c)}"` : ''}>${esc(text)}</button>`;
-  const left = `<div class="ex-lbl">Class</div><div class="ex-chips">${chip('data-exc', '', 'Any', !q.cls)}${CLASSES.map(c => chip('data-exc', c, c, q.cls === c, c)).join('')}</div>`
+  const left = `<div class="ex-lbl">Class</div><div class="ex-chips">${chip('data-exc', '', 'Any', !q.cls)}${EX_CLS.map(c => chip('data-exc', c, c, q.cls === c, c)).join('')}</div>`
     + `<div class="ex-lbl">Primary stat</div><div class="ex-chips">${prims.filter(p => !q.cls || exClassOf(p, d) === q.cls).map(p => chip('data-exm', p, p, q.prim === p, exClassOf(p, d))).join('')}</div>`
     + `<div class="ex-lbl">Must also have (click to cycle the minimum level: off, L1+, L2+, L3)</div><div class="ex-chips">${secs.map(s => { const m = q.sec[s] || 0; return chip('data-exq', s, s + (m ? ' L' + m + (m < 3 ? '+' : '') : ''), !!m, exClassOf(s, d)); }).join('')}</div>`;
   const right = `<div class="ex-big">${res.length} match${res.length === 1 ? '' : 'es'}</div><div class="ex-note">Strongest first. Zero results means you cannot build that combination from the flowers you have.</div>${res.slice(0, 60).map(f => exFlowerRow(f, d)).join('')}${res.length > 60 ? `<div class="muted">+ ${res.length - 60} more</div>` : ''}`;
@@ -2358,7 +2387,7 @@ function exStats(fl, prims, secs, d) {
   const n = {}; for (const f of fl) for (const [s, v] of Object.entries(f.levels)) (n[s] = n[s] || [0, 0, 0, 0])[Math.min(3, v)]++;
   const mx = Math.max(1, ...Object.values(n).map(a => a[1] + a[2] + a[3]));
   let out = '<div class="ex-note">Every stat on your flowers: how many carry it, split by level (L1 dim, L3 bright). A primary stat counts at its pips.</div>';
-  for (const c of CLASSES) {
+  for (const c of EX_CLS) {
     const rows = [...new Set([...prims, ...secs])].filter(s => exClassOf(s, d) === c).sort();
     out += `<div class="ex-grp" style="color:${exCol(c)}">${esc(c)}</div>` + rows.map(s => {
       const a = n[s] || [0, 0, 0, 0], t = a[1] + a[2] + a[3];
@@ -2368,9 +2397,11 @@ function exStats(fl, prims, secs, d) {
   return `<div>${out}</div>`;
 }
 $('exploreView').addEventListener('click', ev => {
-  const t = ev.target.closest('button, td'); if (!t) return; const ds = t.dataset, q = exSt;
+  const t = ev.target.closest('button, td, th'); if (!t) return; const ds = t.dataset, q = exSt;
   if (ds.exv) q.view = ds.exv;
   else if (ds.ext) { q.tiers.has(ds.ext) ? q.tiers.delete(ds.ext) : q.tiers.add(ds.ext); q.sel = null; }
+  else if (ds.exrc) q.rowOpen[ds.exrc] = !q.rowOpen[ds.exrc];
+  else if (ds.exgc) q.colOpen[ds.exgc] = q.colOpen[ds.exgc] === false;
   else if (ds.exp !== undefined) q.sel = [ds.exp, ds.exs];
   else if (ds.exc !== undefined) { q.cls = ds.exc; q.prim = ''; }
   else if (ds.exm !== undefined) q.prim = q.prim === ds.exm ? '' : ds.exm;
