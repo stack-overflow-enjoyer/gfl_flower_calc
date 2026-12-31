@@ -2016,7 +2016,9 @@ function flTipHtml(stat, lv) {
 document.addEventListener('mouseover', ev => {
   const el = ev.target.closest && ev.target.closest('[data-stip]'), tip = $('flTip');
   if (!el || !TIPS[el.dataset.stip]) { tip.style.display = 'none'; return; }
-  tip.innerHTML = flTipHtml(el.dataset.stip, el.dataset.slv); tip.style.display = 'block'; placeKeyTip(ev, tip);
+  // Over one of the level pips the tooltip previews that level; anywhere else on the row it shows the stat's current level.
+  const pip = ev.target.closest('.pips > i'), lv = pip ? [...pip.parentNode.children].indexOf(pip) + 1 : el.dataset.slv;
+  tip.innerHTML = flTipHtml(el.dataset.stip, lv); tip.style.display = 'block'; placeKeyTip(ev, tip);
 });
 document.addEventListener('mousemove', ev => { const tip = $('flTip'); if (tip.style.display === 'block') placeKeyTip(ev, tip); });
 document.addEventListener('mouseleave', () => { $('flTip').style.display = 'none'; });
