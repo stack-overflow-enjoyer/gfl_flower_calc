@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-12T19:30:02.880Z",
+ "generatedAt": "2026-12-31T20:13:50.450Z",
  "source": "Gunsmoke Frontline Doll Info (Google Sheet)",
  "dolls": [
   {
@@ -10,63 +10,67 @@
    "levels": {
     "best": [
      {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": true,
-      "note": "vector or loreley in a team"
+      "note": "Requirement: Loreley"
      },
      {
-      "name": "ots-14",
+      "name": "OTs-14",
       "highlighted": true,
-      "note": "bonded with dps, or high invest asteria supports"
-     },
-     {
-      "name": "yoohee",
-      "highlighted": false
-     },
-     {
-      "name": "lainie",
-      "highlighted": false
-     },
-     {
-      "name": "cheyanne",
-      "highlighted": false
-     },
-     {
-      "name": "koleda",
-      "highlighted": false
+      "note": "Requirement: V1, and be bonded to DPS or have high-invest Asteria supports"
      }
     ],
     "good": [
      {
-      "name": "harpsy",
+      "name": "Yoohee",
       "highlighted": false
      },
      {
-      "name": "voymastina",
+      "name": "Lainie",
       "highlighted": false
      },
      {
-      "name": "sextans",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "sharkry",
-      "highlighted": false
-     },
-     {
-      "name": "littara",
-      "highlighted": false
-     },
-     {
-      "name": "vepley",
-      "highlighted": false
-     },
-     {
-      "name": "ullrid",
+      "name": "Koleda",
       "highlighted": false
      }
     ],
-    "okay": []
+    "okay": [
+     {
+      "name": "Harpsy",
+      "highlighted": false,
+      "note": "Doesn't affect S2"
+     },
+     {
+      "name": "Voymastina",
+      "highlighted": false,
+      "note": "Doesn't affect S2"
+     },
+     {
+      "name": "Sextans",
+      "highlighted": false,
+      "note": "Doesn't affect S2"
+     },
+     {
+      "name": "Sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "Littara",
+      "highlighted": false
+     },
+     {
+      "name": "Vepley",
+      "highlighted": false
+     },
+     {
+      "name": "Ullrid",
+      "highlighted": false
+     }
+    ]
    }
   },
   {
@@ -76,55 +80,56 @@
    "levels": {
     "best": [
      {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": true,
-      "note": "vector or loreley in a team"
-     },
-     {
-      "name": "yoohee",
-      "highlighted": false
-     },
-     {
-      "name": "lainie",
-      "highlighted": false
-     },
-     {
-      "name": "cheyanne",
-      "highlighted": false
-     },
-     {
-      "name": "koleda",
-      "highlighted": false
-     },
-     {
-      "name": "harpsy",
-      "highlighted": true,
-      "note": "fixed key 1"
+      "note": "Requirement: Loreley"
      }
     ],
     "good": [
      {
-      "name": "zhaohui",
+      "name": "Yoohee",
       "highlighted": false
      },
      {
-      "name": "sharkry",
+      "name": "Lainie",
       "highlighted": false
      },
      {
-      "name": "littara",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "vepley",
+      "name": "Koleda",
       "highlighted": false
      },
      {
-      "name": "ullrid",
-      "highlighted": false
+      "name": "Harpsy",
+      "highlighted": true,
+      "note": "Requirement: Fixed key 1"
      }
     ],
-    "okay": []
+    "okay": [
+     {
+      "name": "Zhaohui",
+      "highlighted": false
+     },
+     {
+      "name": "Sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "Littara",
+      "highlighted": false
+     },
+     {
+      "name": "Vepley",
+      "highlighted": false
+     },
+     {
+      "name": "Ullrid",
+      "highlighted": false
+     }
+    ]
    }
   },
   {
@@ -134,70 +139,70 @@
    "levels": {
     "best": [
      {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": true,
-      "note": "vector or loreley in a team"
-     },
-     {
-      "name": "lainie",
-      "highlighted": false
-     },
-     {
-      "name": "cheyanne",
-      "highlighted": false
-     },
-     {
-      "name": "koleda",
-      "highlighted": false
-     },
-     {
-      "name": "harpsy",
-      "highlighted": true,
-      "note": "voymastina v3"
-     },
-     {
-      "name": "helen",
-      "highlighted": true,
-      "note": "enemy def lower than 17k, or 23k in gunsmoke"
+      "note": "Requirement: Loreley"
      }
     ],
     "good": [
      {
-      "name": "voymastina",
-      "highlighted": false,
-      "note": "doesnt affect start of battle passive"
-     },
-     {
-      "name": "zhaohui",
+      "name": "Lainie",
       "highlighted": false
      },
      {
-      "name": "sakura",
-      "highlighted": false,
-      "note": "doesnt affect ult passive"
-     },
-     {
-      "name": "sharkry",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "littara",
+      "name": "Koleda",
       "highlighted": false
      },
      {
-      "name": "vepley",
-      "highlighted": false
+      "name": "Harpsy",
+      "highlighted": true,
+      "note": "Requirement: V3"
      },
      {
-      "name": "tololo",
-      "highlighted": false
-     },
-     {
-      "name": "ullrid",
-      "highlighted": false
+      "name": "Helen",
+      "highlighted": true,
+      "note": "Requirement: Lainie & enemy initial DEF lower than 17k (22k in GS)"
      }
     ],
-    "okay": []
+    "okay": [
+     {
+      "name": "Voymastina",
+      "highlighted": false,
+      "note": "Doesn't affect start of round passive"
+     },
+     {
+      "name": "Zhaohui",
+      "highlighted": false
+     },
+     {
+      "name": "Sakura",
+      "highlighted": false
+     },
+     {
+      "name": "Sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "Littara",
+      "highlighted": false
+     },
+     {
+      "name": "Vepley",
+      "highlighted": false
+     },
+     {
+      "name": "Tololo",
+      "highlighted": false
+     },
+     {
+      "name": "Ullrid",
+      "highlighted": false
+     }
+    ]
    }
   },
   {
@@ -222,52 +227,52 @@
    "levels": {
     "best": [
      {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": true,
-      "note": "vector or loreley in a team"
+      "note": "Requirement: Loreley"
      },
      {
-      "name": "zhaohui",
+      "name": "Zhaohui",
       "highlighted": false
      },
      {
-      "name": "florence",
-      "highlighted": false
-     },
-     {
-      "name": "lainie",
-      "highlighted": false
-     },
-     {
-      "name": "cheyanne",
-      "highlighted": false
-     },
-     {
-      "name": "koleda",
+      "name": "Florence",
       "highlighted": false
      }
     ],
     "good": [
      {
-      "name": "sharkry",
+      "name": "Lainie",
       "highlighted": false
      },
      {
-      "name": "littara",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "vepley",
-      "highlighted": false
-     },
-     {
-      "name": "ullrid",
+      "name": "Koleda",
       "highlighted": false
      }
     ],
     "okay": [
      {
-      "name": "tololo",
+      "name": "Sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "Littara",
+      "highlighted": false
+     },
+     {
+      "name": "Vepley",
+      "highlighted": false
+     },
+     {
+      "name": "Ullrid",
+      "highlighted": false
+     },
+     {
+      "name": "Tololo",
       "highlighted": false
      }
     ]
@@ -280,56 +285,62 @@
    "levels": {
     "best": [
      {
-      "name": "faye",
+      "name": "Faye",
       "highlighted": false,
-      "note": "teamwide physical dmg increase"
+      "note": "Teamwide physical DMG increase"
      },
      {
-      "name": "cheeta",
+      "name": "Cheeta",
       "highlighted": true,
-      "note": "yoohee v2, \nteamwide random buffs"
+      "note": "Requirement: V2\nTeamwide random buffs"
      },
      {
-      "name": "papasha",
+      "name": "Papasha",
       "highlighted": true,
-      "note": "voymastina"
+      "note": "Requirement: Voymastina"
      },
      {
-      "name": "lainie",
-      "highlighted": false
-     },
-     {
-      "name": "cheyanne",
-      "highlighted": false
-     },
-     {
-      "name": "koleda",
-      "highlighted": false
+      "name": "Vector",
+      "highlighted": true,
+      "note": "Requirement: Loreley"
      }
     ],
     "good": [
      {
-      "name": "yoohee",
+      "name": "Lainie",
       "highlighted": false
      },
      {
-      "name": "sharkry",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "littara",
-      "highlighted": false
-     },
-     {
-      "name": "vepley",
-      "highlighted": false
-     },
-     {
-      "name": "ullrid",
+      "name": "Koleda",
       "highlighted": false
      }
     ],
-    "okay": []
+    "okay": [
+     {
+      "name": "Yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "Sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "Littara",
+      "highlighted": false
+     },
+     {
+      "name": "Vepley",
+      "highlighted": false
+     },
+     {
+      "name": "Ullrid",
+      "highlighted": false
+     }
+    ]
    }
   },
   {
@@ -354,88 +365,52 @@
    "levels": {
     "best": [
      {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": true,
-      "note": "loreley or vector in a team"
-     },
-     {
-      "name": "lainie",
-      "highlighted": false
-     },
-     {
-      "name": "voymastina",
-      "highlighted": false
-     },
-     {
-      "name": "cheyanne",
-      "highlighted": false
-     },
-     {
-      "name": "koleda",
-      "highlighted": false
-     },
-     {
-      "name": "harpsy",
-      "highlighted": true,
-      "note": "ullrid v4"
+      "note": "Requirement: Loreley"
      }
     ],
     "good": [
-     {
-      "name": "yoohee",
-      "highlighted": false
-     },
-     {
-      "name": "sextans",
-      "highlighted": false
-     },
-     {
-      "name": "belka",
-      "highlighted": true,
-      "note": "must move before every skill"
-     },
-     {
-      "name": "sharkry",
-      "highlighted": false
-     },
-     {
-      "name": "littara",
-      "highlighted": false
-     },
-     {
-      "name": "vepley",
-      "highlighted": false
-     },
-     {
-      "name": "ullrid",
-      "highlighted": false
-     }
-    ],
-    "okay": []
-   }
-  },
-  {
-   "doll": "Daiyan",
-   "tab": "Physical",
-   "note": "",
-   "levels": {
-    "best": [
-     {
-      "name": "Yoohee",
-      "highlighted": false
-     },
      {
       "name": "Lainie",
       "highlighted": false
-     }
-    ],
-    "good": [
+     },
      {
-      "name": "Ullrid",
+      "name": "Voymastina",
       "highlighted": false
      },
      {
-      "name": "Shakry",
+      "name": "Cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "Koleda",
+      "highlighted": false
+     },
+     {
+      "name": "Harpsy",
+      "highlighted": true,
+      "note": "Requirement: V4\nSlightly lower uptime below V4"
+     }
+    ],
+    "okay": [
+     {
+      "name": "Yoohee",
+      "highlighted": false,
+      "note": "Doesn't affect Mark of Prey"
+     },
+     {
+      "name": "Sextans",
+      "highlighted": false,
+      "note": "Doesn't affect Mark of Prey"
+     },
+     {
+      "name": "Belka",
+      "highlighted": true,
+      "note": "Requirement: Movement before every skill"
+     },
+     {
+      "name": "Sharkry",
       "highlighted": false
      },
      {
@@ -445,11 +420,59 @@
      {
       "name": "Vepley",
       "highlighted": false
+     },
+     {
+      "name": "Ullrid",
+      "highlighted": false
+     }
+    ]
+   }
+  },
+  {
+   "doll": "Daiyan",
+   "tab": "Physical",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Vector",
+      "highlighted": true,
+      "note": "Requirement: Loreley"
+     }
+    ],
+    "good": [
+     {
+      "name": "Yoohee",
+      "highlighted": false
+     },
+     {
+      "name": "Lainie",
+      "highlighted": false
+     },
+     {
+      "name": "Cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "Koleda",
+      "highlighted": false
      }
     ],
     "okay": [
      {
-      "name": "Vector",
+      "name": "Sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "Littara",
+      "highlighted": false
+     },
+     {
+      "name": "Vepley",
+      "highlighted": false
+     },
+     {
+      "name": "Ullrid",
       "highlighted": false
      }
     ]
@@ -462,40 +485,11 @@
    "levels": {
     "best": [
      {
-      "name": "Yoohee",
-      "highlighted": false
-     },
-     {
-      "name": "Vepley",
-      "highlighted": false
-     },
-     {
-      "name": "Tololo",
+      "name": "Any",
       "highlighted": false
      }
     ],
-    "good": [
-     {
-      "name": "Ullrid",
-      "highlighted": false
-     },
-     {
-      "name": "crit/cdmg/atk",
-      "highlighted": false
-     },
-     {
-      "name": "Papasha",
-      "highlighted": false
-     },
-     {
-      "name": "5% atk",
-      "highlighted": false
-     },
-     {
-      "name": "cdmg/atk",
-      "highlighted": false
-     }
-    ],
+    "good": [],
     "okay": []
    }
   },
@@ -534,11 +528,86 @@
    "tab": "Physical",
    "note": "",
    "levels": {
-    "best": [],
+    "best": [
+     {
+      "name": "Any",
+      "highlighted": false
+     }
+    ],
     "good": [],
+    "okay": []
+   }
+  },
+  {
+   "doll": "Cecilia",
+   "tab": "Burn",
+   "note": "",
+   "levels": {
+    "best": [
+     {
+      "name": "Vector",
+      "highlighted": false
+     },
+     {
+      "name": "Loreley",
+      "highlighted": false,
+      "note": "Requirement: V6\nNeeds testing"
+     },
+     {
+      "name": "Nikketa",
+      "highlighted": true,
+      "note": "Requirement: V6 & Mityl\nHydro buff from Lv3 hydro tiles"
+     }
+    ],
+    "good": [
+     {
+      "name": "Dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "Robella",
+      "highlighted": false
+     },
+     {
+      "name": "Lind",
+      "highlighted": false
+     },
+     {
+      "name": "Cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "Soppo",
+      "highlighted": false
+     },
+     {
+      "name": "Koleda",
+      "highlighted": false
+     },
+     {
+      "name": "Cecilia",
+      "highlighted": false
+     }
+    ],
     "okay": [
      {
-      "name": "Centauressi",
+      "name": "Harpsy",
+      "highlighted": false
+     },
+     {
+      "name": "Sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "Littara",
+      "highlighted": false
+     },
+     {
+      "name": "Vepley",
+      "highlighted": false
+     },
+     {
+      "name": "Ullrid",
       "highlighted": false
      }
     ]
@@ -551,46 +620,56 @@
    "levels": {
     "best": [
      {
-      "name": "ksenia",
+      "name": "Ksenia",
       "highlighted": false,
-      "note": "teamwide random buffs"
+      "note": "Teamwide random buffs"
      },
      {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": false
      },
      {
-      "name": "dushevnaya",
+      "name": "Dushevnaya",
       "highlighted": false
      },
      {
-      "name": "lind",
+      "name": "Lind",
       "highlighted": false
      },
      {
-      "name": "cheyanne",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "soppo",
+      "name": "Soppo",
       "highlighted": false
      },
      {
-      "name": "koleda",
+      "name": "Koleda",
       "highlighted": false
+     },
+     {
+      "name": "Robella",
+      "highlighted": true,
+      "note": "Requirement: Cecilia"
+     },
+     {
+      "name": "Cecilia",
+      "highlighted": true,
+      "note": "Requirement: Cecilia"
      }
     ],
     "good": [
      {
-      "name": "sharkry",
+      "name": "Sharkry",
       "highlighted": false
      },
      {
-      "name": "littara",
+      "name": "Littara",
       "highlighted": false
      },
      {
-      "name": "vepley",
+      "name": "Vepley",
       "highlighted": false
      }
     ],
@@ -604,51 +683,61 @@
    "levels": {
     "best": [
      {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": false
      },
      {
-      "name": "dushevnaya",
+      "name": "Dushevnaya",
       "highlighted": false
      },
      {
-      "name": "lind",
+      "name": "Lind",
       "highlighted": false
      },
      {
-      "name": "cheyanne",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "soppo",
+      "name": "Soppo",
       "highlighted": false
      },
      {
-      "name": "koleda",
+      "name": "Koleda",
       "highlighted": false
+     },
+     {
+      "name": "Robella",
+      "highlighted": true,
+      "note": "Requirement: Cecilia"
+     },
+     {
+      "name": "Cecilia",
+      "highlighted": true,
+      "note": "Requirement: Cecilia"
      }
     ],
     "good": [
      {
-      "name": "sakura",
+      "name": "Sakura",
       "highlighted": false,
-      "note": "doesnt affect s2"
+      "note": "Doesn't affect S2"
      },
      {
-      "name": "faelynn",
+      "name": "Faelynn",
       "highlighted": false,
-      "note": "doesnt affect s2 or t1"
+      "note": "Doesn't affect S2 or T1"
      },
      {
-      "name": "sharkry",
+      "name": "Sharkry",
       "highlighted": false
      },
      {
-      "name": "littara",
+      "name": "Littara",
       "highlighted": false
      },
      {
-      "name": "vepley",
+      "name": "Vepley",
       "highlighted": false
      }
     ],
@@ -662,58 +751,68 @@
    "levels": {
     "best": [
      {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": false
      },
      {
-      "name": "dushevnaya",
+      "name": "Dushevnaya",
       "highlighted": false
      },
      {
-      "name": "lind",
+      "name": "Lind",
       "highlighted": false
      },
      {
-      "name": "cheyanne",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "soppo",
+      "name": "Soppo",
       "highlighted": false
      },
      {
-      "name": "welrod",
+      "name": "Welrod",
       "highlighted": false
      },
      {
-      "name": "koleda",
+      "name": "Koleda",
       "highlighted": false
      },
      {
-      "name": "harpsy",
+      "name": "Harpsy",
       "highlighted": true,
-      "note": "fixed key 4, attack after tin soldiers"
+      "note": "Requirement: After fumos\nFixed key 4, attack after tin soldiers"
+     },
+     {
+      "name": "Robella",
+      "highlighted": true,
+      "note": "Requirement: Cecilia"
+     },
+     {
+      "name": "Cecilia",
+      "highlighted": true,
+      "note": "Requirement: Cecilia"
      }
     ],
     "good": [
      {
-      "name": "peri",
+      "name": "Peri",
       "highlighted": false
      },
      {
-      "name": "sharkry",
+      "name": "Sharkry",
       "highlighted": false
      },
      {
-      "name": "littara",
+      "name": "Littara",
       "highlighted": false
      },
      {
-      "name": "vepley",
+      "name": "Vepley",
       "highlighted": false
      },
      {
-      "name": "tololo",
+      "name": "Tololo",
       "highlighted": false
      }
     ],
@@ -737,7 +836,7 @@
      {
       "name": "nikketa",
       "highlighted": true,
-      "note": "must stand on lv3 hydro tile"
+      "note": "Requirement: mityl\nmust stand on lv3 hydro tile"
      },
      {
       "name": "dushevnaya",
@@ -758,6 +857,16 @@
      {
       "name": "koleda",
       "highlighted": false
+     },
+     {
+      "name": "robella",
+      "highlighted": true,
+      "note": "Requirement: cecilia"
+     },
+     {
+      "name": "cecilia",
+      "highlighted": true,
+      "note": "Requirement: cecilia"
      }
     ],
     "good": [
@@ -877,88 +986,155 @@
    "levels": {
     "best": [
      {
-      "name": "Ksenia",
-      "highlighted": false
-     },
-     {
-      "name": "Cheeta",
+      "name": "Vector",
       "highlighted": false
      }
     ],
     "good": [
      {
-      "name": "Any damage keys",
+      "name": "Dushevnaya",
       "highlighted": false
+     },
+     {
+      "name": "Robella",
+      "highlighted": false,
+      "note": "Slightly lower uptime without Cecilia"
+     },
+     {
+      "name": "Lind",
+      "highlighted": false
+     },
+     {
+      "name": "Cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "Soppo",
+      "highlighted": false
+     },
+     {
+      "name": "Koleda",
+      "highlighted": false
+     },
+     {
+      "name": "Cecilia",
+      "highlighted": false,
+      "note": "Slightly lower uptime without Cecilia"
      }
     ],
-    "okay": []
+    "okay": [
+     {
+      "name": "Qiuhua",
+      "highlighted": false
+     },
+     {
+      "name": "Sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "Littara",
+      "highlighted": false
+     },
+     {
+      "name": "Vepley",
+      "highlighted": false
+     },
+     {
+      "name": "Ullrid",
+      "highlighted": false
+     },
+     {
+      "name": "Qiongjiu",
+      "highlighted": false
+     },
+     {
+      "name": "Cheeta",
+      "highlighted": false,
+      "note": "Reissi DMG is high, reducing value"
+     },
+     {
+      "name": "Ksenia",
+      "highlighted": true,
+      "note": "Requirement: No Loreley\nReissi DMG is high, reducing value"
+     }
+    ]
    }
   },
   {
-   "doll": "QiongJiu",
+   "doll": "Qiongjiu",
    "tab": "Burn",
    "note": "",
    "levels": {
     "best": [
      {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": false
      },
      {
-      "name": "harpsy",
+      "name": "Harpsy",
       "highlighted": false,
-      "note": "qiongjiu v4"
+      "note": "Requirement: V4"
      },
      {
-      "name": "dushevnaya",
+      "name": "Dushevnaya",
       "highlighted": false
      },
      {
-      "name": "yoohee",
+      "name": "Yoohee",
       "highlighted": false
      },
      {
-      "name": "lind",
+      "name": "Lind",
       "highlighted": false
      },
      {
-      "name": "cheyanne",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "soppo",
+      "name": "Soppo",
       "highlighted": false
      },
      {
-      "name": "koleda",
+      "name": "Koleda",
       "highlighted": false
      },
      {
-      "name": "qiuhua",
+      "name": "Qiuhua",
       "highlighted": true,
-      "note": "team needs to trigger all 6 sup atks, qj use ult"
+      "note": "Requirement: Ult only"
      },
      {
-      "name": "asteria",
+      "name": "Robella",
       "highlighted": true,
-      "note": "ult first in round"
+      "note": "Requirement: Cecilia"
+     },
+     {
+      "name": "Asteria",
+      "highlighted": true,
+      "note": "Requirement: Ult only\nUlt 1st every round"
+     },
+     {
+      "name": "Cecilia",
+      "highlighted": true,
+      "note": "Requirement: Cecilia"
      }
     ],
     "good": [
      {
-      "name": "sharkry",
+      "name": "Sharkry",
       "highlighted": false
      },
      {
-      "name": "littara",
+      "name": "Littara",
       "highlighted": false
      },
      {
-      "name": "vepley",
+      "name": "Vepley",
       "highlighted": false
      },
      {
-      "name": "qiongjiu",
+      "name": "Qiongjiu",
       "highlighted": false
      }
     ],
@@ -1107,56 +1283,56 @@
    "levels": {
     "best": [
      {
-      "name": "cheeta",
+      "name": "Cheeta",
       "highlighted": true,
-      "note": "dummy ranking, \nskills hit enemies and allies. not for auto/mobbing"
+      "note": "Requirement: Ranking\nS1/S2 hit both enemies and allies"
      },
      {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": true,
-      "note": "loreley or vector in a team"
+      "note": "Requirement: Loreley"
      },
      {
-      "name": "dushevnaya",
+      "name": "Dushevnaya",
       "highlighted": false
      },
      {
-      "name": "yoohee",
+      "name": "Yoohee",
       "highlighted": false
      },
      {
-      "name": "lind",
+      "name": "Lind",
       "highlighted": false
      },
      {
-      "name": "cheyanne",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "sextans",
+      "name": "Sextans",
       "highlighted": false
      },
      {
-      "name": "koleda",
+      "name": "Koleda",
       "highlighted": false
      },
      {
-      "name": "harpsy",
+      "name": "Harpsy",
       "highlighted": true,
-      "note": "fixed key 2"
+      "note": "Requirement: Fixed key 2"
      }
     ],
     "good": [
      {
-      "name": "sharkry",
+      "name": "Sharkry",
       "highlighted": false
      },
      {
-      "name": "littara",
+      "name": "Littara",
       "highlighted": false
      },
      {
-      "name": "vepley",
+      "name": "Vepley",
       "highlighted": false
      }
     ],
@@ -1170,62 +1346,62 @@
    "levels": {
     "best": [
      {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": true,
-      "note": "loreley/vector in a team"
+      "note": "Requirement: Loreley"
      },
      {
-      "name": "jiangyu",
+      "name": "Jiangyu",
       "highlighted": false
      },
      {
-      "name": "dushevnaya",
+      "name": "Dushevnaya",
       "highlighted": false
      },
      {
-      "name": "lind",
+      "name": "Lind",
       "highlighted": false
      },
      {
-      "name": "cheyanne",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "welrod",
+      "name": "Welrod",
       "highlighted": false
      },
      {
-      "name": "koleda",
+      "name": "Koleda",
       "highlighted": false
      }
     ],
     "good": [
      {
-      "name": "peri",
+      "name": "Peri",
       "highlighted": false
      },
      {
-      "name": "andoris",
+      "name": "Andoris",
       "highlighted": false
      },
      {
-      "name": "sharkry",
+      "name": "Sharkry",
       "highlighted": false
      },
      {
-      "name": "littara",
+      "name": "Littara",
       "highlighted": false
      },
      {
-      "name": "nagant",
+      "name": "Nagant",
       "highlighted": false
      },
      {
-      "name": "vepley",
+      "name": "Vepley",
       "highlighted": false
      },
      {
-      "name": "leva",
+      "name": "Leva",
       "highlighted": false
      }
     ],
@@ -1303,48 +1479,48 @@
    "levels": {
     "best": [
      {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": true,
-      "note": "vector or loreley in a team"
+      "note": "Requirement: Loreley"
      },
      {
-      "name": "harpsy",
+      "name": "Harpsy",
       "highlighted": false,
-      "note": "fixed key 5"
+      "note": "Requirement: Fixed key 5"
      },
      {
-      "name": "dushevnaya",
+      "name": "Dushevnaya",
       "highlighted": false
      },
      {
-      "name": "lind",
+      "name": "Lind",
       "highlighted": false
      },
      {
-      "name": "cheyanne",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "koleda",
+      "name": "Koleda",
       "highlighted": false
      }
     ],
     "good": [
      {
-      "name": "yoohee",
+      "name": "Yoohee",
       "highlighted": false,
-      "note": "doesnt effect s2 or expansion key"
+      "note": "Doesn't affect S2 or expansion key"
      },
      {
-      "name": "sharkry",
+      "name": "Sharkry",
       "highlighted": false
      },
      {
-      "name": "littara",
+      "name": "Littara",
       "highlighted": false
      },
      {
-      "name": "vepley",
+      "name": "Vepley",
       "highlighted": false
      }
     ],
@@ -1434,51 +1610,51 @@
    "levels": {
     "best": [
      {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": false,
-      "note": "slightly better uptime at v6 or with loreley"
+      "note": "Bit better uptime with V6 or Loreley"
      },
      {
-      "name": "dushevnaya",
+      "name": "Dushevnaya",
       "highlighted": false
      },
      {
-      "name": "robella",
+      "name": "Robella",
       "highlighted": false
      },
      {
-      "name": "lind",
+      "name": "Lind",
       "highlighted": false
      },
      {
-      "name": "cheyanne",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "soppo",
+      "name": "Soppo",
       "highlighted": false
      },
      {
-      "name": "koleda",
+      "name": "Koleda",
       "highlighted": false
      }
     ],
     "good": [
      {
-      "name": "sharkry",
+      "name": "Sharkry",
       "highlighted": false
      },
      {
-      "name": "littara",
+      "name": "Littara",
       "highlighted": false
      },
      {
-      "name": "lotta",
+      "name": "Lotta",
       "highlighted": false,
-      "note": "frozen/frigid count as movement debuffs"
+      "note": "Frozen & frigid are movement debuffs"
      },
      {
-      "name": "vepley",
+      "name": "Vepley",
       "highlighted": false
      }
     ],
@@ -1520,61 +1696,61 @@
    "levels": {
     "best": [
      {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": true,
-      "note": "soppo or loreley in a team"
+      "note": "Requirement: Soppo or Lore"
      },
      {
-      "name": "dushevnaya",
+      "name": "Dushevnaya",
       "highlighted": false
      },
      {
-      "name": "robella",
+      "name": "Robella",
       "highlighted": false
      },
      {
-      "name": "lind",
+      "name": "Lind",
       "highlighted": false
      },
      {
-      "name": "cheyanne",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "soppo",
+      "name": "Soppo",
       "highlighted": false
      },
      {
-      "name": "koleda",
+      "name": "Koleda",
       "highlighted": false
      }
     ],
     "good": [
      {
-      "name": "harpsy",
+      "name": "Harpsy",
       "highlighted": false,
-      "note": "no debuff applied before s2"
+      "note": "No debuff applied before S2"
      },
      {
-      "name": "yoohee",
+      "name": "Yoohee",
       "highlighted": false,
-      "note": "doesnt affect s2"
+      "note": "Doesn't affect S2"
      },
      {
-      "name": "sharkry",
+      "name": "Sharkry",
       "highlighted": false
      },
      {
-      "name": "littara",
+      "name": "Littara",
       "highlighted": false
      },
      {
-      "name": "lotta",
+      "name": "Lotta",
       "highlighted": false,
-      "note": "frozen/frigid count as movement debuffs"
+      "note": "Frozen & frigid are movement debuffs"
      },
      {
-      "name": "vepley",
+      "name": "Vepley",
       "highlighted": false
      }
     ],
@@ -1588,64 +1764,59 @@
    "levels": {
     "best": [
      {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": true,
-      "note": "soppo or loreley in a team"
+      "note": "Requirement: Soppo or Lore"
      },
      {
-      "name": "dushevnaya",
+      "name": "Dushevnaya",
       "highlighted": false
      },
      {
-      "name": "robella",
+      "name": "Robella",
       "highlighted": false
      },
      {
-      "name": "lind",
+      "name": "Lind",
       "highlighted": false
      },
      {
-      "name": "cheyanne",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "soppo",
+      "name": "Soppo",
       "highlighted": false
      },
      {
-      "name": "welrod",
+      "name": "Welrod",
       "highlighted": false
      },
      {
-      "name": "koleda",
+      "name": "Koleda",
       "highlighted": false
-     },
-     {
-      "name": "harpsy",
-      "highlighted": true,
-      "note": "atk after linked"
      }
     ],
     "good": [
      {
-      "name": "peri",
+      "name": "Peri",
       "highlighted": false
      },
      {
-      "name": "sharkry",
+      "name": "Sharkry",
       "highlighted": false
      },
      {
-      "name": "littara",
+      "name": "Littara",
       "highlighted": false
      },
      {
-      "name": "lotta",
+      "name": "Lotta",
       "highlighted": false,
-      "note": "frozen/frigid count as movement debuffs"
+      "note": "Frozen & frigid are movement debuffs"
      },
      {
-      "name": "vepley",
+      "name": "Vepley",
       "highlighted": false
      }
     ],
@@ -1775,64 +1946,64 @@
    "levels": {
     "best": [
      {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": true,
-      "note": "loreley or vector in a team"
+      "note": "Requirement: Loreley"
      },
      {
-      "name": "nemesis gnosis",
+      "name": "Nemesis Gnosis",
       "highlighted": false,
-      "note": "need 1 more corro doll in team"
+      "note": "Need 1 more corro doll in team"
      },
      {
-      "name": "dushevnaya",
+      "name": "Dushevnaya",
       "highlighted": false
      },
      {
-      "name": "lind",
+      "name": "Lind",
       "highlighted": false
      },
      {
-      "name": "sakura",
+      "name": "Sakura",
       "highlighted": false
      },
      {
-      "name": "basti",
+      "name": "Basti",
       "highlighted": false
      },
      {
-      "name": "cheyanne",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "koleda",
+      "name": "Koleda",
       "highlighted": false
-     },
-     {
-      "name": "faelynn",
-      "highlighted": true,
-      "note": "needs faelynn fk4, basti v2, 2 spawns within 3x3"
      }
     ],
     "good": [
      {
-      "name": "phaetusa",
+      "name": "Phaetusa",
       "highlighted": false
      },
      {
-      "name": "sharkry",
+      "name": "Faelynn",
+      "highlighted": false,
+      "note": "FK4 & Basti V2 & nearby spawns for full"
+     },
+     {
+      "name": "Sharkry",
       "highlighted": false
      },
      {
-      "name": "littara",
+      "name": "Littara",
       "highlighted": false
      },
      {
-      "name": "vepley",
+      "name": "Vepley",
       "highlighted": false
      },
      {
-      "name": "tololo",
+      "name": "Tololo",
       "highlighted": false
      }
     ],
@@ -1856,52 +2027,52 @@
    "levels": {
     "best": [
      {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": true,
-      "note": "vector or loreley in a team"
+      "note": "Requirement: Loreley"
      },
      {
-      "name": "nemesis gnosis",
+      "name": "Nemesis Gnosis",
       "highlighted": false,
-      "note": "need 1 more corro or sniper doll in team"
+      "note": "Need 1 more corro doll in team"
      },
      {
-      "name": "dushevnaya",
+      "name": "Dushevnaya",
       "highlighted": false
      },
      {
-      "name": "lind",
+      "name": "Lind",
       "highlighted": false
      },
      {
-      "name": "basti",
+      "name": "Basti",
       "highlighted": false
      },
      {
-      "name": "cheyanne",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "koleda",
+      "name": "Koleda",
       "highlighted": false
      },
      {
-      "name": "yoohee",
+      "name": "Yoohee",
       "highlighted": true,
-      "note": "bossing"
+      "note": "Requirement: Bossing\nValue drops if mobs on field"
      }
     ],
     "good": [
      {
-      "name": "sharkry",
+      "name": "Sharkry",
       "highlighted": false
      },
      {
-      "name": "littara",
+      "name": "Littara",
       "highlighted": false
      },
      {
-      "name": "vepley",
+      "name": "Vepley",
       "highlighted": false
      }
     ],
@@ -1915,56 +2086,61 @@
    "levels": {
     "best": [
      {
-      "name": "cheeta",
+      "name": "Cheeta",
       "highlighted": true,
-      "note": "not triggered below v4"
+      "note": "Requirement: V4"
      },
      {
-      "name": "nemesis gnosis",
+      "name": "Vector",
+      "highlighted": true,
+      "note": "Requirement: Loreley"
+     },
+     {
+      "name": "Nemesis Gnosis",
       "highlighted": false,
-      "note": "need 1 more corro doll in team"
+      "note": "Need 1 more corro doll in team"
      },
      {
-      "name": "dushevnaya",
+      "name": "Dushevnaya",
       "highlighted": false
      },
      {
-      "name": "lind",
+      "name": "Lind",
       "highlighted": false
      },
      {
-      "name": "sakura",
+      "name": "Sakura",
       "highlighted": false
      },
      {
-      "name": "basti",
+      "name": "Basti",
       "highlighted": false
      },
      {
-      "name": "cheyanne",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "koleda",
+      "name": "Koleda",
       "highlighted": false
      }
     ],
     "good": [
      {
-      "name": "faelynn",
+      "name": "Faelynn",
       "highlighted": false,
-      "note": "doesnt affect t1"
+      "note": "Doesn't affect T1"
      },
      {
-      "name": "sharkry",
+      "name": "Sharkry",
       "highlighted": false
      },
      {
-      "name": "littara",
+      "name": "Littara",
       "highlighted": false
      },
      {
-      "name": "vepley",
+      "name": "Vepley",
       "highlighted": false
      }
     ],
@@ -1995,7 +2171,7 @@
      {
       "name": "vector",
       "highlighted": true,
-      "note": "vector or loreley in a team"
+      "note": "Requirement: loreley"
      },
      {
       "name": "nemesis gnosis",
@@ -2071,7 +2247,7 @@
      {
       "name": "vector",
       "highlighted": true,
-      "note": "vector or loreley in a team"
+      "note": "Requirement: loreley"
      },
      {
       "name": "nemesis gnosis",
@@ -2105,24 +2281,24 @@
      {
       "name": "welrod",
       "highlighted": true,
-      "note": "fixed key 6"
+      "note": "Requirement: fixed key 6"
      },
      {
       "name": "harpsy",
       "highlighted": true,
-      "note": "lind v3"
+      "note": "Requirement: lind v3"
      },
      {
       "name": "asteria",
       "highlighted": true,
-      "note": "lind v6"
+      "note": "Requirement: lind v6"
      }
     ],
     "good": [
      {
       "name": "peri",
       "highlighted": true,
-      "note": "fixed key 6"
+      "note": "Requirement: fixed key 6"
      },
      {
       "name": "faelynn",
@@ -2176,65 +2352,65 @@
    "levels": {
     "best": [
      {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": true,
-      "note": "vector or loreley in a team"
+      "note": "Requirement: Loreley"
      },
      {
-      "name": "harpsy",
+      "name": "Harpsy",
       "highlighted": false
      },
      {
-      "name": "nemesis gnosis",
+      "name": "Nemesis Gnosis",
       "highlighted": false,
-      "note": "need 1 more corro doll in team"
+      "note": "Need 1 more corro doll in team"
      },
      {
-      "name": "dushevnaya",
+      "name": "Dushevnaya",
       "highlighted": false
      },
      {
-      "name": "lind",
+      "name": "Lind",
       "highlighted": false
      },
      {
-      "name": "sakura",
+      "name": "Sakura",
       "highlighted": false
      },
      {
-      "name": "basti",
+      "name": "Basti",
       "highlighted": false
      },
      {
-      "name": "cheyanne",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "koleda",
+      "name": "Koleda",
       "highlighted": false
      },
      {
-      "name": "asteria",
+      "name": "Asteria",
       "highlighted": true,
-      "note": "klukai v2"
+      "note": "Requirement: V2 & team\nCorro OTs or Lind not in team"
      }
     ],
     "good": [
      {
-      "name": "faelynn",
+      "name": "Faelynn",
       "highlighted": false,
-      "note": "doesnt affect t1"
+      "note": "Doesn't affect T1"
      },
      {
-      "name": "sharkry",
+      "name": "Sharkry",
       "highlighted": false
      },
      {
-      "name": "littara",
+      "name": "Littara",
       "highlighted": false
      },
      {
-      "name": "vepley",
+      "name": "Vepley",
       "highlighted": false
      }
     ],
@@ -2327,50 +2503,51 @@
    "levels": {
     "best": [
      {
-      "name": "florence",
+      "name": "Florence",
       "highlighted": false
      },
      {
-      "name": "koleda",
+      "name": "Koleda",
       "highlighted": false
      }
     ],
     "good": [
      {
-      "name": "liushih",
+      "name": "Liushih",
       "highlighted": false
      },
      {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": true,
-      "note": "loreley or vector in a team"
+      "note": "Requirement: Loreley"
      },
      {
-      "name": "harpsy",
+      "name": "Harpsy",
+      "highlighted": false,
+      "note": "DEF down from fixed key 5"
+     },
+     {
+      "name": "Dushevnaya",
       "highlighted": false
      },
      {
-      "name": "dushevnaya",
+      "name": "Yoohee",
       "highlighted": false
      },
      {
-      "name": "yoohee",
+      "name": "Lind",
       "highlighted": false
      },
      {
-      "name": "lind",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "cheyanne",
+      "name": "Mityl",
       "highlighted": false
      },
      {
-      "name": "mityl",
-      "highlighted": false
-     },
-     {
-      "name": "welrod",
+      "name": "Welrod",
       "highlighted": false
      }
     ],
@@ -2384,61 +2561,61 @@
    "levels": {
     "best": [
      {
-      "name": "florence",
+      "name": "Florence",
       "highlighted": false
      },
      {
-      "name": "koleda",
+      "name": "Koleda",
       "highlighted": false
      }
     ],
     "good": [
      {
-      "name": "liushih",
+      "name": "Liushih",
       "highlighted": false,
-      "note": "lower value in steam-burn teams"
+      "note": "Lower value in steam-tile teams"
      },
      {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": true,
-      "note": "loreley or vector in a team"
+      "note": "Requirement: Loreley"
      },
      {
-      "name": "dushevnaya",
+      "name": "Dushevnaya",
       "highlighted": false
      },
      {
-      "name": "yoohee",
+      "name": "Yoohee",
       "highlighted": false
      },
      {
-      "name": "lind",
+      "name": "Lind",
       "highlighted": false
      },
      {
-      "name": "cheyanne",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "mityl",
+      "name": "Mityl",
       "highlighted": false
      },
      {
-      "name": "welrod",
+      "name": "Welrod",
       "highlighted": false
      }
     ],
     "okay": [
      {
-      "name": "sharkry",
+      "name": "Sharkry",
       "highlighted": false
      },
      {
-      "name": "littara",
+      "name": "Littara",
       "highlighted": false
      },
      {
-      "name": "vepley",
+      "name": "Vepley",
       "highlighted": false
      }
     ]
@@ -2451,60 +2628,77 @@
    "levels": {
     "best": [
      {
-      "name": "koleda",
-      "highlighted": false
-     },
-     {
-      "name": "liushih",
-      "highlighted": false,
-      "note": "can swap cr to atk for flexibility"
-     },
-     {
-      "name": "mechty",
+      "name": "Koleda",
       "highlighted": false
      }
     ],
     "good": [
      {
-      "name": "harpsy",
-      "highlighted": false
-     },
-     {
-      "name": "nemesis gnosis",
+      "name": "Liushih",
       "highlighted": false,
-      "note": "need springfield"
+      "note": "Can swap CR to ATK for flexibility"
      },
      {
-      "name": "dushevnaya",
+      "name": "Mechty",
       "highlighted": false
      },
      {
-      "name": "yoohee",
+      "name": "Harpsy",
       "highlighted": false
      },
      {
-      "name": "lind",
+      "name": "Nemesis Gnosis",
+      "highlighted": false,
+      "note": "Need Springfield"
+     },
+     {
+      "name": "Dushevnaya",
       "highlighted": false
      },
      {
-      "name": "cheyanne",
+      "name": "Yoohee",
       "highlighted": false
      },
      {
-      "name": "mityl",
+      "name": "Lind",
       "highlighted": false
      },
      {
-      "name": "welrod",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "belka",
+      "name": "Mityl",
+      "highlighted": false
+     },
+     {
+      "name": "Welrod",
+      "highlighted": false
+     },
+     {
+      "name": "Belka",
       "highlighted": true,
-      "note": "must move before every skill"
+      "note": "Requirement: Movement\nMove before every skill"
      }
     ],
-    "okay": []
+    "okay": [
+     {
+      "name": "Sharkry",
+      "highlighted": false
+     },
+     {
+      "name": "Littara",
+      "highlighted": false
+     },
+     {
+      "name": "Vepley",
+      "highlighted": false
+     },
+     {
+      "name": "Tololo",
+      "highlighted": false
+     }
+    ]
    }
   },
   {
@@ -2537,63 +2731,59 @@
    "levels": {
     "best": [
      {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": true,
-      "note": "loreley/vector in a team"
+      "note": "Requirement: Loreley"
      },
      {
-      "name": "nemesis gnosis",
+      "name": "Nemesis Gnosis",
       "highlighted": false,
-      "note": "need springfield"
+      "note": "Need Springfield"
      },
      {
-      "name": "dushevnaya",
+      "name": "Dushevnaya",
       "highlighted": false
      },
      {
-      "name": "lind",
+      "name": "Lind",
       "highlighted": false
      },
      {
-      "name": "cheyanne",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "mityl",
+      "name": "Mityl",
       "highlighted": false
      },
      {
-      "name": "koleda",
+      "name": "Koleda",
       "highlighted": false
      }
     ],
     "good": [
      {
-      "name": "yoohee",
+      "name": "Yoohee",
       "highlighted": false
      },
      {
-      "name": "lewis",
+      "name": "Lewis",
       "highlighted": false
      },
      {
-      "name": "sharkry",
+      "name": "Sharkry",
       "highlighted": false
      },
      {
-      "name": "littara",
+      "name": "Littara",
       "highlighted": false
      },
      {
-      "name": "vepley",
+      "name": "Vepley",
       "highlighted": false
      },
      {
-      "name": "tololo",
-      "highlighted": false
-     },
-     {
-      "name": "ullrid",
+      "name": "Tololo",
       "highlighted": false
      }
     ],
@@ -2607,55 +2797,55 @@
    "levels": {
     "best": [
      {
-      "name": "cheeta",
+      "name": "Cheeta",
       "highlighted": false,
-      "note": "teamwide random buffs"
+      "note": "Teamwide random buffs"
      },
      {
-      "name": "koleda",
+      "name": "Koleda",
       "highlighted": false
      }
     ],
     "good": [
      {
-      "name": "mityl",
+      "name": "Mityl",
       "highlighted": false
      },
      {
-      "name": "welrod",
+      "name": "Welrod",
       "highlighted": false
      },
      {
-      "name": "peri",
+      "name": "Peri",
       "highlighted": false
      },
      {
-      "name": "liushih",
+      "name": "Liushih",
       "highlighted": false,
-      "note": "higher performance at low dupes or used w mityl"
+      "note": "Performs better with low-invest or Mityl"
      }
     ],
     "okay": [
      {
-      "name": "sharkry",
+      "name": "Sharkry",
       "highlighted": false
      },
      {
-      "name": "littara",
+      "name": "Littara",
       "highlighted": false
      },
      {
-      "name": "ullrid",
+      "name": "Ullrid",
       "highlighted": false
      },
      {
-      "name": "qiongjiu",
+      "name": "Qiongjiu",
       "highlighted": false
      },
      {
-      "name": "colphne",
+      "name": "Colphne",
       "highlighted": true,
-      "note": "most content no longer needs cleanse"
+      "note": "Requirement: Want cleanse\nMost content no longer needs cleanse"
      }
     ]
    }
@@ -2710,65 +2900,65 @@
    "levels": {
     "best": [
      {
-      "name": "florence",
+      "name": "Florence",
       "highlighted": false
      },
      {
-      "name": "koleda",
+      "name": "Koleda",
       "highlighted": false
      }
     ],
     "good": [
      {
-      "name": "liushih",
+      "name": "Liushih",
       "highlighted": false
      },
      {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": true,
-      "note": "loreley/vector in a team"
+      "note": "Requirement: Loreley"
      },
      {
-      "name": "dushevnaya",
+      "name": "Dushevnaya",
       "highlighted": false
      },
      {
-      "name": "lind",
+      "name": "Lind",
       "highlighted": false
      },
      {
-      "name": "cheyanne",
+      "name": "Cheyanne",
       "highlighted": false
      },
      {
-      "name": "mityl",
+      "name": "Mityl",
       "highlighted": false
      },
      {
-      "name": "welrod",
+      "name": "Welrod",
       "highlighted": false
      },
      {
-      "name": "belka",
+      "name": "Belka",
       "highlighted": true,
-      "note": "must move before every skill"
+      "note": "Requirement: Movement\nMove before every skill"
      }
     ],
     "okay": [
      {
-      "name": "sharkry",
+      "name": "Sharkry",
       "highlighted": false
      },
      {
-      "name": "littara",
+      "name": "Littara",
       "highlighted": false
      },
      {
-      "name": "vepley",
+      "name": "Vepley",
       "highlighted": false
      },
      {
-      "name": "tololo",
+      "name": "Tololo",
       "highlighted": false
      }
     ]
@@ -2818,62 +3008,87 @@
    "levels": {
     "best": [
      {
-      "name": "ots-14",
+      "name": "OTs-14",
+      "highlighted": false,
+      "note": "Value inceases with more recorded dmg"
+     },
+     {
+      "name": "Zhaohui",
       "highlighted": false
      },
      {
-      "name": "zhaohui",
-      "highlighted": false
-     },
-     {
-      "name": "vector",
+      "name": "Vector",
       "highlighted": true,
-      "note": "vector or loreley in a team"
+      "note": "Requirement: Loreley\nCecilia, Soppo, Vector work aswell"
+     },
+     {
+      "name": "Dushevnaya",
+      "highlighted": false
+     },
+     {
+      "name": "Lind",
+      "highlighted": false
+     },
+     {
+      "name": "Cheyanne",
+      "highlighted": false
+     },
+     {
+      "name": "Koleda",
+      "highlighted": false
+     },
+     {
+      "name": "Sakura",
+      "highlighted": true,
+      "note": "Requirement: V2"
+     },
+     {
+      "name": "Lainie",
+      "highlighted": true,
+      "note": "Requirement: V6 & zero\nEasy to hit 100% DEF pen in zero-form"
      }
     ],
     "good": [
      {
-      "name": "dushevnaya",
+      "name": "Sharkry",
       "highlighted": false
      },
      {
-      "name": "lind",
+      "name": "Littara",
       "highlighted": false
      },
      {
-      "name": "cheyanne",
+      "name": "Tololo",
       "highlighted": false
      },
      {
-      "name": "koleda",
+      "name": "Vepley",
       "highlighted": false
-     },
+     }
+    ],
+    "okay": []
+   }
+  },
+  {
+   "doll": "QiongJiu",
+   "tab": "Sentinel",
+   "note": "",
+   "levels": {
+    "best": [
      {
-      "name": "sakura",
-      "highlighted": true,
-      "note": "v2"
-     },
+      "name": "#REF!",
+      "highlighted": false
+     }
+    ],
+    "good": [
      {
-      "name": "lainie",
-      "highlighted": true,
-      "note": "v6, zero-form"
+      "name": "#REF!",
+      "highlighted": false
      }
     ],
     "okay": [
      {
-      "name": "sharkry",
-      "highlighted": false
-     },
-     {
-      "name": "littara",
-      "highlighted": false
-     },
-     {
-      "name": "tololo",
-      "highlighted": false
-     },
-     {
-      "name": "vepley",
+      "name": "#REF!",
       "highlighted": false
      }
     ]
