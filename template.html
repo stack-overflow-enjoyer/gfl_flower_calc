@@ -390,6 +390,14 @@
   .kc-fcard { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
   .kc-fcard .hd { display: flex; gap: 10px; align-items: center; margin-bottom: 4px; } .kc-fcard .hd img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; object-position: top; }
   .kc-fcard .hd b { display: block; font-size: 14px; } .kc-fcard .hd span { font-size: 11.5px; color: var(--muted); } .kc-fcard .hd .n { margin-left: auto; font-size: 11px; color: var(--muted); }
+  .kc-sub { display: flex; gap: 6px; margin: 0 0 12px; }
+  .kc-sub button { border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 600; background: var(--panel2); color: var(--muted); }
+  .kc-sub button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #04211e; }
+  .kc-sub small { display: block; font-weight: 400; font-size: 10.5px; opacity: .85; }
+  .kc-pill.get { border-color: #c77; color: #ffb3b3; }
+  .kc-want { font-size: 11.5px; color: var(--muted); margin-left: auto; align-self: center; text-align: right; }
+  #keyTip .kc-eff { margin: 8px 0; padding-top: 8px; border-top: 1px solid #2c3f4d; font-size: 13px; line-height: 1.45; white-space: pre-line; color: #d7e3ea; }
+  .kc-todo li b.get { color: #ffb3b3; } .kc-todo li b.up { color: #f2d98a; }
   .kc-moved { cursor: help; font-size: 10.5px; color: #f2d98a; border: 1px solid #a77a1c; border-radius: 8px; padding: 0 6px; }
   .kc-mk { cursor: help; padding: 10px 0; border-top: 1px solid #1f2f3b; }
   .kc-mk:hover img { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -588,7 +596,7 @@
 const BUILD = '/*BUILD*/';
 const HASH = '/*HASH*/';
 const SOLVER_SRC = document.getElementById('solver-src').textContent;
-const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName, splitDump, keyVCheck, keyDefs, keyOwned, keyRuleText, keyRuleCheck, keyQuality, keyScoreAll, keyTop3, keyAssign, keyBlocked, keyUpgrades, KEY_ABBR };')();
+const S = new Function(SOLVER_SRC + '\nreturn { CLASSES, parseCSV, loadFlowers, buildGoals, solve, solveFormation, evaluate, splitLevel, matchSkillName, matchSkillRows, normalizeUnits, normalizeTemplate, normalizeAnyTemplate, parseTemplates, parseKeysCsv, buildKeyView, keyStatName, splitDump, keyVCheck, keyDefs, keyOwned, keyRuleText, keyRuleCheck, keyQuality, keyScoreAll, keyTop3, keyAssign, keyIdeal, idealOwn, keyQuality, keyValue, keyBlocked, keyUpgrades, KEY_ABBR };')();
 const CLASSES = S.CLASSES;
 const $ = id => document.getElementById(id);
 $('build').textContent = 'Build ' + BUILD + (/^[0-9a-f]{12}$/.test(HASH) ? ' · ' + HASH.slice(0, 6) : '');
@@ -2038,7 +2046,7 @@ $('keyQ').oninput = renderKeys; $('keySort').onchange = renderKeys;
 // Scores the keys you own against the two community sheets (data/key_calc.json, built by scripts/build-key-calc.js).
 // Needs the keys CSV from the logger. Runs on the page itself (it takes a few milliseconds).
 const KC_MODE = 'gflKeyMode', KC_RESTR = 'gflKeyRestr';
-let kcView = false, kcSig = '', kcTips = [];
+let kcView = false, kcSig = '', kcTips = [], kcFTab = 'own';
 let kcMode = 'pri', kcRestr = false;
 try { kcMode = localStorage.getItem(KC_MODE) === 'bal' ? 'bal' : 'pri'; kcRestr = localStorage.getItem(KC_RESTR) === '1'; } catch (_) {}
 const kcOut = { single: null, formation: null };
@@ -2081,12 +2089,14 @@ function kcCalc() {
     const d = dolls[0];
     if (!d) kcOut.single = null;
     else {
-      const all = S.keyScoreAll(calcDoc, defs, own, d, kcRestr ? { dolls: [d], i: 0, elemOf: kcElem } : null, kcVinfo());
-      kcOut.single = { d, all, pick: S.keyTop3(all), restr: kcRestr, defs, own, vinfo: kcVinfo() };
+      const ctx = kcRestr ? { dolls: [d], i: 0, elemOf: kcElem } : null, vinfo = kcVinfo(), io = S.idealOwn(defs, own);
+      const all = S.keyScoreAll(calcDoc, defs, own, d, ctx, vinfo), allI = S.keyScoreAll(calcDoc, defs, io, d, ctx, vinfo);
+      kcOut.single = { own: { d, all, pick: S.keyTop3(all), restr: kcRestr, defs, own, vinfo }, ideal: { d, all: allI, pick: S.keyTop3(allI), restr: kcRestr, defs, own, vinfo, ideal: true } };
     }
   } else {
-    const vinfo = kcVinfo(), a = S.keyAssign(calcDoc, defs, own, dolls, kcMode, kcElem, vinfo);
-    kcOut.formation = { dolls, vinfo, mode: kcMode, ...a, blocked: S.keyBlocked(calcDoc, defs, own, dolls, a.alls), defs };
+    const vinfo = kcVinfo(), a = S.keyAssign(calcDoc, defs, own, dolls, kcMode, kcElem, vinfo), id = S.keyIdeal(calcDoc, defs, own, dolls, kcMode, kcElem, vinfo);
+    kcOut.formation = { own: { dolls, vinfo, mode: kcMode, ...a, blocked: S.keyBlocked(calcDoc, defs, own, dolls, a.alls), defs },
+      ideal: { dolls, vinfo, mode: kcMode, ...id, blocked: S.keyBlocked(calcDoc, defs, S.idealOwn(defs, own), dolls, id.alls), defs } };
   }
   kcRender();
 }
@@ -2107,7 +2117,12 @@ $('calc').onclick = () => {
 };
 
 const kcChip = c => `<span class="kc-sc ${c.state} ${c.i === 0 ? 'base' : 'cr1'}" title="${esc(c.name)}: ${c.val == null ? 'missing' : c.val + '% (max 5.0%)'}"><b>${esc(kcAbbr(c.name))}</b><span>${c.val == null ? 'not crafted' : c.val.toFixed(1) + '%'}</span></span>`;
-const kcUp = x => `<span class="kc-pill ${x.copy.upgraded ? 'up' : 'no'}">${x.copy.upgraded ? 'Upgraded' : 'Not upgraded'}</span>`;
+// What state your own copy is in. In the ideal layout every key is assumed fully crafted, so the pill says what you would still have to do.
+const kcState = x => x.copy.ideal ? (x.copy.real ? (x.copy.real.upgraded ? 'up' : 'no') : 'get') : (x.copy.upgraded ? 'up' : 'no');
+const kcStateText = x => ({ up: x.copy.ideal ? 'Owned · upgraded' : 'Upgraded', no: x.copy.ideal ? 'Owned · upgrade it' : 'Not upgraded', get: 'Not owned · get it' })[kcState(x)];
+// How much more this pick scores than your actual copy of the key does (what getting / upgrading it would add).
+const kcGain = (x, defs) => x.score - (x.copy.real ? S.keyValue(x.w, S.keyQuality(defs[x.owner], x, x.copy.real).q) : 0);
+const kcUp = x => `<span class="kc-pill ${kcState(x)}">${kcStateText(x)}</span>`;
 const kcVText = (q, holder) => (q.doll && q.doll !== holder ? q.doll + ' ' : '') + 'V' + q.min + '+';
 const kcVPill = (x, holder) => (x.vreq || []).length ? `<span class="kc-pill" title="Doll level needed for this key to work as intended">${x.vreq.map(q => esc(kcVText(q, holder))).join(', ')}</span>` : '';
 const kcTeamPill = x => x.rule ? `<span class="kc-pill" title="Formation page only: this key is skipped there unless this is true">team: ${esc(S.keyRuleText(x.rule))}</span>` : '';
@@ -2121,7 +2136,7 @@ function kcTip(x, defs, holder, vinfo) {
   const vline = (x.vreq || []).map(q => { const who = q.doll || holder, has = vinfo && vinfo.v[who], ok = has != null && has >= q.min;
     return `<div class="kc-calc" style="margin-top:6px">Doll level: <b>${esc(who)} V${q.min}+</b> ${has == null ? '<span style="color:var(--muted)">(no level data)</span>' : ok ? `<span style="color:#a8f0c6">✓ yours: V${has}</span>` : `<span style="color:#ffb3a1">✗ yours: V${has}</span>`}</div>`; }).join('');
   const extra = x.req || x.note ? `<div class="kc-why">${x.req ? 'needs: ' + esc(x.req) : ''}${x.req && x.note ? ' · ' : ''}${esc(x.note || '')}</div>` : '';
-  return `<h4>Common Key - ${esc(k.name)}</h4><div class="sub">${esc(x.owner)}'s key · Universal Key: Skill · ${x.copy.upgraded ? 'Upgraded' : 'Not upgraded'}</div>${lines}
+  return `<h4>Common Key - ${esc(k.name)}</h4><div class="sub">${esc(x.owner)}'s key · Universal Key: Skill · ${kcStateText(x)}</div>${lines}<div class="kc-eff">${esc(effectText(k.effect))}</div>
     <div class="kc-calc">${x.want ? `Wanted: <b>${x.want.map(n => esc(kcAbbr(n))).join(' + ')}</b><br>` : '<b>Guide pick</b> (no stat data for this doll)<br>'}Stats match <b>${Math.round(x.q * 100)}%</b> × rank ${esc(x.rank)} (${x.w.toFixed(2)}) = score <b>${x.score.toFixed(2)}</b></div>${rule}${vline}${extra}`;
 }
 function kcSlot(x, defs, own, holder) {
@@ -2132,7 +2147,7 @@ function kcSlot(x, defs, own, holder) {
     <div class="kc-bar"><i style="width:${Math.round(x.q * 100)}%"></i></div><div class="kc-meta"><span>stats ${Math.round(x.q * 100)}% of ideal</span><span>score <b>${x.score.toFixed(2)}</b></span></div>
     ${x.req || x.note ? `<div class="kc-note">${x.req ? 'needs: ' + esc(x.req) : ''}${x.req && x.note ? ' · ' : ''}${esc(x.note || '')}</div>` : ''}</div>`;
 }
-const kcHow = `<b>Score = rank weight × stat match.</b><br>• Rank weight: S 1.00, A 0.90, B 0.75, C 0.65, D 0.45. AVOID is never suggested. Dolls missing from the stats sheet use the guide sheet: BIS 0.90, Good 0.65, Okay 0.45.<br>• Stat match: each wanted stat is worth a third (5.0% = full, 2.5% = half). An uncrafted key only has its base stat, so at most 33%.<br>• A doll never uses two copies of the same key; in a formation each key is used once.<br>• Team-dependent keys (e.g. Vector's) are enforced on Formation, and on Single doll when "Apply key restrictions" is ticked.`;
+const kcHow = `<b>Score = rank weight × (½ + ½ × stat match).</b><br>• Rank weight follows the sheet's damage tiers: S 1.00, A 0.90, B 0.60, C 0.40, D 0.10. AVOID is never suggested. Dolls missing from the stats sheet use the guide sheet: BIS 0.90, Good 0.50, Okay 0.15.<br>• Stat match: each wanted stat is worth a third (5.0% = full, 2.5% = half). Crafting counts for half of a key's value, so an uncrafted S key still beats a perfectly crafted B key.<br>• A doll never uses two copies of the same key; in a formation each key is used once.<br>• Team-dependent keys (e.g. Vector's) are enforced on Formation, and on Single doll when "Apply key restrictions" is ticked.`;
 
 function kcMsgHtml(m) {
   return `<div class="kc-empty">${esc(m.text)}${m.retry ? '<br><button type="button" id="kcRetry">Try again</button>' : ''}</div>`;
@@ -2152,8 +2167,9 @@ function kcRender() {
   kcWireMsg();
 }
 function kcRenderSingle(main, res, msg) {
-  const o = kcOut.single, d = kcDolls()[0], av = d ? kcAvatar(d) : '';
-  const head = `<div class="kc-row"><h2>Keys</h2><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><label title="Skip keys that need certain teammates (e.g. Vector's)"><input type="checkbox" id="kcRestr" ${kcRestr ? 'checked' : ''}> Apply key restrictions</label><div class="kc-doll">${av ? `<img src="${esc(av)}" alt="">` : ''}<span>${esc(d || 'No doll chosen')}${(() => { const vi = kcVinfo(); return d && vi.v[d] != null ? ` <span class="kc-pill up" title="From your export">V${vi.v[d]}${vi.lv[d] ? ' · Lv ' + vi.lv[d] : ''}</span>` : ''; })()}</span></div></div></div>`;
+  const o = kcOut.single && kcOut.single[kcFTab], ideal = kcFTab === 'ideal', d = kcDolls()[0], av = d ? kcAvatar(d) : '';
+  const tabs = `<div class="kc-sub" role="tablist"><button type="button" data-ft="own" aria-pressed="${!ideal}">Use what I own</button><button type="button" data-ft="ideal" aria-pressed="${ideal}">Ideal layout</button></div>`;
+  const head = `<div class="kc-row"><h2>Keys</h2><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><label title="Skip keys that need certain teammates (e.g. Vector's)"><input type="checkbox" id="kcRestr" ${kcRestr ? 'checked' : ''}> Apply key restrictions</label><div class="kc-doll">${av ? `<img src="${esc(av)}" alt="">` : ''}<span>${esc(d || 'No doll chosen')}${(() => { const vi = kcVinfo(); return d && vi.v[d] != null ? ` <span class="kc-pill up" title="From your export">V${vi.v[d]}${vi.lv[d] ? ' · Lv ' + vi.lv[d] : ''}</span>` : ''; })()}</span></div></div></div>` + tabs;
   if (msg) { main.innerHTML = head + kcMsgHtml(msg); }
   else if (!d) { main.innerHTML = head + '<div class="kc-empty">Choose a doll under Ideal Imagoform first.</div>'; }
   else if (!calcDoc.dolls[d]) { main.innerHTML = head + `<div class="kc-empty">No key recommendations for ${esc(d)} yet.</div>`; }
@@ -2161,6 +2177,7 @@ function kcRenderSingle(main, res, msg) {
     const slots = [0, 1, 2].map(i => o.pick[i] ? kcSlot(o.pick[i], o.defs, o.own, o.d) : '<div class="kc-slot empty">No more keys you own are recommended for this doll</div>').join('');
     main.innerHTML = head + `<div class="kc-slots">${slots}</div>`;
   }
+  document.querySelectorAll('[data-ft]').forEach(b => b.onclick = () => { kcFTab = b.dataset.ft; kcRender(); });
   const cb = $('kcRestr'); if (cb) cb.onchange = () => { kcRestr = cb.checked; try { localStorage.setItem(KC_RESTR, kcRestr ? '1' : '0'); } catch (_) {} kcCalc(); };
   if (!o || msg) return;
   res.hidden = false;
@@ -2170,18 +2187,20 @@ function kcRenderSingle(main, res, msg) {
   const rows = sorted.map(x => {
     const ch = chosen.has(x.owner + '#' + x.idx), lost = x.owned && x.q < 0.5 && x.w >= 0.9 && !x.blocked;
     return `<tr class="${ch ? 'chosen' : lost || x.blocked ? 'lost' : ''}"><td><img src="${esc(kcImg(defs, x.owner))}" alt="">${esc(x.owner)}${x.idx > 0 ? ' (copy ' + (x.idx + 1) + ')' : ''}</td><td>${kcRk(x.rank)}</td><td>${x.want ? x.want.map(n => esc(kcAbbr(n))).join(' + ') : 'any'}</td>
-      <td>${!x.owned ? '<span class="muted">not owned</span>' : x.copy.upgraded ? 'Upgraded' : 'Not upgraded'}${x.owned ? ` <span class="muted">${x.chips.map(c => c.val == null ? '–' : c.val).join(' / ')}</span>` : ''}</td>
+      <td>${!x.owned ? '<span class="muted">not owned</span>' : x.copy.ideal ? kcStateText(x) : x.copy.upgraded ? 'Upgraded' : 'Not upgraded'}${x.owned && !x.copy.ideal ? ` <span class="muted">${x.chips.map(c => c.val == null ? '–' : c.val).join(' / ')}</span>` : ''}</td>
       <td>${x.owned ? `<span class="kc-mini"><i style="width:${x.q * 100}%"></i></span>${Math.round(x.q * 100)}%` : '—'}</td><td>${x.owned ? x.score.toFixed(2) : '—'}</td>
       <td>${x.blocked ? 'blocked: ' + esc(x.why) : ch ? '✓ chosen' : lost ? 'high rank, low stats' : ''}</td></tr>`;
   }).join('');
-  const ups = S.keyUpgrades(all, pick).map(u => u.inTop
+  const todo = ideal ? pick.filter(x => kcState(x) !== 'up') : [];
+  const todoLis = todo.map(x => `<li><b class="${kcState(x)}">${kcState(x) === 'get' ? 'Get' : 'Upgrade'}</b> ${esc(x.owner)}'s key ${kcRk(x.rank)} <span class="muted">(+${kcGain(x, defs).toFixed(2)})</span></li>`);
+  const ups = (ideal ? [] : S.keyUpgrades(all, pick)).map(u => u.inTop
     ? `<li>Upgrade <b>${esc(defs[u.x.owner].name)}</b> (${esc(u.x.owner)}'s key, ${esc(u.x.rank)}): already in your top 3, but only ${Math.round(u.x.q * 100)}% of the ideal stats. <span class="kc-gain">up to +${u.gain.toFixed(2)}</span> if you craft ${u.x.want ? u.x.want.slice(1).map(n => esc(kcAbbr(n))).join(' and ') : 'good stats'}.</li>`
     : `<li>Upgrade <b>${esc(defs[u.x.owner].name)}</b> (${esc(u.x.owner)}'s key, ${esc(u.x.rank)}): not in your top 3 yet. With ideal stats it would score ${u.x.potential.toFixed(2)} and replace your weakest pick, <span class="kc-gain">+${u.gain.toFixed(2)}</span>.</li>`);
-  const blkSingle = (() => { const b = S.keyBlocked(calcDoc, o.defs, o.own, [d], [all]); return b.length ? `<details open><summary>Unavailable keys</summary><ul class="kc-tr">${b.map(v => `<li><b>${esc(v.owner)}'s key</b> ${kcRk(v.rank)} is unavailable: <b>${esc(v.whys.join('; '))}</b>.</li>`).join('')}</ul></details>` : ''; })();
+  const blkSingle = (() => { const b = S.keyBlocked(calcDoc, o.defs, ideal ? S.idealOwn(o.defs, o.own) : o.own, [d], [all]); return b.length ? `<details open><summary>Unavailable keys</summary><ul class="kc-tr">${b.map(v => `<li><b>${esc(v.owner)}'s key</b> ${kcRk(v.rank)} is unavailable: <b>${esc(v.whys.join('; '))}</b>.</li>`).join('')}</ul></details>` : ''; })();
   res.innerHTML = `<h2>Key results</h2>
-    <div class="kc-sum"><div><b>${tot.toFixed(2)} <span style="font-size:13px">/ 3.00</span></b><span>total key score</span></div><div><b>${pick.filter(x => x.copy.upgraded).length} / ${pick.length}</b><span>upgraded</span></div><div><b>${all.filter(x => x.owned).length}</b><span>candidate keys you own</span></div></div>
+    <div class="kc-sum"><div><b>${tot.toFixed(2)} <span style="font-size:13px">/ 3.00</span></b><span>total key score</span></div>${ideal ? `<div><b>${kcOut.single.own.pick.reduce((a, x) => a + x.score, 0).toFixed(2)}</b><span>with the keys you own now</span></div><div><b>${todo.length}</b><span>keys to get or upgrade</span></div>` : `<div><b>${pick.filter(x => x.copy.upgraded).length} / ${pick.length}</b><span>upgraded</span></div><div><b>${all.filter(x => x.owned).length}</b><span>candidate keys you own</span></div>`}</div>
     <details><summary>Why these keys? (all candidates)</summary><div style="margin-top:8px;overflow-x:auto"><table><thead><tr><th>Key</th><th>Rank</th><th>Wanted stats</th><th>Your key</th><th>Stats match</th><th>Score</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></details>
-    <details open><summary>Best upgrades to make</summary>${ups.length ? `<ul class="kc-up">${ups.join('')}</ul>` : '<div class="muted" style="margin-top:8px">Nothing to upgrade.</div>'}</details>
+    ${ideal ? `<details open><summary>To fill out this layout</summary>${todoLis.length ? `<ul class="kc-tr kc-todo">${todoLis.join('')}</ul>` : '<div class="muted" style="margin-top:8px">You already own all three, fully upgraded.</div>'}</details>` : `<details open><summary>Best upgrades to make</summary>${ups.length ? `<ul class="kc-up">${ups.join('')}</ul>` : '<div class="muted" style="margin-top:8px">Nothing to upgrade.</div>'}</details>`}
     ${blkSingle}
     <details><summary>How this is scored</summary><div class="muted" style="font-size:12.5px;margin-top:8px;line-height:1.6">${kcHow}</div></details>
     <div class="muted" style="font-size:12px;margin-top:10px">${o.restr ? `Restrictions on (${nb} skipped).` : 'Restrictions off.'}</div>
@@ -2189,18 +2208,21 @@ function kcRenderSingle(main, res, msg) {
 }
 function kcGivenUp(i, o) { return o.solos[i].filter(s => !o.res[i].picks.some(p => p.owner === s.owner && p.idx === s.idx)); }
 function kcRenderForm(main, res, msg) {
-  const o = kcOut.formation, head = `<div class="kc-row"><h2>Keys for the formation</h2><label>Priority: <select id="kcMode"><option value="pri">Earlier dolls first</option><option value="bal">Best total for the team</option></select></label></div>`;
+  const o = kcOut.formation && kcOut.formation[kcFTab], ideal = kcFTab === 'ideal';
+  const head = `<div class="kc-row"><h2>Keys for the formation</h2><label>Priority: <select id="kcMode"><option value="pri">Earlier dolls first</option><option value="bal">Best total for the team</option></select></label></div>
+    <div class="kc-sub" role="tablist"><button type="button" data-ft="own" aria-pressed="${!ideal}">Use what I own</button><button type="button" data-ft="ideal" aria-pressed="${ideal}">Ideal layout</button></div>`;
   if (msg) { main.innerHTML = head + kcMsgHtml(msg); }
   else if (o) {
     const cards = o.dolls.map((d, i) => {
       if (!d) return '';
       const p = o.res[i].picks, sc = p.reduce((a, x) => a + x.score, 0), lost = kcGivenUp(i, o), av = kcAvatar(d);
-      const rows = p.map(x => `<div class="kc-mk" data-kt="${kcTips.push(kcTip(x, o.defs, d, o.vinfo)) - 1}"><div class="kc-mkh"><img src="${esc(kcImg(o.defs, x.owner))}" alt=""><div><div class="t">${esc(x.owner)}'s key</div><div class="t"><em>${esc(o.defs[x.owner].name)}</em></div><div class="cs">${kcRk(x.rank)}${kcUp(x)}</div></div><div class="kc-chips">${x.chips.map(kcChip).join('')}</div></div></div>`).join('')
-        || `<div class="muted" style="font-size:12px;padding:16px 0;text-align:center">${calcDoc.dolls[d] ? 'None of your keys are recommended.' : 'No key recommendations yet.'}</div>`;
+      const rows = p.map(x => `<div class="kc-mk" data-kt="${kcTips.push(kcTip(x, o.defs, d, o.vinfo)) - 1}"><div class="kc-mkh"><img src="${esc(kcImg(o.defs, x.owner))}" alt=""><div><div class="t">${esc(x.owner)}'s key</div><div class="t"><em>${esc(o.defs[x.owner].name)}</em></div><div class="cs">${kcRk(x.rank)}${kcUp(x)}</div></div>${ideal ? `<div class="kc-want">${x.want ? x.want.map(n => esc(kcAbbr(n))).join(' + ') : 'any stat'}</div>` : `<div class="kc-chips">${x.chips.map(kcChip).join('')}</div>`}</div></div>`).join('')
+        || `<div class="muted" style="font-size:12px;padding:16px 0;text-align:center">${calcDoc.dolls[d] ? (ideal ? 'No key recommendations yet.' : 'None of your keys are recommended.') : 'No key recommendations yet.'}</div>`;
       return `<div class="kc-fcard"><div class="hd">${av ? `<img src="${esc(av)}" alt="">` : ''}<div><b>${esc(d)}${o.vinfo.v[d] != null ? `<i class="vchip">V${o.vinfo.v[d]}</i>` : ''}</b><span>Doll ${i + 1} · score ${sc.toFixed(2)} / 3.00</span></div>${lost.length ? `<span class="n kc-moved" title="Some of this doll's best keys went to dolls earlier in the order. See Trade-offs in the key results.">${lost.length} given up</span>` : ''}</div>${rows}${p.length && p.length < 3 ? `<div class="muted" style="font-size:11.5px;margin-top:4px">${3 - p.length} slot(s) empty: nothing recommended is left.</div>` : ''}</div>`;
     }).join('');
     main.innerHTML = head + `<div class="muted" style="font-size:12px;margin:0 0 12px">Keys go out in tile order.</div><div class="kc-fgrid">${cards || '<div class="kc-empty">Pick dolls for the formation tiles first.</div>'}</div>`;
   } else main.innerHTML = head;
+  document.querySelectorAll('[data-ft]').forEach(b => b.onclick = () => { kcFTab = b.dataset.ft; kcRender(); });
   const sel = $('kcMode'); if (sel) { sel.value = kcMode; sel.onchange = () => { kcMode = sel.value; try { localStorage.setItem(KC_MODE, kcMode); } catch (_) {} kcCalc(); }; }
   if (!o || msg) return;
   res.hidden = false;
@@ -2214,9 +2236,15 @@ function kcRenderForm(main, res, msg) {
     const delta = o.res[i].picks.reduce((a, x) => a + x.score, 0) - o.solos[i].reduce((a, x) => a + x.score, 0);
     tr.push(`<li><b>${esc(d)}</b> (Doll ${i + 1}) gave up ${lost.map(where).join(', ')}${repl.length ? `; uses ${repl.map(x => `${esc(x.owner)}'s key (${esc(x.rank)}, ${x.score.toFixed(2)})`).join(', ')} instead` : ''} <span class="muted">(${delta.toFixed(2)})</span></li>`);
   });
+  // Ideal layout: what you would still have to get or upgrade, and (as a footnote only) which keys are worth cloning.
+  const todo = [];
+  if (ideal) dolls.forEach((d, i) => { if (d) o.res[i].picks.forEach(x => { const st = kcState(x); if (st !== 'up') todo.push({ x, d, st }); }); });
+  const todoHtml = ideal ? (todo.length ? `<details open><summary>To fill out this layout</summary><ul class="kc-tr kc-todo">${todo.map(({ x, d, st }) => `<li><b class="${st}">${st === 'get' ? 'Get' : 'Upgrade'}</b> ${esc(x.owner)}'s key ${kcRk(x.rank)} for <b>${esc(d)}</b> <span class="muted">(+${kcGain(x, o.defs).toFixed(2)})</span></li>`).join('')}</ul></details>` : '<div class="muted" style="margin-top:10px;font-size:12.5px">You already own everything in this layout, fully upgraded.</div>') : '';
+  const cloneHtml = ideal && o.clones.length ? `<details><summary>Footnote: keys worth cloning</summary><div class="muted" style="font-size:12px;margin:8px 0 4px">Not part of the layout above. A key can be cloned up to 3 times (4 copies in all). These are keys the team would use on more dolls than you have copies of.</div><ul class="kc-tr">${o.clones.map(c => `<li><b>${esc(c.owner)}'s key</b>: ${c.need} clone${c.need > 1 ? 's' : ''} <span class="muted">(${c.have} → ${c.have + c.need} copies, wanted by ${c.dolls.map(esc).join(', ')}, team +${c.gain.toFixed(2)})</span></li>`).join('')}</ul></details>` : '';
   const blk = o.blocked.map(v => `<li><b>${esc(v.owner)}'s key</b> ${kcRk(v.rank)} unavailable: <b>${v.whys.length ? v.whys.map(esc).join('; ') : esc('needs ' + S.keyRuleText(v.rule))}</b> <span class="muted">(top 3 for ${v.dolls.map(esc).join(', ')}, up to +${v.gain.toFixed(2)})</span></li>`).join('');
   res.innerHTML = `<h2>Key results</h2>
-    <div class="kc-sum"><div><b>${T.toFixed(2)} <span style="font-size:13px">/ ${(n * 3).toFixed(2)}</span></b><span>team key score</span></div><div><b>${Ts.toFixed(2)}</b><span>if every doll could reuse keys</span></div><div><b>${o.res.reduce((a, r) => a + r.picks.filter(x => x.copy.upgraded).length, 0)} / ${o.res.reduce((a, r) => a + r.picks.length, 0)}</b><span>keys upgraded</span></div></div>
+    <div class="kc-sum"><div><b>${T.toFixed(2)} <span style="font-size:13px">/ ${(n * 3).toFixed(2)}</span></b><span>team key score</span></div><div><b>${Ts.toFixed(2)}</b><span>if every doll could reuse keys</span></div>${ideal ? `<div><b>${kcOut.formation.own.res.reduce((a, r) => a + r.picks.reduce((x, p) => x + p.score, 0), 0).toFixed(2)}</b><span>with the keys you own now</span></div><div><b>${todo.length}</b><span>keys to get or upgrade</span></div>` : `<div><b>${o.res.reduce((a, r) => a + r.picks.filter(x => x.copy.upgraded).length, 0)} / ${o.res.reduce((a, r) => a + r.picks.length, 0)}</b><span>keys upgraded</span></div>`}</div>
+    ${ideal ? todoHtml + cloneHtml : ''}
     ${tr.length ? `<details open><summary>Trade-offs (keys can only be used once)</summary><ul class="kc-tr">${tr.join('')}</ul></details>` : '<div class="muted" style="margin-top:10px;font-size:12.5px">No conflicts.</div>'}
     ${blk ? `<details open><summary>Unavailable because of team conditions</summary><ul class="kc-tr">${blk}</ul></details>` : ''}
     <div class="kc-src">${KC_SRC}</div>`;
