@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-16T02:25:24.058Z",
+ "generatedAt": "2027-01-01T15:02:50.740Z",
  "source": "dandegate.net",
  "units": [
   {
@@ -1906,6 +1906,62 @@
    },
    "avatar": "DollAvatar/lind.png",
    "avatarSrc": "https://cdn.dandegate.net/dolls/lind/249a546c1bc34c6e201a3fb17c6b06fac85329929019d67fd8e3ef44c2c871b0.webp"
+  },
+  {
+   "id": "4135480c-4833-4de2-9569-f6b0de0f5c35",
+   "name": "Lisbeth",
+   "stages": [
+    {
+     "name": "Embryo",
+     "bulwark": 0,
+     "vanguard": 2,
+     "support": 0,
+     "sentinel": 5
+    },
+    {
+     "name": "Seedling",
+     "bulwark": 0,
+     "vanguard": 3,
+     "support": 0,
+     "sentinel": 8
+    },
+    {
+     "name": "Sprout",
+     "bulwark": 1,
+     "vanguard": 4,
+     "support": 0,
+     "sentinel": 9
+    },
+    {
+     "name": "Shoot",
+     "bulwark": 2,
+     "vanguard": 6,
+     "support": 0,
+     "sentinel": 11
+    },
+    {
+     "name": "Bud",
+     "bulwark": 2,
+     "vanguard": 7,
+     "support": 0,
+     "sentinel": 15
+    },
+    {
+     "name": "Blossom",
+     "bulwark": 3,
+     "vanguard": 8,
+     "support": 0,
+     "sentinel": 18
+    }
+   ],
+   "slots": {
+    "bulwark": 0,
+    "vanguard": 2,
+    "support": 0,
+    "sentinel": 4
+   },
+   "avatar": "DollAvatar/lisbeth.png",
+   "avatarSrc": "https://cdn.dandegate.net/dolls/lisbeth/ce4720fb2b9b0d90304799fda0e743c06e597dfd4957b234ccfced81c4beed55.webp"
   },
   {
    "id": "03ab3f42-cd35-4508-ab00-3ef2f7229c7f",
