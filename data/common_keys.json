@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-12T23:06:30.748Z",
+ "generatedAt": "2027-01-02T14:03:57.653Z",
  "source": "dandegate.net",
  "keyType": "Common Key",
  "keys": [
@@ -63,7 +63,7 @@
   },
   {
    "id": "8c082582-e170-4400-ab16-b560dbb2a090",
-   "name": "One Who Looks Up to the Sky",
+   "name": "Stargazer",
    "level": 40,
    "doll": {
     "id": "db261202-359e-498c-a189-d7a01bd468ec",
@@ -75,7 +75,7 @@
      "value": "5%"
     }
    ],
-   "effect": "When using an Ultimate Skill, damage dealt this turn is increased by 10%.",
+   "effect": "When using an Ultimate skill, damage dealt this turn is increased by 10%.",
    "materials": "Unlocks after obtaining all Fixed Keys",
    "imageSrc": "https://cdn.dandegate.net/keys/5ee616444e62aa03ce6ef143104a7c686627f4084273564aadb093e266119197.webp",
    "image": "common_keys/asteria-one-who-looks-up-to-the-sky-8c0825.webp"
@@ -139,7 +139,7 @@
   },
   {
    "id": "184009d6-78be-4111-bd81-d5943b22eab7",
-   "name": "Understanding Is My Strength",
+   "name": "More than Understanding",
    "level": 40,
    "doll": {
     "id": "6a35fcce-3b77-4d8a-9b1a-069d5f504ec4",
@@ -151,7 +151,7 @@
      "value": "5%"
     }
    ],
-   "effect": "While this unit has [effect:4b58c8fc-c426-4b72-91e5-92dfb9e5a600] effects, Burn damage dealt is increased by 10%.\nDandegate Note: Copy and paste of [key:a7fa13c7-15f9-46f5-ac8b-270b32457825] but for Burn damage only. Peri wins again =D",
+   "effect": "When this unit has a [effect:4b58c8fc-c426-4b72-91e5-92dfb9e5a600], Burn damage dealt is increased by 10%.",
    "materials": "Unlocks after obtaining all Fixed Keys",
    "imageSrc": "https://cdn.dandegate.net/keys/ab08cb685290a8f651fb3f9cab638a5bf063cc22985126b6bdb65e6fc9edcbd1.webp",
    "image": "common_keys/cecilia-understanding-is-my-strength-184009.webp"
@@ -313,7 +313,7 @@
    },
    "attributes": [
     {
-     "name": "Crit DMG",
+     "name": "Attack Boost",
      "value": "5%"
     }
    ],
@@ -551,6 +551,25 @@
    "image": "common_keys/ksenia-blazing-inferno-126f53.webp"
   },
   {
+   "id": "d74d80a9-06dd-4a21-b0d6-759458cd920c",
+   "name": "Broad Appeal",
+   "level": 40,
+   "doll": {
+    "id": "dcfcb0f1-ae05-4222-8b1a-c0cb84fbf9dc",
+    "name": "Kuro"
+   },
+   "attributes": [
+    {
+     "name": "Crit Rate",
+     "value": "5%"
+    }
+   ],
+   "effect": "When an enemy is on a Electric tile, damage dealt to it is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/a3a56375cf66539ce865fa04ee9add01b6827b19f96475313ad5f2ec60b16455.webp",
+   "image": "common_keys/kuro-broad-appeal-d74d80.webp"
+  },
+  {
    "id": "14deacbd-7738-46bc-93c1-c7e60ed9012a",
    "name": "Complete Liberation",
    "level": 40,
@@ -644,6 +663,25 @@
    "materials": "Unlocks after obtaining all Fixed Keys",
    "imageSrc": "https://cdn.dandegate.net/keys/e6706abb9582160b43ca67d2ecf0755a2b64f525113beaab82a70af65e8c1c50.webp",
    "image": "common_keys/lind-endless-night-9e18d6.webp"
+  },
+  {
+   "id": "1d7796dc-1fce-4a6c-bc54-415c75f7a4b7",
+   "name": "Art of Politics",
+   "level": 40,
+   "doll": {
+    "id": "4135480c-4833-4de2-9569-f6b0de0f5c35",
+    "name": "Lisbeth"
+   },
+   "attributes": [
+    {
+     "name": "Attack Boost",
+     "value": "5%"
+    }
+   ],
+   "effect": "If there are 3 or more allied RF Dolls on the battlefield, damage dealt is increased by 10%.",
+   "materials": "Unlocks after obtaining all Fixed Keys",
+   "imageSrc": "https://cdn.dandegate.net/keys/687d9b8410cf18245627c0fea424e2dd11d9aac706e0f8fdfdb3b66838ab4a58.webp",
+   "image": "common_keys/lisbeth-art-of-politics-1d7796.webp"
   },
   {
    "id": "7e1e94d4-8fd2-4cd3-9196-acce905bc4a6",
@@ -1307,7 +1345,6 @@
   }
  ],
  "refs": {
-  "a7fa13c7-15f9-46f5-ac8b-270b32457825": "Justice Is My Strength",
   "4776f3a1-92cb-4e79-b018-35433bfdc6e2": "Movement Down II",
   "2eaedbcb-e86c-431a-ac54-2fcb00ebfb70": "Movement Up I",
   "4b5fd3bb-8d4a-44e7-ba99-b48331d2e194": "Insight",
@@ -1318,8 +1355,8 @@
   "d4fd8953-92c9-4830-ad8b-ac4d56d95b7d": "Conductivity",
   "10b11942-01c9-4937-b446-1fe44c50d88a": "Shelter",
   "d5571913-f803-4fc4-b716-d0d2f156dbbe": "Heat Recovery",
-  "4b58c8fc-c426-4b72-91e5-92dfb9e5a600": "Shield",
   "090c0b74-752c-43bb-8018-88d47ba33511": "Constant Stability Regen II",
-  "d149d223-ac66-4556-ba25-5d4fef2504e9": "Physical Summon"
+  "d149d223-ac66-4556-ba25-5d4fef2504e9": "Physical Summon",
+  "4b58c8fc-c426-4b72-91e5-92dfb9e5a600": "Shield"
  }
 }
